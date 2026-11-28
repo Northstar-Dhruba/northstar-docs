@@ -23,6 +23,8 @@
 
 > **Note, 2026-11-28 (EI-7E technical-closure governance documentation).** The status and the notes above are not rewritten. SI-A and SI-B were since separately authorized and merged (northstar-application #101, `090bb54`; northstar-infrastructure #71, `f65e66a`). After the EI-7E read-only technical-closure audit, the owner approved the technical-closure decisions **EI7E-D01 to EI7E-D07B** (D-01 to D-07, with D-07A and D-07B) on **2026-11-28** ([register section 15](../product/Equity-Intraday-V1-EI7-Decision-Register.md#15-ei-7e-technical-closure-decisions-d-01-to-d-07-2026-11-28)). Their mechanics are in [section 25](#25-ei-7e-approved-technical-closure-architecture-2026-11-28): the dedicated Equity application, CME isolation, the India network direction, database isolation, the read-only health probe, the V1 session-list boundary, strategy encoding and unexpected-failure safety. Dated notes in sections 8, 11, 12, 16, 18, 19, 20, 21, 23 and 24 point there. The EI-7E slices P1, P2, E1, D1 and V1, and EI-7F to EI-7H, stay **NOT AUTHORIZED**; operational Equity exposure is prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**. The audit read northstar-core `29bd34a`, northstar-application `090bb54`, northstar-infrastructure `f65e66a`, northstar-api `7ad37f5`, northstar-web `5aeb94c` and northstar-docs `0d6fe0b`.
 
+> **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** The status and the notes above are not rewritten. Since the note above, the EI-7E slices G (northstar-docs #74, `05ed8b8`), P1 (northstar-application #102, `1d17499`), P2 (northstar-infrastructure #72, `8c3090c`), E1 (northstar-api #45, `5dcfe63`) and D1-A (northstar-api #46, `fa02976`) were each separately authorized and merged. D1-A stages an inactive gateway configuration and is not the D1 activation. On **2026-11-29** the owner approved **EI7-CF6**, as amended by **EI7-CF6-1 to EI7-CF6-12**, and **EI7F-D13 to EI7F-D15** ([register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). Their Web mechanics are in [section 26](#26-ei-7f-approved-web-navigation-and-presentation-design-2026-11-29), which governs the Web experience; dated notes in sections 11, 14, 16, 18, 19, 21, 24 and 25 point there. The EI-7F slices F1 to F4, T1, EI-7G, EI-7H, the D1 activation and V1 stay **NOT AUTHORIZED**; EI7-CF7 stays **PROPOSED — PENDING OWNER APPROVAL**; operational Equity exposure stays prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**. Source facts for section 26 were verified on 2026-11-29 at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `fa02976`, northstar-web `5aeb94c` and northstar-docs `05ed8b8`.
+
 Code was read at:
 
 | Repository | Branch | Commit |
@@ -234,6 +236,8 @@ Common to every view: owned by northstar-application; exact decimal strings for 
 
 > **Note, 2026-11-21.** The approved wire rules are in [register section 13.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#133-ei7-cf2-approved-private-read-api-contract) and [section 23.3](#233-wire-representation). Every response carries `contract_id: "northstar.equity-private-read/1"` (EI7-P8). **Every** integer, including `recording_sequence`, `recording_watermark`, `position` and event `sequence`, is a canonical decimal string; the Equity read contract has no JSON numbers. In section 11.3, `recording_watermark` is present whether or not the session is declared, together with `recording_position`. Section 11.5 is superseded by [section 23.5](#235-research-view). Section 11.6 is deferred with the snapshot endpoint, and its refusal is HTTP 409 under EI7-EC1.
 
+> **Note, 2026-11-29.** The labels "common to every view" above apply to the data views. As merged in E1, the health success body is exactly `contract_id` and `status: "READABLE"`, with no `evidence_class`, and the error envelope carries `contract_id` and `error` only (register section 16.17, Clarification A). The per-route fields are listed in [section 26.3](#263-e1-transport-contract).
+
 ### 11.1 `EquityRecommendationDetailView`
 
 | Attribute | Proposal |
@@ -384,6 +388,16 @@ IST first (Asia/Kolkata, UTC+05:30) and UTC visible as secondary text, not in a 
 
 One message per error code; a Retry button only for retryable errors; "Not declared" and "Unknown" never shown as zero; the legacy asset-analysis view labelled as such, not as recommendations.
 
+> **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** Section 14 is approved as amended by EI7-CF6-1 to EI7-CF6-12 ([register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)); the governing mechanics are [section 26](#26-ei-7f-approved-web-navigation-and-presentation-design-2026-11-29). Amended here:
+> - **14.1:** the issuance identity is carried literally, not URI-encoded; the session route may carry `?watermark=W`; the research segment is the EI7E-D07A segment (EI7-CF6-2).
+> - **14.2:** both views are pinned to one W; **Load latest** is explicit (EI7-CF6-4, EI7-CF6-5).
+> - **14.3:** the "rationale" panel shows only `not_assessed` and the research reference; no prose or signal values (the E1 detail carries none).
+> - **14.4:** "Lifecycle as read now; not pinned to the session watermark." (EI7-CF6-12). The cited snapshot links to its panel in the page; no snapshot route exists.
+> - **14.6:** forbidden-word checks are context-aware and prohibit positive claims; the approved banner passes them; navigation says "Back" (EI7-CF6-8).
+> - **14.8:** manual Retry only, for `retryable: true` and network failures; none for the non-contract 500; failed views are cleared (EI7-CF6-6, EI7-CF6-7). The legacy view is labelled **Asset analysis (legacy)** and stays the default (EI7-CF6-3).
+>
+> New: the health status (EI7-CF6-9), the manual research lookup (EI7-CF6-10) and the last-date preference (EI7-CF6-11). No Web implementation is authorized.
+
 ## 15. Security constraints
 
 - GET only for every equity route; no form, button or control that writes.
@@ -437,6 +451,8 @@ Layers: **AU** Application unit; **PC** port and contract; **IS** Infrastructure
 
 > **Note, 2026-11-28 (technical closure).** A third reconciliation, for EI7E-D01 to EI7E-D07B, separating existing layer evidence from the evidence owed by P1 and P2, E1, D1 and V1, and EI-7F and EI-7H, is in [section 25.12](#2512-acceptance-and-negative-test-matrix). All 24 stay **PLANNED — NOT TESTED**.
 
+> **Note, 2026-11-29 (EI-7F F0).** A fourth reconciliation, for EI7-CF6-1 to EI7-CF6-12 and EI7F-D13 to EI7F-D15, naming the merged E1 layer evidence and the evidence owed by EI-7F F1 to F4, T1, EI-7H, D1 and V1, is in [section 26.15](#2615-acceptance-reconciliation). All 24 stay **PLANNED — NOT TESTED**.
+
 ## 17. Test strategy
 
 | Layer | Repository | Scope |
@@ -471,6 +487,8 @@ EI-7C and EI-7D are not independent: the bounded port and the reader-port contra
 > **Note, 2026-11-28.** EI-7C and EI-7D are authorized (2026-11-21) and merged. EI7-CF3 and EI7-CF5 are approved, and two slices, SI-A (Application) and SI-B (Infrastructure), now precede EI-7E. The governing sequence is [section 24.12](#2412-dependency-ordering-and-gates).
 
 > **Note, 2026-11-28 (technical closure).** SI-A and SI-B are merged. EI-7E is now delivered as G, P1, P2, E1, D1 and V1, each separately authorized ([section 25.11](#2511-implementation-sequence); [register section 15.9](../product/Equity-Intraday-V1-EI7-Decision-Register.md#159-dependency-and-authorization-gates)). The EI-7E outline below stays as written. Its deployment items are D1 and V1, and its "safe bind configuration" is EI7E-D03.
+
+> **Note, 2026-11-29 (EI-7F F0).** G, P1, P2 and E1 are merged, and D1 has so far been delivered only as the inactive configuration slice D1-A ([register section 16.16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#1616-ei7f-d15-merged-milestone-status-reconciliation)). EI-7F's dependency "EI7-CF2 and CF6 approved" is met (EI7-CF6, 2026-11-29). EI-7F is now delivered as F0 to F4, each separately authorized ([section 26.16](#2616-slices)). In the EI-7F outline below, "out of scope: controls" means write, trading or execution controls. The read-only navigation inputs approved by EI7-CF6-5, EI7-CF6-6 and EI7-CF6-10 (**Load latest**, Retry, the research lookup) are in scope. The EI-7G and EI-7H outlines are unchanged.
 
 **EI-7C — Application read and query contracts**
 
@@ -552,6 +570,8 @@ EI-7C and EI-7D are not independent: the bounded port and the reader-port contra
 
 > **Note, 2026-11-28 (technical closure).** Most EI-7E closure items are settled by EI7E-D01 to EI7E-D07B. The state of each is in [register section 14.7, note](../product/Equity-Intraday-V1-EI7-Decision-Register.md#147-technical-closure-items). Still open, for E1: unknown query parameters; the precedence between `EQUITY_NOT_CONFIGURED` and request validation; the non-container default bind. Still open, for D1 and V1: the Equity port, the file location and journal-mode controls.
 
+> **Note, 2026-11-29 (EI-7F F0).** EI7-CF6 is no longer open (approved 2026-11-29, [register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). EI7-CF7 stays open. E1 settled its closure items as merged. The D1-A staged configuration proposes port 8001 and a host directory supplied only at activation; the D1 activation review still owns the port, the file location, journal-mode controls and dot-only symbol support ([section 26.17](#2617-open-items-and-limitations)).
+
 ## 20. Limitations
 
 EI-7 inherits, and does not resolve, the limitations listed in the [register, section 7](../product/Equity-Intraday-V1-EI7-Decision-Register.md#7-inherited-limitations). In addition:
@@ -584,6 +604,12 @@ This design authorizes nothing. In particular it does not authorize: any EI-7C t
 > - the D1 deployment change or the V1 verification;
 > - Equity database provisioning, population, copying, recovery or repair;
 > - any Equity writer.
+
+> **Note, 2026-11-29 (EI-7F F0).** Section 26 likewise authorizes nothing. It does not authorize:
+> - EI-7F F1 to F4 or T1;
+> - a development seeding script or demonstration database;
+> - EI-7G, EI-7H, the D1 activation or V1;
+> - any writer, broker or execution feature.
 
 ## 22. Related documents
 
@@ -976,6 +1002,8 @@ Equity SQLite file  (separate from the Futures file; rollback journal)
 > - no Application-defined maximum length, since only transport limits apply and they are verified, never truncating;
 > - responses carry the decoded canonical identity from the Application view, never the segment in its place.
 
+> **Note, 2026-11-29 (EI-7F F0).** The last bullet above is settled by EI7-CF6-2: Web research deep links carry the same canonical unpadded base64url segment, and the Web displays the decoded identity from the response ([section 26.6](#266-research-and-the-manual-lookup)).
+
 ### 24.6 Same-origin browser access
 
 - The browser reaches the API only through the authenticated same-origin gateway, as the Futures dashboard does through `/api/*` today.
@@ -1093,6 +1121,8 @@ Stage 1  EI-7E governance docs (this PR) ─▶ Stage 2  SI-A (application) ─�
 
 CI checks out sibling repositories at `develop`, so each stage merges only after the stages it depends on.
 
+> **Note, 2026-11-29 (EI-7F F0).** Stage 5's gate "EI7-CF6 approved" is met (2026-11-29). EI-7F F1 to F4 each still need a separate authorization ([section 26.16](#2616-slices)). Stage 6 is unchanged.
+
 ### 24.13 Security and failure tests
 
 All **PLANNED — NOT TESTED**. Each is evidenced only by executed tests in the slice named.
@@ -1135,6 +1165,8 @@ All **PLANNED — NOT TESTED**. Each is evidenced only by executed tests in the 
 | EI7-N20 Restart-stable records | Unchanged; also through the API runtime from the Equity setting alone | EI-7E (XP); EI-7H |
 | EI7-N23 No EI-8 performance metrics | Health carries no metric; no response, log or page claims execution, fills or realized results | EI-7E (AS); EI-7F (WC) |
 | EI7-N24 Distinctions | Also: a verified query result, a healthy dependency and database-wide integrity are distinct claims in responses, logs and labels (EI7-SI2) | EI-7E (AS); EI-7F (WC) |
+
+> **Note, 2026-11-29 (EI-7F F0).** "Subject to EI7-CF6" in the EI7-N19 row is settled: EI7-CF6 is approved. The EI-7F evidence for EI7-N12, N14, N19, N23 and N24 is assigned to slices F1 to F4 in [section 26.15](#2615-acceptance-reconciliation).
 
 ### 24.15 EI-7E implementation stop conditions
 
@@ -1398,6 +1430,8 @@ G (docs, this record) ─▶ P1 (application: probe port) ─▶ P2 (infrastruct
 
 Each step needs its own authorization ([register section 15.9](../product/Equity-Intraday-V1-EI7-Decision-Register.md#159-dependency-and-authorization-gates)). EI-7F, EI-7G and EI-7H stay separately governed.
 
+> **Note, 2026-11-29 (EI-7F F0).** G, P1, P2 and E1 are merged. D1 has so far been delivered only as D1-A (northstar-api #46, `fa02976`), which stages an inactive configuration. The D1 activation and V1 stay **NOT AUTHORIZED** ([register section 16.16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#1616-ei7f-d15-merged-milestone-status-reconciliation)).
+
 ### 25.12 Acceptance and negative-test matrix
 
 **Third reconciliation (2026-11-28).** All 24 scenarios stay **PLANNED — NOT TESTED** for full EI-7 acceptance. "Existing layer evidence" means tests in the merged EI-7C, EI-7D, SI-A and SI-B suites; none has an acceptance record. No result is recorded here.
@@ -1428,6 +1462,8 @@ Each step needs its own authorization ([register section 15.9](../product/Equity
 | N22 Synthetic operator | — | — | — | — | G, H (conditional; EI7-CF7) |
 | N23 Vocabulary and safe failures | — | — | No performance vocabulary; health carries no metric; the fallback is fixed and safe; no driver text, path or credential in any response | No credential in logs or responses | F |
 | N24 Typed distinctions | EI-7C types | READABLE never an integrity certification | A verified result, a healthy dependency and database-wide integrity never conflated; candidate, proposal, issuance, lifecycle and trade distinct | — | F |
+
+> **Note, 2026-11-29 (EI-7F F0).** The "EI-7F / EI-7H owed" column above is refined by the fourth reconciliation in [section 26.15](#2615-acceptance-reconciliation): it assigns each EI-7F item to a slice F1 to F4, adds T1 for EI7-N02, and names the merged E1 layer evidence.
 
 The section 24.13 negative tests stand. These are added:
 - the D07A codec matrix;
@@ -1468,3 +1504,372 @@ The stop conditions of section 24.15 stand. Condition 5 is changed only as regis
 | E1 | An Equity path would appear in the existing application or its OpenAPI; any Futures module, CME file or deployment file would need a change; a session list would need lifecycle reads; the codec would need an identity restriction; a new public code would be needed; health would need anything beyond EI7E-D02 |
 | D1 | The shared-namespace topology cannot be supported; any other topology would need an owner decision. Also if CME would change, or a database would be provisioned or populated |
 | V1 | Any check of register section 15.4 or section 25.10 fails. Exposure is then refused |
+
+## 26. EI-7F approved Web navigation and presentation design (2026-11-29)
+
+Added by the EI-7F F0 CF6 governance closure. Sections 1 to 25 are not rewritten; dated notes there point here. The decisions are recorded in [register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29), which governs; this section gives the Web mechanics they imply. Everything in register sections 13 to 15 and design sections 23 to 25 stands, in particular:
+- the five GET families and the `watermark` parameter on the two session routes only;
+- the wire rules: top-level `contract_id`, no JSON numbers, canonical decimal strings, canonical UTC instants;
+- SYNTHETIC evidence and MODELED issuance only; no fill, P&L or broker activity;
+- the data states `NONE`, `UNKNOWN` and `NOT_QUERYABLE`, which are never HTTP errors;
+- EI7E-D06: session lists carry no lifecycle.
+
+The facts below were verified read-only on 2026-11-29 at northstar-api `fa02976`, northstar-web `5aeb94c`, northstar-application `1d17499` and northstar-core `29bd34a`. TypeScript module and type names are proposals. **Nothing here is implemented or authorized.**
+
+### 26.1 Existing Web baseline
+
+Source facts at northstar-web `5aeb94c`:
+
+| Area | Fact | Consequence for EI-7F |
+| --- | --- | --- |
+| Stack | React 19, Vite 8, TypeScript 6 (`strict` not set), Vitest with Testing Library and jsdom; no router, UI-component, data or state library | No library is added (EI7-CF6-1) |
+| Routing | `src/App.tsx`: `type View = "equity" \| "futures"`; `readView()` returns `futures` only for the hash `#futures` and the legacy view for every other hash; a `hashchange` listener; the legacy view is hidden, not unmounted | F2 adds the `#/equity…` prefix without changing `#futures` or the legacy default |
+| Navigation | Two buttons, "Equity" (the legacy view) and "Futures", with `aria-pressed` | F2 relabels the first **Asset analysis (legacy)** and adds **Equity Intraday** (EI7-CF6-3) |
+| Legacy view | `POST /analyze` and `POST /watchlist/refresh`, without `VITE_API_BASE_URL`; the India gateway answers neither (`northstar-api/deploy/india/Caddyfile`) | Unchanged; never described as working through the India gateway |
+| API client | `src/futures/api.ts`: GET with `Accept: application/json`, an optional `AbortSignal`, the base `VITE_API_BASE_URL` trimmed of trailing slashes (unset in development; `/api` in the image, `northstar-api/deploy/Dockerfile.web`), runtime shape guards | The pattern for the Equity client; Futures code unchanged |
+| Loading | `src/futures/FuturesPage.tsx`: a `LoadState` union and an `AbortController` aborted on refresh and unmount | Reusable pattern; Equity adds a typed error variant |
+| Futures errors | Every failure is one generic error, with Retry always offered | **Not** reused: Equity Retry follows EI7-CF6-6 |
+| Time | `src/futures/format.ts` `formatInstant` reformats UTC text only | A new IST and UTC text formatter is needed (EI7-CF6-8) |
+| Development proxy | `vite.config.ts` proxies `/analyze`, `/watchlist/refresh` and `/futures/dashboard` to `http://localhost:8000`; `/futures/analysis` is not proxied | A pre-existing development gap, outside EI-7F. F1 adds `/equity` only and changes no Futures entry |
+| Tests | `vi.stubGlobal("fetch")`; assertions that every call is GET and that a card offers no controls; forbidden-text checks such as `/\blive\b/i` | Reusable patterns |
+| Accessibility | `section` with `aria-labelledby`; `dl` facts; `th scope="col"`; `role="status"`, `role="alert"`, `aria-live`, `aria-busy`; one 640 px breakpoint | Reused; extended as section 26.9 states |
+
+### 26.2 Navigation and routes
+
+EI7-CF6-1 to EI7-CF6-3.
+
+| Hash | View | API requests |
+| --- | --- | --- |
+| No Equity hash (including `#equity`) | Asset analysis (legacy), unchanged and the default | Legacy, unchanged |
+| `#futures` | Futures, unchanged | Futures, unchanged |
+| `#/equity` | Session chooser: a trading-date input; the health status (section 26.8); the manual research lookup may be reached from the Equity Intraday views (its placement is an F4 detail) | `GET /equity/health` |
+| `#/equity/sessions/NSE/{date}` with optional `?watermark=W` | Session page (section 26.4) | The two session routes |
+| `#/equity/recommendations/{issuance_id}` | Recommendation detail (section 26.5) | `GET /equity/recommendations/{issuance_id}` |
+| `#/equity/research/{strategy}/NSE/{symbol}/{date}` | Research (section 26.6) | `GET /equity/research/{strategy}/NSE/{symbol}/{date}` |
+
+**Segment rules.** Each is the exact syntax that E1's request codec (`northstar_api/equity/codec.py`) or the Application accepts:
+
+| Segment | Rule |
+| --- | --- |
+| `{date}` | `YYYY-MM-DD`, a real calendar date |
+| `W` | `0`, or a non-zero digit followed by digits. Kept as text. A syntactically valid value beyond SQLite's range is sent as written; E1 answers 409 `WATERMARK_AHEAD` |
+| `{issuance_id}` | `eiris1-sha256:` followed by 64 lowercase hexadecimal digits, carried literally (Application `is_equity_recommendation_issuance_identity`) |
+| `{strategy}` | The unpadded base64url encoding of the identity's UTF-8 bytes (EI7E-D07A; section 26.6) |
+| `{symbol}` | Canonical `Symbol` text: `[A-Z0-9._&-]{1,32}`, already upper case (Core `Symbol`). E1 refuses any other spelling with 422 |
+
+- Every approved segment character is a valid URL path character, so the Web inserts a segment literally and percent-encodes nothing. A date, W or issuance identity that fails its rule is not sent. Strategy and symbol text typed into the manual lookup follow section 26.6. How an unrecognized Equity hash is presented is an F2 detail, within EI7-CF6-6 and EI7-CF6-7: no API call and no new code.
+- Hash changes create browser history entries; refresh re-reads the hash. A session hash with W keeps W across refresh, back and forward, and Retry (EI7-CF6-2, EI7-CF6-5).
+- **Load latest** navigates to the same session hash without `?watermark=` (EI7-CF6-5).
+
+### 26.3 E1 transport contract
+
+Per route, from `northstar_api/equity/app.py`, `wire.py`, `errors.py` and `codec.py`.
+
+**Request.**
+- The URL is the base (`VITE_API_BASE_URL`, trimmed of trailing slashes) followed by the application path.
+- GET only; FastAPI answers every other method with 405.
+- Only the `watermark` parameter is sent, and only on the two session routes. E1 refuses an unknown or repeated parameter with 422 `UNSUPPORTED_SCOPE`.
+- E1 checks, in order:
+  1. route and method;
+  2. `EQUITY_NOT_CONFIGURED`;
+  3. request validation;
+  4. the read.
+
+**Success bodies** (top-level fields):
+
+| Route | Top-level fields |
+| --- | --- |
+| `/equity/health` | `contract_id`, `status` (`READABLE`). **No `evidence_class`** (register section 16.17, Clarification A) |
+| `/equity/sessions/{exchange}/{date}/recommendations` | `contract_id`, `evidence_class`, `exchange_code`, `trading_date`, `recording_position`, `recording_watermark`, `declaration` {`status`, `complete_through`}, `authority_reference`, `items` [{`issuance_id`, `recording_sequence`, `strategy`, `listing` {`symbol`, `exchange_code`}, `trading_date`, `issued_at`, `issuance_kind`, `actionable`}] |
+| `/equity/sessions/{exchange}/{date}/recorded-issuances` | As the declared view; each item also has `covered_by_declaration` |
+| `/equity/recommendations/{issuance_id}` | `contract_id`, `evidence_class`, `issuance`, `subject`, `timing`, `levels`, `sizing`, `versions`, `research_reference`, `not_assessed`, `provenance_limits`, `lifecycle` {`state`, `is_terminal`, `outcome_class`, `position`, `events`}, `evidence` [{`snapshot_id`, `roles`, `status`, `reason`, `snapshot`}] |
+| `/equity/research/{strategy}/{exchange}/{symbol}/{date}` | `contract_id`, `evidence_class`, `strategy`, `listing`, `trading_date`, `timeline` {`status`, `configuration`, `entries`}, `generation` {`status`, `not_queryable_reason`, `generation_key`}, `issuance` {`status`, `issuance_id`, `recording_sequence`, `issuance_kind`, `actionable`} |
+
+**Other responses:**
+
+| Response | Shape |
+| --- | --- |
+| Contracted error | `{"contract_id": "northstar.equity-private-read/1", "error": {"code", "message", "retryable", "scope": "response"}}` with the approved status (register section 13.3) and a fixed, API-owned message |
+| Non-contract fallback (EI7E-D07B) | HTTP 500, `text/plain`, a fixed line, no envelope |
+| Framework 404 and 405 | FastAPI's own JSON body, without `contract_id` |
+
+**Values.**
+- Every integer and decimal is a string. Integers (`recording_position`, `recording_watermark`, `recording_sequence`, `position`, event `sequence`, `quantity`, timeline `watermark`, configuration counts) may exceed 2^53−1.
+- Instants are canonical UTC `PointInTime` text, `YYYY-MM-DDTHH:MM:SS` with an optional fraction of up to six digits (trailing zeros removed) and `Z`.
+- Dates are ISO dates; booleans are JSON booleans.
+- `null` means only "not applicable": an open lifecycle's `outcome_class`, an unavailable panel's `snapshot`, an undeclared session's `complete_through`, research fields without an issuance.
+
+**Enumeration values the Web must render as distinct states** (source: Core `northstar_core/recommendations/equity/lifecycle/vocabulary.py`; Application read-view modules):
+
+| Field | Values |
+| --- | --- |
+| `declaration.status` | `NONE`, `DECLARED` |
+| `lifecycle.state`, `from_state`, `to_state` | `RECORDED`, `WAITING_FOR_ENTRY`, `ACTIVE`, `CLOSED_TARGET`, `CLOSED_STOP`, `EXPIRED_BEFORE_ENTRY`, `CANCELLED_BEFORE_ENTRY`, `INDETERMINATE_ENTRY`, `INDETERMINATE_EXIT`, `SESSION_CUTOFF_REACHED`, `INCOMPLETE_EVIDENCE` |
+| `outcome_class` | `RESOLVED`, `RESOLVED_NO_ENTRY`, `INDETERMINATE`, `UNRESOLVED` |
+| Event `kind` | `ENTRY_WINDOW_OPENED`, `ENTRY_ACTIVATED`, `ENTRY_INDETERMINATE`, `ENTRY_CANCELLED`, `ENTRY_WINDOW_EXPIRED`, `TARGET_REACHED`, `STOP_REACHED`, `EXIT_INDETERMINATE`, `SESSION_CUTOFF_REACHED`, `EVIDENCE_INCOMPLETE`, `SOURCE_REVISION_RECORDED` |
+| Panel `status`; `reason` | `AVAILABLE`, `UNAVAILABLE`, `INVALID`; `EVIDENCE_NOT_FOUND`, `EVIDENCE_REFERENCE_BROKEN`, `EVIDENCE_INVALID`, `DEPENDENCY_UNAVAILABLE` |
+| Panel `roles` | `CANDIDATE`, `LIFECYCLE_EVENT` |
+| `timeline.status` | `STORED`, `UNKNOWN` |
+| Entry `role`; `outcome` | `CANDIDATE`, `REPEAT_QUALIFYING`, `NO_SIGNAL`, `REJECTED`; `LONG_CANDIDATE`, `NO_SIGNAL`, `REJECTED` |
+| `generation.status` | Type values `UNKNOWN`, `NOT_QUERYABLE`, `PROPOSED`, `NOT_ELIGIBLE`, `UNRESOLVED`. The EI-7C view states only `NOT_QUERYABLE` and `PROPOSED` |
+| `not_queryable_reason` | `NO_RESEARCH_TIMELINE`, `NO_CANDIDATE_ENTRY`, `NO_RECORDED_ISSUANCE` |
+| Research `issuance.status` | `ISSUED`, `NOT_RECORDED` |
+
+- Entry `reasons` are the stored no-signal or rejection reason names. Event `ordering`, `touched`, `materiality`, deficiency `kind`, `not_assessed` and the snapshot vocabularies are verbatim enumeration names.
+- The Web's guards accept the vocabulary of the contract identifier `northstar.equity-private-read/1`. An unknown value is a contract violation (EI7-CF6-6), never coerced to a known state.
+
+### 26.4 Session page
+
+EI7-CF6-4, EI7-CF6-5, EI7-CF6-7; EI7E-D06.
+
+```text
+latest (no W):   GET …/recorded-issuances            → W = recording_watermark
+                 GET …/recommendations?watermark=W   → both shown at W
+historical (W):  GET …/recorded-issuances?watermark=W
+                 GET …/recommendations?watermark=W   → both shown at W
+either fails:    the whole session group is cleared; the failure is presented (section 26.7)
+```
+
+- **Header:** `exchange_code`, `trading_date`, the recording position N, the watermark W, and the declaration: **Not declared** for `NONE`, or "Declared complete through" `complete_through` in IST with UTC. A session is never called "complete".
+- **Recorded view:** items in response order (ascending `recording_sequence`), each with its `recording_sequence`. Each item states its `covered_by_declaration`; `false` is shown, never hidden.
+- **Declared view:** items in response order (ascending `(issued_at, issuance_id)`). The Web never re-sorts either list.
+- **Each item:** `issuance_id`, `strategy` (decoded, as returned), `listing`, `issued_at` (modeled), `issuance_kind` and `actionable: false` as a non-actionable label. It links to the detail and to the research route built from `strategy`, `listing.symbol` and `trading_date`.
+- **No lifecycle** column, badge or per-item detail request.
+- **`DISCOVERY_LIMIT_EXCEEDED`:** a whole-view refusal stating the boundary of 50, with no list. It is not a corruption claim. Individual issuances stay reachable by their detail links only when known.
+- **`WATERMARK_AHEAD`:** a refusal of the requested W, with **Load latest** available.
+
+### 26.5 Recommendation detail
+
+EI7-CF6-12, EI7-CF6-8, EI7-CF6-7; the [register section 8.6](../product/Equity-Intraday-V1-EI7-Decision-Register.md#86-ei7-cf6-web-navigation-and-response-presentation) layout as approved.
+
+| Part | Content |
+| --- | --- |
+| Header | `subject.listing`, `subject.trading_date`, `subject.strategy`, SYNTHETIC and MODELED badges, `lifecycle.state` and, when terminal, `outcome_class` |
+| Levels and validity | `levels` (entry zone, stop, target, worst entry, risk and reward per share, currency) and `timing`, with `issued_at` labelled modeled; exact text |
+| Synthetic sizing and costs | `sizing`, labelled synthetic model capital, not advice; exact text |
+| Provenance | `issuance` identities, `versions`, `research_reference`, each copyable in full. When `provenance_limits.policy_publication_established` is `false`, it says that policy publication is not established. When `research_candidate_rehydrated` is `false`, the research reference is labelled the frozen candidate reference |
+| Rationale | `not_assessed` and the research reference only. **No prose is generated**, and no signal value is shown: the E1 detail carries none |
+| Lifecycle | **Lifecycle as read now; not pinned to the session watermark.** Events in `sequence` order, each with `kind`, `from_state` → `to_state`, `evaluated_at` (modeled), evidence interval, `touched`, `ordering` (`UNKNOWN` shown explicitly), `reason`, `deficiencies`, `cited_sequence`, `superseded_evidence` and `materiality`. `ENTRY_ACTIVATED` reads **Entry activated (modeled)**. An open state reads **No later event recorded. Monitoring runs are not recorded.** `RECORDED` with no events shows an empty timeline and that text |
+| Evidence | One panel per `evidence` item with its `roles`, `status` and `reason`. `AVAILABLE` shows the snapshot summary, with `caller_declared_issued_at` labelled caller-declared. A "cited snapshot" link in the timeline points to its panel in the page; no snapshot route exists |
+
+- `PERSISTED_AUTHORITY_INVALID`, `LIFECYCLE_HISTORY_INVALID` and `EVIDENCE_CLASS_UNSUPPORTED` replace the detail with the refusal. None is shown as an empty panel.
+
+### 26.6 Research and the manual lookup
+
+EI7-CF6-10; EI7E-D07A; R-12; EI7-FC2.
+
+- **Timeline:** `STORED` lists entries in `sequence` order, with `role`, `outcome`, `reasons` exactly as stored, `decision_instant` and fingerprints. `UNKNOWN` says that no persisted research timeline exists for the strategy, listing and date; it is never `NO_SIGNAL`, "none" or zero.
+- **Generation:** `PROPOSED` with `generation_key`. `NOT_QUERYABLE` with `not_queryable_reason`, meaning that no exact lookup was possible, never "not eligible" or "not attempted".
+- **Issuance:** `ISSUED` links to the detail. `NOT_RECORDED` means that the authority records none for the strategy, listing and date at the read.
+- **Display identity:** the response's `strategy`, never the segment.
+- **Strategy segment:**
+  1. encode the identity text to UTF-8 bytes;
+  2. base64url-encode them (RFC 4648 section 5 alphabet);
+  3. remove `=` padding.
+
+  The result is one path segment, which needs no percent-encoding. Links from responses use the canonical `strategy` text the API returned. Unicode and `/` are preserved; nothing is double encoded.
+- **Manual lookup:** three inputs, strategy identity text, symbol and trading date; NSE is fixed. No suggestions or autocomplete.
+  - The entered strategy text is encoded exactly as entered, never trimmed, case-folded or otherwise normalized; E1's 422 is the authority on canonicality.
+  - The entered symbol is sent exactly as entered, never upper-cased or trimmed, and E1 decides its canonicality (422 for a non-canonical spelling). The exception is text that cannot be carried as one exact path segment, which is not sent:
+    - text containing `/`, `?`, `#`, `%` or whitespace;
+    - text made only of dots, which the browser would normalize out of the path. Its support stays open (register section 16.17, Clarification B).
+
+### 26.7 Error, Retry and retention
+
+EI7-CF6-6, EI7-CF6-7.
+
+| Response | HTTP | Retry | Presentation and retention |
+| --- | --- | --- | --- |
+| `ISSUANCE_NOT_FOUND` | 404 | No | A not-found state, distinct from an empty result; view cleared |
+| `WATERMARK_AHEAD` | 409 | No | Refusal of the requested W; **Load latest** offered; view cleared |
+| `DISCOVERY_LIMIT_EXCEEDED` | 409 | No | Whole-view refusal at the boundary of 50; not corruption; no partial list |
+| `EVIDENCE_CLASS_UNSUPPORTED` | 409 | No | Whole response refused; nothing of it shown |
+| `UNSUPPORTED_SCOPE` | 422 | No | Invalid link or input; the input is not echoed back from the response |
+| `PERSISTED_AUTHORITY_INVALID` | 500 | No | The view stops: "could not be verified"; never empty data, `UNKNOWN` or a panel |
+| `LIFECYCLE_HISTORY_INVALID` | 500 | No | The detail stops |
+| `DEPENDENCY_UNAVAILABLE` | 503 | **Yes, manual** | Temporary unavailability; Retry keeps the original scope |
+| `EQUITY_NOT_CONFIGURED` | 503 | No | The Equity read runtime is not configured; never an empty database |
+| Non-contract 500 (`text/plain`) | 500 | No | Generic unexpected failure; never a domain code |
+| A 404 or 405 without the envelope (framework or gateway) | 404, 405 | No | Not reachable at this address; never `ISSUANCE_NOT_FOUND` |
+| Network or transport failure | — | Yes, manual | Connection failure; not `DEPENDENCY_UNAVAILABLE` |
+| Contract violation | any | No | Nothing partial rendered |
+
+- Presentation is keyed by `error.code`, never by status alone.
+- No automatic retry, backoff or timer.
+- A failure clears the affected view: for a session, the whole consistency group.
+- Unrelated sections, such as the health status, stay as loaded.
+- No response text other than the envelope's fixed fields is rendered, and no raw body or diagnostic is shown.
+
+### 26.8 Health status
+
+EI7-CF6-9; EI7E-D02; EI7-SI2.
+
+| Outcome | Presentation |
+| --- | --- |
+| 200 `{"contract_id": "northstar.equity-private-read/1", "status": "READABLE"}` | **Equity read dependency: readable** |
+| 503 `EQUITY_NOT_CONFIGURED` | Not configured; no Retry |
+| 503 `DEPENDENCY_UNAVAILABLE` | Unavailable; manual Retry |
+| 500 `PERSISTED_AUTHORITY_INVALID` | Storage could not be verified; no Retry |
+| Network failure | Connection failure; manual Retry |
+| Unexpected non-contract response (including a gateway or framework 404) | Unexpected response; no Retry |
+
+- Never "database healthy", "fully verified", "complete history", "operationally ready" or "live trading available".
+- Requested only by a user-initiated page load or Retry; no polling.
+
+### 26.9 Wording, accessibility and time
+
+EI7-CF6-8; R-9; R-11; EI7-SI2.
+
+- **Banner:** **Synthetic evidence · MODELED issuance · Not a trade, order or fill**, persistent on every Equity Intraday view.
+- **Wording:** modeled terminology throughout. Candidate, proposal, issued recommendation, lifecycle state and trade stay distinct labels (EI7-N24). A verified result, a readable dependency and database-wide integrity are distinct claims.
+- **Forbidden-claim tests:** context-aware whole-word checks over the Equity views for positive claims: live trading, executed orders, broker fills, fill prices, realized profit, P&L, win rate, returns and other performance statistics. The approved banner passes them. Navigation says **Back**, not "Return".
+- **Time:**
+  - IST is primary, computed from the canonical UTC text by adding five hours thirty minutes. India observes no daylight saving, and the date rolls over at midnight.
+  - The source fraction digits are kept exactly. JavaScript `Date` keeps only milliseconds, so it must not be the formatting path for microsecond instants.
+  - UTC is visible as secondary text.
+  - `<time datetime="{canonical UTC instant}">` is used where appropriate.
+  - No recording or monitoring time is shown.
+- **Accessibility (EI7-N19):**
+  - headings per screen;
+  - real hash links;
+  - `section` and `aria-labelledby`;
+  - `dl` facts and `th scope="col"`;
+  - `role="status"` while loading and `role="alert"` for refusals;
+  - keyboard-reachable controls (date input, lookup form, **Load latest**, Retry, copy) with accessible names;
+  - visible focus.
+
+### 26.10 Browser state
+
+EI7-CF6-11.
+
+- One preference: the last selected trading date, best effort.
+- The restored text is validated as a canonical calendar date before use.
+- Storage failures are ignored.
+- The chooser never preselects "today".
+- Nothing else is stored.
+
+### 26.11 Development integration and deployment differences
+
+| Environment | Equity path | Notes |
+| --- | --- | --- |
+| Development machine | `/equity/...` from the Vite development server, proxied to the dedicated E1 process | E1 runs as `northstar-equity-api`, default `127.0.0.1:8001` (`northstar_api/equity/cli.py`). F1 adds a Vite proxy entry for `/equity` to that address. The browser stays same-origin, so E1 needs no CORS and none is added. The Futures proxy entries are not changed. Unconfigured, E1 answers `EQUITY_NOT_CONFIGURED` on every route, which can be verified locally without any database. Databases are disposable and test-built (EI7F-D13) |
+| India, after a separately authorized D1 activation | `/api/equity/...` (image base `/api`) | Caddy strips `/api` and proxies the five GET families to the Equity process (the D1-A staged configuration). **D1-A is inactive.** Until activation the India gateway answers Equity paths with its own 404, which the Web presents as not reachable (section 26.7) |
+| CME | — | No Equity surface. The shared application has no Equity route (EI7E-D01); a request receives the framework 404 |
+
+The Web hard-codes no host, port or deployment. It uses only `VITE_API_BASE_URL` and the approved paths.
+
+### 26.12 Security restrictions
+
+- GET only for Equity reads.
+- No form, button or control writes, generates, issues, declares, monitors, orders or executes. The read-only inputs are the date, the research lookup, **Load latest**, Retry and copy.
+- Same-origin access only; no direct database or filesystem access.
+- No credential, token, host or database location embedded or stored.
+- No public route or public recommendation; no broker or execution control.
+- No raw error diagnostics; no external calls.
+- No modeled event presented as a trade.
+
+Local Web security tests (F1 to F4) are separate from the gateway checks of D1 and V1 (register section 15.4).
+
+### 26.13 Local acceptance and database policy
+
+EI7F-D13.
+
+- Local engineering and acceptance use disposable, test-built synthetic SQLite databases, reusing the E1 and EI-7D test-fixture capabilities where appropriate.
+- Web component tests use deterministic fetch stubs whose bodies follow section 26.3. They are not integrated acceptance.
+- Local integrated runs (E1 over a disposable database, the Web against it) are EI-7H work under its own authorization.
+- No browsable demonstration-database generator and no seeding script; both stay deferred to EI7-CF7.
+- No operational provisioning, schema initialization, live import, broker data, deployment recovery or use of Futures storage.
+
+### 26.14 T1 and the persisted REJECTED gap
+
+EI7F-D14.
+
+- **Evidence today:**
+  - Application tests cover `REJECTED` with in-memory doubles (`test_r04_a_rejected_timeline_shows_its_rejections_and_has_no_candidate`).
+  - The E1 real-SQLite HTTP tests cover no persisted `REJECTED` entry: `test_r01` shows `NO_SIGNAL`, `CANDIDATE` and `REPEAT_QUALIFYING`; `test_r03` proves only that a non-SYNTHETIC snapshot is refused before any outcome.
+- **T1 obligations:** the eight steps of register section 16.15, on disposable synthetic data, tests only.
+- **Status:** EI-7F F4 Web fixtures prove presentation only, and EI7-N02 stays open until T1 and EI-7H evidence it.
+
+### 26.15 Acceptance reconciliation
+
+**Fourth reconciliation (2026-11-29).** All 24 scenarios stay **PLANNED — NOT TESTED** for full EI-7 acceptance. No scenario is added, removed or renumbered, and no result is recorded.
+
+"E1 layer evidence" names merged northstar-api tests:
+- `api`: `test_ei7e_equity_api.py`;
+- `sqlite`: `test_ei7e_equity_sqlite_integration.py`;
+- `codec`: `test_ei7e_equity_codec.py`.
+
+They are layer evidence, not acceptance. The earlier EI-7C, EI-7D, SI-A, SI-B, P1 and P2 layer evidence of section 25.12 stands.
+
+| Scenario | E1 layer evidence | CF6 Web obligation | EI-7F slice owed | Also owed |
+| --- | --- | --- | --- | --- |
+| N01 Persisted `NO_SIGNAL` | `sqlite` r01 | Stored outcome and reason; never a rejection, candidate or recommendation | F4 | EI-7H |
+| N02 Persisted `REJECTED` | None (Application only) | Rejection and stored reasons, distinct from `NO_SIGNAL` | F4 (presentation only) | **T1**, EI-7H |
+| N03 Generation status | `sqlite` r01, r02 | Only `PROPOSED` or `NOT_QUERYABLE` with reason; never issued without an issuance | F4 | — |
+| N04 UNKNOWN versus `NOT_QUERYABLE` | `sqlite` r02 | Two distinct data states; never "none" or zero | F4 | — |
+| N05 Unknown issuance | `sqlite` d04 | Not-found state; nothing invented; no Retry | F3 | — |
+| N06 `RECORDED`, no events | `sqlite` d02 | Empty timeline and the open-state text; no last-check time | F3 | — |
+| N07 Recorded before declaration | `sqlite` s03, s05 | `covered_by_declaration: false` shown; absent from the declared view; **Not declared** as data | F2 | — |
+| N08 Modeled lifecycle | `sqlite` d01, d02 | Modeled wording; **Entry activated (modeled)**; nothing executed or filled | F3 | — |
+| N09 `INCOMPLETE_EVIDENCE` | `sqlite` d03 | Terminal, `UNRESOLVED`, deficiencies listed, no exit price | F3 | — |
+| N10 Missing cited snapshot | `sqlite` d05, d06 | Panel status while the required facts stay visible | F3 | — |
+| N11 Corrupt persisted authority | `sqlite` h03, p01, d06; `api` e01 | The view stops; never empty, `UNKNOWN` or a panel; no Retry | F2 to F4 | EI-7H |
+| N12 Dependency unavailable | `sqlite` h02, p02; `api` u01, e02 | Retry only for `retryable: true`; `EQUITY_NOT_CONFIGURED` without Retry; health outcomes | F1, F2 to F4 | V1 (deployed health) |
+| N13 Unsupported scope | `sqlite` s06, r04; `codec`; `api` u03 | Canonical segments; invalid input not sent; 422 presented | F1, F2 to F4 | — |
+| N14 Non-SYNTHETIC refusal | `sqlite` d07, r03 | Whole-response refusal; never relabelled; never an empty panel | F3, F4 | EI-7H |
+| N15 Watermarks | `sqlite` s04; `codec` w01 to w03 | N and W as text; W kept across refresh, navigation and Retry; 409 with **Load latest** | F1, F2 | — |
+| N16 Bounded discovery and ordering | `sqlite` s01, s02, s07, s08 | Both orders as returned; 409 whole-view refusal; no lifecycle in lists | F2 | — |
+| N17 No read-side writes | `sqlite` p03; `api` i04 to i06 | GET only; no write control | F1 to F4 | V1 (read-only mount), EI-7H |
+| N18 Private access | `api` r01 to r06, i01 to i03; D1-A static tests | Same-origin; GET only; no hard-coded host | F1 | **D1, V1**, EI-7H |
+| N19 Deep links and accessibility | — | The four routes; refresh, back and forward; keyboard and screen-reader access; IST with visible UTC | F2 to F4 (F1 route parser) | — |
+| N20 Restart-stable records | `sqlite` x01 | — | — | V1, EI-7H |
+| N21 Cross-connection consistency | `sqlite` p04 | Both session views at one W; detail "not pinned" text | F2, F3 | EI-7H |
+| N22 Synthetic operator journey | — | — | — | EI-7G, EI-7H (conditional; EI7-CF7) |
+| N23 No EI-8 performance metrics | Wire has no such field; `api` e03, r04 | Banner; context-aware forbidden-claim tests; health wording | F2 to F4 | — |
+| N24 Typed distinctions | Application types; E1 serializers | Distinct labels for candidate, proposal, issuance, lifecycle state and trade; READABLE never an integrity claim | F2 to F4 | — |
+
+### 26.16 Slices
+
+| Slice | Repository | Proposed branch | Depends on | Authorization |
+| --- | --- | --- | --- | --- |
+| F0 | northstar-docs | `docs/ei7f-cf6-web-presentation-decisions` | — | Authorized 2026-11-29 (documentation); ready for owner review |
+| F1 Transport foundation | northstar-web | `feature/ei7f-equity-web-transport` | F0 merged | Separate owner authorization required |
+| F2 Shell and sessions | northstar-web | `feature/ei7f-equity-session-inspection` | F1 merged | Separate owner authorization required |
+| F3 Recommendation detail | northstar-web | `feature/ei7f-equity-recommendation-detail` | F2 merged | Separate owner authorization required |
+| F4 Research | northstar-web | `feature/ei7f-equity-research-view` | F2 merged | Separate owner authorization required |
+| T1 Persisted `REJECTED` (tests only) | Set by its authorization | — | — | Separate owner authorization required |
+
+**F1 scope** (proposed modules):
+- `src/equity/types.ts`;
+- `src/equity/api.ts`: one GET function per route, with the guards of section 26.3;
+- `src/equity/errors.ts`: the classes of section 26.7;
+- `src/equity/strategySegment.ts`;
+- `src/equity/time.ts`;
+- `src/equity/routes.ts`;
+- the Vite `/equity` proxy entry;
+- unit tests.
+
+F1 adds no screen and changes no Futures or legacy code.
+
+**Branches and commits.** Branch names after F0 are proposals. Commit messages and PR titles are fixed by each slice's authorization.
+
+### 26.17 Open items and limitations
+
+- Dot-only symbol support: **OPEN** for the D1 activation review (register section 16.17, Clarification B).
+- EI7-N02 persisted evidence: open until T1 (Clarification C).
+- The Caddy decoding of `:` and `&` in request paths, the gateway's 404 shape and the floating Caddy tag: D1 and V1 verification.
+- EI7-CF7, EI-7G and a seeding script: pending or deferred.
+- EI7E-D05: unsatisfied; no operational exposure.
+
+### 26.18 Stop conditions
+
+Each EI-7F slice stops and reports, rather than deciding, if:
+- it would need an API, Application, Infrastructure or Core change, a new public error code or a route beyond the five;
+- it would change the Futures screens, the Futures proxy entries or the legacy view's behaviour;
+- it would add a router or other library without a demonstrated requirement;
+- a session page would need lifecycle reads or a per-item detail request;
+- a presentation would combine data from different watermarks;
+- the strategy codec would need an identity restriction;
+- any control would write, generate, issue, monitor, order or execute;
+- any wording would claim execution, fills, realized results or database-wide integrity;
+- it would need an owner decision beyond register section 16.
