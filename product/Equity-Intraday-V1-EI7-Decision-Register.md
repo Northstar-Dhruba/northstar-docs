@@ -20,6 +20,8 @@
 
 > **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** The bullets and notes above are not rewritten. Since the note above, the EI-7E slices G (northstar-docs #74, `05ed8b8`), P1 (northstar-application #102, `1d17499`), P2 (northstar-infrastructure #72, `8c3090c`), E1 (northstar-api #45, `5dcfe63`) and D1-A (northstar-api #46, `fa02976`) were each separately authorized by the owner and merged. D1-A stages an inactive gateway configuration and is not the D1 deployment activation. On **2026-11-29** the owner approved **EI7-CF6**, as amended by **EI7-CF6-1 to EI7-CF6-12**, and the EI-7F planning decisions **EI7F-D13 to EI7F-D15**, recorded in [section 16](#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29). These are governance decisions only. **The EI-7F slices F1 to F4, T1, EI-7G, EI-7H, the D1 activation and V1 stay NOT AUTHORIZED.** EI7-CF7 stays **PROPOSED — PENDING OWNER APPROVAL**; operational Equity exposure stays prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**.
 
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** The bullets and notes above are not rewritten. Since the note above, F0 (northstar-docs #75, `b742d6f`), EI-7F F1 (northstar-web #10, `a68b9fc`), EI-7F F2 to F4 (northstar-web #11, `d9773b3`) and T1 (northstar-api #47, `a86dd23`) were each separately authorized by the owner and merged. On **2026-11-29** the owner approved **EI7-CF7**, as amended by **EI7-CF7-1 to EI7-CF7-10** (labelled CF7-Q1 to CF7-Q10), with two refinements: only `journey build` is authorized, and the operator builds one coherent synthetic modeled-issuance journey, recorded in [section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29). These are governance decisions only. **EI-7G G1 and G2, EI-7H H1 and H2, the D1 activation and V1 stay NOT AUTHORIZED**, CF7 grants no operational provisioning authority, operational Equity exposure stays prohibited until EI7E-D05 is satisfied, and EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -68,6 +70,17 @@ This register is the authoritative record of the owner's EI-7 decisions. It chan
 | Status | Meaning |
 | --- | --- |
 | **APPROVED — 2026-11-29** | An owner-approved EI-7F governance decision (EI7-CF6 as amended by EI7-CF6-1 to EI7-CF6-12; EI7F-D13 to EI7F-D15). It authorizes no implementation or deployment |
+
+> **Note, 2026-11-29.** Identifiers and a status added by the EI-7G G0 CF7 governance closure ([section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)). The tables above are unchanged.
+
+| Identifier | Meaning |
+| --- | --- |
+| EI7-CF7-1 to EI7-CF7-10 | The parts of the approved EI7-CF7 contract, 2026-11-29 (sections 17.2 to 17.11); labelled CF7-Q1 to CF7-Q10 in the owner's instruction |
+| EI-7G G0, G1, G2; EI-7H H1, H2 | The slices of [section 17.12](#1712-implementation-sequence-and-authorization-gates): CF7 governance closure, the synthetic listing-eligibility source, the synthetic journey operator, local integrated acceptance, and the acceptance record and handoff. Always cited with their milestone prefix, so that EI-7G G0 to G2 are not confused with the EI-7E slice G |
+
+| Status | Meaning |
+| --- | --- |
+| **APPROVED — 2026-11-29** (CF7) | An owner-approved EI-7G governance decision (EI7-CF7 as amended by EI7-CF7-1 to EI7-CF7-10). It authorizes no implementation, provisioning or deployment |
 
 ## 2. Objective and V1 boundaries
 
@@ -321,7 +334,7 @@ R-1 to R-12 are approved at the architectural level. The contracts below are eng
 | EI7-CF4 | Integrity and lineage | **PROPOSED — PENDING OWNER APPROVAL** (as prepared). **APPROVED — 2026-11-20**; [section 13.4](#134-ei7-cf4-approved-integrity-lineage-and-research-status-contract) |
 | EI7-CF5 | Database and ADR clarification | **PROPOSED — PENDING OWNER APPROVAL** (the ADR-024 clarification itself is recorded; section 6.1) (as prepared). **APPROVED — 2026-11-28**; [section 14.3](#143-ei7-cf5-approved-equity-runtime-and-database-contract) |
 | EI7-CF6 | Web navigation and response presentation | **PROPOSED — PENDING OWNER APPROVAL** (as prepared). **APPROVED — 2026-11-29**, as amended by EI7-CF6-1 to EI7-CF6-12; [section 16](#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29) |
-| EI7-CF7 | Synthetic operator dependency | **PROPOSED — PENDING OWNER APPROVAL**; implementation **NOT AUTHORIZED** |
+| EI7-CF7 | Synthetic operator dependency | **PROPOSED — PENDING OWNER APPROVAL**; implementation **NOT AUTHORIZED** (as prepared). **APPROVED — 2026-11-29**, as amended by EI7-CF7-1 to EI7-CF7-10; [section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29); implementation still **NOT AUTHORIZED** (EI-7G G1, G2) |
 
 ### 8.1 EI7-CF1: session discovery contract
 
@@ -485,6 +498,14 @@ R-1 to R-12 are approved at the architectural level. The contracts below are eng
 - **Open questions:** the command set; the fixture world; where the eligibility source lives.
 - **Status:** **PROPOSED — PENDING OWNER APPROVAL.** Implementation **NOT AUTHORIZED**.
 
+> **Note, 2026-11-29.** **APPROVED — 2026-11-29**, as amended by EI7-CF7-1 to EI7-CF7-10; the governing text is [section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29), with the mechanics in [design section 27](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#27-ei-7g-approved-synthetic-operator-design-2026-11-29). Option (a) is approved and narrowed:
+> - one command only, `northstar-equity-operator journey build --database PATH`; no `journey status` (EI7-CF7-3);
+> - one coherent, deterministic synthetic modeled-issuance journey, not a composite of every acceptance scenario (EI7-CF7-4);
+> - explicit, absolute, isolated development targets only; deployment use needs a separate EI7E-D05 authorization (EI7-CF7-2);
+> - the eligibility source lives in northstar-infrastructure (EI7-CF7-5).
+>
+> Options (b) and (c) are not adopted; test-built disposable databases stay permitted under EI7F-D13 (EI7-CF7-7). The behaviour, idempotency, "never" rules and EI4-D11 wiring above stand. Still **NOT AUTHORIZED**: the implementation (EI-7G G1 and G2, each separately authorized).
+
 ## 9. Implementation authorization register
 
 | Item | Repository | Status |
@@ -559,6 +580,20 @@ R-1 to R-12 are approved at the architectural level. The contracts below are eng
 | A development seeding script or browsable demonstration database | — | **NOT AUTHORIZED**; deferred to EI7-CF7 governance (EI7F-D13) |
 | EI-7G operator CLI; EI-7H end-to-end acceptance | northstar-api; all | **NOT AUTHORIZED**; EI7-CF7 pending |
 
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** Rows added under EI7-CF7-10. The rows above were accurate when written and are not rewritten; where they say F0 is uncommitted, EI-7F F1 to F4 or T1 is not authorized, or EI-7G waits for a pending EI7-CF7, the rows below record the later state. The merge facts are verified in [section 17.11](#1711-ei7-cf7-10-status-reconciliation); the gates are [section 17.12](#1712-implementation-sequence-and-authorization-gates).
+
+| Item | Repository | Status |
+| --- | --- | --- |
+| EI-7F F0: CF6 governance closure | northstar-docs | Merged as #75 (`b742d6f`, 2026-11-29) |
+| EI-7F F1: Web transport foundation | northstar-web | Separately authorized by the owner; merged as #10 (`a68b9fc`, 2026-11-29). No acceptance record is in this repository |
+| EI-7F F2 to F4: Equity Web inspection | northstar-web | Separately authorized by the owner (combined into one PR); merged as #11 (`d9773b3`, 2026-11-29). No acceptance record is in this repository |
+| T1: persisted REJECTED research evidence (tests only) | northstar-api | Separately authorized by the owner; merged as #47 (`a86dd23`, 2026-11-29). Backend layer evidence; no acceptance record |
+| EI-7G G0: CF7 governance closure (this record of EI7-CF7-1 to EI7-CF7-10) | northstar-docs | **AUTHORIZED, 2026-11-29** (documentation only); uncommitted for owner review |
+| EI-7G G1: synthetic listing-eligibility source | northstar-infrastructure | **NOT AUTHORIZED**; separate owner authorization required after EI-7G G0 is merged |
+| EI-7G G2: synthetic journey operator (`journey build`) | northstar-api | **NOT AUTHORIZED**; after EI-7G G1 is merged; separate owner authorization required |
+| EI-7H H1 and H2: local integrated acceptance; acceptance record | northstar-api; northstar-docs | **NOT AUTHORIZED**; after EI-7G G2 |
+| Operator use on a deployment or operational database | — | **NOT AUTHORIZED**; separate EI7E-D05 authorization required (EI7-CF7-2) |
+
 ## 10. Acceptance scenario register
 
 The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification layers and owning slices are defined in [design section 16](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#16-acceptance-scenarios).
@@ -577,6 +612,8 @@ The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification lay
 > **Note, 2026-11-28 (EI-7E technical-closure governance documentation).** A third reconciliation, for EI7E-D01 to EI7E-D07B, is in [design section 25.12](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2512-acceptance-and-negative-test-matrix). It separates the existing Application and Infrastructure layer evidence (EI-7C, EI-7D, SI-A, SI-B) from the evidence still owed by P1 and P2, E1, D1 and V1, and EI-7F and EI-7H. No scenario is added, removed or renumbered; all 24 stay **PLANNED — NOT TESTED**.
 
 > **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** A fourth reconciliation, recording the EI7-CF6 presentation obligations and the evidence owed by EI-7F F1 to F4, T1, EI-7H, D1 and V1, is in [design section 26.15](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2615-acceptance-reconciliation). The merged P1, P2 and E1 suites add layer evidence; no acceptance record exists, so all 24 stay **PLANNED — NOT TESTED**.
+
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** A fifth reconciliation, for EI7-CF7-1 to EI7-CF7-10, is in [design section 27.11](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2711-acceptance-reconciliation). EI7-N22 now has a defined path through EI-7G G1 and G2 and stays conditional until EI-7G is implemented and accepted. The T1 and EI-7F suites add layer evidence only; all 24 stay **PLANNED — NOT TESTED**.
 
 ## 11. Decision-change and supersession rules
 
@@ -624,6 +661,8 @@ This section records owner approvals given after sections 1 to 12 were written. 
 > **Note, 2026-11-28.** The last row of the table above records the state on 2026-11-21. EI7-CF3 and EI7-CF5 were approved on 2026-11-28 ([section 14.1](#141-approval-record)); EI7-CF6 and EI7-CF7 stay pending.
 
 > **Note, 2026-11-29.** EI7-CF6 was approved on 2026-11-29, as amended by EI7-CF6-1 to EI7-CF6-12 ([section 16.1](#161-approval-record-and-scope)). EI7-CF7 stays pending.
+
+> **Note, 2026-11-29 (EI-7G G0).** EI7-CF7 was approved on 2026-11-29, as amended by EI7-CF7-1 to EI7-CF7-10 ([section 17.1](#171-approval-record-and-scope)).
 
 ### 13.2 EI7-CF1: approved session discovery contract
 
@@ -852,6 +891,8 @@ In addition to section 7, which stays in force:
 
 > **Note, 2026-11-29.** The EI7-CF6 row above is settled: **APPROVED — 2026-11-29**, as amended by EI7-CF6-1 to EI7-CF6-12 ([section 16](#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). The EI7-CF7, strategy-filter, policy-set lookup and EI4-C4 rows are unchanged.
 
+> **Note, 2026-11-29 (EI-7G G0).** The EI7-CF7 row above is settled: **APPROVED — 2026-11-29**, as amended by EI7-CF7-1 to EI7-CF7-10 ([section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)); the operator CLI stays **NOT AUTHORIZED** until EI-7G G2 is separately authorized. The strategy-filter, policy-set lookup and EI4-C4 rows are unchanged.
+
 ### 13.11 Status
 
 | Item | Status |
@@ -915,6 +956,8 @@ This section records owner approvals given after section 13 was written. Section
 - **Not authorized:** SI-A, SI-B, EI-7E, EI-7F, EI-7G, EI-7H; any Caddy, bind, CORS, documentation-route, compose or other deployment change; broker or market-data integration; database creation, migration or file moves.
 
 > **Note, 2026-11-29.** The EI7-CF6 row of the table above records the state on 2026-11-28. EI7-CF6 was approved on 2026-11-29 ([section 16.1](#161-approval-record-and-scope)); EI7-CF7 stays pending.
+
+> **Note, 2026-11-29 (EI-7G G0).** The EI7-CF7 row of the table above records the state on 2026-11-28. EI7-CF7 was approved on 2026-11-29 ([section 17.1](#171-approval-record-and-scope)).
 
 ### 14.2 EI7-CF3: approved private access contract
 
@@ -1036,6 +1079,8 @@ This section records owner approvals given after section 13 was written. Section
 > **Note, 2026-11-28 (EI-7E technical-closure governance documentation).** The table and stop conditions above are not rewritten. SI-A and SI-B are merged. EI7E-D02 approves the Application probe port that the condition "an Application port beyond SI-A" refers to. That port is delivered by P1 and P2 before E1, so it is no longer a reason to stop; a probe that needs anything beyond EI7E-D02 still is. Every other stop condition stands. The current gates are [section 15.9](#159-dependency-and-authorization-gates): G, then P1, P2, E1, D1 and V1, each separately authorized.
 
 > **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** Stage 5's precondition "EI7-CF6 approved" is met: EI7-CF6 was approved on 2026-11-29 ([section 16](#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). EI-7F is delivered as F0 to F4, and F1 to F4 each still need a separate owner authorization ([section 16.18](#1618-ei-7f-implementation-sequence-and-authorization-gates)). Stage 6 is unchanged: EI7-CF7 stays pending.
+
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** Stage 6's governance precondition "Separate governance (EI7-CF7)" is met: EI7-CF7 was approved on 2026-11-29 ([section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)). EI-7G is delivered as EI-7G G0 to G2 and EI-7H as EI-7H H1 and H2, each still needing a separate owner authorization ([section 17.12](#1712-implementation-sequence-and-authorization-gates)). EI-7H is not accepted.
 
 ### 14.7 Technical closure items
 
@@ -1295,6 +1340,9 @@ This section records owner approvals given after section 14 was written, followi
 > - D1 has so far been delivered only as **D1-A**, a separately authorized configuration-preparation slice: northstar-api #46 (`fa02976`; feature commit `9e9db5e`, `feat(deploy): stage inactive private Equity gateway configuration`), on the branch `feature/ei7e-d1a-india-equity-gateway-config`. It stages an inactive opt-in overlay and Caddyfile and changes no active deployment file. **The D1 activation and V1 stay NOT AUTHORIZED.**
 > - EI7-CF6 is approved (section 16); EI-7F F1 to F4 each still need a separate authorization. EI-7G (EI7-CF7 pending) and EI-7H stay **NOT AUTHORIZED**.
 
+>
+> **Note, 2026-11-29 (EI-7G G0).** EI-7F F1 to F4 have since been merged, and EI7-CF7 is approved ([section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)). EI-7G and EI-7H continue as the separately authorized slices of section 17.12. The D1 activation and V1 stay **NOT AUTHORIZED**.
+
 ### 15.10 Source facts, residual limitations and deployment blockers
 
 **Verified source facts** (EI-7E audit; northstar-api `7ad37f5` unless stated). They are source facts, not deployment evidence:
@@ -1338,6 +1386,8 @@ No Caddy rule has been changed.
 - the India gateway's own deployment acceptance is not recorded.
 
 > **Note, 2026-11-29.** "No Caddy rule has been changed" stays true of the active rules. D1-A (northstar-api #46) added a **staged, inactive** `deploy/india/Caddyfile.equity.staged` and an opt-in Compose overlay, read only when explicitly selected; the active `deploy/india/Caddyfile` and `deploy/india/compose.yaml` are unchanged. Every deployment blocker above stands. The staged gateway pattern refuses dot-only symbols; their support stays **OPEN** for the D1 activation review ([section 16.17](#1617-governance-clarifications-a-to-c), Clarification B).
+
+> **Note, 2026-11-29 (EI-7G G0).** Source fact 7 above stays true of the code: EI7-CF7 is now approved ([section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)), but no Equity writer is implemented or authorized yet (EI-7G G2 needs a separate authorization), and the operator, once built, writes only explicit development targets; provisioning an operational Equity database stays EI7E-D05 (EI7-CF7-2).
 
 ### 15.11 Acceptance responsibilities
 
@@ -1693,6 +1743,9 @@ These clarifications record source facts and boundaries. They are not new decisi
 - CI checks out sibling repositories at `develop`, so each slice merges only after the slices it depends on.
 - No slice may introduce a writer, an execution or trading control, a public error code or a route family beyond the five.
 
+
+> **Note, 2026-11-29 (EI-7G G0).** The table above records the state when section 16 was written. F0, EI-7F F1 to F4 and T1 are merged; EI7-CF7 is approved; the EI-7G and EI-7H rows are refined into EI-7G G0 to G2 and EI-7H H1 and H2 in [section 17.12](#1712-implementation-sequence-and-authorization-gates). The rule above still governs the Web slices; the EI-7G operator is a separately governed writer outside the Web and the HTTP read stack (EI7-CF7-1).
+
 ### 16.19 Acceptance responsibilities
 
 EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED** for full EI-7 acceptance. A fourth reconciliation, which records the CF6 presentation obligations and names for each scenario the existing layer evidence and the evidence still owed by F1 to F4, T1, EI-7H, D1 and V1, is in [design section 26.15](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2615-acceptance-reconciliation). Application, Infrastructure and API tests are layer evidence, not integrated acceptance. No scenario is added, removed or renumbered, and no result is recorded.
@@ -1727,3 +1780,242 @@ EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED** for full EI-7 acceptance. A f
 
 - The EI-6C follow-ups F1 to F10 are unrelated to the EI-7F slices F1 to F4; the slices are always cited with "EI-7F".
 - **Implementation handoff.** If the owner authorizes it after F0 is merged, the next engineering step is F1, against EI7-CF6-2, EI7-CF6-6, EI7-CF6-8, EI7-CF6-9 and [design section 26](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#26-ei-7f-approved-web-navigation-and-presentation-design-2026-11-29).
+
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** The table and bullets above record the state when section 16 was written. F0, EI-7F F1 to F4 and T1 have since been separately authorized and merged, and EI7-CF7 is approved. The current status is in [section 17.16](#1716-status).
+
+## 17. Approved EI7-CF7 synthetic operator decisions (2026-11-29)
+
+This section records owner approvals given after section 16 was written, following the CF7 / EI-7G read-only governance and implementation readiness audit. Sections 1 to 16 are not rewritten; dated notes there point here. Where earlier text in this register or in the [design](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md) differs from this section, **this section governs**. The decisions **supplement** every approval of sections 4 and 13 to 16 and replace none of them. The design mechanics are in [design section 27](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#27-ei-7g-approved-synthetic-operator-design-2026-11-29). **These are governance decisions only. Nothing here is implemented, and nothing here authorizes EI-7G G1, EI-7G G2, EI-7H H1, EI-7H H2, D1 activation, V1, any Equity database provisioning or any deployment change.**
+
+### 17.1 Approval record and scope
+
+| Item | Value |
+| --- | --- |
+| Decision package | CF7 / EI-7G governance closure: CF7-Q1 to CF7-Q10, with two owner refinements |
+| Approval date | 2026-11-29 |
+| Status | **APPROVED — 2026-11-29** |
+| Scope | Governance decisions only |
+
+| ID | Owner label | Decision | Status |
+| --- | --- | --- | --- |
+| EI7-CF7-1 | CF7-Q1 | Operator purpose: CF7 option (a), narrowed ([section 17.2](#172-ei7-cf7-1-operator-purpose)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-2 | CF7-Q2 | Database write authority ([section 17.3](#173-ei7-cf7-2-database-write-authority)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-3 | CF7-Q3 | Command set: `journey build` only ([section 17.4](#174-ei7-cf7-3-command-set)) | **APPROVED — 2026-11-29**, with owner refinement 1 |
+| EI7-CF7-4 | CF7-Q4 | One fixed synthetic modeled-issuance journey ([section 17.5](#175-ei7-cf7-4-one-fixed-synthetic-journey)) | **APPROVED — 2026-11-29**, with owner refinement 2 |
+| EI7-CF7-5 | CF7-Q5 | Synthetic listing-eligibility source owned by Infrastructure ([section 17.6](#176-ei7-cf7-5-synthetic-listing-eligibility-source)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-6 | CF7-Q6 | No inspection or diagnostics CLI ([section 17.7](#177-ei7-cf7-6-no-inspection-or-diagnostics-cli)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-7 | CF7-Q7 | No separate seeding script ([section 17.8](#178-ei7-cf7-7-no-separate-seeding-script)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-8 | CF7-Q8 | EI7-N22 is local synthetic operator acceptance ([section 17.9](#179-ei7-cf7-8-ei7-n22-local-scope)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-9 | CF7-Q9 | EI-7H scripted HTTP checks and structured real-browser checklist ([section 17.10](#1710-ei7-cf7-9-ei-7h-http-and-browser-evidence)) | **APPROVED — 2026-11-29** |
+| EI7-CF7-10 | CF7-Q10 | Status reconciliation in this record ([section 17.11](#1711-ei7-cf7-10-status-reconciliation)) | **APPROVED — 2026-11-29** |
+
+- **Owner refinements.** The owner approved CF7-Q1 to CF7-Q10 with two refinements, recorded exactly:
+  1. **Build only.** Only `journey build` is authorized for the initial EI-7G operator. There is no `journey status` command.
+  2. **One coherent journey.** The operator builds one complete, deterministic synthetic modeled-issuance journey. It does not generate a composite database containing every EI-7 acceptance scenario.
+- **Identifiers.** The owner labels CF7-Q1 to CF7-Q10 are cited as **EI7-CF7-1** to **EI7-CF7-10**, as the parts of EI7-CF6 are cited as EI7-CF6-1 to EI7-CF6-12. The slices keep the names **EI-7G G0, G1, G2** and **EI-7H H1, H2**, always with their milestone prefix, so that they are not confused with the EI-7E slice G or other identifiers ([section 17.12](#1712-implementation-sequence-and-authorization-gates)).
+- **Chronology.** EI7-CF7 was prepared on 2026-11-16 as a proposal ([section 8.7](#87-ei7-cf7-synthetic-operator-dependency)) and stayed **PROPOSED — PENDING OWNER APPROVAL** in every status table until this record. The owner approved it on **2026-11-29**, as amended by EI7-CF7-1 to EI7-CF7-10. It was not approved on its preparation date.
+- **What changes in the section 8.7 proposal.** Option (a), an explicit operator CLI in northstar-api, is approved and narrowed: one command (EI7-CF7-3); one fixed journey (EI7-CF7-4); explicit synthetic development targets only (EI7-CF7-2). Its behaviour, idempotency, "never" rules, EI4-D11 wiring and the Infrastructure eligibility-source input stand as approved. Options (b) and (c) are not adopted, except that disposable test-built databases stay permitted under EI7F-D13 (EI7-CF7-7). The three open questions are settled: the command set (EI7-CF7-3), the fixture world (EI7-CF7-4) and where the eligibility source lives (EI7-CF7-5).
+- **Source.** The owner's EI-7G G0 instruction of 2026-11-29, which approves CF7-Q1 to CF7-Q10 with the two refinements above. The decisions are recorded from that instruction; nothing is added to them.
+- **Engineering evidence.** The CF7 / EI-7G read-only audit (2026-11-29) inspected all six repositories at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `a86dd23`, northstar-web `d9773b3` and northstar-docs `b742d6f`, on `develop` with clean trees, by static inspection only; it ran no test, import, builder or application. Its findings are engineering evidence, not acceptance evidence; the source facts used here were re-verified at the same commits.
+- **Not authorized by this record:** any code in any repository; EI-7G G1 or G2; EI-7H H1 or H2; a `journey status` or any other operator command; a seeding script; Equity database provisioning, population, recovery or repair on any operational or deployment database; D1 activation; V1; browser-automation dependencies; any HTTP write.
+
+### 17.2 EI7-CF7-1: operator purpose
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q1. Approves [section 8.7](#87-ei7-cf7-synthetic-operator-dependency) option (a), narrowed.
+
+- **Approved behaviour.** EI-7G provides an explicit **synthetic journey operator** CLI: a controlled, write-capable composition root that produces one reproducible, authoritative synthetic Equity journey outside test code, using only the approved Application write use cases and the accepted Infrastructure adapters.
+- **It is not:** a general Equity inspection CLI; a trading operator; a database repair, recovery or migration service; a provisioning tool.
+- **Rationale.** EI7-N22 needs "an explicit CLI"; the approved EI7-CF5 text makes "the separately authorized operator path (EI7-CF7)" the only writer of the Equity file ([section 8.5](#85-ei7-cf5-database-and-adr-clarification)); and no non-test path produces even a synthetic Equity database today (finding A-8).
+- **Compatibility obligations.** The HTTP and Web read stack stays read-only (R-1, R-4, EI7-CF5). The operator lives outside the dedicated Equity read application, which never imports it (EI7E-D01; [design section 27.3](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#273-operator-architecture)).
+- **Exclusions.** No HTTP write path; no scheduler; no broker connectivity; no real or provider market data.
+- **Acceptance scenarios.** EI7-N22, N20, N17.
+- **Slice.** EI-7G G2.
+
+### 17.3 EI7-CF7-2: database write authority
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q2.
+
+- **Approved behaviour.** For its initial implementation and acceptance, the operator writes **only explicitly targeted, isolated, disposable development Equity files**:
+  - the target is given explicitly as `--database PATH`; it is never taken from an environment variable, a configuration default or a discovered location, and no operational database is ever selected silently;
+  - the target must be an absolute path;
+  - a target that resolves to the Futures database is refused;
+  - existing content that is incompatible with, or not owned by, the fixed journey is refused;
+  - aliases, symbolic links and canonical-path equality are resolved **before** the write-capable runtime is opened; a file-name extension or a simple string comparison is never the only protection;
+  - only SYNTHETIC evidence is written; no live, provider or non-SYNTHETIC evidence.
+- **Deployment.** Any use on the deployment machine, or against a database meant for operational exposure, needs a **separate EI7E-D05 authorization**. CF7 approval grants no operational provisioning authority. **A synthetic operator implemented for development acceptance does not acquire authority to provision a deployment database merely because its code is available on the deployment machine.**
+- **Rationale.** Keeps EI7E-D05 ([section 15.6](#156-ei7e-d05-deployable-equity-database-prerequisite)) intact: provisioning ownership "is not assigned to EI-7G automatically".
+- **Compatibility obligations.** EI7-CF5-A (no fallback to the Futures file); EI7E-D04; EI7-EC1. The detailed canonical-path and filesystem safety mechanism is settled in EI-7G G2, within these mandatory constraints.
+- **Exclusions.** Operational provisioning; writing an operational, deployment or Futures database.
+- **Acceptance scenarios.** EI7-N17, N22.
+- **Slice.** EI-7G G2.
+
+### 17.4 EI7-CF7-3: command set
+
+**APPROVED — 2026-11-29**, with owner refinement 1. Owner label CF7-Q3. Settles the section 8.7 open question "the command set".
+
+- **Approved behaviour.** One command only for the initial EI-7G:
+
+  `northstar-equity-operator journey build --database PATH`
+
+  It reports the result of each accepted write operation, in the outcome vocabulary of the use case or store that performed it.
+- **Not authorized:** `journey status`; general inspection commands; repair, migration, recovery or delete commands; free-form generation commands; arbitrary strategy execution; database administration commands. No other operator command is authorized by this record.
+- **Rationale.** The smallest surface that delivers the journey; E1 and the Equity Web already provide read-only inspection (EI7-CF7-6).
+- **Compatibility obligations.** The existing console scripts and their tests stay valid; adding the operator's script is a deliberate, tested change in EI-7G G2.
+- **Acceptance scenarios.** EI7-N22.
+- **Slice.** EI-7G G2.
+
+### 17.5 EI7-CF7-4: one fixed synthetic journey
+
+**APPROVED — 2026-11-29**, with owner refinement 2. Owner label CF7-Q4. Settles the section 8.7 open question "the fixture world".
+
+- **Approved behaviour.** The operator builds **one coherent, deterministic synthetic modeled-issuance journey** over one fixed NSE synthetic world, through the accepted Application write interfaces, in the order the merged contracts require ([design section 27.5](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#275-journey-contract)):
+  1. synthetic candle ingestion;
+  2. candle evidence and snapshot issuance;
+  3. research timeline progression;
+  4. synthetic reference and policy publication;
+  5. a pre-generation session completeness declaration;
+  6. recommendation generation and generation recording;
+  7. MODELED recommendation issuance;
+  8. a post-issuance declaration, as the accepted contract requires;
+  9. explicit lifecycle monitoring of the recorded issuance at a fixed monitoring instant.
+- **Not required.** The journey is not a general acceptance fixture generator. It need not create every REJECTED, NO_SIGNAL, incomplete-evidence, corrupt-database, unsupported-evidence-class, discovery-limit or terminal-lifecycle case; those belong to EI-7H disposable test-built worlds where appropriate (EI7F-D13).
+- **Determinism.** A fixed trading date on or before **2026-10-19**, the end of the accepted NSE session evidence (finding A-9), that the accepted venue-day reference states as a normal session; fixed instants and identities; no wall-clock date, no implicit "today", no real-market input. Exact fixture identities and event instants are settled in EI-7G G1 and G2 within this scope.
+- **Compatibility obligations.** Publication before generation (EI4-D10), the declaration rules (EI-6A; EI5-D3), generation recording and verification (EI4-D11; ADR-023), issuance (EI5-D1; ADR-024), writer validation and provenance requirements are never weakened.
+- **Acceptance scenarios.** EI7-N22, N20.
+- **Slice.** EI-7G G2 (with EI-7G G1).
+
+### 17.6 EI7-CF7-5: synthetic listing-eligibility source
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q5. Settles the section 8.7 open question "where the eligibility source lives".
+
+- **Approved behaviour.** northstar-infrastructure provides the missing non-test, **synthetic-only** implementation of the Application port `EquitySyntheticListingEligibilitySource`, following the existing contract.
+- **Source fact (2026-11-29).** The port is defined at northstar-application `ports/equity_recommendation_references.py`; its only implementations are Infrastructure test fixtures (finding A-8, unchanged).
+- **Exclusions.** No new exchange authority; no broader applicability than accepted; no real-market listings; no recommendation-generation policy.
+- **Slice.** EI-7G G1, separately authorized after this record is merged.
+
+### 17.7 EI7-CF7-6: no inspection or diagnostics CLI
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q6.
+
+- **Approved behaviour.** EI-7G adds no general Equity inspection or diagnostics command. Session browsing, historical watermark inspection, recommendation details, research timelines, lifecycle details and health views stay with E1 and the Equity Web.
+- **Operational recovery diagnostics** stay subject to EI7E-D05 governance.
+- **Slice.** None.
+
+### 17.8 EI7-CF7-7: no separate seeding script
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q7. Resolves the EI7F-D13 deferral of a development seeding script.
+
+- **Approved behaviour.** No separate fixture-seeding script. The governed `journey build` command is the approved non-test synthetic journey creation path.
+- **Unchanged.** Test-built disposable databases stay permitted in disposable development and acceptance environments under EI7F-D13. A test fixture builder never becomes an operational provisioning tool.
+- **Slice.** None.
+
+### 17.9 EI7-CF7-8: EI7-N22 local scope
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q8.
+
+- **Approved behaviour.** EI7-N22 is **local synthetic operator acceptance** at this stage. It requires:
+  - an explicit CLI invocation that builds the accepted fixed journey;
+  - a second invocation against the same database with EQUIVALENT or other accepted no-new-events outcomes, and no duplicate authoritative writes;
+  - stable persisted sequences, identities and fingerprints;
+  - independent-process repeatability and restart and read stability;
+  - no HTTP write trigger, no scheduler, no implicit clock read;
+  - EI4-D11 writer-architecture compliance;
+  - E1 reading the generated database.
+- Operation-specific equivalent outcomes follow the actual Application and store contracts. Idempotency is shown on **authoritative logical state**, not merely on file-byte equality.
+- **Not authorized:** deployment provisioning. EI7E-D05 and V1 keep operational database ownership and deployment verification.
+- **Acceptance scenarios.** EI7-N22 (conditional until EI-7G is implemented and accepted), N20.
+- **Slice.** EI-7G G2 (operator tests); EI-7H H1 (integrated acceptance).
+
+### 17.10 EI7-CF7-9: EI-7H HTTP and browser evidence
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q9.
+
+- **Approved behaviour.** EI-7H uses **scripted HTTP checks plus a structured real-browser inspection checklist**, against a real locally running dedicated Equity E1 process reading disposable synthetic SQLite evidence. The checklist covers desktop and mobile-width inspection and records reproducible evidence: deep links, history behaviour, errors, modeled lifecycle, research, historical watermark semantics and the existing Futures regression, scoped by EI7-N01 to N24.
+- jsdom component tests do not prove real-browser acceptance.
+- **Not authorized:** Playwright or any other new browser-automation dependency; separate approval is needed if it ever becomes necessary.
+- **Unchanged.** Independent Linux CI evidence stays part of the EI-7H strategy where the design requires it (design sections 17 and 18).
+- **Slice.** EI-7H H1.
+
+### 17.11 EI7-CF7-10: status reconciliation
+
+**APPROVED — 2026-11-29.** Owner label CF7-Q10.
+
+- **Approved behaviour.** Completed milestone status is recorded in this record by dated notes, verified on 2026-11-29 against the merge commits on each repository's `develop`:
+
+| Slice | Repository | PR | Merge commit | Feature commit | Merged |
+| --- | --- | --- | --- | --- | --- |
+| EI-7E E1 | northstar-api | #45 | `5dcfe63` | `5ed3c37` | 2026-11-29 |
+| EI-7E D1-A | northstar-api | #46 | `fa02976` | `9e9db5e` | 2026-11-29 |
+| EI-7F F0 | northstar-docs | #75 | `b742d6f` | `cddc9b6` | 2026-11-29 |
+| EI-7F F1 | northstar-web | #10 | `a68b9fc` | `d3027f8` | 2026-11-29 |
+| EI-7F F2 to F4 | northstar-web | #11 | `d9773b3` | `7dcd319` | 2026-11-29 |
+| T1 | northstar-api | #47 | `a86dd23` | `d415c45` | 2026-11-29 |
+
+  - Each slice was separately authorized by the owner before it was implemented.
+  - "Merged" means code or documentation merged. Layer tests in those slices are layer evidence. **No full integrated acceptance and no operational deployment is recorded.** D1-A stays a staged, inactive configuration.
+  - Earlier statements that these slices were not authorized or not merged were accurate when written; they are kept, and dated notes distinguish them.
+- **Slice.** EI-7G G0 (this record).
+
+### 17.12 Implementation sequence and authorization gates
+
+| Slice | Repository | Scope | Depends on | Authorization |
+| --- | --- | --- | --- | --- |
+| EI-7G G0 | northstar-docs | This record (register section 17; design section 27). Branch `docs/ei7g-cf7-operator-decisions`; commit `docs(equity): record EI7-CF7 synthetic operator decisions` | — | **AUTHORIZED, 2026-11-29** (documentation only); **READY FOR OWNER REVIEW**, uncommitted; not merged |
+| EI-7G G1 | northstar-infrastructure | Synthetic Listing Eligibility Infrastructure Source (EI7-CF7-5). Proposed branch `feature/ei7g-synthetic-listing-eligibility`; commit `feat(equity): add synthetic listing eligibility source`; PR "EI-7G G1: Add Synthetic Listing Eligibility Source" | EI-7G G0 merged | **SEPARATE OWNER AUTHORIZATION REQUIRED**; not authorized; not implemented |
+| EI-7G G2 | northstar-api | Deterministic Synthetic Journey Operator: `journey build` (EI7-CF7-1 to EI7-CF7-4). Proposed branch `feature/ei7g-synthetic-journey-operator`; commit `feat(equity): add synthetic journey operator command`; PR "EI-7G G2: Implement Deterministic Synthetic Journey Operator" | EI-7G G0 and G1 merged | **SEPARATE OWNER AUTHORIZATION REQUIRED**; not authorized; not implemented |
+| EI-7H H1 | northstar-api (northstar-web read-only unless separately authorized) | Local integrated acceptance (EI7-CF7-9; design section 27.9) | EI-7G G2 merged | **SEPARATE OWNER AUTHORIZATION REQUIRED**; not started |
+| EI-7H H2 | northstar-docs | Engineering acceptance record and development handoff | EI-7H H1 executed | **SEPARATE OWNER AUTHORIZATION REQUIRED**; not started |
+| EI7E-D05; D1 activation; V1 | Deployment machine; northstar-api `deploy/india/` | Operational database, gateway activation, deployment acceptance | Separate owner decisions | **NOT AUTHORIZED** |
+
+- CI checks out sibling repositories at `develop`, so each slice merges only after the slices it depends on.
+- No slice may introduce an HTTP write, a scheduler, a clock read in a write path, broker connectivity, real-market input or an operator command beyond EI7-CF7-3.
+
+### 17.13 Responsibility boundaries
+
+| Milestone | Owns | Does not own |
+| --- | --- | --- |
+| EI-7G | Creating the approved synthetic journey in an explicit development file | Inspection; operational provisioning; recovery; deployment |
+| EI-7H | Local integrated acceptance against disposable synthetic evidence, a real local E1 process and the Web | Deployment validation; operational data |
+| EI7E-D05 | Future operational database provisioning, data-source authority, recovery ownership and journal-mode controls | Development builds |
+| EI-7E D1 | Activation and verification of the dedicated private India gateway | Database provisioning (EI7E-D05) |
+| EI-7E V1 | Final deployment-stage operational acceptance | Development acceptance |
+
+No responsibility moves between these milestones without a separate owner decision. The deployment-stage items still open are listed in [design section 27.10](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2710-responsibility-boundaries-and-deployment-stage-items); CF7 closes none of them.
+
+### 17.14 Exclusions
+
+Not authorized by EI7-CF7: general operator inspection; multiple or arbitrary synthetic worlds; general demonstration seeding scripts; real-market listing eligibility; broker connectivity; operational SQLite provisioning; HTTP write endpoints; scheduled journey execution; recovery or repair utilities; real-time market monitoring; a new Web interface; additional Equity V1 performance metrics; new browser-automation dependencies. Nothing here adds a requirement to Futures or Options work.
+
+### 17.15 Acceptance responsibilities
+
+EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED** for full integrated acceptance. A fifth reconciliation, for EI7-CF7-1 to EI7-CF7-10, is in [design section 27.11](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2711-acceptance-reconciliation). EI7-N22 gains a defined implementation path through EI-7G G1 and G2 but is not tested. The Application, Infrastructure, E1 HTTP, T1 and Web layer tests stay layer evidence. No scenario is added, removed or renumbered, and no result is recorded.
+
+### 17.16 Status
+
+| Item | Status |
+| --- | --- |
+| R-1 to R-12 | **APPROVED — 2026-11-15** |
+| EI7-CF1, EI7-CF2, EI7-CF4 | **APPROVED — 2026-11-20** |
+| EI7-P1 to EI7-P8; EI7-EC1; EI7-FC1 to EI7-FC6 | **APPROVED — 2026-11-21** (EI7-FC5 accepted) |
+| EI7-CF3, EI7-CF5, EI7-SI1, EI7-SI2 | **APPROVED — 2026-11-28** |
+| EI7E-D01 to EI7E-D07B | **APPROVED — 2026-11-28** (governance contracts only) |
+| EI7-CF6, as amended by EI7-CF6-1 to EI7-CF6-12; EI7F-D13 to EI7F-D15 | **APPROVED — 2026-11-29** (governance only) |
+| EI7-CF7, as amended by EI7-CF7-1 to EI7-CF7-10 | **APPROVED — 2026-11-29** (governance only) |
+| EI-7C; EI-7D; SI-A; SI-B | Merged (#100 `16bb21a`; #70 `caa2c46`; #101 `090bb54`; #71 `f65e66a`); no acceptance record here |
+| EI-7E G; P1; P2; E1 | Merged ([section 16.16](#1616-ei7f-d15-merged-milestone-status-reconciliation)); no acceptance record here |
+| EI-7E D1-A | Merged (#46, `fa02976`); staged, inactive configuration only |
+| EI-7F F0; F1; F2 to F4 | Merged ([section 17.11](#1711-ei7-cf7-10-status-reconciliation)); layer tests only; no acceptance record here |
+| T1 | Merged (#47, `a86dd23`); persisted REJECTED backend layer evidence only |
+| EI-7G G0 (this record) | **AUTHORIZED, 2026-11-29** (documentation only); READY FOR OWNER REVIEW; not merged |
+| EI-7G G1; G2 | **NOT AUTHORIZED**; not implemented |
+| EI-7H H1; H2 | **NOT AUTHORIZED**; not started; EI-7H not accepted |
+| EI-7E D1 activation; V1 | **NOT AUTHORIZED**; no deployment change made; V1 not accepted |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied; EI7E-D05 not satisfied |
+| Dot-only symbol support | **OPEN** for the D1 activation review (section 16.17, Clarification B) |
+| EI7-N01 to EI7-N24 | **PLANNED — NOT TESTED** (24); EI7-N22 conditional on EI-7G |
+| EI-6B E1 to E9; EI-6C L1 to L13 | In force |
+| EI-6C follow-ups F1 to F10 | **NOT AUTHORIZED** |
+| EI4-C4 | **PENDING** |
+| Unchanged boundaries | Single host; synthetic-only evidence; MODELED-only issuance; no cross-connection atomicity; no durable monitoring-run provenance; no broker execution, orders or fills; no real or provider market-data activation; no scheduler; no deployment change; no EI-8 performance claim; the HTTP read stack is read-only |
+
+- **Implementation handoff.** If the owner authorizes it after EI-7G G0 is merged, the next engineering step is EI-7G G1, against EI7-CF7-5 and [design section 27.7](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#277-ei-7g-g1-synthetic-listing-eligibility-source).
