@@ -25,6 +25,8 @@
 
 > **Note, 2026-11-29 (EI-7F F0 CF6 governance closure).** The status and the notes above are not rewritten. Since the note above, the EI-7E slices G (northstar-docs #74, `05ed8b8`), P1 (northstar-application #102, `1d17499`), P2 (northstar-infrastructure #72, `8c3090c`), E1 (northstar-api #45, `5dcfe63`) and D1-A (northstar-api #46, `fa02976`) were each separately authorized and merged. D1-A stages an inactive gateway configuration and is not the D1 activation. On **2026-11-29** the owner approved **EI7-CF6**, as amended by **EI7-CF6-1 to EI7-CF6-12**, and **EI7F-D13 to EI7F-D15** ([register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). Their Web mechanics are in [section 26](#26-ei-7f-approved-web-navigation-and-presentation-design-2026-11-29), which governs the Web experience; dated notes in sections 11, 14, 16, 18, 19, 21, 24 and 25 point there. The EI-7F slices F1 to F4, T1, EI-7G, EI-7H, the D1 activation and V1 stay **NOT AUTHORIZED**; EI7-CF7 stays **PROPOSED — PENDING OWNER APPROVAL**; operational Equity exposure stays prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**. Source facts for section 26 were verified on 2026-11-29 at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `fa02976`, northstar-web `5aeb94c` and northstar-docs `05ed8b8`.
 
+> **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** The status and the notes above are not rewritten. Since the note above, F0 (northstar-docs #75, `b742d6f`), EI-7F F1 (northstar-web #10, `a68b9fc`), EI-7F F2 to F4 (northstar-web #11, `d9773b3`) and T1 (northstar-api #47, `a86dd23`) were each separately authorized and merged. On **2026-11-29** the owner approved **EI7-CF7**, as amended by **EI7-CF7-1 to EI7-CF7-10** ([register section 17](../product/Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)): one `journey build` command and one coherent synthetic modeled-issuance journey. Their mechanics are in [section 27](#27-ei-7g-approved-synthetic-operator-design-2026-11-29); dated notes in sections 16, 18, 19, 21 and 26 point there. EI-7G G1 and G2, EI-7H H1 and H2, the D1 activation and V1 stay **NOT AUTHORIZED**; CF7 grants no operational provisioning authority; operational Equity exposure stays prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**. Source facts for section 27 were verified on 2026-11-29 at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `a86dd23`, northstar-web `d9773b3` and northstar-docs `b742d6f`.
+
 Code was read at:
 
 | Repository | Branch | Commit |
@@ -453,6 +455,8 @@ Layers: **AU** Application unit; **PC** port and contract; **IS** Infrastructure
 
 > **Note, 2026-11-29 (EI-7F F0).** A fourth reconciliation, for EI7-CF6-1 to EI7-CF6-12 and EI7F-D13 to EI7F-D15, naming the merged E1 layer evidence and the evidence owed by EI-7F F1 to F4, T1, EI-7H, D1 and V1, is in [section 26.15](#2615-acceptance-reconciliation). All 24 stay **PLANNED — NOT TESTED**.
 
+> **Note, 2026-11-29 (EI-7G G0).** A fifth reconciliation, for EI7-CF7-1 to EI7-CF7-10, is in [section 27.11](#2711-acceptance-reconciliation). The EI7-N22 row above is approved as local synthetic operator acceptance: an explicit `journey build` builds one fixed journey idempotently, a rerun is EQUIVALENT or adds nothing, and nothing runs via HTTP. It stays conditional until EI-7G is implemented and accepted. All 24 stay **PLANNED — NOT TESTED**.
+
 ## 17. Test strategy
 
 | Layer | Repository | Scope |
@@ -489,6 +493,8 @@ EI-7C and EI-7D are not independent: the bounded port and the reader-port contra
 > **Note, 2026-11-28 (technical closure).** SI-A and SI-B are merged. EI-7E is now delivered as G, P1, P2, E1, D1 and V1, each separately authorized ([section 25.11](#2511-implementation-sequence); [register section 15.9](../product/Equity-Intraday-V1-EI7-Decision-Register.md#159-dependency-and-authorization-gates)). The EI-7E outline below stays as written. Its deployment items are D1 and V1, and its "safe bind configuration" is EI7E-D03.
 
 > **Note, 2026-11-29 (EI-7F F0).** G, P1, P2 and E1 are merged, and D1 has so far been delivered only as the inactive configuration slice D1-A ([register section 16.16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#1616-ei7f-d15-merged-milestone-status-reconciliation)). EI-7F's dependency "EI7-CF2 and CF6 approved" is met (EI7-CF6, 2026-11-29). EI-7F is now delivered as F0 to F4, each separately authorized ([section 26.16](#2616-slices)). In the EI-7F outline below, "out of scope: controls" means write, trading or execution controls. The read-only navigation inputs approved by EI7-CF6-5, EI7-CF6-6 and EI7-CF6-10 (**Load latest**, Retry, the research lookup) are in scope. The EI-7G and EI-7H outlines are unchanged.
+
+> **Note, 2026-11-29 (EI-7G G0).** EI-7F F1 to F4 and T1 are merged. EI-7G's dependency "EI7-CF7 approved under separate governance" is met (2026-11-29). In the EI-7G outline below, the deliverables are narrowed to one command, `northstar-equity-operator journey build --database PATH`, that builds one fixed synthetic journey into an explicit development file, and the synthetic listing-eligibility source; they are delivered as EI-7G G1 (northstar-infrastructure) and G2 (northstar-api), each separately authorized ([section 27](#27-ei-7g-approved-synthetic-operator-design-2026-11-29)). The EI-7H outline is refined by [section 27.9](#279-ei-7h-local-integrated-acceptance): scripted HTTP checks plus a structured real-browser checklist, delivered as EI-7H H1 and H2.
 
 **EI-7C — Application read and query contracts**
 
@@ -572,6 +578,8 @@ EI-7C and EI-7D are not independent: the bounded port and the reader-port contra
 
 > **Note, 2026-11-29 (EI-7F F0).** EI7-CF6 is no longer open (approved 2026-11-29, [register section 16](../product/Equity-Intraday-V1-EI7-Decision-Register.md#16-approved-ei7-cf6-and-ei-7f-decisions-2026-11-29)). EI7-CF7 stays open. E1 settled its closure items as merged. The D1-A staged configuration proposes port 8001 and a host directory supplied only at activation; the D1 activation review still owns the port, the file location, journal-mode controls and dot-only symbol support ([section 26.17](#2617-open-items-and-limitations)).
 
+> **Note, 2026-11-29 (EI-7G G0).** EI7-CF7 is no longer open (approved 2026-11-29, [register section 17](../product/Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)). No EI7-CF decision remains open. The EI-7G implementation details left to EI-7G G1 and G2 are listed in sections 27.7 and 27.8.
+
 ## 20. Limitations
 
 EI-7 inherits, and does not resolve, the limitations listed in the [register, section 7](../product/Equity-Intraday-V1-EI7-Decision-Register.md#7-inherited-limitations). In addition:
@@ -610,6 +618,13 @@ This design authorizes nothing. In particular it does not authorize: any EI-7C t
 > - a development seeding script or demonstration database;
 > - EI-7G, EI-7H, the D1 activation or V1;
 > - any writer, broker or execution feature.
+
+> **Note, 2026-11-29 (EI-7G G0).** [Section 27](#27-ei-7g-approved-synthetic-operator-design-2026-11-29) likewise authorizes nothing. It does not authorize:
+> - EI-7G G1 or G2, or any operator command;
+> - EI-7H H1 or H2;
+> - Equity database provisioning, population, recovery or repair on any deployment or operational database;
+> - the D1 activation or V1;
+> - any HTTP write or browser-automation dependency.
 
 ## 22. Related documents
 
@@ -1778,6 +1793,8 @@ EI7F-D13.
 - Web component tests use deterministic fetch stubs whose bodies follow section 26.3. They are not integrated acceptance.
 - Local integrated runs (E1 over a disposable database, the Web against it) are EI-7H work under its own authorization.
 - No browsable demonstration-database generator and no seeding script; both stay deferred to EI7-CF7.
+
+> **Note, 2026-11-29 (EI-7G G0).** The deferral above is resolved by EI7-CF7-7: there is no separate seeding script, and the governed `journey build` command (EI-7G G2) is the approved non-test synthetic journey creation path. Test-built disposable worlds stay as stated above ([section 27.9](#279-ei-7h-local-integrated-acceptance)).
 - No operational provisioning, schema initialization, live import, broker data, deployment recovery or use of Futures storage.
 
 ### 26.14 T1 and the persisted REJECTED gap
@@ -1859,6 +1876,8 @@ F1 adds no screen and changes no Futures or legacy code.
 - EI7-N02 persisted evidence: open until T1 (Clarification C).
 - The Caddy decoding of `:` and `&` in request paths, the gateway's 404 shape and the floating Caddy tag: D1 and V1 verification.
 - EI7-CF7, EI-7G and a seeding script: pending or deferred.
+
+> **Note, 2026-11-29 (EI-7G G0).** EI7-CF7 is approved and the seeding script is not adopted ([register section 17](../product/Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)); EI-7G is planned as EI-7G G1 and G2 ([section 27](#27-ei-7g-approved-synthetic-operator-design-2026-11-29)). The canonical-versus-manual research symbol behaviour at the staged gateway is added as a D1 review item in [section 27.10](#2710-responsibility-boundaries-and-deployment-stage-items).
 - EI7E-D05: unsatisfied; no operational exposure.
 
 ### 26.18 Stop conditions
@@ -1873,3 +1892,166 @@ Each EI-7F slice stops and reports, rather than deciding, if:
 - any control would write, generate, issue, monitor, order or execute;
 - any wording would claim execution, fills, realized results or database-wide integrity;
 - it would need an owner decision beyond register section 16.
+
+## 27. EI-7G approved synthetic operator design (2026-11-29)
+
+Added by the EI-7G G0 CF7 governance closure. Sections 1 to 26 are not rewritten; dated notes there point here. The decisions are recorded in [register section 17](../product/Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29), which governs; this section gives the mechanics they imply. Everything in register sections 13 to 16 and design sections 23 to 26 stands. In particular:
+- the HTTP and Web read stack stays read-only, and the dedicated Equity application never composes a writer (EI7E-D01);
+- SYNTHETIC evidence and MODELED issuance only;
+- EI7E-D05 keeps operational database provisioning, source authority and recovery;
+- disposable test-built databases stay the local development and acceptance basis for specialized scenarios (EI7F-D13).
+
+The facts below were verified read-only on 2026-11-29 at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `a86dd23`, northstar-web `d9773b3` and northstar-docs `b742d6f`. Module and type names are proposals. **Nothing here is implemented or authorized.**
+
+### 27.1 Scope
+
+The approved EI-7G product is one write-capable CLI command that builds one fixed, deterministic synthetic modeled-issuance journey into an explicitly named, isolated development Equity file (EI7-CF7-1 to EI7-CF7-4), plus the synthetic listing-eligibility source it needs (EI7-CF7-5). It is not an inspection, diagnostics, repair, migration, recovery or provisioning tool, and it adds no HTTP route (EI7-CF7-6). There is no separate seeding script (EI7-CF7-7).
+
+### 27.2 Source facts
+
+| Fact | Source | Consequence |
+| --- | --- | --- |
+| Every write step of the journey is a merged Application use case: research timeline advancement, synthetic policy publication, the synthetic recommendation reference catalog, session completeness declaration, version-2 generation, generation recording, MODELED issuance, lifecycle recording and lifecycle monitoring | northstar-application `application_services`: `advance_equity_intraday_research_timeline`, `publish_equity_synthetic_policies`, `catalog_equity_synthetic_recommendation_references`, `declare_equity_session_issuance_completeness`, `generate_equity_trade_recommendation`, `record_equity_recommendation_generation`, `issue_equity_trade_recommendation`, `record_equity_recommendation_lifecycle`, `monitor_equity_recommendation_lifecycles` | The operator composes; it adds no domain rule |
+| A non-test authoritative session-history source exists | `authoritative_equity_session_recommendation_history` | Generation reads the authoritative history, not a fixture |
+| `EquitySyntheticListingEligibilitySource` has no non-test implementation | northstar-application `ports/equity_recommendation_references.py`; implementations only in northstar-infrastructure tests (finding A-8) | EI-7G G1 is a prerequisite of EI-7G G2 |
+| Synthetic candle events and synthetic listing applicability exist outside tests | northstar-infrastructure `market_data`: `SyntheticEquityCandleEventSource`; `synthetic_equity_listing_applicability.py` | Reused by the operator |
+| The accepted NSE session evidence covers dates through 2026-10-19 | northstar-infrastructure `nse_accepted_equity_session_evidence.py` (`_COVERAGE_THROUGH`); finding A-9 | The fixed trading date is on or before it |
+| No Application use case reads the wall clock; monitoring takes an explicit `monitoring_instant`, declaration an explicit `complete_through` | `monitor_equity_recommendation_lifecycles.py`; `declare_equity_session_issuance_completeness.py` | The journey is deterministic by construction |
+| Equivalent reruns have accepted outcomes, for example `DECLARATION_EQUIVALENT`, and first-writer immutability makes an identical generation record EQUIVALENT | `declare_equity_session_issuance_completeness.py`; `equity_recommendation_generation_write_authorization.py` | Idempotency is shown on these outcomes and on logical state |
+| The whole journey already runs as accepted test code | northstar-infrastructure `tests/equity_recommendation_acceptance_fixtures.py`, `equity_recommendation_issuance_fixtures.py`, `equity_recommendation_lifecycle_fixtures.py`, `equity_read_only_fixtures.py` | The order of section 27.5 is the accepted one; test doubles in those fixtures are never production authority |
+| The `northstar` operator CLI is Futures-only, with an `ExitCode` enumeration, `CommandError`, redaction and stdout and stderr discipline | northstar-api `northstar_api/cli.py` | A convention to follow, not code to reuse for Equity |
+| The operations lock imports the Futures runtime | northstar-api `northstar_api/operations_lock.py` (`from northstar_api.runtime import DatabaseConfigurationError`) | It cannot be imported by the Equity read package; EI-7G G2 adapts it or uses an isolated equivalent |
+| E1's architecture tests forbid Futures-composition, `sqlite3` and writer imports in `northstar_api.equity`, and pin the console scripts | northstar-api `tests/test_ei7e_equity_api.py`: `test_i03`, `test_i04`, `test_c04` | The operator lives outside `northstar_api.equity`; the script pin changes deliberately |
+| API CI runs on Linux with the sibling repositories checked out at `develop` | northstar-api `.github/workflows/python-ci.yml` | Linux evidence comes from CI; the development machine is Windows |
+
+### 27.3 Operator architecture
+
+- **Package isolation.** A separate package, for example `northstar_api.equity_operator`, outside the read-only `northstar_api.equity`. The read package never imports the operator, and E1's isolation tests (`test_i03`, `test_i04`) stay binding and green.
+- **Writer composition.** Writers are composed only as EI4-D11 requires ([register section 6.2](../product/Equity-Intraday-V1-EI7-Decision-Register.md#62-ei4-d11-composition-roots-and-read-only-consumers)): the recorder is constructed and the write-capable generation store is passed only to it; issuance and lifecycle writes go through their authorized entries; no protected table is written by a shortcut; no Application validator, writer validation or provenance rule is bypassed. The operator adds its own architecture scans, as a new write composition root.
+- **Locking.** The operator holds a target-database operations lock for the whole build. It either adapts the shared lock so that it no longer needs the Futures runtime (a Futures-visible change, explicit and tested) or uses an isolated equivalent; the choice is an EI-7G G2 engineering decision that preserves the Futures and Equity boundaries.
+- **Determinism.** No wall-clock read, scheduler, automatic date selection, network data, broker connectivity or market feed. Every instant is fixed by the journey.
+- **CLI behaviour.** Following the existing CLI conventions where appropriate: success and failure exit codes with safe classification; summaries on stdout and failures on stderr; redacted messages with no raw SQLite text and no secrets; identifiers and numeric values printed as exact text. The detailed error mapping is an EI-7G G2 engineering choice.
+- **No HTTP.** No HTTP route, trigger or client call starts or performs a write.
+
+### 27.4 Target protection
+
+Before any write-capable adapter is constructed:
+1. the target comes only from `--database PATH`, never from the environment, a configuration default or discovery;
+2. it is an absolute path;
+3. it is resolved canonically, with aliases and symbolic links followed, and compared by resolved path and, for existing files, by file identity;
+4. a target that resolves to the Futures database is refused;
+5. an existing target whose content is not the fixed journey's own synthetic records, or is otherwise incompatible, is refused;
+6. only SYNTHETIC evidence is ever written.
+
+A file-name extension or a string comparison is never the only protection. Using the operator against any deployment or operational database needs a separate EI7E-D05 authorization; code being present on the deployment machine authorizes nothing (EI7-CF7-2).
+
+### 27.5 Journey contract
+
+One coherent journey over one fixed NSE synthetic world, in the order the merged contracts require:
+
+| Step | Stage | Source requirement |
+| --- | --- | --- |
+| 1 | Synthetic candle ingestion | EI-2C ingestion of `SyntheticEquityCandleEventSource` records into the EI-2B journal |
+| 2 | Candle evidence and snapshots | EI-2C issuance under EI-1C-3 eligibility; every snapshot SYNTHETIC |
+| 3 | Research timeline progression | EI-3C advancement over the stored snapshots, up to a CANDIDATE entry |
+| 4 | Synthetic reference and policy publication | Published before generation: generation recording never publishes, and an unpublished label refuses (EI4-D10) |
+| 5 | Pre-generation completeness declaration | The session declared complete exactly through `b = t − 1 µs`, with `t` the modeled issuance instant (version-2 generation, N10) |
+| 6 | Generation and generation recording | EI-4C version-2 generation against the authoritative history; EI-4D recording and verification |
+| 7 | MODELED issuance | `IssueEquityTradeRecommendationUseCase`; the declared `complete_through` is at least `b` |
+| 8 | Post-issuance declaration | A later declaration that covers the issuance, so that the declared view lists it |
+| 9 | Explicit lifecycle monitoring | The recorded issuance monitored at a fixed `monitoring_instant`, with events recorded by the EI-6B recorder |
+
+- **Not required:** every REJECTED, NO_SIGNAL, incomplete-evidence, corrupt-database, unsupported-evidence-class, discovery-limit or terminal-lifecycle case. Those belong to EI-7H disposable test-built worlds (EI7F-D13; for example E1's `build_worlds` and T1's `build_rejected_world`).
+- **Fixed values.** A trading date on or before 2026-10-19 that the accepted venue-day reference states as a normal session; fixed instants and identities, settled in EI-7G G1 and G2.
+
+### 27.6 Idempotency
+
+- A second `journey build` against the same database reports EQUIVALENT, DUPLICATE or another accepted no-new-events outcome for every step, as the actual use case or store defines it.
+- No duplicate authoritative write: issuance and declaration ledgers, generation records, research entries and lifecycle events keep their sequences, identities and fingerprints.
+- Shown on authoritative logical state read back through the read-only readers, not only on file bytes.
+- Repeatable from an independent process and after a restart.
+
+### 27.7 EI-7G G1: synthetic listing-eligibility source
+
+| Item | Content |
+| --- | --- |
+| Repository | northstar-infrastructure |
+| Purpose | A non-test, synthetic-only implementation of `EquitySyntheticListingEligibilitySource`, following the existing Application contract |
+| Required | Uses approved synthetic listing reference authority; respects accepted exchange and session applicability; supports the fixed EI-7G G2 journey; deterministic contract tests; Application and Core boundaries preserved |
+| Excluded | Real-market data; a broader NSE listing universe; recommendation-generation policy; new exchange authority |
+| Gate | EI-7G G0 merged; separate owner authorization |
+
+### 27.8 EI-7G G2: deterministic synthetic journey operator
+
+| Item | Content |
+| --- | --- |
+| Repository | northstar-api |
+| Purpose | `northstar-equity-operator journey build --database PATH`, and nothing else |
+| Prerequisites | EI-7G G0 and G1 merged; separate owner authorization |
+| SJ (synthetic journey) evidence owed | First build succeeds through the accepted writer composition and adapters, with the G1 eligibility source; deterministic instants and identities; E1 serves the built database |
+| XP (cross-process and restart) evidence owed | Idempotent rerun; fresh-process repeatability; logical-state non-duplication |
+| AR (architecture) evidence owed | EI4-D11 scan; no writer in `northstar_api.equity`; no HTTP trigger; no scheduler or wall-clock read; no real-market input |
+| Also owed | Target protection (section 27.4); operations locking; no operational path fallback; Windows validation; independent Linux CI |
+
+No result is recorded here.
+
+### 27.9 EI-7H local integrated acceptance
+
+EI-7H stays a separately authorized development milestone (EI-7H H1 and H2). It will use:
+1. the EI-7G journey database, for normal browsing and EI7-N22;
+2. the authorized disposable test-built worlds, for specialized negative and incomplete scenarios;
+3. a real locally running dedicated E1 process;
+4. the merged EI-7F F1 to F4 Web interface;
+5. scripted HTTP verification;
+6. a structured real-browser checklist, at desktop and mobile widths, covering deep links, history, errors, the modeled lifecycle, research, historical watermark semantics and the existing Futures regression;
+7. the existing Equity, Futures and legacy regression suites;
+8. read-only non-mutation checks;
+9. deterministic shutdown, cleanup and repeatability;
+10. an engineering acceptance record (EI-7H H2).
+
+- jsdom tests are not real-browser evidence. Playwright and other new browser-automation dependencies are not authorized.
+- Independent Linux CI stays part of the strategy, as sections 17 and 18 require.
+- A locally running E1 proves nothing about Caddy routing, basic authentication, network isolation, read-only container mounts, operational provisioning, deployment restart, rollback or recovery readiness.
+
+### 27.10 Responsibility boundaries and deployment-stage items
+
+| Milestone | Owns |
+| --- | --- |
+| EI-7G | Creating the approved synthetic journey in a controlled development file |
+| EI-7H | Local integrated acceptance against disposable synthetic evidence |
+| EI7E-D05 | Future operational database provisioning, data-source authority, recovery and journal-mode controls |
+| EI-7E D1 | Activation and verification of the dedicated private India gateway |
+| EI-7E V1 | Final deployment-stage operational acceptance |
+
+Deployment-stage items still open (register sections 15.4, 15.6, 15.10 and 16.17; design sections 25.3, 25.10 and 26.17), none closed by CF7:
+- the operational Equity database source, provisioning ownership, recovery and the rollback-journal operating controls (EI7E-D05; EI7-CF5-F);
+- activating the staged Compose overlay; validating and pinning the Caddy image (the web image uses the floating `caddy:2-alpine`); basic authentication; removing the `Authorization` header upstream; namespace isolation; the read-only mount; restart coupling; SSH-tunnel reachability; rollback; the Futures regression; the India gateway's own unrecorded acceptance (EI-7E D1, V1);
+- dot-only symbols (register section 16.17, Clarification B); the gateway's decoding of `:` and `&`; the gateway's 404 shape;
+- canonical versus manual research symbols at the gateway: the staged D1-A pattern admits only the canonical symbol characters `[A-Z0-9._&-]`, so a path-safe non-canonical manual lookup such as `tcs`, which the Web sends to E1 for its 422 (section 26.6), would be refused by the gateway first. This is a D1 activation review item, not a decision.
+
+### 27.11 Acceptance reconciliation
+
+**Fifth reconciliation (2026-11-29).** All 24 scenarios stay **PLANNED — NOT TESTED** for full integrated acceptance. Section 26.15 stands for every scenario except these refinements:
+
+| Scenario | Change |
+| --- | --- |
+| EI7-N22 Synthetic operator journey | Defined path: EI-7G G2 owes SJ, XP and AR evidence for the local journey (register section 17.9); EI-7H H1 owes integrated evidence. It stays conditional until EI-7G is implemented and accepted. Deployment-machine provisioning is EI7E-D05 and V1, not N22 |
+| EI7-N20 Restart-stable records | Adds EI-7G G2 fresh-process rerun evidence to the existing E1 `x01` layer evidence; EI-7H H1 and V1 still owed |
+| EI7-N02 Persisted REJECTED | T1 (northstar-api #47) adds persisted SQLite-to-HTTP backend layer evidence; EI-7H H1 still owes the integrated evidence. The REJECTED case is built by test worlds, not by the EI-7G journey |
+| EI7-N17 GET and startup do not write | The EI-7G operator writes only its explicit development target; E1 non-mutation over the built database is owed by EI-7H H1 |
+
+### 27.12 Exclusions
+
+General operator inspection; `journey status`; multiple or arbitrary synthetic worlds; general demonstration seeding scripts; real-market listing eligibility; broker connectivity; operational SQLite provisioning; HTTP write endpoints; scheduled journey execution; recovery or repair utilities; real-time market monitoring; a new Web interface; additional Equity V1 performance metrics; new browser-automation dependencies.
+
+### 27.13 Stop conditions
+
+EI-7G G1 and G2 each stop and report, rather than deciding, if:
+- a journey step would need a new Application rule, a Core change, a schema change or a weakened validator;
+- the eligibility source would need real-market data, a broader universe or new exchange authority;
+- the operator would need to live inside `northstar_api.equity`, or E1's isolation tests would have to change;
+- the lock could not be provided without an unreviewed Futures-visible change;
+- the journey would need a wall-clock read, a scheduler, network data or an HTTP trigger;
+- target protection could not refuse the Futures database or foreign content before a writer opens;
+- a second command, a composite scenario world or a seeding script would be needed;
+- any step would write a deployment or operational database.
