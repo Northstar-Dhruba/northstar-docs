@@ -64,6 +64,12 @@
 > - **D05-R.** The [operational runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) is **DRAFTED — NOT AUTHORIZED FOR EXECUTION**.
 > - **Not satisfied.** **EI7E-D05 is not satisfied.** D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-T2 awaits an owner decision; operational Equity exposure stays prohibited.
 
+> **Note, 2026-12-01 (EI7E-D05-T1-C merge and CI closeout).** The bullets and notes above are not rewritten.
+>
+> - **Merged.** D05-R was merged as a draft (northstar-docs #80, `ec9d091`). D05-T1 was merged as northstar-api #50, merge commit `3399233`, on 2026-11-30 at 21:34 UTC, with a tree identical to the reviewed `3b4b202`. This supersedes the "not merged" observation of section 21.4, which was made before the merge.
+> - **CI.** Its pull-request and post-merge Linux CI runs concluded **success**, with successful Ruff, format and test steps. Log-level provenance stays outstanding ([section 22](#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01)).
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-T2 awaits an owner decision; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -2691,6 +2697,8 @@ This section records progress **under** EI7E-D05 and section 20, which stay in f
 
   A candidate manifest is never an approval.
 
+> **Note, 2026-12-01 (EI7E-D05-T1-C).** The merge-state bullets above were accurate when observed: `develop` was still `a15a631` and PR #50 was open. They are not rewritten. PR #50 was merged later, on 2026-11-30 at 21:34:07 UTC (2026-12-01, 03:04 IST), as `3399233`. The merge, the CI runs and the remaining evidence gaps are recorded in [section 22](#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01), which supersedes the merge-state and CI bullets of this section.
+
 ### 21.5 D05-T2
 
 **PENDING OWNER DECISION.** The options and a recommendation are in [runbook section 23](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#23-d05-t2-disposition-analysis). D05-T2 is not approved, waived or complete.
@@ -2715,6 +2723,91 @@ This section records progress **under** EI7E-D05 and section 20, which stay in f
 | D05-T2 | **PENDING OWNER DECISION** |
 | D05-R | **AUTHORIZED — 2026-12-01** (documentation only); **DRAFTED**; not approved as executable |
 | EI7-CF7-2 amendment | **INOPERATIVE** (section 20.4) |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+> **Note, 2026-12-01 (EI7E-D05-T1-C).** The table above records the state when section 21 was written and is not rewritten. Its D05-T1 and D05-R rows are superseded by [section 22.6](#226-status).
+
+## 22. EI7E-D05-T1-C merge and CI evidence closeout (2026-12-01)
+
+This section reconciles the D05-T1 merge and its CI evidence. It adds no decision. Z1 to Z4 (section 21.3), the deferral of Z5, the narrow EI7-CF7-6 interpretation (section 21.4) and EI7E-D05A to D05F (section 20) are unchanged. **EI7E-D05 is not satisfied.**
+
+### 22.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-T1-C, documentation only, authorized by the owner on 2026-12-01 |
+| Sources | The owner's D05-T1-C instruction of 2026-12-01, confirming that PR #50 was merged. Git, read against the GitHub server (`git fetch`, `git ls-remote`). The public GitHub REST API: unauthenticated, read-only requests for the pull request, its workflow runs, jobs, check runs and annotations |
+| Repository state read | northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `e9b8f28`, northstar-api `3399233`, northstar-web `1800537`, northstar-docs `ec9d091`; all `develop`, equal to `origin/develop`, clean |
+
+### 22.2 The merge
+
+- **PR #50** was **merged** on 2026-11-30 at 21:34:07 UTC (2026-12-01, 03:04 IST), by a normal merge commit: **`3399233`**, with parents `a15a631` and `3b4b202`. GitHub reports `merge_commit_sha` `3399233`.
+- northstar-api `develop` is `3399233`, and `3b4b202` is its ancestor.
+- **Equivalence.** `3399233`, the reviewed head `3b4b202` and the PR test merge `cb3c244` have the same tree (`dfe5613…`). The merged T1 source is byte-identical to what was reviewed.
+- **Scope.** The merge adds exactly 13 files:
+  - the eight modules of `northstar_api/equity_db_verify/`;
+  - the `northstar-equity-db-verify` script entry in `pyproject.toml`;
+  - `tests/test_ei7e_d05_t1_sealed_db_verifier.py` and `tests/test_ei7e_d05_t1_e1_parity.py`;
+  - one entry each in the console-script inventories of `tests/test_cli.py` and `tests/test_ei7g_operator_architecture.py`.
+
+  No operator, E1, Futures, `deploy/` or CI file changed.
+- **Metadata.** The PR's title on GitHub is `feat(equity): add read-only sealed database verifier`, not the reserved title `EI7E-D05 T1: Add Read-Only Sealed Database Verifier`. This is recorded and does not block.
+
+### 22.3 Confirmed T1 contract
+
+Read from the merged blobs:
+- `candidate --database PATH`;
+- `verify --database PATH --manifest PATH [--full]`;
+- exit codes 0 VERIFIED to 13 DATABASE_CHANGED;
+- manifest format `northstar.equity-sealed-database-manifest/1`, with canonical sorted-key, compact, ASCII JSON;
+- profile `northstar.equity-sealed-journey-profile/1`, at recording position N = 3;
+- access only through `connect_read_only`;
+- read-only `PRAGMA journal_mode`, `integrity_check` and `foreign_key_check`;
+- the accepted schema computed on `:memory:`;
+- pinned-file stability checks.
+
+This matches the D05-R runbook (its section 2, F9 to F15). No runbook procedure needed correction.
+
+### 22.4 CI evidence
+
+**Established** (public GitHub REST API):
+
+| Run | Event and commit | Times (UTC) | Conclusion |
+| --- | --- | --- | --- |
+| 46502587945 ("Python CI", run 108, attempt 1) | `pull_request`, head `3b4b202` | 2026-11-30 20:07:00 to 20:09:37 | **success** |
+| 46518108250 (run 109, attempt 1) | `push` to `develop`, `3399233` | 2026-11-30 21:34:11 to 21:36:51 | **success** |
+
+- Each run has one job, `test`, on `ubuntu-latest`. Every step concluded success, including the four checkouts, **Run Ruff**, **Run Ruff Formatter Check** and **Run Tests**.
+- The only annotation on each run is the Actions runtime's Node.js 20 deprecation warning.
+
+**Owner-supplied:** Linux 1,506 passed, 140 skipped (131.57 s); Windows 1,622 passed, 24 skipped. Which of the two runs produced the Linux numbers is not stated.
+
+**Not established**, because the job-log endpoint requires repository admin rights and no authentication was added:
+- the pytest summary;
+- the API commit actually checked out (by `actions/checkout` default, `cb3c244` and `3399233`, both with the merged tree);
+- the dependency checkout SHAs, inferred to be `29bd34a`, `1d17499` and `e9b8f28` because they predate both runs and have not moved;
+- the skip list;
+- the individual outcomes of `f03`, `f05`, `r03` (and its branch) and `r06`.
+
+A static and collection-only analysis predicts exactly 140 Linux skips, consistent with those POSIX tests having run. That is analysis, not CI evidence ([runbook section 22](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#22-d05-t1-linux-ci-evidence-reconciliation)). EI7H-D02 does not apply.
+
+### 22.5 Effect on D05-R
+
+- Runbook criterion 1 (T1 merged and re-confirmed) is **met**.
+- Criterion 2 (CI reconciled) is **partly met**.
+- D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**. The T1 merge does not make it executable, and the other criteria of runbook section 24 stay open.
+
+### 22.6 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-T1 | **MERGED** (northstar-api #50, `3399233`, 2026-11-30 21:34 UTC); CI runs 46502587945 and 46518108250 **success**; log-level provenance **outstanding** |
+| D05-R | **DRAFTED**, merged as a draft (northstar-docs #80, `ec9d091`); **NOT AUTHORIZED FOR EXECUTION** |
+| D05-T2 | **PENDING OWNER DECISION** |
+| Z1, Z2, Z4; Z3; Z5 | Unchanged (section 21.3): approved; approved in principle; **DEFERRED** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
