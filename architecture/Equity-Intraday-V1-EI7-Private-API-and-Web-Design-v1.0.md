@@ -51,6 +51,12 @@
 > - **Unchanged.** The scenario classification (15, 5 and 4) and the limitations.
 > - **Not authorized.** The D1 activation, V1 and EI7E-D05 stay **NOT AUTHORIZED**.
 
+> **Note, 2026-11-30 (EI7E-D05-G).** The notes above are not rewritten.
+>
+> - **Decisions.** The owner approved the sealed synthetic demonstration database model, **EI7E-D05A to EI7E-D05F**, under EI7E-D05 ([register section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30)). The mechanics are in [section 29](#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30).
+> - **Not satisfied.** These are governance decisions only. **EI7E-D05 is not satisfied**; nothing is implemented, verified, provisioned or executed.
+> - **Not authorized.** D05-V, D05-T, D05-R, D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+
 Code was read at:
 
 | Repository | Branch | Commit |
@@ -1116,6 +1122,12 @@ Equity SQLite file  (separate from the Futures file; rollback journal)
 > - EI7E-D05 prohibits operational exposure until database provisioning and **recovery**, including the owner of hot-journal recovery, are authorized and verified. No Equity recovery workflow is authorized today.
 > - Journal-mode validation and controls stay D1 and V1 obligations ([section 25.10](#2510-deployment-prerequisites)).
 
+> **Note, 2026-11-30 (EI7E-D05-G).** The rules above stand.
+> - **Recovery owner named in policy.** EI7E-D05F names the owner of hot-journal and incomplete-build recovery: the separately authorized offline provisioning and recovery procedure, never E1.
+> - **Interrupted build.** It is discarded and rebuilt into a new empty target.
+> - **Hot journal after sealing.** E1 stops, and the verified sealed image is restored offline.
+> - **No executable procedure yet.** One exists only after D05-V, D05-R and V1 ([section 29](#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30)).
+
 ### 24.10 Storage-engine error compatibility contract
 
 EI7-SI1 introduces one Application-owned, typed **permanent storage-integrity error** (tentative name `EquityReadStorageIntegrityError`; finalized in SI-A). It represents a permanent failure of the storage read boundary and never asserts that a particular issuance, lifecycle or snapshot exists.
@@ -1463,6 +1475,8 @@ Before any operational exposure (D1 and V1, each separately authorized):
 5. Journal-mode validation (rollback journal) and operating controls (EI7-CF5-F). A recovery owner for a hot journal under EI7E-D05.
 6. The India gateway's own deployment acceptance, which is not yet recorded (runbook section 2).
 7. CME and Futures unchanged and functional.
+
+> **Note, 2026-11-30 (EI7E-D05-G).** Items 1 and 5 above are refined in governance by EI7E-D05A to EI7E-D05F (a sealed synthetic database; verification and sealing; backup and restore; journal and recovery ownership). Neither item is satisfied: the D05-01 to D05-18 evidence of the [acceptance plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md) is owed by D05-V, D05-T, D05-R and D05-X ([section 29](#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30)).
 
 ### 25.11 Implementation sequence
 
@@ -2134,3 +2148,105 @@ EI-7G G1 and G2 each stop and report, rather than deciding, if:
 > **Note, 2026-11-30 (EI7H-D02).** The owner authorized that exception as **EI7H-D02**: one-time, historical, and limited to the ten PRs. Their sibling commits and pytest summaries stay unverified, and section 17 is not rewritten.
 >
 > Gate EI7H-CI is **SATISFIED WITH APPROVED PROVENANCE EXCEPTION**, and EI-7H is **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** ([acceptance record, section 26.12](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#2612-ei7h-d02-and-effective-closure)). The deployment-stage items of section 27.10 stay open.
+
+## 29. EI7E-D05 sealed synthetic database architecture (2026-11-30)
+
+**Governing decisions:** [register section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to EI7E-D05F, under EI7E-D05).
+
+**Acceptance:** the [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md).
+
+This section explains the mechanics and trust boundaries. It adds no decision. **No component below is implemented, verified or executed for operational use unless it is marked as a source fact.**
+
+### 29.1 Status classes
+
+| Class | Meaning in this section |
+| --- | --- |
+| **SOURCE FACT** | Verified in merged code or approved documents (2026-11-30) |
+| **TESTED** | Covered by an existing merged test; local or Linux CI only, never deployment |
+| **APPROVED GOVERNANCE** | EI7E-D05A to D05F, 2026-11-30 |
+| **PROPOSED IMPLEMENTATION** | To be settled by D05-V, D05-T or D05-R; not authorized |
+| **EXECUTED ACCEPTANCE EVIDENCE** | None exists for EI7E-D05 |
+
+### 29.2 Lifecycle
+
+This is approved governance, with the implementation proposed. It is not proof that anything exists:
+
+```text
+1. [PROPOSED] authorized one-time provisioning run (D05-X; EI7E-D05B; inoperative CF7-2 amendment)
+        journey build --database <EQUITY_HOST_DIR>/equity.sqlite3     (new empty target; rw for this run only)
+2. [PROPOSED] offline pre-seal verification (EI7E-D05D; mechanism from D05-V)
+3. [PROPOSED] seal approval: DO NOT SEAL / DO NOT SERVE on any failure
+4. [PROPOSED] backup image + SHA-256 manifest, stored outside <EQUITY_HOST_DIR> (EI7E-D05E)
+5. [PROPOSED] pre-serve verification, then read-only E1 mount (EI7E-D04; D1)
+6. [APPROVED, separately gated] private Equity Web through the D1 gateway; V1 acceptance
+7. [PROPOSED] offline identical-image restore only; a rebuild is new provisioning (EI7E-D05E, D05F)
+   After step 3: no writer of any kind exists.
+```
+
+### 29.3 Trust boundaries
+
+| Boundary | Inside | Outside | Basis |
+| --- | --- | --- | --- |
+| Provisioning (one run) | The operator process, the writable target directory | E1, the Web, Caddy, Futures, the network (if feasible) | EI7E-D05B (approved in principle); EI7-CF7-2 protections (SOURCE FACT, `northstar_api/equity_operator/target.py`, `lock.py`) |
+| Sealed file | `<EQUITY_HOST_DIR>/equity.sqlite3`, rollback journal | Every writer after sealing | EI7E-D05A, D05F |
+| Serving | E1 with a read-only mount, `mode=ro`, `query_only` | Recovery, repair, migration, creation | EI7-CF5-C, G; EI7E-D04 (SOURCE FACT, `northstar_infrastructure/persistence/sqlite_equity_read_only.py`) |
+| Recovery | The authorized offline procedure and its operator | E1 handlers, startup and health; the Web; Caddy; Futures | EI7E-D05F |
+| Backup storage | A location outside `<EQUITY_HOST_DIR>` | Anything E1 mounts | EI7E-D05E |
+| Futures | Its own volume, settings, lock and schema | Everything Equity | EI7-CF5-A; EI7E-D04; EI7E-D05C |
+
+### 29.4 Existing mechanisms the model relies on
+
+All source facts, at the merged `develop` commits of 2026-11-30.
+
+**E1 read-only path:**
+- **Configuration.** `NORTHSTAR_EQUITY_SQLITE_PATH` must be absolute, and the Futures file is refused when `NORTHSTAR_DATABASE` is present (`northstar_api/equity/settings.py`).
+- **Startup.** Nothing is opened at startup.
+- **Each call.** A fresh `mode=ro` connection with `query_only` confirmed. A WAL header is refused before the file is opened. A hot journal is reported as unavailable and is never recovered.
+- **Classification.** By SQLite result code (`sqlite_equity_read_only.py`).
+- **Health.** The probe checks the required table names only, with no integrity check (`sqlite_equity_read_dependency_probe.py`).
+
+**G2 operator target protection** (`equity_operator/target.py`):
+- **Path.** It must be absolute, with no trimming; a final symbolic link is refused; aliases are compared by canonical path and `samefile`.
+- **Refusals.** Both configured databases; a non-SQLite file; a foreign schema (compared with `accepted_schema()` on `:memory:`); foreign rows; WAL; any sidecar; `quick_check` failure.
+- **Creation.** A missing target is created exclusively (`O_EXCL`) with mode `0o600`.
+- **Replacement.** A replaced file is detected before each stage.
+
+The lock (`lock.py`) is a non-blocking `flock`/`msvcrt` lock on `<db>.equity-operator.lock`, mode `0o600`, never deleted.
+
+**Persistence:**
+- **Immutable evidence.** Insert-only triggers on every Equity table.
+- **Recording authority.** Dense recording sequences 1…N, allocated by `MAX + 1` at commit (EI-6A design, section 4.2).
+- **No schema version.** None exists (the issuance and lifecycle schema modules state that they keep none).
+
+**Image** (`deploy/Dockerfile.api`): user `northstar` (uid 10001); a non-editable environment containing the package's console scripts; `VOLUME ["/data"]`.
+
+**D1-A staged overlay** (`deploy/india/compose.equity.staged.yaml`, inactive):
+- the Equity **directory** is bind-mounted read-only at `/equity`, with no default host path;
+- `NORTHSTAR_EQUITY_SQLITE_PATH=/equity/equity.sqlite3`;
+- a read-only root filesystem, `cap_drop: ALL`;
+- no Futures volume and no `NORTHSTAR_DATABASE`.
+
+### 29.5 Feasibility questions for D05-V
+
+Each is a finding from the read-only review, not a decision. D05-V settles each, or names a separately authorized D05-T change.
+
+| # | Question | Source |
+| --- | --- | --- |
+| V-1 | **A new empty target is not enforced by the operator.** It adopts an existing empty file and continues an interrupted build to the same rows. EI7E-D05F's "new empty target" must therefore be enforced by the procedure: the target must not exist before the run | `test_ts06_an_existing_empty_file_is_adopted_as_a_new_database`; `test_sj13_a_build_continues_an_interrupted_one_to_the_same_rows` |
+| V-2 | **No authorized verification interface.** The accepted-schema comparison runs only inside the operator's pre-write inspection. The operator runs `quick_check`, not `integrity_check` or `foreign_key_check`. EI7-CF7-6 forbids an inspection CLI. E1 can supply read-only domain evidence over HTTP | `target.py` (`inspect_target`, `accepted_schema`); register section 17.7 |
+| V-3 | **Ownership.** The operator creates the file with mode `0o600`, so the provisioning identity, the file owner and E1's uid 10001 must match, or ownership must be set by an approved step | `target.py`; `Dockerfile.api` |
+| V-4 | **Operator in the image.** INFERENCE: the deployment image contains the operator, because it installs every console script. Not verified by a build | `Dockerfile.api`; `pyproject.toml` |
+| V-5 | **Isolation guard in deployment.** E1's Futures-collision guard acts only when `NORTHSTAR_DATABASE` is present. The D1-A container omits it, so deployment isolation rests on the mount layout and must be verified | `equity/settings.py`; `compose.equity.staged.yaml` |
+| V-6 | **Anonymous volume.** INFERENCE: the image's `VOLUME ["/data"]` creates an anonymous volume in the Equity container | `Dockerfile.api` |
+| V-7 | **Lock file in the served directory.** The operator's lock file stays beside the database, inside the read-only-mounted directory. Backups must never be placed there | `lock.py`; register section 20.7 |
+| V-8 | **Untested failure modes.** No E1 test covers an unreadable file or a read-only filesystem | Searched the `test_ei7e_*` and `test_ei7h_*` modules |
+| V-9 | **Reproducibility.** Builds are not established to be byte-for-byte reproducible. The fixed identities are TESTED locally and in Linux CI (H1 asserts the fixed issuance identity) | `test_ei7h_local_integrated_acceptance.py` |
+| V-10 | **No pre-start verifier.** No file-state verifier exists before E1 starts. E1 checks the header and SQLite state per request only | `sqlite_equity_read_only.py` |
+
+### 29.6 Dependencies
+
+- **Order.** D05-G, then D05-V, then D05-T if needed, then D05-R, then D05-X (register section 20.9).
+- **Relation to D1 and V1.** D05-X depends on its own approved safety, verification, runbook, execution and deployment-environment prerequisites (register section 20.4). It does not depend on the D1 activation or V1 acceptance. Those follow it, and stay blocked until the EI7E-D05 evidence is complete (section 25.10, item 1; register section 15.9).
+- **Before any exposure.** Design section 25.10 items 1 and 5 stay prerequisites: EI7E-D05 satisfied; journal-mode validation and a hot-journal recovery owner. EI7E-D05F names that owner in policy, but no procedure exists.
+- **Not affected.** EI-7H's closure and EI7-N01 to N24 are unaffected.
+- **Not approved.** No live-writer model, WAL, `immutable=1`, migration framework or write endpoint.
