@@ -22,7 +22,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) and [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R) and [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -87,11 +87,11 @@
 
 Read on 2026-12-01. Paths are relative to each repository.
 
-**Revision caveat: D05-T1 is not merged** (blocking for executable approval; section 22). Verified against the GitHub server on 2026-12-01 with `git ls-remote`:
-- `refs/heads/develop` is `a15a631`. Its tree has no `equity_db_verify` module, no `northstar-equity-db-verify` script entry, neither T1 test file and neither inventory-test change. No commit on any ref other than `3b4b202` touches a T1 path, so there is no normal, squash or rebase merge.
-- **PR #50** is open: `refs/pull/50/head` is `3b4b202`, and GitHub's test merge `refs/pull/50/merge` is `cb3c244`. That commit has parents `a15a631` and `3b4b202`, was created on 2026-11-30 at 20:06:58 UTC, and has a tree identical to `3b4b202`.
-
-The T1 facts below were read at `3b4b202`. They must be re-confirmed against the merged `develop` revision once PR #50 is merged (section 24, criterion 1).
+**Revision: D05-T1 is merged** (D05-T1-C reconciliation, 2026-12-01; section 22). This was verified against the GitHub server with `git ls-remote` and the public GitHub REST API:
+- **PR #50** was merged on 2026-11-30 at 21:34:07 UTC (2026-12-01, 03:04 IST) by a normal merge commit, **`3399233`**, with parents `a15a631` and `3b4b202`. northstar-api `develop` is `3399233`.
+- The trees of `3399233`, the PR head `3b4b202` and the PR test merge `cb3c244` are **identical** (`dfe5613…`). The merge added exactly 13 files and changed no operator, E1, Futures, `deploy/` or CI path.
+- The T1 facts below were read at `3b4b202`; by tree identity, they hold for `develop` at `3399233`.
+- An earlier D05-R observation that PR #50 was open (`develop` at `a15a631`) was made before the merge and was accurate when made.
 
 | # | Fact | Source |
 | --- | --- | --- |
@@ -642,40 +642,51 @@ The rows are defined in the [acceptance plan, section 5](../product/Equity-Intra
 
 ## 22. D05-T1 Linux CI evidence reconciliation
 
-**Status: OUTSTANDING, and T1 is not merged.** The four kinds of evidence are kept apart.
+**Status: T1 MERGED; CI runs identified and successful; log-level provenance OUTSTANDING** (D05-T1-C, 2026-12-01). The four kinds of evidence are kept apart.
 
-**1. Verified source facts** (Git, against the GitHub server, 2026-12-01):
+**1. Verified source facts.** Read from Git against the GitHub server, and from the public GitHub REST API with unauthenticated, read-only requests, on 2026-12-01:
 
 | Fact | Value |
 | --- | --- |
-| `northstar-api` `refs/heads/develop` | `a15a631`; **no T1 content** (section 2, revision caveat) |
-| T1 pull request | **#50, open, not merged**: head `3b4b202` (`feature/ei7e-d05-t1-sealed-db-verifier`) |
-| PR test-merge commit | `cb3c244`, created by GitHub on 2026-11-30 at 20:06:58 UTC. Parents: `a15a631` (develop) and `3b4b202`. Tree identical to `3b4b202`. This is the commit a `pull_request` workflow run tests |
-| Dependency `develop` heads | northstar-core `29bd34a` (committed 2026-11-14), northstar-application `1d17499` (2026-11-28), northstar-infrastructure `e9b8f28` (2026-11-29); none has moved since PR #50's test merge was created |
-| Workflow | `python-ci.yml` checks out the three dependencies at `ref: develop`. Their SHAs are recorded only in each checkout step's log |
-| T1 source | `3b4b202`, with CLI and exit codes as F9 to F15 |
+| T1 pull request | **#50, merged** on 2026-11-30 at 21:34:07 UTC; head `3b4b202` (`feature/ei7e-d05-t1-sealed-db-verifier`); base `develop` at `a15a631` |
+| Merge commit | **`3399233`**, a normal merge: parents `a15a631` and `3b4b202`. northstar-api `develop` is `3399233` |
+| Tree identity | `3399233`, `3b4b202` and the PR test merge `cb3c244` share tree `dfe5613…`: the merged source is byte-identical to the reviewed T1 |
+| Merge scope | 13 files added (8 verifier modules, `pyproject.toml` script entry, 2 T1 test files, 2 one-entry inventory-test edits); no operator, E1, Futures, `deploy/` or CI path changed |
+| PR workflow run | **46502587945** ("Python CI", run 108, attempt 1, event `pull_request`, head `3b4b202`), 2026-11-30 20:07:00 to 20:09:37 UTC: **conclusion success** |
+| Post-merge workflow run | **46518108250** (run 109, attempt 1, event `push`, `develop` at `3399233`), 2026-11-30 21:34:11 to 21:36:51 UTC: **conclusion success** |
+| Jobs and steps (both runs) | One job, `test`, on `ubuntu-latest`. Every step concluded **success**: the checkouts of the repository, core, application and infrastructure; Sync dependencies; **Run Ruff**; **Run Ruff Formatter Check**; **Run Tests** |
+| Annotations (both runs) | One warning only: the Actions runtime's Node.js 20 deprecation notice for `actions/checkout@v4` and `astral-sh/setup-uv@v5`; unrelated to the tests |
+| Dependency `develop` heads | northstar-core `29bd34a` (committed 2026-11-14), northstar-application `1d17499` (2026-11-28), northstar-infrastructure `e9b8f28` (2026-11-29); all committed before both runs and unchanged since |
+| Workflow | `python-ci.yml` checks out the three dependencies at `ref: develop`; their SHAs are recorded only in each checkout step's log |
 
 **2. Owner-supplied CI results (not independently reconciled):**
-- Linux: **1,506 passed, 140 skipped, 131.57 s**, reported as the T1 result;
+- Linux: **1,506 passed, 140 skipped, 131.57 s**;
 - Windows, run locally: 1,622 passed, 24 skipped.
 
-Both total 1,646 test items. Equal totals do not show which tests ran.
+Both total 1,646 items, and a local collection-only pass also collects 1,646. Which of the two runs produced the Linux numbers is not stated; both concluded success.
 
-**3. Missing CI provenance:**
-- the workflow run ID, and whether it ran on PR #50 at test-merge `cb3c244`. This is likely, because GitHub runs `pull_request` workflows on the test-merge commit, but **not established**;
-- the API checkout SHA in that run;
-- the core, application and infrastructure checkout SHAs. If the run happened after 2026-11-30 20:06 UTC, they would be `29bd34a`, `1d17499` and `e9b8f28`, but that is an **inference** until the checkout logs are read;
-- the Ruff and format step results;
-- whether every required check concluded SUCCESS;
-- the 140-item Linux skip list.
+**3. Missing CI provenance** (job logs need repository admin rights through the API; no authentication was added):
+- the pytest summary line of either run;
+- the API commit actually checked out. By `actions/checkout`'s default this is `cb3c244` for the `pull_request` run and `3399233` for the `push` run, both with the merged tree, but this is **not log-verified**;
+- the dependency checkout SHAs. They are **inferred** to be `29bd34a`, `1d17499` and `e9b8f28`, because those `develop` heads predate both runs and have not moved; this is not log-verified;
+- the skip list.
 
-**4. Outstanding individual POSIX-test evidence:**
-- `test_f03_a_symbolic_link_is_refused`: ran, or was skipped?
-- `test_f05_an_unreadable_database_is_unavailable`: ran as a non-root user?
-- `test_r03_…`: which branch it took (replacement detected, or prevented);
-- `test_r06_…`: ran, or was skipped?
+**Linux skip analysis** (static and collection-only; **not CI evidence**). Skip conditions that are true on a Linux runner account for exactly 140 items:
+- 120 `test_india_windows_operations_scheduler.py` and 3 `test_fg93_reviewed_candle_acceptance.py` tests marked for Windows PowerShell only;
+- 14 opt-in Windows Docker acceptance tests;
+- 1 msvcrt lock test;
+- 1 runtime skip because `northstar-docs` is not checked out in CI (`test_the_runbook_commands_are_never_destructive`);
+- 1 runtime skip for the case-alias parameter of `test_ts11_…`, because Linux paths are case-sensitive.
 
-**Why outstanding.** The GitHub CLI is not installed in this environment, and no new authentication was made. No CI setting was changed and no workflow was triggered. The EI7H-D02 provenance exception does not apply. These items, and the merge of PR #50, block D05-R executable approval (section 24), not this draft.
+The match with the reported 140 is consistent with no other test skipping, but **only the logs can confirm it**.
+
+**4. Outstanding individual POSIX-test evidence.** Each of the following is **consistent with** the skip analysis above but **not log-verified**:
+- `test_f03_a_symbolic_link_is_refused`: ran;
+- `test_f05_an_unreadable_database_is_unavailable`: ran as a non-root user;
+- `test_r06_…`: ran;
+- `test_r03_…`: has no skip, so it ran; **which branch it took (replacement detected, or prevented) cannot be shown without the log**.
+
+**Why outstanding.** The GitHub CLI is not installed; the job-log endpoint answers HTTP 403 ("Must have admin rights to Repository"); no authentication was added, no CI setting was changed and no workflow was triggered. The EI7H-D02 provenance exception does not apply. The log-level items block D05-R executable approval (section 24, criterion 2), not this draft.
 
 ## 23. D05-T2 disposition analysis
 
@@ -684,7 +695,7 @@ D05-T2 was proposed as optional Infrastructure read-only filesystem testing (V-8
 **Existing evidence (local and CI only):**
 - Infrastructure `test_sqlite_equity_read_only_connection.py::test_r3_a_read_only_file_is_served_by_every_reader_and_refuses_ordinary_writes`: a read-only **file** is served and unchanged;
 - Infrastructure `test_r4_…` (missing database), `test_r7_…` (hot journal, WAL), `test_r9_…` (lock);
-- T1 `test_f05_an_unreadable_database_is_unavailable`: the **verifier** refuses an unreadable file (POSIX only; skipped on Windows; Linux disposition not reconciled, section 22);
+- T1 `test_f05_an_unreadable_database_is_unavailable`: the **verifier** refuses an unreadable file (POSIX only; skipped on Windows; on Linux consistent with having run, but not log-verified, section 22);
 - operator `test_ts18_…`, `test_ts19_…`, `test_ts23_…`: operator-side permission refusals.
 
 **Missing evidence:** E1's read-only readers against (a) an unreadable file and (b) a file in a read-only directory or read-only filesystem, including a hot journal beside a file in a read-only directory. No test in `northstar-api` or `northstar-infrastructure` covers these for E1 (V-8 stands).
@@ -706,8 +717,8 @@ D05-T2 was proposed as optional Infrastructure read-only filesystem testing (V-8
 | **EXECUTED AND VERIFIED** | Separately authorized operational evidence (D05-X) exists and is reviewed | **Not assigned**; D05-X is not authorized |
 
 **Criteria for APPROVED AS EXECUTABLE** (all required):
-1. PR #50 is merged into `northstar-api` `develop`, and sections 2 and 8 are re-confirmed against the merged revision. If it is squash-merged, the merged tree must equal `3b4b202`'s T1 files.
-2. The T1 Linux CI evidence of section 22 is reconciled for the run that tested the merged content. That covers the run ID, the tested API commit, all three dependency checkout SHAs, the Ruff and format results, the outcomes of `f03`, `f05`, `r03` and `r06`, and the skip list.
+1. PR #50 is merged into `northstar-api` `develop`, and sections 2 and 8 are re-confirmed against the merged revision. If it is squash-merged, the merged tree must equal `3b4b202`'s T1 files. *Status 2026-12-01: **met** (merge commit `3399233`, tree identical to `3b4b202`; section 22).*
+2. The T1 Linux CI evidence of section 22 is reconciled for the run that tested the merged content. That covers the run ID, the tested API commit, all three dependency checkout SHAs, the Ruff and format results, the outcomes of `f03`, `f05`, `r03` and `r06`, and the skip list. *Status 2026-12-01: **partly met**. The run IDs, the success conclusions and the Ruff, format and test step results are established. The checkout SHAs, the pytest summary, the skip list and the individual POSIX outcomes need the job logs.*
 3. D05-T2 is dispositioned by the owner (section 23), and any approved D05-T2 slice is merged with independent CI.
 4. The verifier's actual capabilities match every procedure step.
 5. The new-target controls of section 7 are shown to be enforceable on the chosen host (E1 to E4).
@@ -727,9 +738,9 @@ Non-circular order (register section 20.9; design section 29.6):
 | --- | --- |
 | D05-G | Merged |
 | D05-V | Completed (read-only feasibility review) |
-| D05-T1 | Implemented in PR #50 (`3b4b202`); **PR open, not merged into `develop`** (section 22) |
+| D05-T1 | **Merged**: northstar-api #50, merge commit `3399233`; CI runs successful; log-level provenance outstanding (section 22) |
 | D05-T2 | Conditional; owner decision pending (section 23) |
-| D05-R | Documentation preparation now (DRAFTED); executable approval later (section 24) |
+| D05-R | DRAFTED and merged as a draft (northstar-docs #80, `ec9d091`); executable approval later (section 24) |
 | D05-X | Separately authorized provisioning and recovery acceptance; **NOT AUTHORIZED** |
 | D1 | Separately authorized private gateway and pre-start integration; **NOT AUTHORIZED** |
 | V1 | Separately authorized deployment acceptance; **NOT AUTHORIZED** |
@@ -872,7 +883,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 and 21
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20, 21 and 22
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)

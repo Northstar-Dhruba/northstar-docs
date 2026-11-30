@@ -2256,11 +2256,11 @@ Each is a finding from the read-only review, not a decision. D05-V settles each,
 Sections 29.1 to 29.6 record the state on 2026-11-30 and are not rewritten. The decisions are in [register section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01); this section adds none.
 
 - **V-1 to V-10.** D05-V is completed; each question's disposition (owner decisions Z1 to Z5) is in register section 21.2.
-- **Verification mechanism (D05-T1).** `northstar-equity-db-verify`, package `northstar_api/equity_db_verify` (northstar-api commit `3b4b202`, open PR #50; **not merged** into `develop` as of 2026-12-01, register section 21.4):
+- **Verification mechanism (D05-T1).** `northstar-equity-db-verify`, package `northstar_api/equity_db_verify` (northstar-api #50, merged on 2026-11-30 at 21:34 UTC as `3399233`, tree identical to the reviewed `3b4b202`; register section 22):
   - `candidate --database PATH`: every check of lifecycle steps 2 and 4 that a read-only tool can perform; the canonical manifest on stdout only on success;
   - `verify --database PATH --manifest PATH`: the pre-serve check of step 5 (identity, header, journal and sidecars, SHA-256, schema);
   - `verify … --full`: every candidate check, plus byte equality with the supplied manifest (sealing review, backup and restore).
 
   It writes nothing, cannot approve a manifest and accepts any canonical matching manifest; approval and manifest authenticity stay with the sealing record and the D1 startup gate.
-- **Procedure (D05-R).** The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) maps lifecycle steps 1 to 7 to its stages P0, P1 and S1 to S5. It is **DRAFTED — NOT AUTHORIZED FOR EXECUTION**.
+- **Procedure (D05-R).** The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) maps lifecycle steps 1 to 7 to its stages P0, P1 and S1 to S5. It is **DRAFTED — NOT AUTHORIZED FOR EXECUTION**. The T1 merge does not make it executable.
 - **Unchanged.** EI7E-D05 is not satisfied; D05-X, the D1 activation and V1 are not authorized; the integration of the pre-serve gate into the E1 start command stays D1 scope and is not implemented.

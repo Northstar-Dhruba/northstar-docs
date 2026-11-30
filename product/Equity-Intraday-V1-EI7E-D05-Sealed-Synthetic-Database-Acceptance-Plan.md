@@ -14,6 +14,8 @@
 > - The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) (**DRAFTED — NOT AUTHORIZED FOR EXECUTION**) maps the twenty checks to its stages in its section 20, and D05-01 to D05-18 to their future evidence sources in its section 21.
 > - The "D05-V" entries of section 3 are answered by the D05-V dispositions and the D05-T1 verifier ([register section 21](Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01)). That is a mechanism, not evidence: **every check stays PENDING ACCEPTANCE and every row stays PLANNED**.
 
+> **Note, 2026-12-01 (D05-T1-C).** The D05-T1 verifier is merged: northstar-api #50, `3399233`, with successful Linux CI; log-level provenance is outstanding ([register section 22](Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01)). Its tests are local and CI engineering evidence for the verification mechanism only. **No check or row of this plan changes status.**
+
 ## 1. Identity
 
 | Item | Value |
