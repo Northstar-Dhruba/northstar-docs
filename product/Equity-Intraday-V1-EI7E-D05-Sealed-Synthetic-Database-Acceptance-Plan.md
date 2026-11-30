@@ -9,6 +9,11 @@
 - **Existing evidence is local.** Every existing test cited below is local engineering evidence (Windows locally, plus Linux CI). None is deployment acceptance.
 - **EI-7H is unchanged:** **CLOSED: PASS WITH DOCUMENTED LIMITATIONS**.
 
+> **Note, 2026-12-01 (D05-R).** This plan is not rewritten and stays the only authoritative acceptance matrix.
+>
+> - The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) (**DRAFTED — NOT AUTHORIZED FOR EXECUTION**) maps the twenty checks to its stages in its section 20, and D05-01 to D05-18 to their future evidence sources in its section 21.
+> - The "D05-V" entries of section 3 are answered by the D05-V dispositions and the D05-T1 verifier ([register section 21](Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01)). That is a mechanism, not evidence: **every check stays PENDING ACCEPTANCE and every row stays PLANNED**.
+
 ## 1. Identity
 
 | Item | Value |

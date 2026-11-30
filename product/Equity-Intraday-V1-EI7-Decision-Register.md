@@ -58,6 +58,12 @@
 > - **Not satisfied.** These are governance decisions only. **EI7E-D05 is not satisfied**; nothing is implemented, verified, provisioned or executed.
 > - **Not authorized.** D05-V, D05-T, D05-R, D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**, and operational Equity exposure stays prohibited.
 
+> **Note, 2026-12-01 (EI7E-D05-R runbook draft).** The bullets and notes above are not rewritten.
+>
+> - **Recorded.** The completed D05-V feasibility review, the owner decisions **Z1 to Z4** (approved 2026-11-30; Z3 in principle) and **Z5** (deferred), the D05-T1 verifier, and the D05-R documentation authorization of 2026-12-01 ([section 21](#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01)).
+> - **D05-R.** The [operational runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) is **DRAFTED — NOT AUTHORIZED FOR EXECUTION**.
+> - **Not satisfied.** **EI7E-D05 is not satisfied.** D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-T2 awaits an owner decision; operational Equity exposure stays prohibited.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -2620,3 +2626,95 @@ If the operator cannot run the controlled workflow unchanged, that is a **D05-V 
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
 | EI-7H | **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** (unchanged) |
 | Not authorized | Real-data ingestion; live generation; scheduled or ongoing writers; broker orders or fills; trading; performance claims; Futures database changes; WAL; `immutable=1`; E1 recovery; automatic schema migration; uncontrolled database replacement; silent history rewind; any write endpoint; any change to the G2 operator or to EI7-CF5 |
+
+> **Note, 2026-12-01 (EI7E-D05-R).** The table above records the state on 2026-11-30 and is not rewritten. The later progress of D05-V, D05-T1 and D05-R, and the owner decisions Z1 to Z5, are recorded in [section 21](#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01).
+
+## 21. EI7E-D05 progress record: D05-V, Z1 to Z5, D05-T1 and D05-R (2026-12-01)
+
+This section records progress **under** EI7E-D05 and section 20, which stay in force and unchanged. It adds no decision beyond those the owner gave. **EI7E-D05 is not satisfied.**
+
+### 21.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Prepared | 2026-12-01, slice D05-R (documentation only) |
+| Sources | The owner's EI7E-D05-T1 instruction of 2026-11-30 (records Z1 to Z5: "The owner APPROVED Z1–Z4 following the completed D05-V feasibility review"); the owner's EI7E-D05-R instruction of 2026-12-01 |
+| Repository state read | northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `e9b8f28`, northstar-web `1800537`, northstar-docs `76f8d3d` (all `develop`, equal to `origin/develop`, clean). northstar-api server `develop` is `a15a631`; the T1 commit `3b4b202` is the head of the open PR #50 (section 21.4) |
+
+### 21.2 D05-V: verification feasibility review
+
+**COMPLETED** (read-only review), before the Z1 to Z4 decisions of 2026-11-30. It took up the questions V-1 to V-10 of [design section 29.5](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#295-feasibility-questions-for-d05-v). Their disposition, as decided by the owner:
+
+| Question | Disposition |
+| --- | --- |
+| V-1 New empty target not enforced by the operator | Enforced by the D05-R procedure, the operator unchanged (Z2, Option A) |
+| V-2 No authorized verification interface | A dedicated read-only verifier (Z1), implemented as D05-T1 |
+| V-3 Ownership | Same image and uid 10001 for provisioning and E1, E1 writes prevented by the read-only mount (Z3, in principle); deployment verification pending |
+| V-4 Operator in the image | Unchanged inference; a D05-R preflight item |
+| V-5 Isolation guard in deployment | Unchanged; rests on the mount layout; a D05-R preflight item |
+| V-6 Anonymous `/data` volume | Unchanged inference; a D05-R preflight item |
+| V-7 Lock file in the served directory | Accepted in the approved inventory; backups never there (D05-R) |
+| V-8 Untested E1 failure modes | Open; D05-T2 decision pending (section 21.5) |
+| V-9 Reproducibility | Not established across environments; a rebuild is a new image (EI7E-D05E) |
+| V-10 No pre-start verifier | T1's pre-serve mode (Z4); D1 owns the start-command integration |
+
+### 21.3 Owner decisions Z1 to Z5 (2026-11-30)
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| Z1 | A dedicated, offline, read-only, fail-closed sealed Equity database verifier in northstar-api, separate from the G2 operator and from E1, governed under EI7E-D05. Authorizes implementing and testing it; **not** operational database creation or use | **APPROVED — 2026-11-30** |
+| Z2 | The G2 operator stays unchanged. The future provisioning procedure enforces a newly created dedicated directory, an absent target, restricted write access, one explicit build, no automatic retry, acceptance only of the full nine-stage `BUILT` outcome, and quarantine or discard of interrupted or adopted targets. The procedure is D05-R scope; no provisioning wrapper | **APPROVED — 2026-11-30** |
+| Z3 | Provisioning and E1 use the same container image and uid 10001, with E1 write access prevented by the read-only mount. Requires deployment verification; no Docker, Compose or mount change | **APPROVED IN PRINCIPLE — 2026-11-30** |
+| Z4 | Every E1 start eventually verifies the sealed database against its independently approved manifest before serving; a failure prevents the start; uncontrolled restart loops are avoided. T1 implements the verifier and its pre-serve mode; **D1 owns the start-command integration** | **APPROVED — 2026-11-30**; integration **NOT IMPLEMENTED** |
+| Z5 | Storage form (host bind mount or named volume) | **DEFERRED** |
+
+### 21.4 D05-T1: read-only sealed database verifier
+
+- **Authorized** by the owner on 2026-11-30 (Z1).
+- **Implemented** as `northstar-equity-db-verify` (`candidate`; `verify`, with `--full`), package `northstar_api/equity_db_verify`, commit `3b4b202`.
+- **Merge state: NOT MERGED (blocking discrepancy).** The owner's D05-R instruction reported D05-T1 as merged. Git evidence, read against the GitHub server on 2026-12-01, shows otherwise:
+  - northstar-api `develop` is `a15a631`;
+  - its tree has no verifier module, no `northstar-equity-db-verify` script entry, neither T1 test file and neither inventory-test change;
+  - no commit on any ref other than `3b4b202` touches a T1 path, so there was no normal, squash or rebase merge;
+  - **PR #50 is open**, with head `3b4b202`. GitHub's test merge `refs/pull/50/merge` is `cb3c244`, with parents `a15a631` and `3b4b202` and a tree identical to `3b4b202`.
+
+  T1 is **implemented, not merged**.
+- **CI evidence.**
+  - *Owner-supplied:* a Linux run of 1,506 passed and 140 skipped (131.57 s), against 1,622 passed and 24 skipped locally on Windows.
+  - *Not reconciled:* the run ID; whether it tested PR #50's test merge `cb3c244`; the API and three dependency checkout SHAs; the Ruff and format results; the skip list; and the individual POSIX tests `f03`, `f05`, `r03` and `r06` ([runbook section 22](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#22-d05-t1-linux-ci-evidence-reconciliation)).
+  - EI7H-D02 does not apply.
+- **Scope kept; EI7-CF7-6 not broadened.** Under the narrow interpretation the owner approved, T1 is a distinct D05 verification capability, not an EI-7G inspection or diagnostics CLI:
+  - it has two fixed commands;
+  - it has no arbitrary SQL, row browsing, write, repair, migration, provisioning or HTTP surface;
+  - it emits a fixed, versioned manifest only for the one profiled synthetic journey;
+  - its refusals carry no stored values.
+
+  A candidate manifest is never an approval.
+
+### 21.5 D05-T2
+
+**PENDING OWNER DECISION.** The options and a recommendation are in [runbook section 23](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#23-d05-t2-disposition-analysis). D05-T2 is not approved, waived or complete.
+
+### 21.6 D05-R: operational runbook
+
+- **Authorized** by the owner on **2026-12-01**, for documentation preparation only.
+- **Status: DRAFTED — NOT AUTHORIZED FOR EXECUTION.** The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) is the single D05-R procedure. It is not approved as executable; its approval criteria are in its section 24.
+- It does not activate the EI7-CF7-2 amendment (section 20.4), whose condition 2 needs the runbook **approved as executable**.
+
+### 21.7 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-G | Merged (northstar-docs #79, `76f8d3d`) |
+| D05-V | **COMPLETED** (read-only feasibility review) |
+| Z1, Z2, Z4 | **APPROVED — 2026-11-30** |
+| Z3 | **APPROVED IN PRINCIPLE — 2026-11-30**; deployment verification pending |
+| Z5 | **DEFERRED** |
+| D05-T1 | Implemented in PR #50 (`3b4b202`); **NOT MERGED** into `develop` (`a15a631`); Linux CI provenance **not reconciled** |
+| D05-T2 | **PENDING OWNER DECISION** |
+| D05-R | **AUTHORIZED — 2026-12-01** (documentation only); **DRAFTED**; not approved as executable |
+| EI7-CF7-2 amendment | **INOPERATIVE** (section 20.4) |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
