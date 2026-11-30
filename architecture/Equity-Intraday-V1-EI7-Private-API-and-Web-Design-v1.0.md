@@ -27,6 +27,16 @@
 
 > **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** The status and the notes above are not rewritten. Since the note above, F0 (northstar-docs #75, `b742d6f`), EI-7F F1 (northstar-web #10, `a68b9fc`), EI-7F F2 to F4 (northstar-web #11, `d9773b3`) and T1 (northstar-api #47, `a86dd23`) were each separately authorized and merged. On **2026-11-29** the owner approved **EI7-CF7**, as amended by **EI7-CF7-1 to EI7-CF7-10** ([register section 17](../product/Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29)): one `journey build` command and one coherent synthetic modeled-issuance journey. Their mechanics are in [section 27](#27-ei-7g-approved-synthetic-operator-design-2026-11-29); dated notes in sections 16, 18, 19, 21 and 26 point there. EI-7G G1 and G2, EI-7H H1 and H2, the D1 activation and V1 stay **NOT AUTHORIZED**; CF7 grants no operational provisioning authority; operational Equity exposure stays prohibited until EI7E-D05 is satisfied; EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**. Source facts for section 27 were verified on 2026-11-29 at northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `8c3090c`, northstar-api `a86dd23`, northstar-web `d9773b3` and northstar-docs `b742d6f`.
 
+> **Note, 2026-11-30 (EI-7H H2).** The status and the notes above are not rewritten.
+>
+> - **Merged since the note above,** each separately authorized: EI-7G G0 (northstar-docs #76, `94e9884`), G1 (northstar-infrastructure #73, `e9b8f28`), G2 (northstar-api #48, `dcb07a0`), WEB-H1-01 (northstar-web #12, `1800537`, the `.equity-view` grid-track fix) and EI-7H H1 (northstar-api #49, `a15a631`).
+> - **Acceptance record.** The local integrated acceptance is recorded in the [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md). Its verdict is **PASS WITH DOCUMENTED LIMITATIONS — CONDITIONAL**: gate EI7H-CI is open, because the Web CI is not independently verified.
+> - **Scenarios:** 15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL.
+> - **Owner decision EI7H-D01** (2026-11-30) deferred screen-reader verification ([register section 18](../product/Equity-Intraday-V1-EI7-Decision-Register.md#18-ei-7h-local-integrated-acceptance-and-owner-decision-ei7h-d01-2026-11-30)).
+> - **Not closed or authorized.** The D1 activation, V1 and EI7E-D05 stay **NOT AUTHORIZED**; EI-7H is not formally closed.
+>
+> See [section 28](#28-ei-7h-acceptance-reconciliation-2026-11-30).
+
 Code was read at:
 
 | Repository | Branch | Commit |
@@ -456,6 +466,15 @@ Layers: **AU** Application unit; **PC** port and contract; **IS** Infrastructure
 > **Note, 2026-11-29 (EI-7F F0).** A fourth reconciliation, for EI7-CF6-1 to EI7-CF6-12 and EI7F-D13 to EI7F-D15, naming the merged E1 layer evidence and the evidence owed by EI-7F F1 to F4, T1, EI-7H, D1 and V1, is in [section 26.15](#2615-acceptance-reconciliation). All 24 stay **PLANNED — NOT TESTED**.
 
 > **Note, 2026-11-29 (EI-7G G0).** A fifth reconciliation, for EI7-CF7-1 to EI7-CF7-10, is in [section 27.11](#2711-acceptance-reconciliation). The EI7-N22 row above is approved as local synthetic operator acceptance: an explicit `journey build` builds one fixed journey idempotently, a rerun is EQUIVALENT or adds nothing, and nothing runs via HTTP. It stays conditional until EI-7G is implemented and accepted. All 24 stay **PLANNED — NOT TESTED**.
+
+> **Note, 2026-11-30 (EI-7H H2).** The table and notes above are not rewritten.
+>
+> - **Results.** EI-7H H1 evidenced the scenarios, with the results in the [EI-7H acceptance record, section 16](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#16-acceptance-matrix-ei7-n01-to-ei7-n24): **15 VERIFIED, 5 VERIFIED WITH LIMITATION** (N11, N12, N13, N17, N20) and **4 PARTIAL**:
+>   - N03 and N08: layer-only parts;
+>   - N18: deployment-deferred part;
+>   - N19: screen-reader verification deferred by owner decision EI7H-D01.
+> - **N22** is evidenced for its local scope.
+> - **Wording.** No row's wording is changed. See [section 28](#28-ei-7h-acceptance-reconciliation-2026-11-30).
 
 ## 17. Test strategy
 
@@ -2040,6 +2059,14 @@ Deployment-stage items still open (register sections 15.4, 15.6, 15.10 and 16.17
 | EI7-N02 Persisted REJECTED | T1 (northstar-api #47) adds persisted SQLite-to-HTTP backend layer evidence; EI-7H H1 still owes the integrated evidence. The REJECTED case is built by test worlds, not by the EI-7G journey |
 | EI7-N17 GET and startup do not write | The EI-7G operator writes only its explicit development target; E1 non-mutation over the built database is owed by EI-7H H1 |
 
+> **Note, 2026-11-30 (EI-7H H2).** The evidence owed by EI-7G G2 and EI-7H H1 above has been delivered:
+> - **N22:** `test_h1_p01_…` and the G2 suites;
+> - **N20:** `test_h1_p04_…`;
+> - **N02:** `test_h1_r06_…` on T1's world;
+> - **N17:** `test_h1_r01_…` and `test_h1_r02_…`.
+>
+> The V1 obligations remain. See [section 28](#28-ei-7h-acceptance-reconciliation-2026-11-30).
+
 ### 27.12 Exclusions
 
 General operator inspection; `journey status`; multiple or arbitrary synthetic worlds; general demonstration seeding scripts; real-market listing eligibility; broker connectivity; operational SQLite provisioning; HTTP write endpoints; scheduled journey execution; recovery or repair utilities; real-time market monitoring; a new Web interface; additional Equity V1 performance metrics; new browser-automation dependencies.
@@ -2055,3 +2082,27 @@ EI-7G G1 and G2 each stop and report, rather than deciding, if:
 - target protection could not refuse the Futures database or foreign content before a writer opens;
 - a second command, a composite scenario world or a seeding script would be needed;
 - any step would write a deployment or operational database.
+
+## 28. EI-7H acceptance reconciliation (2026-11-30)
+
+**Sixth reconciliation (2026-11-30).**
+- **Authoritative matrix.** The evidence and results for every scenario are in the [EI-7H Local Integrated Engineering Acceptance Record, section 16](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#16-acceptance-matrix-ei7-n01-to-ei7-n24), which is not duplicated here.
+- **Decision.** The governing decision is [register section 18](../product/Equity-Intraday-V1-EI7-Decision-Register.md#18-ei-7h-local-integrated-acceptance-and-owner-decision-ei7h-d01-2026-11-30).
+- **Nothing in sections 1 to 27 is rewritten:** no scenario is added, removed, renumbered or reworded.
+
+| Status | Scenarios | Remaining part |
+| --- | --- | --- |
+| VERIFIED (15) | N01, N02, N04, N05, N06, N07, N09, N10, N14, N15, N16, N21, N22, N23, N24 | — |
+| VERIFIED WITH LIMITATION (5) | N11, N12, N13, N17, N20 | N11 per-comparison coverage at layer level; N12 deployed health (V1); N13 gateway canonical-symbol and dot-only review (D1); N17 read-only mount (V1); N20 deployment restart (V1) |
+| PARTIAL (4) | N03, N08, N18, N19 | N03 and N08 layer-only parts; N18 Caddy, authentication and allow-list (D1, V1); N19 screen-reader verification, deferred by owner decision EI7H-D01 |
+
+**Design mechanics confirmed by the evidence:**
+- **Section 27.9.** The scripted HTTP checks and the real-browser checklist were executed against a real local E1 and the merged Web, with no new browser-automation dependency.
+- **Section 26.9.** The accessibility structure was confirmed in Chrome's accessibility tree; spoken output was not verified.
+- **Section 13 and register section 13.9.** Read consistency held as prefix stability across a live writer (N21); no cross-endpoint atomicity is claimed.
+
+**WEB-H1-01.** H1 found that at narrow widths the `min-width: 640px` tables widened the `.equity-view` grid track. That is corrected by `grid-template-columns: minmax(0, 1fr)` (northstar-web #12). Tables scroll inside `.equity-table-wrap`, as section 26 intends.
+
+**Still open:**
+- **Independent Linux CI** (sections 17 and 18) is verified for the backend job conclusions but not for the Web, so gate EI7H-CI stays open.
+- **The deployment-stage items of section 27.10** stay open.

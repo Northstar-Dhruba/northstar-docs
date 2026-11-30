@@ -22,6 +22,16 @@
 
 > **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** The bullets and notes above are not rewritten. Since the note above, F0 (northstar-docs #75, `b742d6f`), EI-7F F1 (northstar-web #10, `a68b9fc`), EI-7F F2 to F4 (northstar-web #11, `d9773b3`) and T1 (northstar-api #47, `a86dd23`) were each separately authorized by the owner and merged. On **2026-11-29** the owner approved **EI7-CF7**, as amended by **EI7-CF7-1 to EI7-CF7-10** (labelled CF7-Q1 to CF7-Q10), with two refinements: only `journey build` is authorized, and the operator builds one coherent synthetic modeled-issuance journey, recorded in [section 17](#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29). These are governance decisions only. **EI-7G G1 and G2, EI-7H H1 and H2, the D1 activation and V1 stay NOT AUTHORIZED**, CF7 grants no operational provisioning authority, operational Equity exposure stays prohibited until EI7E-D05 is satisfied, and EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED**.
 
+> **Note, 2026-11-30 (EI-7H H2 acceptance record).** The bullets and notes above are not rewritten.
+>
+> - **Merged since the note above,** each separately authorized by the owner: EI-7G G0 (northstar-docs #76, `94e9884`), EI-7G G1 (northstar-infrastructure #73, `e9b8f28`), EI-7G G2 (northstar-api #48, `dcb07a0`), WEB-H1-01 (northstar-web #12, `1800537`) and EI-7H H1 (northstar-api #49, `a15a631`).
+> - **Owner decision.** On **2026-11-30** the owner decided **EI7H-D01**, deferring screen-reader verification for the present private V1 acceptance.
+> - **Acceptance record.** EI-7H H2 records the local integrated acceptance in the [EI-7H Local Integrated Engineering Acceptance Record](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md). Its verdict is **PASS WITH DOCUMENTED LIMITATIONS — CONDITIONAL**: gate **EI7H-CI** is open, because the northstar-web CI is not independently verified.
+> - **Scenarios.** EI7-N01 to EI7-N24 are now evidenced: **15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL**.
+> - **Not closed or authorized.** EI-7H is **not formally closed**. EI7E-D05, the D1 activation and V1 stay **NOT AUTHORIZED**, and operational Equity exposure stays prohibited.
+>
+> See [section 18](#18-ei-7h-local-integrated-acceptance-and-owner-decision-ei7h-d01-2026-11-30).
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -594,6 +604,19 @@ R-1 to R-12 are approved at the architectural level. The contracts below are eng
 | EI-7H H1 and H2: local integrated acceptance; acceptance record | northstar-api; northstar-docs | **NOT AUTHORIZED**; after EI-7G G2 |
 | Operator use on a deployment or operational database | — | **NOT AUTHORIZED**; separate EI7E-D05 authorization required (EI7-CF7-2) |
 
+> **Note, 2026-11-30 (EI-7H H2).** Rows added after the EI-7H H1 merge. The rows above were accurate when written and are not rewritten. Where they say EI-7G G0 is uncommitted, or EI-7G G1, G2 or EI-7H is not authorized, the rows below record the later state. The merge facts are verified in [section 18.3](#183-status-reconciliation).
+
+| Item | Repository | Status |
+| --- | --- | --- |
+| EI-7G G0: CF7 governance closure | northstar-docs | Merged as #76 (`94e9884`, 2026-11-29) |
+| EI-7G G1: synthetic listing-eligibility source | northstar-infrastructure | Separately authorized by the owner; merged as #73 (`e9b8f28`, 2026-11-29) |
+| EI-7G G2: synthetic journey operator (`journey build`), with the POSIX permission-refusal fix | northstar-api | Separately authorized by the owner; merged as #48 (`dcb07a0`, 2026-11-30) |
+| WEB-H1-01: narrow-viewport overflow fix | northstar-web | Separately authorized by the owner; merged as #12 (`1800537`, 2026-11-30) |
+| EI-7H H1: local integrated acceptance harness | northstar-api | Separately authorized by the owner; merged as #49 (`a15a631`, 2026-11-30) |
+| EI-7H H2: acceptance record (this record's section 18 and the [EI-7H acceptance record](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)) | northstar-docs | **AUTHORIZED, 2026-11-30** (documentation only); uncommitted for owner review |
+| Accessibility repairs A11Y-01 to A11Y-04 | northstar-web | **NOT AUTHORIZED** |
+| EI7E-D05; EI-7E D1 activation; EI-7E V1 | Deployment machine; northstar-api `deploy/india/` | **NOT AUTHORIZED** |
+
 ## 10. Acceptance scenario register
 
 The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification layers and owning slices are defined in [design section 16](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#16-acceptance-scenarios).
@@ -615,6 +638,19 @@ The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification lay
 
 > **Note, 2026-11-29 (EI-7G G0 CF7 governance closure).** A fifth reconciliation, for EI7-CF7-1 to EI7-CF7-10, is in [design section 27.11](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2711-acceptance-reconciliation). EI7-N22 now has a defined path through EI-7G G1 and G2 and stays conditional until EI-7G is implemented and accepted. The T1 and EI-7F suites add layer evidence only; all 24 stay **PLANNED — NOT TESTED**.
 
+> **Note, 2026-11-30 (EI-7H H2).** The table and notes above are not rewritten. EI-7H H1 executed the scenarios over real processes and a real browser. The [EI-7H acceptance record, section 16](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#16-acceptance-matrix-ei7-n01-to-ei7-n24) is the authoritative evidence matrix.
+>
+> | Status | Count | Scenarios |
+> | --- | --- | --- |
+> | VERIFIED | 15 | N01, N02, N04, N05, N06, N07, N09, N10, N14, N15, N16, N21, N22, N23, N24 |
+> | VERIFIED WITH LIMITATION | 5 | N11, N12, N13, N17, N20 |
+> | PARTIAL | 4 | N03, N08, N18 (deployment-deferred part), N19 (owner-accepted limitation, EI7H-D01) |
+> | FAIL, NOT TESTED or BLOCKED | 0 | — |
+>
+> - **Conditionality.** EI7-N22 is evidenced for its local scope (EI7-CF7-8) and is no longer conditional.
+> - **Wording.** No scenario's wording is changed, and none is added, removed or renumbered.
+> - **Closure.** Formal EI-7H closure stays pending gate EI7H-CI ([section 18.4](#184-acceptance-outcome-and-gate-ei7h-ci)).
+
 ## 11. Decision-change and supersession rules
 
 - An approved decision changes only through a later dated owner decision recorded in this register. The superseded text stays, marked by a dated note; it is never rewritten.
@@ -626,6 +662,7 @@ The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification lay
 ## 12. Related documents
 
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md)
+- [EI-7H Local Integrated Engineering Acceptance Record](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md) (added 2026-11-30)
 - [Equity Intraday V1 Product Specification](Equity-Intraday-V1-Product-Specification.md), sections 3.3, 6.4, 11 and 12.1
 - [EI-5 Decision Register](Equity-Intraday-V1-EI5-Decision-Register.md), sections 22 and 23
 - [EI-6C Lifecycle Monitoring and Snapshot Selection Engineering Acceptance Record](Equity-Intraday-V1-EI6C-Lifecycle-Monitoring-and-Snapshot-Selection-Engineering-Acceptance-Record.md)
@@ -2019,3 +2056,127 @@ EI7-N01 to EI7-N24 stay **PLANNED — NOT TESTED** for full integrated acceptanc
 | Unchanged boundaries | Single host; synthetic-only evidence; MODELED-only issuance; no cross-connection atomicity; no durable monitoring-run provenance; no broker execution, orders or fills; no real or provider market-data activation; no scheduler; no deployment change; no EI-8 performance claim; the HTTP read stack is read-only |
 
 - **Implementation handoff.** If the owner authorizes it after EI-7G G0 is merged, the next engineering step is EI-7G G1, against EI7-CF7-5 and [design section 27.7](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#277-ei-7g-g1-synthetic-listing-eligibility-source).
+
+> **Note, 2026-11-30.** The table and handoff above record the state when EI-7G G0 was prepared and are not rewritten. EI-7G G1 and G2 and EI-7H H1 have since been merged. The later status is [section 18.7](#187-status).
+
+## 18. EI-7H local integrated acceptance and owner decision EI7H-D01 (2026-11-30)
+
+This section records the EI-7H H1 results, one owner decision and the EI-7H H2 acceptance record, all dated 2026-11-30. Sections 1 to 17 are not rewritten; dated notes there point here.
+
+- **Authoritative record.** The detailed evidence, the full EI7-N01 to EI7-N24 matrix and the CI evidence are in the [EI-7H Local Integrated Engineering Acceptance Record](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md). It is not duplicated here.
+- **What this section is.** An owner decision (EI7H-D01) and an engineering acceptance record. Neither changes an earlier decision or a scenario's wording (section 11).
+
+### 18.1 Approval record and scope
+
+| Item | Value |
+| --- | --- |
+| Package | EI-7H H2: engineering acceptance record and development handoff |
+| Authorization | The owner's EI-7H H2 instruction, **APPROVED — 2026-11-30** (documentation only, northstar-docs only) |
+| Decision recorded | **EI7H-D01** ([section 18.2](#182-ei7h-d01-screen-reader-verification-deferred)) |
+| Evidence | EI-7H H1, merged as northstar-api #49 (`a15a631`); the engineering runs of 2026-11-29 and 2026-11-30; GitHub CI metadata read 2026-11-30 |
+
+- **Identifier.** EI7H-D01 follows the milestone-prefixed pattern of EI7E-D01 and EI7F-D13. It is the first EI-7H decision.
+- **Not authorized by this section:**
+  - any code, test, Web or deployment change;
+  - the accessibility repairs;
+  - EI7E-D05, the D1 activation, V1;
+  - operational provisioning;
+  - real data, brokers, orders, fills or trading.
+
+### 18.2 EI7H-D01: screen-reader verification deferred
+
+**OWNER APPROVED — 2026-11-30.** Recorded from the owner's EI-7H H2 instruction.
+
+- **Decision.** Skip Windows Narrator and NVDA testing for the current private-use Equity V1 local acceptance. The acceptance process continues with the limitation documented.
+- **Reason (the owner's).** Northstar is currently a private, personal-use platform. The owner does not consider actual screen-reader verification a release-blocking requirement for the present local synthetic V1 acceptance.
+- **Mandatory facts recorded with it:**
+
+  | Item | Result |
+  | --- | --- |
+  | Windows Narrator | **NOT EXECUTED** |
+  | NVDA | **NOT EXECUTED** (not installed) |
+  | Accessibility tree (Chrome) | PASS |
+  | Keyboard navigation | PASS |
+  | Browser history | PASS |
+  | Typed research lookup | PASS |
+  | Retry interaction | PASS |
+  | Mobile device emulation | PASS |
+  | Actual screen-reader spoken announcements | **UNVERIFIED** |
+  | EI7-N19 / W17 screen-reader component | **PARTIAL — OWNER-DEFERRED** |
+
+- **What it does not do.** EI7H-D01 does not establish that screen-reader accessibility passed. It is not a permanent cancellation of accessibility support, and it is not an accessibility certification. It does not change EI7-N19's wording (design section 16), design section 26.9, or EI7-CF6-8's "Labels stay accessible".
+- **Scope.** It waives nothing else. In particular, it does not cover N03, N08, N18, the physical-phone check or gate EI7H-CI.
+- **Findings.** The accessibility findings A11Y-01 to A11Y-04 stay visible at their evidence levels: A11Y-01 is an owner-accepted deferral for private V1, and the others are deferred or observations ([acceptance record, section 15.3](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#153-accessibility-findings-a11y-01-to-a11y-04)). None is resolved.
+
+### 18.3 Status reconciliation
+
+Verified on 2026-11-30 against the merge commits on each repository's `develop`. Merge dates are IST.
+
+| Slice | Repository | PR | Merge commit | Feature commit(s) | Merged |
+| --- | --- | --- | --- | --- | --- |
+| EI-7G G0 | northstar-docs | #76 | `94e9884` | `827e7dc` | 2026-11-29 |
+| EI-7G G1 | northstar-infrastructure | #73 | `e9b8f28` | `b1d95c3` | 2026-11-29 |
+| EI-7G G2 | northstar-api | #48 | `dcb07a0` | `0f7b56b`, `ab2504b` | 2026-11-30 |
+| WEB-H1-01 | northstar-web | #12 | `1800537` | `0f8387a` | 2026-11-30 |
+| EI-7H H1 | northstar-api | #49 | `a15a631` | `f837f9b` | 2026-11-30 |
+
+- Each slice was separately authorized by the owner before it was implemented.
+- **WEB-H1-01** is the defect H1 found: the narrow session and research views overflowed. It is fixed by `grid-template-columns: minmax(0, 1fr)` on `.equity-view` and **RESOLVED** at the local-verification level (acceptance record, section 14).
+- **Repository baselines** on 2026-11-30: core `29bd34a`, application `1d17499`, infrastructure `e9b8f28`, api `a15a631`, web `1800537`, docs `94e9884`. All are on `develop` with clean trees.
+
+### 18.4 Acceptance outcome and gate EI7H-CI
+
+- **Engineering verdict:** **PASS WITH DOCUMENTED LIMITATIONS — CONDITIONAL: engineering acceptance evidence complete except required CI verification.**
+- **Matrix:** 15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL. None is FAIL, NOT TESTED or BLOCKED.
+- **Gate EI7H-CI: OPEN.** Design sections 17 and 18 require independent Linux CI, with the checked-out sibling commits recorded, as part of the EI-7H gate.
+  - **Verified:** GitHub job metadata, read without authentication, shows Linux CI job **SUCCESS** for every post-merge run of the EI-7 backend implementation PRs, including G1 #73, G2 #48 and H1 #49.
+  - **Not verified:**
+    - the northstar-web CI for #10, #11 and #12 (**LINUX_CI_NOT_INDEPENDENTLY_VERIFIED**: its GitHub resources answer 404 to unauthenticated reads);
+    - the pytest summaries and the checked-out sibling commits of any backend run (job logs answer 403).
+- **What closes EI-7H:**
+  1. Recorded Web CI evidence for #10, #11 and #12.
+  2. The H1 and G2 runs' checkout commits and pytest summaries from owner-supplied log excerpts, or an owner decision accepting the timing inference as a provenance limitation.
+  3. A dated owner closure decision recorded in this register.
+
+  Until then **EI-7H is not formally closed**. A merge is not CI evidence, and local results are never CI results.
+
+### 18.5 Accepted limitations and deployment-stage items
+
+- **Engineering limitations:** H-L1 to H-L9 (acceptance record, section 19), including EI7H-D01, the N03, N08 and N11 layer-only parts, and no physical phone.
+- **Deployment-stage items stay open and unchanged:** EI7E-D05; the D1 activation, including the canonical-symbol and dot-only gateway review items; V1 (design section 27.10). EI-7H closes none of them.
+- **Operational Equity exposure stays prohibited** until EI7E-D05 is satisfied.
+
+### 18.6 Responsibility boundaries and next decision points
+
+Section 17.13 is unchanged.
+
+**Next decision points.** Each needs a separate owner decision, and none is authorized here:
+1. Close gate EI7H-CI and record the EI-7H closure decision.
+2. EI7E-D05.
+3. The EI-7E D1 activation.
+4. EI-7E V1.
+5. The later Equity milestones of the product specification (EI-8, EI-9, EI-10).
+
+### 18.7 Status
+
+| Item | Status |
+| --- | --- |
+| R-1 to R-12; EI7-CF1 to CF7 and their amendments; EI7-P1 to P8; EI7-EC1; EI7-FC1 to FC6; EI7-SI1, SI2; EI7E-D01 to D07B; EI7F-D13 to D15 | **APPROVED**, unchanged (section 17.16) |
+| **EI7H-D01** | **APPROVED — 2026-11-30** |
+| EI-7G G0, G1, G2 | Merged (#76 `94e9884`; #73 `e9b8f28`; #48 `dcb07a0`) |
+| WEB-H1-01 | Merged (#12 `1800537`); **RESOLVED** at the local-verification level |
+| EI-7H H1 | Merged (#49 `a15a631`) |
+| EI-7H H2 (this section and the acceptance record) | **AUTHORIZED, 2026-11-30** (documentation only); READY FOR OWNER REVIEW; uncommitted |
+| EI-7H engineering acceptance | **PASS WITH DOCUMENTED LIMITATIONS — CONDITIONAL** |
+| Gate EI7H-CI | **OPEN** (Web CI not independently verified; backend checkout provenance and pytest summaries not observed) |
+| Formal EI-7H closure | **PENDING**; EI-7H is not formally closed |
+| EI7-N01 to EI7-N24 | **15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL** (acceptance record, section 16); EI7-N22 evidenced for its local scope |
+| EI7-N19 screen-reader component | **PARTIAL — OWNER-ACCEPTED LIMITATION** (EI7H-D01) |
+| A11Y-01 to A11Y-04 | Open, deferred or observations; repairs **NOT AUTHORIZED** |
+| EI-7E D1 activation; V1; EI7E-D05 | **NOT AUTHORIZED**; not started |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+| Dot-only symbol support; gateway handling of manual non-canonical symbols | **OPEN** for the D1 activation review |
+| EI-6B E1 to E9; EI-6C L1 to L13 | In force |
+| EI-6C follow-ups F1 to F10 | **NOT AUTHORIZED** |
+| EI4-C4 | **PENDING** |
+| Unchanged boundaries | Single host; synthetic-only evidence; MODELED-only issuance; no cross-connection atomicity; no durable monitoring-run provenance; no broker execution, orders or fills; no real or provider market-data activation; no scheduler; no deployment change; no EI-8 performance claim; the HTTP read stack is read-only |
