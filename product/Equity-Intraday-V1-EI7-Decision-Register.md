@@ -51,6 +51,13 @@
 > - **Unchanged.** The scenario classification and every limitation.
 > - **Not authorized.** EI7E-D05, the D1 activation and V1.
 
+> **Note, 2026-11-30 (EI7E-D05-G sealed synthetic database governance).** The bullets and notes above are not rewritten.
+>
+> - **Decisions.** On **2026-11-30** the owner approved the sealed synthetic demonstration database model and the decisions **EI7E-D05A to EI7E-D05F**, under EI7E-D05 ([section 20](#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30)).
+> - **Provisioning.** EI7E-D05B is approved **in principle only**; its narrow amendment of EI7-CF7-2 stays **inoperative** until its conditions are met.
+> - **Not satisfied.** These are governance decisions only. **EI7E-D05 is not satisfied**; nothing is implemented, verified, provisioned or executed.
+> - **Not authorized.** D05-V, D05-T, D05-R, D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**, and operational Equity exposure stays prohibited.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -644,6 +651,17 @@ R-1 to R-12 are approved at the architectural level. The contracts below are eng
 | EI-7H CI reconciliation and closure decision (section 19; acceptance record section 26) | northstar-docs | **AUTHORIZED, 2026-11-30** (documentation only); uncommitted for owner review |
 | Design section 17 sibling-provenance exception for ten backend PRs (section 19.2) | — | **OPEN; owner authorization required** (evidence or a dated decision; proposed EI7H-D02, not approved) |
 | The same exception, after the owner's decision | — | **APPROVED as EI7H-D02, 2026-11-30** (section 19.5): one-time and historical; not a waiver for future PRs |
+
+> **Note, 2026-11-30 (EI7E-D05-G).** Rows added for the EI7E-D05 sealed synthetic database decisions. The rows above are not rewritten; where they say Equity database provisioning, recovery or operator use on an operational database is not authorized, that stays true. The gates are [section 20.9](#209-slices-and-authorization-gates).
+
+| Item | Repository | Status |
+| --- | --- | --- |
+| D05-G: EI7E-D05A to D05F governance (section 20; design section 29; acceptance plan) | northstar-docs | **AUTHORIZED, 2026-11-30** (documentation only); uncommitted for owner review |
+| D05-V: verification feasibility and tooling contract | Read-only review first | **NOT AUTHORIZED** |
+| D05-T: focused implementation or tests for D05-V gaps | To be set by its authorization | **NOT AUTHORIZED** |
+| D05-R: operational runbook | northstar-docs | **NOT AUTHORIZED** |
+| D05-X: operational provisioning, sealing, backup and restore on the deployment machine | Deployment machine | **NOT AUTHORIZED** |
+| Operator provisioning under the EI7-CF7-2 amendment (section 20.4) | — | **INOPERATIVE**; ordinary operator use stays restricted to disposable development targets |
 | Accessibility repairs A11Y-01 to A11Y-04 | northstar-web | **NOT AUTHORIZED** (unchanged) |
 | EI7E-D05; EI-7E D1 activation; EI-7E V1 | Deployment machine; northstar-api `deploy/india/` | **NOT AUTHORIZED** (unchanged) |
 
@@ -697,6 +715,8 @@ The 24 scenarios EI7-N01 to EI7-N24, their expected behaviours, verification lay
 
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md)
 - [EI-7H Local Integrated Engineering Acceptance Record](Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md) (added 2026-11-30)
+- [EI7E-D05 Sealed Synthetic Database Acceptance Plan](Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md) (added 2026-11-30)
+- [Indian Futures: Windows SQLite Backup and Isolated Restore Drill](../operations/Indian-Futures-Windows-SQLite-Backup-and-Restore-Drill.md) (a Futures precedent; not an Equity procedure)
 - [Equity Intraday V1 Product Specification](Equity-Intraday-V1-Product-Specification.md), sections 3.3, 6.4, 11 and 12.1
 - [EI-5 Decision Register](Equity-Intraday-V1-EI5-Decision-Register.md), sections 22 and 23
 - [EI-6C Lifecycle Monitoring and Snapshot Selection Engineering Acceptance Record](Equity-Intraday-V1-EI6C-Lifecycle-Monitoring-and-Snapshot-Selection-Engineering-Acceptance-Record.md)
@@ -1343,6 +1363,8 @@ This section records owner approvals given after section 14 was written, followi
 - **Not permitted without separate authorization:** operational Equity exposure; production database provisioning; copying existing databases into an operational Equity volume; an unapproved Equity writer; unapproved recovery or repair; treating test fixtures as operational authority; claiming operational readiness from code tests alone.
 - **Provisioning ownership** is not assigned to EI-7G automatically; EI-7G stays separately governed (EI7-CF7). Ownership, procedures, journal recovery, source authority and acceptance evidence are settled by a later explicit authorization. A D1 deployment PR must not provision or populate an Equity database.
 
+> **Note, 2026-11-30 (EI7E-D05-G).** EI7E-D05 stands unchanged and stays **not satisfied**. The owner has since decided its model, provisioning approach, identity and permission principles, verification and sealing requirements, backup and restore policy, and journal and recovery ownership as **EI7E-D05A to EI7E-D05F** ([section 20](#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30)). Their implementation, verification and execution need further separate authorizations.
+
 ### 15.7 EI7E-D06: V1 session lists without lifecycle summaries
 
 **APPROVED — 2026-11-28.** Settles, for the V1 HTTP projections, the optional per-item lifecycle summary of section 13.2, item 7.
@@ -1918,6 +1940,8 @@ This section records owner approvals given after section 16 was written, followi
 - **Compatibility obligations.** EI7-CF5-A (no fallback to the Futures file); EI7E-D04; EI7-EC1. The detailed canonical-path and filesystem safety mechanism is settled in EI-7G G2, within these mandatory constraints.
 - **Exclusions.** Operational provisioning; writing an operational, deployment or Futures database.
 - **Acceptance scenarios.** EI7-N17, N22.
+
+> **Note, 2026-11-30 (EI7E-D05-G).** EI7-CF7-2 above stays binding for all ordinary operator use. A narrow amendment for the one-time provisioning of the sealed EI7E-D05A database was approved on 2026-11-30 and stays **INOPERATIVE** until the conditions of [section 20.4](#204-amendment-of-ei7-cf7-2-inoperative) are met. It grants no general operational writer permission, and it relaxes none of the operator's protections.
 - **Slice.** EI-7G G2.
 
 ### 17.4 EI7-CF7-3: command set
@@ -2349,3 +2373,250 @@ This section records the owner's acceptance decision, the CI disposition and the
 - **Scope.** Local synthetic engineering acceptance only. Northstar stays private-use and synthetic-only for the accepted Equity V1 scope.
 - **Not authorized:** broker integration or execution, real trading, actual orders or fills, or production market-data acceptance.
 - **Handoff.** The next decision point is **EI7E-D05** (operational Equity database authority), then the EI-7E D1 activation, then EI-7E V1. Each needs its own owner decision.
+
+## 20. EI7E-D05 sealed synthetic database decisions D05A to D05F (2026-11-30)
+
+This section records owner decisions that sit **under** EI7E-D05 ([section 15.6](#156-ei7e-d05-deployable-equity-database-prerequisite)), which stays in force and unchanged: no operational exposure until an Equity database's provisioning and recovery are authorized and verified.
+
+- **Relation to earlier sections.** Sections 1 to 19 are not rewritten. Dated notes there point here.
+- **Mechanics.** The architecture is in [design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30).
+- **Acceptance.** The single authoritative acceptance matrix (D05-01 to D05-18) and the decision traceability are in the [EI7E-D05 Sealed Synthetic Database Acceptance Plan](Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md).
+- **What this section does not do.** These are governance decisions only. **Nothing here is implemented, verified or executed.** EI7E-D05 is **not satisfied** and stays a deployment blocker.
+
+### 20.1 Approval record and scope
+
+| Item | Value |
+| --- | --- |
+| Decision package | EI7E-D05 governance: Option A, the sealed synthetic demonstration database, with ten owner refinements |
+| Approval date | 2026-11-30 |
+| Source | The owner's EI7E-D05-G instruction of 2026-11-30, given after reviewing the read-only EI7E-D05 governance and architecture review of the same date |
+| Scope | Governance documentation (slice D05-G) only |
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| EI7E-D05A | Database model and content authority ([section 20.2](#202-ei7e-d05a-database-model-and-content-authority)) | **APPROVED — 2026-11-30**, for the initial scope |
+| EI7E-D05B | Provisioning authority ([section 20.3](#203-ei7e-d05b-provisioning-authority)); amendment of EI7-CF7-2 ([section 20.4](#204-amendment-of-ei7-cf7-2-inoperative)) | **APPROVED IN PRINCIPLE — 2026-11-30; EXECUTION NOT AUTHORIZED** |
+| EI7E-D05C | Database identity and permissions ([section 20.5](#205-ei7e-d05c-database-identity-and-permissions)) | **APPROVED — 2026-11-30** (principles); paths and ownership pending deployment verification |
+| EI7E-D05D | Verification and sealing gate ([section 20.6](#206-ei7e-d05d-verification-and-sealing)) | **APPROVED — 2026-11-30** (requirements); the mechanism and passing evidence are pending |
+| EI7E-D05E | Backup, restore and rebuild ([section 20.7](#207-ei7e-d05e-backup-restore-and-rebuild)) | **APPROVED POLICY — 2026-11-30**; executable recovery and restore-drill evidence pending |
+| EI7E-D05F | Journal and recovery authority ([section 20.8](#208-ei7e-d05f-journal-and-recovery-authority)) | **APPROVED POLICY — 2026-11-30**; recovery execution pending |
+
+**The owner's ten refinements**, recorded exactly:
+1. The database is sealed after one controlled provisioning operation.
+2. There is no operational writer after sealing.
+3. Existing G2 operator use requires narrowly scoped, explicitly authorized provisioning conditions.
+4. Verification and sealing tooling must be demonstrated before operational use.
+5. Identical-image restoration is distinguished from creating a new image.
+6. Database and filesystem permissions must be verified before deployment.
+7. E1 remains read-only and never performs recovery.
+8. Hot-journal and incomplete-build handling must be explicitly owned.
+9. D05-V verification feasibility comes before declaring the operational runbook executable.
+10. D1 and V1 remain separately gated.
+
+**Identifiers.** EI7E-D05A to D05F follow the letter-suffix pattern of EI7E-D07A and EI7E-D07B. The slices are D05-G, D05-V, D05-R, D05-T and D05-X, always with the `D05-` prefix, so they are not confused with EI-7E slices G and V1 or with EI-7G G0 to G2.
+
+**Not authorized by this record:**
+- D05-V implementation;
+- D05-R operational execution;
+- D05-T;
+- D05-X;
+- any operational provisioning, sealing, backup or restore;
+- the D1 activation or V1;
+- any code, test, configuration, deployment or database change.
+
+### 20.2 EI7E-D05A: database model and content authority
+
+**APPROVED — 2026-11-30**, for the initial private Equity V1 deployment scope.
+
+- **Model.** One **sealed, synthetic-only demonstration database**.
+- **Content source.** SYNTHETIC evidence generated by the accepted EI-7G deterministic journey (EI7-CF7-4). It demonstrates:
+  - candle evidence;
+  - research outcomes;
+  - policy and reference provenance;
+  - recommendation generation;
+  - MODELED issuance;
+  - recording and declaration;
+  - lifecycle monitoring.
+- **What it is not.** It is not current market data and not evidence of real trading. EI7-EC1 and the SYNTHETIC-only boundary are unchanged.
+- **Intended state sequence:**
+  1. provisioned explicitly;
+  2. verified;
+  3. sealed;
+  4. backup and manifest established;
+  5. served read-only by E1, only after the applicable gates;
+  6. **no further operational writes**.
+- **No writer after sealing.** No live ingestion, scheduler, monitoring writer, generation or issuance writer is authorized against the sealed database.
+- **Architectural scope.** A bounded synthetic demonstration deployment. It is **not** the final live-data operating architecture.
+- **Live-writer model: DEFERRED, not rejected.** A continuously updated operational database needs separate governance of its authorized writers, ongoing ingestion, recommendation generation, lifecycle advancement, online backup, recovery and history rewind, schema evolution and operational monitoring.
+
+### 20.3 EI7E-D05B: provisioning authority
+
+**APPROVED IN PRINCIPLE — 2026-11-30; EXECUTION NOT AUTHORIZED.**
+
+**Three levels**, distinguished explicitly:
+
+| Level | Content | Status |
+| --- | --- | --- |
+| A. Architectural approach | One controlled provisioning operation, using the existing command `northstar-equity-operator journey build --database PATH` (EI7-CF7-3), into a new empty target | **APPROVED** |
+| B. Implementing or validating the procedure | D05-V feasibility, and D05-T if needed | **NOT AUTHORIZED**; separate owner authorization required |
+| C. Executing it on the deployment machine | D05-X | **NOT AUTHORIZED**; needs its own explicit owner authorization and its own prerequisites ([section 20.4](#204-amendment-of-ei7-cf7-2-inoperative)). It does not require the D1 activation or V1 acceptance to have happened; both stay blocked until the EI7E-D05 evidence is complete |
+
+The operator **cannot** today provision an operational database; nothing here says that it can.
+
+**Proposed execution model** (subject to D05-V; not verified):
+- an explicit one-time invocation;
+- a new empty target, given as an absolute, explicitly selected path;
+- deployment-machine execution only after separate authorization;
+- a dedicated, restricted provisioning process or container;
+- no network access, if compatible with the verified implementation;
+- no Futures volume and no Futures settings;
+- only the approved Equity target mounted writable;
+- no long-running writer, no scheduled execution and no background ingestion;
+- **no automatic retry that could conceal a partial build.**
+
+**Existing safeguards, preserved and not bypassed.** The G2 protections stay mandatory:
+- absolute paths;
+- refusal of configured databases;
+- symbolic links and aliases;
+- foreign content;
+- invalid schema;
+- WAL;
+- SQLite sidecars;
+- target replacement;
+- filesystem permissions;
+- the cross-process lock.
+
+If the operator cannot run the controlled workflow unchanged, that is a **D05-V feasibility finding** requiring a separate implementation decision. **No code change is authorized here.**
+
+### 20.4 Amendment of EI7-CF7-2 (inoperative)
+
+**APPROVED — 2026-11-30, as a narrow amendment that is INOPERATIVE until its conditions are met.**
+
+- **Unchanged.** [Section 17.3](#173-ei7-cf7-2-database-write-authority) stays binding for all ordinary operator use: explicitly targeted, isolated, disposable development files only, with every listed protection.
+- **The exception.** It applies to exactly one future use: the one-time provisioning of the sealed EI7E-D05A database under EI7E-D05B.
+- **When it takes effect.** Only when **all** of the following hold:
+  1. D05-V has concluded that every mandatory EI7E-D05D check can be performed safely, and any required D05-T change is merged and verified;
+  2. the D05-R runbook is approved as executable;
+  3. D05-X is separately authorized for the deployment machine;
+  4. the deployment-environment prerequisites of D05-X itself are approved and met: the selected host directory, ownership and mounts (EI7E-D05C), and the restricted provisioning process or container, prepared without activating the D1 gateway.
+- **Order relative to D1 and V1.** The D1 activation and V1 acceptance are **not** prerequisites of this exception or of D05-X. Both stay blocked until the EI7E-D05 evidence is complete ([design section 25.10](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2510-deployment-prerequisites), item 1). Condition 3, an explicit D05-X authorization, is never waived.
+- **What it does not grant:** a general operational writer permission; repeated or scheduled operator use; use against any other target; any relaxation of the operator's protections.
+
+### 20.5 EI7E-D05C: database identity and permissions
+
+**APPROVED — 2026-11-30** (isolation and least-privilege principles). Exact paths, ownership mappings and filesystem behaviour are **deployment-verification obligations**.
+
+- **Identity.** The logical placeholder `<EQUITY_HOST_DIR>/equity.sqlite3`. It is **not** an approved host path. The directory, mount mappings and backup location are selected in deployment planning.
+- **Isolation.** The Equity database stays separate from Futures files, volumes, locks and runtime configuration, and from disposable development databases and test fixtures.
+- **Settings unchanged.** `NORTHSTAR_EQUITY_SQLITE_PATH` stays the E1 setting (EI7E-D04), separate from `NORTHSTAR_DATABASE`. Neither setting's implementation changes.
+- **Ownership candidate.** UID 10001 (the image's `northstar` user) is the **candidate** reader identity, subject to deployment verification. The operator creates files with mode 0600, so the provisioning identity, the file owner and E1's identity must be reconciled and verified. An unverified UID or host mapping is not operationally approved.
+- **Required outcome:**
+  - the provisioning authority can create the file;
+  - E1 can read it but cannot write or replace it;
+  - unrelated processes gain no write authority;
+  - the backup is stored outside the served directory;
+  - Futures shares no access.
+- **Required later tests.** Directory and file ownership; read permission; write refusal; mount layout; symbolic-link and alias protection; missing file; read-only filesystem; reader restart; Futures separation.
+
+### 20.6 EI7E-D05D: verification and sealing
+
+**APPROVED — 2026-11-30** (requirements). The executable mechanism and actual passing evidence are pending.
+
+- **Gate.** No Equity database may become the served demonstration database until the verification and sealing gate passes. The twenty required checks are listed in the [acceptance plan, section 3](Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md#3-ei7e-d05d-required-checks).
+- **Fail closed.** Any mandatory verification failure means **DO NOT SEAL. DO NOT SERVE.** No partial verification success is sufficient.
+- **Stages kept distinct:** pre-seal verification; seal approval; backup verification; pre-serve verification; deployment acceptance.
+- **D05-V prerequisite.** No complete, authorized operational verification tool exists: the operator's accepted-schema check is internal to its target inspection, and EI7-CF7-6 forbids an inspection CLI. D05-V must therefore establish, read-only, whether each check can be performed safely with existing authorized tooling, and name the smallest separately authorized slice for any gap. **D05-V is not satisfied.**
+
+### 20.7 EI7E-D05E: backup, restore and rebuild
+
+**APPROVED POLICY — 2026-11-30.** Executable recovery and restore-drill evidence are pending.
+
+- **Backup.** Valid only after sealing, with no writer active. It records:
+  - database identity;
+  - file size;
+  - SHA-256;
+  - schema identity;
+  - SQLite integrity and foreign-key integrity;
+  - expected domain evidence and recording authority;
+  - manifest version;
+  - sealing date;
+  - the approved content and source identity.
+
+  It is stored outside the served Equity directory, never in a directory exposed to E1.
+- **Identical-image restore.** Allowed only when all of these hold:
+  1. E1 is stopped;
+  2. no writer exists;
+  3. the source is authenticated against the recorded manifest;
+  4. the restored bytes are verified;
+  5. integrity and schema checks pass;
+  6. the domain evidence matches the accepted sealed identity;
+  7. E1 is restarted only after successful verification.
+
+  **A failed restore leaves E1 stopped.**
+- **Rebuild is new provisioning.** An independently rebuilt database is **not** the sealed image. Logical identities may be stable where byte-for-byte reproducibility is not established. A rebuild therefore needs a new manifest, verified source identity and domain evidence, and explicit acceptance before serving. It is never silently substituted.
+- **History.** No recovery may silently rewind the recording position N or change the meaning of a previously exposed watermark W (ADR-024 section 7; EI-6A design section 4.2; EI7-N21). This invariant stays explicit even though the sealed model has no post-seal writer. Restoring different or older content needs a separate governance decision.
+- **Code rollback.** A software rollback never restores an older database automatically.
+
+### 20.8 EI7E-D05F: journal and recovery authority
+
+**APPROVED POLICY — 2026-11-30.** Recovery execution is pending.
+
+- **Journal mode.** Rollback-journal SQLite only (EI7-CF5-F). E1 never repairs, recovers, migrates or changes the database (EI7-CF5-C, EI7-CF5-G).
+- **Interrupted build, before sealing:**
+  1. stop the provisioning process;
+  2. quarantine or safely discard the incomplete target, by an approved procedure;
+  3. preserve the necessary diagnostic evidence;
+  4. rebuild into a **new empty target**;
+  5. run the complete verification gate again.
+
+  No uncontrolled in-place repair; no incomplete build is promoted to a sealed image.
+- **Hot journal after sealing.** A hot journal or incompatible journal condition fails closed:
+  1. stop or prevent E1 service;
+  2. never let E1 recover the journal;
+  3. preserve the diagnostic evidence;
+  4. determine the affected database identity;
+  5. restore the verified sealed image through the authorized offline procedure;
+  6. re-verify before serving.
+
+  A journal file having disappeared does not make a database safe. Deleting journal files from a live database is **not** an authorized repair.
+- **Recovery ownership.** Recovery belongs to the separately authorized provisioning and recovery procedure and its designated operator. It never belongs to E1 HTTP handlers, E1 startup, read-only health checks, the Web, Caddy or Futures processes. The operating identity and procedure stay subject to D05-V, D05-R and V1.
+- **Restart rule.** Every start of the served database needs the required journal-mode and file-state verification. Until a verifier is established, that is an explicit implementation prerequisite.
+
+### 20.9 Slices and authorization gates
+
+| Slice | Repository | Scope | Depends on | Authorization |
+| --- | --- | --- | --- | --- |
+| D05-G | northstar-docs | This record (register section 20; design section 29; the acceptance plan). Branch `docs/ei7e-d05-sealed-governance` | — | **AUTHORIZED, 2026-11-30** (documentation only); uncommitted for owner review |
+| D05-V | Read-only review first; any repository only if a later slice is authorized | Verification feasibility and tooling contract: file and header checks, schema identity, integrity and foreign-key checks, domain evidence, journal and sidecar checks, manifests, permission and container compatibility | D05-G merged | **NOT AUTHORIZED**; separate owner authorization required |
+| D05-T | To be set by its authorization | Focused implementation or tests, only for gaps D05-V finds (for example read-only filesystem, unreadable file, a safe verification interface, schema verification, journal preflight, container permissions) | D05-V conclusions | **NOT AUTHORIZED**; each change needs a separate owner authorization and independent CI |
+| D05-R | northstar-docs | Operational runbook: provisioning, preflight, failure handling, verification, sealing, backup, restore drill, restart, rollback, STOP conditions, recovery authority. Documenting it does not make it executable against operational targets | D05-V (and D05-T if needed) | **NOT AUTHORIZED** |
+| D05-X | Deployment machine | Provisioning, sealing, backup and restore acceptance | D05-R approved as executable; its own deployment-environment prerequisites (section 20.4, condition 4). Not the D1 activation or V1, which follow it and stay blocked until the EI7E-D05 evidence is complete | **NOT AUTHORIZED**; explicit owner authorization required |
+
+- **No CI exception.** EI7H-D02 is historical and applies to none of these slices. No new CI provenance exception is approved; every implementation PR needs independent Linux CI with the checked-out sibling commits recorded (design section 17).
+
+### 20.10 Acceptance responsibilities
+
+- **Not satisfied.** D05-G completion does **not** satisfy EI7E-D05. EI7E-D05 stays a deployment blocker until the implementation, verification, provisioning and recovery evidence of the acceptance plan exists.
+- **Matrix.** D05-01 to D05-18 are **PLANNED**; none is VERIFIED by this record.
+- **Unchanged.** The D1 activation and V1 stay separately governed. EI-7H stays **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** (section 19.6); EI7-N01 to EI7-N24 are unchanged.
+
+### 20.11 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 (section 15.6) | **APPROVED — 2026-11-28**; unchanged; **NOT SATISFIED** |
+| EI7E-D05A | **APPROVED — 2026-11-30** (initial scope) |
+| EI7E-D05B | **APPROVED IN PRINCIPLE — 2026-11-30; EXECUTION NOT AUTHORIZED** |
+| EI7-CF7-2 amendment | **APPROVED — 2026-11-30; INOPERATIVE** until section 20.4's conditions are met; ordinary operator restrictions unchanged |
+| EI7E-D05C | **APPROVED — 2026-11-30** (principles); deployment verification pending |
+| EI7E-D05D | **APPROVED — 2026-11-30** (requirements); mechanism and evidence pending |
+| EI7E-D05E | **APPROVED POLICY — 2026-11-30**; evidence pending |
+| EI7E-D05F | **APPROVED POLICY — 2026-11-30**; execution pending |
+| D05-G | **AUTHORIZED, 2026-11-30** (documentation only); READY FOR OWNER REVIEW; uncommitted |
+| D05-V; D05-T; D05-R; D05-X | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** (acceptance plan) |
+| Live-writer operational model | **DEFERRED**; separate governance required |
+| EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+| EI-7H | **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** (unchanged) |
+| Not authorized | Real-data ingestion; live generation; scheduled or ongoing writers; broker orders or fills; trading; performance claims; Futures database changes; WAL; `immutable=1`; E1 recovery; automatic schema migration; uncontrolled database replacement; silent history rewind; any write endpoint; any change to the G2 operator or to EI7-CF5 |
