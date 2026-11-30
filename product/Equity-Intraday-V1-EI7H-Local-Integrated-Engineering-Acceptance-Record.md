@@ -4,6 +4,18 @@
 
 **Engineering acceptance record, 2026-11-30 (EI-7H H2).** Prepared under the owner's EI-7H H2 authorization of 2026-11-30, against the governance of the [EI-7 Decision Register, section 17](Equity-Intraday-V1-EI7-Decision-Register.md#17-approved-ei7-cf7-synthetic-operator-decisions-2026-11-29). The record of this acceptance in the register is [section 18](Equity-Intraday-V1-EI7-Decision-Register.md#18-ei-7h-local-integrated-acceptance-and-owner-decision-ei7h-d01-2026-11-30).
 
+**EI-7H LOCAL ENGINEERING ACCEPTANCE — CLOSED: PASS WITH DOCUMENTED LIMITATIONS (owner, 2026-11-30: EI7H-FINAL-ACCEPTANCE, made effective by EI7H-D02). EI7H-CI — SATISFIED WITH APPROVED PROVENANCE EXCEPTION (EI7H-D02).** See [section 26.12](#2612-ei7h-d02-and-effective-closure).
+
+> **Note, 2026-11-30 (closure amendment).** The verdict and bullets below record the state when this record was merged (northstar-docs #77, `81a4eff`) and are not rewritten. Since then:
+>
+> - **Linux CI evidence.** The owner supplied GitHub Actions evidence for northstar-web #10, #11 and #12, and for northstar-api #48 and #49: checkout revisions, sibling revisions and test summaries. It is recorded with its provenance and the engineering cross-checks in [section 26](#26-closure-amendment-2026-11-30-ci-evidence-and-ei7h-final-acceptance).
+> - **Gate EI7H-CI, before EI7H-D02: PARTIALLY SATISFIED.**
+>   - **Satisfied:** the CI conclusions; the Web CI evidence; the G2 and H1 sibling provenance.
+>   - **Open:** design section 17's per-PR sibling-checkout provenance for ten other backend implementation PRs. That is an outstanding governance exception, and it needs an owner authorization ([section 26.8](#268-outstanding-governance-exception-design-section-17-sibling-provenance)).
+> - **Owner decision.** The owner approved the acceptance and the intent to close (**EI7H-FINAL-ACCEPTANCE**). That approval is not taken to waive the unverified provenance requirement.
+> - **EI7H-D02.** The owner then approved **EI7H-D02** (2026-11-30): a one-time historical backend CI provenance exception for those ten PRs. Gate EI7H-CI is now **SATISFIED WITH APPROVED PROVENANCE EXCEPTION (EI7H-D02)**, and EI-7H is **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** ([section 26.12](#2612-ei7h-d02-and-effective-closure)).
+> - **Unchanged.** The scenario classification stays **15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL**, and every accepted limitation and A11Y finding stays in force.
+
 **EI-7H LOCAL INTEGRATED ENGINEERING ACCEPTANCE: PASS WITH DOCUMENTED LIMITATIONS — CONDITIONAL. Formal closure is pending independent CI verification: gate EI7H-CI is OPEN ([section 18](#18-linux-ci-and-gate-ei7h-ci)).**
 
 - **What it covers.** The private, read-only, SYNTHETIC, MODELED Equity Intraday V1 inspection experience, exercised end to end on a development machine through real processes:
@@ -474,6 +486,12 @@ All local results are Windows 11, executed on 2026-11-30. They are local results
 
 A run that failed, was skipped or cannot be identified is not closure evidence. Nothing here is inferred from local results.
 
+> **Note, 2026-11-30 (closure amendment).** The table above records the gate as it stood when this record was merged.
+> - **Met:** conditions 2 and 3, on owner-supplied evidence.
+> - **Met for intent:** condition 4 (EI7H-FINAL-ACCEPTANCE).
+> - **Still open:** design section 17's per-PR sibling provenance for ten other backend PRs. Gate EI7H-CI is therefore **PARTIALLY SATISFIED** ([section 26.9](#269-gate-ei7h-ci-disposition)).
+> - **After EI7H-D02:** the gate is **SATISFIED WITH APPROVED PROVENANCE EXCEPTION** ([section 26.12](#2612-ei7h-d02-and-effective-closure)).
+
 ## 19. Accepted and documented limitations
 
 **Engineering limitations:**
@@ -533,6 +551,8 @@ Open; none is closed by EI-7H. From design section 27.10 and register sections 1
 | Formal EI-7H closure (owner decision) | **PENDING** on gate EI7H-CI |
 
 **Engineering recommendation:** supply the Web CI evidence and the H1 and G2 log excerpts (or decide on the provenance limitation), then record a dated owner closure decision. Until then, EI-7H is not formally closed.
+
+> **Note, 2026-11-30 (closure amendment).** The recommendation above was followed for the Web, G2 and H1 evidence, and the owner approved the acceptance (EI7H-FINAL-ACCEPTANCE). The CONDITIONAL verdict above is kept as the historical H2 status. [Section 26.11](#2611-verdict-milestone-status-and-boundaries) records the state before EI7H-D02 (approved, closure pending). The current status, **CLOSED: PASS WITH DOCUMENTED LIMITATIONS**, is in [section 26.12](#2612-ei7h-d02-and-effective-closure).
 
 ## 23. Handoff and next gates
 
@@ -596,3 +616,250 @@ It does not change EI7-N19 or any other scenario's wording, and does not waive a
 - [EI-4 Decision Register, section 15](Equity-Intraday-V1-EI4-Decision-Register.md#15-ei-4-closure-dispositions-2026-11-12) (the pending-CI closure pattern)
 - northstar-api `tests/test_ei7h_local_integrated_acceptance.py`, `tests/equity_h1_fixtures.py`, `tests/EI7H_H1_LOCAL_ACCEPTANCE.md` (merged in #49, `a15a631`)
 - northstar-web `src/equity/ui/equity.css`, `src/equity/ui/layout.test.tsx` (merged in #12, `1800537`)
+
+## 26. Closure amendment (2026-11-30): CI evidence and EI7H-FINAL-ACCEPTANCE
+
+- **Relation to sections 1 to 25.** Those sections record the state when this record was merged (northstar-docs #77, `81a4eff`) and are not rewritten. Their CONDITIONAL verdict stays as historical status.
+- **Scope.** This section records only:
+  - the owner-supplied CI evidence;
+  - the engineering cross-checks of that evidence;
+  - the disposition of gate EI7H-CI;
+  - the owner's acceptance decision;
+  - the one governance exception that still needs an owner authorization.
+
+  It repeats no acceptance evidence, and it changes no scenario classification.
+
+### 26.1 Owner decision EI7H-FINAL-ACCEPTANCE
+
+**OWNER APPROVED — 2026-11-30.**
+
+**EI-7H — APPROVED: PASS WITH DOCUMENTED LIMITATIONS.**
+
+| Item | Value |
+| --- | --- |
+| Decision ID | **EI7H-FINAL-ACCEPTANCE** (the milestone final-acceptance pattern of EI6C-FINAL-ACCEPTANCE; distinct from EI7H-D01, which is unchanged) |
+| Date | 2026-11-30 |
+| Status | **APPROVED** |
+| Verdict | **PASS WITH DOCUMENTED LIMITATIONS** |
+| Source | The owner's EI-7H final CI reconciliation and formal closure instruction, 2026-11-30 |
+| Scope accepted | The local integrated engineering acceptance of the private, synthetic Equity V1 experience, based on the merged implementation, the H1 and H2 evidence, the owner-supplied Linux CI results and the explicitly accepted limitations |
+| Accepted limitations | N03 partial integrated generation-state coverage; N08 partial integrated lifecycle-state coverage; N18 deferred deployment-specific access verification; N19 deferred actual screen-reader verification (EI7H-D01); A11Y-01 to A11Y-04 as findings and observations; the documented lower-layer, browser-platform and evidence-provenance limitations ([section 26.10](#2610-limitations-retained)) |
+| Scenario classification | Unchanged: **15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL** ([section 16](#16-acceptance-matrix-ei7-n01-to-ei7-n24)). The approval does not claim that every EI7-N scenario is fully VERIFIED |
+| Closure intent | The owner authorizes formal EI-7H local engineering closure |
+| Effect as recorded | The approval is **not presumed** to waive the unverified design section 17 requirement: per-PR Linux CI with the checked-out sibling commits recorded. That requirement stays open for ten backend implementation PRs ([section 26.8](#268-outstanding-governance-exception-design-section-17-sibling-provenance)). Formal closure takes effect when that exception is closed |
+| Does not authorize | Operational Equity database provisioning (EI7E-D05); D1 private-gateway activation; V1 deployment acceptance; real-market data or trading; broker execution; real orders or fills; any code or deployment change |
+| Platform | Private use; synthetic only; MODELED only, for the accepted scope |
+
+### 26.2 Evidence provenance
+
+- **Owner-supplied.** The owner reviewed the GitHub Actions jobs, whose logs need a signed-in account, and supplied:
+  - the run identifiers;
+  - the checkout revisions;
+  - the sibling revisions (API);
+  - the test summaries;
+  - the job conclusions;
+  - the runner operating system, **Ubuntu 26.04.1 LTS**, confirmed by the owner. The job metadata label is `ubuntu-latest`.
+
+  Engineering did not read any job log.
+- **Engineering cross-checks, 2026-11-30.** Read-only, without credentials:
+  - **GitHub REST API (northstar-api):** each run's event, head SHA and creation time; each job's step timings; the parents and tree of each supplied checkout commit.
+  - **Local clones:** the sibling `develop` commits, and the number of Web test files at each merged commit.
+  - **northstar-web:** its GitHub resources answer 404 without authentication, so the Web runs could not be cross-checked there.
+
+### 26.3 Web CI evidence
+
+Workflow `Frontend CI` (`.github/workflows/frontend-ci.yml`), job `build`: `npm ci`, lint, test, production build. It checks out no sibling repository, so the design section 17 sibling-commit requirement does not apply to it.
+
+| PR | Merge (feature) | Run (owner-supplied) | Checkout SHA (owner-supplied) | Test summary (owner-supplied) | Conclusion |
+| --- | --- | --- | --- | --- | --- |
+| #10 Equity transport (EI-7F F1) | `a68b9fc59b8b00853de1731cc2e2b8392c9eb137` (`d3027f8d6e59e6dab52e37e79513facb7731fb41`) | `46198288802` | `356d186979a3e0758a561a573005ef41b84ca016` | 10 files, 560 tests passed, 14.03 s | **SUCCESS** (tests, lint, build) |
+| #11 Equity inspection Web (EI-7F F2 to F4) | `d9773b31963865a15e297e5033bc666baa578241` (`7dcd3190c5adf9f0df82c04286f394d98b7d0c27`) | `46200727354` | `654fe0b037efa414b11b2ae0622d48407a0d6af2` | 16 files, 774 tests passed, 19.99 s | **SUCCESS** (tests, lint, build) |
+| #12 WEB-H1-01 | `1800537d3556831f46b6a5ce459fc8b45e545995` (`0f8387a43514f2d382565d7eb67eabad603fe344`) | `46313861492` | `0381dc6e641bcb2257fbd25f57d2d48f13f7cb43` | 17 files, 777 tests passed, 34.75 s | **SUCCESS** (tests, lint, build) |
+
+**Cross-checks:**
+- **Checkout SHAs.** None equals its merge or feature commit, and none exists in the local clone. That is consistent with `pull_request` runs, which check out GitHub's synthetic merge commit (`refs/pull/N/merge`). Neither the event nor the synthetic commit could be verified for the Web.
+- **Test files.** The test-file counts at the merged commits are 10, 16 and 17, equal to the supplied summaries.
+- **Local totals.** The 774 and 777 totals equal the local Windows Vitest totals: 774 as reported by the H1 run before WEB-H1-01, and 777 after it (section 17).
+
+### 26.4 Backend CI evidence: EI-7G G2 (#48) and EI-7H H1 (#49)
+
+Workflow `Python CI` (`.github/workflows/python-ci.yml`), job `test`. Run events, heads, jobs and step timings are from GitHub metadata. The checkouts and pytest summaries are owner-supplied.
+
+| Item | EI-7G G2 (#48) | EI-7H H1 (#49) |
+| --- | --- | --- |
+| PR run | `46299376005` (job `141460532664`): `pull_request`, head `ab2504b0787d004bd76ef00db7cc30612dd53cbd`, created 19:10:23 UTC; Run Tests step 107 s; **SUCCESS** | `46317339664` (job `141517147374`): `pull_request`, head `f837f9bd603ade6ddee021761c6b3f8262887eb4`, created 22:21:35 UTC; Run Tests step 164 s; **SUCCESS** |
+| Post-merge push run | `46299660010` (job `141461407477`): `push` on `develop`, head `dcb07a0b1525109c573ce66b180fec7a0e2fd499`; Run Tests step 96 s; **SUCCESS**. No pytest summary observed or supplied for it | `46323397915` (job `141536506384`): `push` on `develop`, head `a15a6319cde7a8242d4b574c2c479f63e6264c1d`; Run Tests step 134 s; **SUCCESS**. No pytest summary observed or supplied for it |
+| API checkout (owner-supplied) | `d06dbcae3de840cf100075cfbf0eb84877e4a061`: GitHub's synthetic merge of `ab2504b` into `a86dd23`, created 19:10:22 UTC | `860d12d1b39886ff538c4225f0e502774e126547`: GitHub's synthetic merge of `f837f9b` into `dcb07a0`, created 22:21:33 UTC |
+| Tree of the checkout versus the merge commit | Identical to `dcb07a0` (tree `10838845bff1…`) | Identical to `a15a631` (tree `6ead91246deb…`) |
+| Core checkout (owner-supplied) | `29bd34ac97810e6b471ed6c2ba4618ebaa57d9c6` | `29bd34ac97810e6b471ed6c2ba4618ebaa57d9c6` |
+| Application checkout (owner-supplied) | `1d17499d0fdf7b70207a7786bc71f6dbac452858` | `1d17499d0fdf7b70207a7786bc71f6dbac452858` |
+| Infrastructure checkout (owner-supplied) | `e9b8f2863659f8583d7b539d22f7188ff77662b2` | `e9b8f2863659f8583d7b539d22f7188ff77662b2` |
+| Pytest (owner-supplied) | **1,388 passed, 140 skipped** in 105.11 s, attributed to the PR run (**inferred**, section 26.5) | **1,407 passed, 140 skipped** in 162.17 s, attributed to the PR run (**inferred**, section 26.5) |
+
+### 26.5 Pytest attribution to the PR runs (inferred)
+
+The supplied checkouts and pytest summaries are attributed to the **PR runs**. The attribution is inferred, and stays inferred until the PR-run logs are read.
+
+**Basis**, from GitHub metadata:
+- **Checkouts.** Each supplied API checkout is a synthetic PR merge commit. It was created one second (G2) and two seconds (H1) before its PR run, and a `push` run checks out its own head commit instead.
+- **Durations.** The supplied pytest durations (105.11 s; 162.17 s) are longer than the push runs' entire Run Tests steps (96 s; 134 s), so they cannot come from those runs. They fit the PR runs' Run Tests steps (107 s; 164 s).
+
+**Push runs.** The post-merge push runs are recorded separately, as job-level **SUCCESS** only. No pytest summary is attributed to them.
+
+**History.** The first closure instruction gave the push-run identifiers alongside the PR-run data. The owner corrected the run mapping on review (2026-11-30).
+
+**What was tested.** Each synthetic merge has exactly the tree of the corresponding merge commit on `develop`. So the PR runs tested the merged code.
+
+### 26.6 Sibling checkout provenance
+
+- **Same in both runs.** The core, application and infrastructure revisions are identical in the G2 and H1 runs.
+- **Same as the baseline.** They equal each repository's `develop` HEAD at both run times and on 2026-11-30, and they equal the H2 baseline (section 4).
+- **What changes.** For **#48 and #49**, design section 17's sibling-commit recording is now supported by owner-supplied checkout revisions, from runs attributed by inference (section 26.5).
+
+### 26.7 Linux versus local test counts
+
+| Execution | Tree | Passed | Skipped | Total |
+| --- | --- | --- | --- | --- |
+| Local Windows 11, full API suite (section 17) | `dcb07a0` plus the H1 files (the tree of `a15a631`) | 1,526 | 21 | 1,547 |
+| Linux, H1 PR run (owner-supplied; attribution inferred) | `860d12d` (tree of `a15a631`) | 1,407 | 140 | 1,547 |
+| Linux, G2 PR run (owner-supplied; attribution inferred) | `d06dbca` (tree of `dcb07a0`) | 1,388 | 140 | 1,528 |
+
+- **H1 adds 19.** The H1 run has 19 more passed tests and 19 more collected tests than the G2 run, with the same 140 skips. That is consistent with the 19-test H1 module, which has no skip mechanism, passing on Linux. The per-test results were not observed.
+- **Unexplained skip difference.** On the same tree, Linux skips **119 more tests** than Windows (140 against 21). Its cause has not been independently established, and no skip reason is assumed. **Not all 1,547 tests executed on Linux.** The 119 tests skipped there ran only on Windows.
+
+### 26.8 Outstanding governance exception: design section 17 sibling provenance
+
+**Requirement.**
+- **Design section 17:** "Every implementation PR also needs independent Linux CI with the checked-out sibling commits recorded".
+- **Design section 18** (EI-7H gate): "every EI7-N row evidenced, including independent Linux CI".
+
+**Two parts, kept distinct:**
+
+| Part | EI-7 backend implementation PRs | Status |
+| --- | --- | --- |
+| Successful Linux CI conclusion | All twelve: the post-merge push runs of northstar-application #100, #101, #102; northstar-infrastructure #70, #71, #72, #73; northstar-api #45, #46, #47, #48, #49 (section 18) | **Met** (job metadata) |
+| Checked-out sibling commits recorded | #48 and #49 | **Met** on owner-supplied evidence (section 26.6) |
+| Checked-out sibling commits recorded | The other ten: #100 (`16bb21a`), #101 (`090bb54`), #102 (`1d17499`), #70 (`caa2c46`), #71 (`f65e66a`), #72 (`8c3090c`), #73 (`e9b8f28`), #45 (`5dcfe63`), #46 (`fa02976`), #47 (`a86dd23`) | **NOT MET.** Neither supplied nor observed; their workflows check out siblings at `develop` at run time. Their pytest summaries are likewise not recorded |
+
+> **Note, 2026-11-30 (EI7H-D02).** The status below records the state before the owner's decision. The exception was then authorized as **EI7H-D02**, by way 2 below ([section 26.12](#2612-ei7h-d02-and-effective-closure)). The missing sibling commits and pytest summaries stay unverified.
+
+**Status: OUTSTANDING GOVERNANCE EXCEPTION — owner authorization required.**
+- EI7H-FINAL-ACCEPTANCE is not presumed to waive this mandatory requirement.
+- Engineering does not record it as satisfied.
+
+**Ways to close it** (either one):
+1. **Evidence.** Owner-supplied job-log excerpts of the checkout steps, with the pytest summaries, for each of the ten PRs (PR or post-merge runs). These would be recorded as for #48 and #49.
+2. **Decision.** A dated owner decision that explicitly authorizes the exception: it accepts that design section 17's sibling-commit recording is not met for these ten PRs, and states its basis. The basis would be job-level SUCCESS, and sibling checkouts of `develop`, inferable by timing but not observed. The proposed identifier is **EI7H-D02**. This is a proposal only; it is not approved.
+
+### 26.9 Gate EI7H-CI disposition
+
+| Closing condition (section 18) | Disposition |
+| --- | --- |
+| 1. Linux CI SUCCESS for the EI-7 backend implementation merges | **Met** (job conclusions; section 18) |
+| 2. Linux CI for northstar-web #10, #11 and #12 | **Met on owner-supplied evidence** (section 26.3) |
+| 3. The checked-out sibling commits of the H1 and G2 runs, with pytest summaries | **Met on owner-supplied evidence** (sections 26.4 to 26.6). Attribution to the PR runs is inferred |
+| 4. A dated owner decision closing EI-7H | **Approved** (EI7H-FINAL-ACCEPTANCE); takes effect when the exception below is closed |
+| Design section 17: sibling commits recorded for every implementation PR | **Open** for ten backend PRs: the outstanding governance exception (section 26.8) |
+
+**EI7H-CI — PARTIALLY SATISFIED.**
+- **Satisfied:** the CI conclusions, the Web evidence, and the G2 and H1 provenance.
+- **Open:** the design section 17 per-PR sibling provenance of the ten other backend PRs, which needs an owner authorization.
+
+### 26.10 Limitations retained
+
+- **H-L1 to H-L7 and H-L9 (section 19)** stay in force: the screen reader, the A11Y findings, the N03, N08 and N11 layer-only parts, no physical phone, Chrome only and uncommitted browser scripts, and Windows-only local results.
+- **H-L8 (gate EI7H-CI open)** is narrowed to the exception of section 26.8.
+- **New limitations:**
+
+| ID | Limitation |
+| --- | --- |
+| H-L10 | Linux skips 119 more API tests than Windows on the same tree (140 against 21); the cause is not established, and those tests ran only on Windows |
+| H-L11 | The CI test summaries and checkout revisions are owner-supplied, not engineering-observed. The attribution of the G2 and H1 pytest summaries to the PR runs is inferred (section 26.5). The Web runs could not be cross-checked on GitHub |
+| H-L12 | The ten other backend implementation PRs have no recorded sibling checkouts or pytest summaries. This is **not an accepted limitation**: it is the outstanding governance exception of section 26.8 |
+
+- **Accessibility and scenario-level limitations** are unchanged:
+  - A11Y-01 is an open, owner-accepted deferral for private V1;
+  - A11Y-02 is open and deferred;
+  - A11Y-03 and A11Y-04 are observations;
+  - N03, N08, N18 and N19 stay PARTIAL and are accepted by EI7H-FINAL-ACCEPTANCE.
+
+### 26.11 Verdict, milestone status and boundaries
+
+> **Note, 2026-11-30 (EI7H-D02).** This subsection, with sections 26.9 and 26.10, records the state before EI7H-D02 and is kept as dated history. Where they differ, [section 26.12](#2612-ei7h-d02-and-effective-closure) supersedes them.
+
+**EI-7H LOCAL ENGINEERING ACCEPTANCE: PASS WITH DOCUMENTED LIMITATIONS — APPROVED BY THE OWNER (EI7H-FINAL-ACCEPTANCE, 2026-11-30).**
+
+**Formal closure: PENDING** one further owner authorization, of the design section 17 sibling-provenance exception (section 26.8). When that exception is closed, the status becomes **EI-7H LOCAL ENGINEERING ACCEPTANCE — CLOSED: PASS WITH DOCUMENTED LIMITATIONS**.
+
+| Milestone | Status |
+| --- | --- |
+| EI-7G G0, G1, G2; WEB-H1-01; EI-7H H1 | Merged (#76, #73, #48, #12, #49) |
+| EI-7H H2 | Merged (northstar-docs #77, `81a4eff`) |
+| EI7H-FINAL-ACCEPTANCE | **APPROVED — 2026-11-30** |
+| Gate EI7H-CI | **PARTIALLY SATISFIED** (section 26.9) |
+| Design section 17 sibling provenance, ten backend PRs | **OUTSTANDING GOVERNANCE EXCEPTION — owner authorization required** |
+| Formal EI-7H local engineering closure | **PENDING** that authorization |
+| EI7-N01 to EI7-N24 | 15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL (unchanged) |
+| EI7E-D05; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED; NOT COMPLETED** |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+**Boundaries.**
+- This is a local engineering acceptance of a private, synthetic, MODELED experience on a development machine.
+- It authorizes nothing in [section 24](#24-non-authorizations), and the deployment-stage obligations of [section 21](#21-deployment-stage-obligations) stay open.
+- The development and deployment machines stay separate.
+
+**Handoff.**
+1. Close the section 17 exception, by evidence or by an owner decision.
+2. Record the closure as effective.
+3. Then, each by its own owner decision: EI7E-D05, the EI-7E D1 activation, and EI-7E V1.
+
+### 26.12 EI7H-D02 and effective closure
+
+**EI7H-D02.** On **2026-11-30** the owner approved **EI7H-D02: Historical Backend CI Provenance Exception**. Its authoritative entry is [register section 19.5](Equity-Intraday-V1-EI7-Decision-Register.md#195-ei7h-d02-historical-backend-ci-provenance-exception), summarized here:
+
+- **Scope.** A one-time, historically scoped exception for exactly ten merged backend implementation PRs:
+  - northstar-application #100, #101, #102;
+  - northstar-infrastructure #70, #71, #72, #73;
+  - northstar-api #45, #46, #47.
+- **What is accepted.** Their previously established successful independent Linux CI workflow conclusions (section 18), despite incomplete historical per-PR sibling-checkout SHA records and detailed pytest summaries.
+- **What is not claimed.** Their sibling commits and pytest summaries stay **unverified**. They are not newly verified, observed or inferred here.
+- **What is not changed.** Design section 17 is unchanged, and future implementation PRs must still meet it. EI7H-D02 is not a general or recurring waiver, and it authorizes nothing operational.
+
+**EI7H-CI final disposition: SATISFIED WITH APPROVED PROVENANCE EXCEPTION (EI7H-D02).**
+
+| Part | Basis | Status |
+| --- | --- | --- |
+| Successful Linux CI execution | Job conclusions for all twelve EI-7 backend implementation merges (section 18); Web #10 to #12, owner-supplied (section 26.3) | **Met** |
+| Complete provenance, owner-supplied | Web #10 to #12: runs, checkouts, test summaries (section 26.3). API #48 and #49: PR-run checkouts, identical sibling checkouts, pytest summaries (sections 26.4 to 26.6), with the attribution to the PR runs **inferred** (section 26.5). Post-merge push runs `46299660010` and `46323397915` are recorded as SUCCESS only | **Met on owner-supplied evidence** |
+| Historical provenance accepted by exception | The ten PRs above: job-level SUCCESS only; sibling commits and pytest summaries not recorded (section 26.8) | **Accepted by EI7H-D02, not verified** |
+| Dated owner closure decision | EI7H-FINAL-ACCEPTANCE (2026-11-30), made effective by EI7H-D02 (2026-11-30) | **Met** |
+
+Retained qualifications: H-L10 (Linux skips 119 more tests than Windows, cause not established) and H-L11 (owner-supplied evidence; inferred attribution). H-L12 is now the documented subject of EI7H-D02. It is not resolved by verification.
+
+**EI-7H LOCAL ENGINEERING ACCEPTANCE — CLOSED: PASS WITH DOCUMENTED LIMITATIONS.**
+
+| Item | Status |
+| --- | --- |
+| EI7H-FINAL-ACCEPTANCE | **APPROVED — 2026-11-30**; effective |
+| EI7H-D02 | **APPROVED — 2026-11-30** |
+| Gate EI7H-CI | **SATISFIED WITH APPROVED PROVENANCE EXCEPTION (EI7H-D02)** |
+| EI-7H local engineering closure | **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** (2026-11-30) |
+| Historical statuses | The H2 CONDITIONAL verdict (sections 18 and 22) and the pre-EI7H-D02 PARTIALLY SATISFIED and closure-pending states (sections 26.8 to 26.11) are kept as dated records |
+| EI7-N01 to EI7-N24 | Unchanged: 15 VERIFIED, 5 VERIFIED WITH LIMITATION, 4 PARTIAL, 0 failed. N03, N08, N18 and N19 stay PARTIAL; N19's screen-reader verification is owner-deferred (EI7H-D01), and Narrator and NVDA were not executed |
+| A11Y-01 to A11Y-04 | Unchanged, at their recorded evidence levels (section 15.3); repairs not authorized |
+| EI7E-D05; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED**; separately gated |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+**Scope.** Local synthetic engineering acceptance of the private, MODELED Equity V1 experience on a development machine.
+
+**Not authorized:**
+- operational database provisioning (EI7E-D05);
+- D1 private-gateway activation;
+- V1 deployment acceptance;
+- broker integration or execution;
+- real trading, orders or fills;
+- production market-data acceptance.
+
+The development and deployment machines stay separate.
+
+**Handoff.** The next decision point is **EI7E-D05**, the operational Equity database authority. It is followed by the EI-7E D1 activation and EI-7E V1. Each needs its own owner decision.

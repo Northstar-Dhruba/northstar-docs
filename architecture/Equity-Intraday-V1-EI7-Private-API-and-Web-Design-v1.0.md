@@ -37,6 +37,20 @@
 >
 > See [section 28](#28-ei-7h-acceptance-reconciliation-2026-11-30).
 
+> **Note, 2026-11-30 (EI-7H formal closure).** The note above is not rewritten.
+>
+> - **Gate EI7H-CI is PARTIALLY SATISFIED** on owner-supplied Linux CI evidence. Section 17's per-PR sibling-checkout provenance stays open for ten backend implementation PRs, as an outstanding governance exception requiring owner authorization.
+> - **Owner decision.** The owner approved **EI7H-FINAL-ACCEPTANCE** (**PASS WITH DOCUMENTED LIMITATIONS**). Formal closure is **PENDING** that authorization ([register section 19](../product/Equity-Intraday-V1-EI7-Decision-Register.md#19-ei-7h-formal-closure-ei7h-final-acceptance-2026-11-30)).
+
+> **Note, 2026-11-30 (EI7H-D02).** The note above records the state before this decision.
+>
+> - **EI7H-D02.** The owner approved **EI7H-D02**, a one-time historical backend CI provenance exception for the ten PRs ([register section 19.5](../product/Equity-Intraday-V1-EI7-Decision-Register.md#195-ei7h-d02-historical-backend-ci-provenance-exception)).
+> - **Gate.** Gate EI7H-CI is **SATISFIED WITH APPROVED PROVENANCE EXCEPTION (EI7H-D02)**.
+> - **Closure.** **EI-7H LOCAL ENGINEERING ACCEPTANCE — CLOSED: PASS WITH DOCUMENTED LIMITATIONS**.
+> - **Unchanged.** Section 17 is unchanged, and it still applies to every future implementation PR. The D1 activation, V1 and EI7E-D05 stay **NOT AUTHORIZED**.
+> - **Unchanged.** The scenario classification (15, 5 and 4) and the limitations.
+> - **Not authorized.** The D1 activation, V1 and EI7E-D05 stay **NOT AUTHORIZED**.
+
 Code was read at:
 
 | Repository | Branch | Commit |
@@ -2106,3 +2120,17 @@ EI-7G G1 and G2 each stop and report, rather than deciding, if:
 **Still open:**
 - **Independent Linux CI** (sections 17 and 18) is verified for the backend job conclusions but not for the Web, so gate EI7H-CI stays open.
 - **The deployment-stage items of section 27.10** stay open.
+
+> **Note, 2026-11-30 (EI-7H formal closure).** The "still open" Linux CI item above is narrowed, but not resolved.
+>
+> - **Met on owner-supplied evidence** ([acceptance record, section 26](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#26-closure-amendment-2026-11-30-ci-evidence-and-ei7h-final-acceptance)):
+>   - the Web (#10 to #12);
+>   - API #48 and #49, with their pytest summaries attributed by inference to the PR runs.
+> - **Recorded:** the Linux skip difference.
+> - **Not met:** section 17's per-PR sibling-checkout recording for ten other backend implementation PRs. It is an **outstanding governance exception requiring owner authorization** ([acceptance record, section 26.8](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#268-outstanding-governance-exception-design-section-17-sibling-provenance)).
+>
+> EI-7H is **PASS WITH DOCUMENTED LIMITATIONS — APPROVED (EI7H-FINAL-ACCEPTANCE); formal closure PENDING** that authorization. The table above and the deployment-stage items are unchanged.
+
+> **Note, 2026-11-30 (EI7H-D02).** The owner authorized that exception as **EI7H-D02**: one-time, historical, and limited to the ten PRs. Their sibling commits and pytest summaries stay unverified, and section 17 is not rewritten.
+>
+> Gate EI7H-CI is **SATISFIED WITH APPROVED PROVENANCE EXCEPTION**, and EI-7H is **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** ([acceptance record, section 26.12](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md#2612-ei7h-d02-and-effective-closure)). The deployment-stage items of section 27.10 stay open.
