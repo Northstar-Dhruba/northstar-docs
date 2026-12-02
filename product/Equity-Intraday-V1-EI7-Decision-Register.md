@@ -70,6 +70,13 @@
 > - **CI.** Its pull-request and post-merge Linux CI runs concluded **success**, with successful Ruff, format and test steps. Log-level provenance stays outstanding ([section 22](#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01)).
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-T2 awaits an owner decision; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
 
+> **Note, 2026-12-02 (EI7E-D05-T2-C filesystem reliability evidence closeout).** The bullets and notes above are not rewritten.
+>
+> - **D05-T2.** The owner authorized D05-T2 on **2026-12-01** as a test-only northstar-infrastructure slice. It was merged as northstar-infrastructure #74, merge commit `0998d42`, on 2026-12-02 at 15:58 UTC, with a tree identical to the reviewed `a1f9f24`. This supersedes "D05-T2 awaits an owner decision" in the two notes above.
+> - **CI.** Its pull-request and post-merge Linux CI runs concluded **success**. The owner confirmed the job-log content; this record did not read the logs itself ([section 23](#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02)).
+> - **Closed.** D05-T2 is **CLOSED** as an engineering slice, and the engineering coverage of V-8 is resolved.
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-12 is not VERIFIED; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -2703,6 +2710,8 @@ This section records progress **under** EI7E-D05 and section 20, which stay in f
 
 **PENDING OWNER DECISION.** The options and a recommendation are in [runbook section 23](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#23-d05-t2-disposition-analysis). D05-T2 is not approved, waived or complete.
 
+> **Note, 2026-12-02 (EI7E-D05-T2-C).** The paragraph above was accurate when written and is not rewritten. The owner authorized D05-T2 on 2026-12-01, and it was merged on 2026-12-02 as northstar-infrastructure #74 (`0998d42`). The authorization, merge, CI evidence and V-8 disposition are recorded in [section 23](#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02), which supersedes this section and the V-8 row of section 21.2.
+
 ### 21.6 D05-R: operational runbook
 
 - **Authorized** by the owner on **2026-12-01**, for documentation preparation only.
@@ -2728,6 +2737,8 @@ This section records progress **under** EI7E-D05 and section 20, which stay in f
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
 
 > **Note, 2026-12-01 (EI7E-D05-T1-C).** The table above records the state when section 21 was written and is not rewritten. Its D05-T1 and D05-R rows are superseded by [section 22.6](#226-status).
+
+> **Note, 2026-12-02 (EI7E-D05-T2-C).** The D05-T2 row of the table above is superseded by [section 23.10](#2310-status).
 
 ## 22. EI7E-D05-T1-C merge and CI evidence closeout (2026-12-01)
 
@@ -2810,4 +2821,163 @@ A static and collection-only analysis predicts exactly 140 Linux skips, consiste
 | Z1, Z2, Z4; Z3; Z5 | Unchanged (section 21.3): approved; approved in principle; **DEFERRED** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+> **Note, 2026-12-02 (EI7E-D05-T2-C).** The table above is not rewritten. Its D05-T2 row is superseded by [section 23.10](#2310-status).
+
+## 23. EI7E-D05-T2-C filesystem reliability evidence closeout (2026-12-02)
+
+This section records the D05-T2 authorization, merge and CI evidence, and closes D05-T2 as an engineering slice. It adds no decision beyond the owner's authorization of D05-T2. Z1 to Z4 and the deferral of Z5 (section 21.3), EI7E-D05A to D05F (section 20), EI7-CF5 (section 14.3) and the D05-T1 record (section 22) are unchanged. **EI7E-D05 is not satisfied.**
+
+### 23.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-T2-C, documentation only, authorized by the owner on 2026-12-02 |
+| Sources | The owner's D05-T2-C instruction of 2026-12-02. It records the D05-T2 authorization of 2026-12-01, the merge of PR #74, the Windows results of the D05-T2 implementation report, the Linux pytest result, and the owner's own signed-in inspection of the CI job log. Git, read against the GitHub server (`git fetch`). The public GitHub REST API: unauthenticated, read-only requests for the pull request, its workflow runs, jobs, steps, check runs and annotations. A pytest collection-only pass (no test executed) on Windows at `0998d42` |
+| Repository state read | northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `0998d42`, northstar-api `3399233`, northstar-web `1800537`, northstar-docs `3ce14ff`; all `develop`, equal to `origin/develop`, clean |
+
+**Evidence classes used in this section:**
+
+| Class | Meaning |
+| --- | --- |
+| **VERIFIED SOURCE FACT** | Read from Git or the merged source for this record |
+| **VERIFIED CI METADATA** | Read from the GitHub REST API for this record: runs, jobs, steps, conclusions, annotations |
+| **OWNER-CONFIRMED CI EVIDENCE** | Job-log content the owner inspected while signed in and confirmed. Not read independently for this record |
+| **STATIC INFERENCE** | Derived from source, collection or metadata; not read from a log |
+| **DEPLOYMENT-ONLY EVIDENCE REQUIRED** | Can only be shown on the deployment machine (D05-X; V1 where it re-verifies) |
+
+### 23.2 Authorization and milestones
+
+The four milestones are separate. Reaching one does not imply the next.
+
+| Milestone | Status | Evidence |
+| --- | --- | --- |
+| Authorization to implement | **APPROVED — 2026-12-01**: a test-only northstar-infrastructure slice for V-8 | Owner authorization |
+| Engineering implementation complete | **COMPLETE**: merged 2026-12-02 as `0998d42` (section 23.3) | VERIFIED SOURCE FACT |
+| Linux CI accepted | **ACCEPTED BY THE OWNER**: runs 46526085769 and 46921235715 concluded success (section 23.6) | VERIFIED CI METADATA; OWNER-CONFIRMED CI EVIDENCE for the log content |
+| Operational acceptance | **NOT STARTED**: D05-12 stays **PLANNED**; D05-X is not authorized | — |
+
+**OD-8 (runbook section 26).** The authorization disposes of OD-8 (D05-T2 option A, B or C): D05-T2 was carried out. The implemented scope is the test scope of [runbook section 23](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#23-d05-t2-disposition-analysis) options B and C, which is the same for both. The sources do not say which of the two the owner chose. The difference no longer affects any gate, because the slice is merged with independent CI.
+
+### 23.3 The merge
+
+VERIFIED SOURCE FACT, and GitHub pull-request metadata:
+- **PR #74**, `test(equity): cover read-only filesystem failure paths`, head `a1f9f24` (`test/ei7e-d05-t2-readonly-filesystem`), base `develop` at `e9b8f28`. It has one commit, committed 2026-11-30 at 22:19 UTC (2026-12-01, 03:49 IST).
+- **Merged** on 2026-12-02 at 15:58:58 UTC (21:28:58 IST) by a normal merge commit, **`0998d42`**, with parents `e9b8f28` and `a1f9f24`. GitHub reports `merged: true` and `merge_commit_sha` `0998d42`. northstar-infrastructure `develop` is `0998d42`, and `a1f9f24` is its ancestor.
+- **Equivalence.** `0998d42` and `a1f9f24` have the same tree (`1626102…`), and the test file has the same blob (`d98a034…`) in both. The merged test is byte-identical to the reviewed one.
+- **Scope.** `e9b8f28..0998d42` adds exactly one file, `tests/test_ei7e_d05_t2_readonly_filesystem.py`: 579 lines, +579/−0. No production source, schema, SQLite adapter, `pyproject.toml`, `uv.lock`, workflow or deployment file changed. **Test-only.**
+
+### 23.4 Accepted test scope
+
+Read from the merged file (VERIFIED SOURCE FACT).
+- **Fixtures.** Every database is a disposable copy of the accepted EI-7D fixture world in a pytest temporary directory, finalized in rollback-journal mode. Network connections are refused in every test.
+- **Making a condition real.** On POSIX, `chmod` of the disposable file or directory. On Windows, a deny access-control entry for the current user's SID, set with `icacls` and removed with `icacls /remove:d`.
+- **Proving it.** Before an assertion relies on a restriction, the test attempts the forbidden operation: reading the file, or creating a file in the directory. If the identity is not refused (for example root on POSIX), the test **skips; it never passes**.
+
+| Test | Coverage |
+| --- | --- |
+| `a01` | **Unreadable file.** All six reader families (issuances, sessions, lifecycles, generations, timelines, snapshots) raise their typed, retryable unavailability, caused by the pre-open refusal over a real `PermissionError`. Never the permanent storage-integrity error; no path in the message; nothing created; file bytes and schema unchanged; the same answers once readable again |
+| `a02` | **Unreadable file.** The dependency probe raises its retryable unavailability, never `READABLE` and never integrity; nothing created; `READABLE` again afterwards |
+| `a03` | **Unreadable file.** The four EI-7C use cases E1 serves (recorded and declared session lists, recommendation detail, research timeline) refuse with retryable `DEPENDENCY_UNAVAILABLE`, never an empty session. The lifecycle summary is `UNAVAILABLE`. Nothing created or changed |
+| `a04` | **Unreadable file.** With E1's pre-open header read bypassed, SQLite itself refuses (`SQLITE_CANTOPEN`), surfaced as typed unavailability; nothing created |
+| `b01` `[file-rw]`, `[file-ro]` | **Non-writable directory**, with a writable and with a read-only file. Every reader method answers exactly as from a writable directory; every connection opened is closed; no journal, `-wal`, `-shm` or temporary file is created; a control read-write connection cannot write there; file bytes and schema unchanged |
+| `b02` | **Non-writable directory.** The probe is `READABLE`; nothing created |
+| `b03` | **Non-writable directory.** The use cases answer identically, including typed `NOT_FOUND` refusals, and never `DEPENDENCY_UNAVAILABLE`; nothing created |
+| `b04` | **Hot journal in a non-writable directory.** Every family raises typed unavailability with `SQLITE_READONLY_ROLLBACK`, never integrity; the probe is unavailable; the database and journal bytes are unchanged: not recovered, deleted or repaired |
+| `c01` | A failing test body still removes both restrictions |
+| `c02` | A cleanup failure is attached to the primary failure as a note, and raised on its own when the body succeeded |
+| `c03` | A restriction that cannot be proven is removed, and the test skips |
+| `c04` | The restrictions leave a disposable tree fully removable |
+
+**Count.** **12 test functions, 13 collected items**: `b01` is parametrized as `file-rw` and `file-ro`. The parametrization is unconditional and the module has no skip marker, so every platform collects 13. A collection-only pass at `0998d42` on Windows collected 13 items in the module and 4,006 in the suite (VERIFIED SOURCE FACT). The pre-merge CI audit's figure of "12 D05-T2 tests" counted test functions, not items. It was a counting error; **13 is the correct item count**, as the implementation report stated.
+
+### 23.5 Windows evidence
+
+**Implementation-review evidence**, from the D05-T2 implementation report (the engineering session that produced `a1f9f24`), as restated in the owner's D05-T2-C instruction. It was not re-run for this record.
+- Focused: **13 passed**, each case under a Windows deny access-control entry.
+- Full northstar-infrastructure regression: **3,979 passed, 27 skipped, 0 failed**.
+- Ruff check, Ruff format check and the Git diff check passed.
+
+A Windows deny entry is a real Windows permission refusal. It is not POSIX permission semantics, and it shows nothing about Linux.
+
+### 23.6 Linux CI evidence
+
+**VERIFIED CI METADATA:**
+
+| Run | Event and commit | Times (UTC) | Conclusion |
+| --- | --- | --- | --- |
+| 46526085769 ("Python CI", run 150, attempt 1) | `pull_request` for #74, head `a1f9f24` | 2026-11-30 22:20:30 to 22:26:22 | **success** |
+| 46921235715 (run 151, attempt 1) | `push` to `develop`, `0998d42` | 2026-12-02 15:59:02 to 16:04:31 | **success** |
+
+- **Jobs and steps.** Each run has one job, `test`, on `ubuntu-latest`, which concluded success. Every step concluded success:
+  - the checkouts of northstar-infrastructure, northstar-core and northstar-application;
+  - Install uv, Set up Python, Verify workspace dependency layout, Sync dependencies;
+  - **Run Ruff** (`ruff check .`), **Run Ruff Formatter Check** (`ruff format --check .`) and **Run Tests** (`pytest`).
+
+  `python-ci.yml` has no `continue-on-error`, so a successful step means its command exited 0. #74 did not change the workflow.
+- **Annotations.** The only one on each run is the Actions runtime's Node.js 20 deprecation warning.
+- **Timing.** Run Tests took 340 s in run 46526085769 (22:20:39 to 22:26:19) and 310 s in run 46921235715. The reported 339.29 s is consistent with the pull-request run.
+
+**Tested Infrastructure revision.**
+- Run 46526085769 checked out GitHub's test merge of `a1f9f24` into `develop`, by `actions/checkout`'s default for a `pull_request` event. `develop` stayed `e9b8f28`, the parent of `a1f9f24`, until the merge, so that test merge has `a1f9f24`'s tree (STATIC INFERENCE from VERIFIED SOURCE FACTS). Its own SHA appears only in the job log and is not recorded here.
+- Run 46921235715 tested the merged commit `0998d42`.
+
+**OWNER-CONFIRMED CI EVIDENCE.** On 2026-12-02 the owner inspected run 46526085769's job log while signed in to GitHub and confirmed these items satisfactory:
+- the pytest summary: **3,982 passed, 24 skipped in 339.29 s**;
+- the execution of the D05-T2 tests;
+- the northstar-core checkout revision;
+- the northstar-application checkout revision.
+
+**Dependency checkout SHAs.** The owner's confirmation did not transcribe them. They are inferred to be northstar-core `29bd34a` and northstar-application `1d17499`: those `develop` heads were committed on 2026-11-14 and 2026-11-28, before both runs, and have not moved (STATIC INFERENCE, consistent with the owner's confirmation). The workflow checks both out at `ref: develop`, unpinned.
+
+**Not read for this record.** The job-log endpoint answered HTTP 403 to unauthenticated requests on 2026-12-02. No authentication was added, no CI setting was changed and no workflow was triggered. This record therefore did not itself read the pytest summary, the per-test outcomes, the skip reasons or the checkout SHAs. EI7H-D02 does not apply.
+
+### 23.7 Linux skip reconciliation
+
+| Skip source | Linux | Windows | Condition |
+| --- | --- | --- | --- |
+| `test_live_databento_futures_acceptance.py` (23 tests) | 23 | 23 | Module-level opt-in skip; the workflow does not set `NORTHSTAR_LIVE_DATABENTO` |
+| `test_nse_equity_session_reference.py::test_production_evidence_matches_the_owner_approval_record_in_the_register` | 1 | 0 | Needs `northstar-docs` beside the repository; CI does not check it out |
+| `test_nse_futures_session.py::test_the_host_timezone_does_not_move_a_session` (4 parameters) | 0 | 4 | Needs `time.tzset`, which is POSIX-only |
+| `test_ei7e_d05_t2_readonly_filesystem.py` | 0 | 0 | No marker; a runtime skip only if a restriction is not enforced |
+| **Total** | **24** | **27** | |
+
+- **Totals.** Linux 3,982 + 24 and Windows 3,979 + 27 both equal 4,006, the collected count.
+- **Evidence.** The skip conditions and the number of items behind each are VERIFIED SOURCE FACT (merged source and collection). That exactly these 24 skipped on Linux, and none in D05-T2, is STATIC INFERENCE, consistent with the owner-confirmed summary.
+- **Not proof by arithmetic.** The arithmetic alone does not prove which tests ran. The evidence that the D05-T2 tests executed on Linux is the owner's log inspection.
+
+### 23.8 V-8 and what remains
+
+- **V-8 ([design section 29.5](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#295-feasibility-questions-for-d05-v)): engineering coverage RESOLVED.** E1's read path is tested against an unreadable file, a non-writable directory (also with a read-only file) and a hot journal in a non-writable directory. It ran on Windows under deny access-control entries and, by owner-confirmed CI evidence, on Linux under POSIX permissions.
+- **D05-12: PLANNED, not VERIFIED.** T2 is local and CI engineering evidence for the E1 part of D05-12 only.
+- **DEPLOYMENT-ONLY EVIDENCE REQUIRED** (D05-X; V1 where it re-verifies):
+  - the real read-only host bind mount or named volume (Z5; runbook OD-1 and OD-2);
+  - the container's read-only root filesystem;
+  - E1 running as uid 10001 against the host's actual ownership and modes (Z3; OD-3);
+  - manifest protection on the deployment machine (OD-4);
+  - operational startup, with pre-serve verification on every start (Z4; D1; OD-6);
+  - real backup and restore (D05-09 to D05-11);
+  - the absence of an unexpected writer (D05-08).
+- **A non-writable directory is not a read-only mount.** See [design section 29.8](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#298-d05-t2-filesystem-reliability-tests-2026-12-02).
+
+### 23.9 Effect on D05-R
+
+- Runbook criterion 3 (D05-T2 dispositioned by the owner, and any approved slice merged with independent CI) is **met**.
+- Criteria 1 and 2 are unchanged (section 22.5).
+- D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**. Merging T1 and T2 does not make it executable, and criteria 4 to 10 of runbook section 24 stay open.
+
+### 23.10 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-T1 | Unchanged (section 22.6) |
+| D05-T2 | **APPROVED — 2026-12-01**; **MERGED** (northstar-infrastructure #74, `0998d42`, 2026-12-02 15:58 UTC); CI runs 46526085769 and 46921235715 **success**; log content owner-confirmed, not independently read; **ENGINEERING: CLOSED** |
+| V-8 | Engineering coverage resolved by D05-T2; deployment repetition owed (D05-X) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| Z1, Z2, Z4; Z3; Z5 | Unchanged (section 21.3): approved; approved in principle; **DEFERRED** |
+| OD-1 to OD-7, OD-9 | **OPEN** (runbook section 26). OD-8 disposed (section 23.2) |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED**; D05-12 is not VERIFIED |
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |

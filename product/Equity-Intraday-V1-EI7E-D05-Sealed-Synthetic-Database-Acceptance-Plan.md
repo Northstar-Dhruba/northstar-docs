@@ -16,6 +16,19 @@
 
 > **Note, 2026-12-01 (D05-T1-C).** The D05-T1 verifier is merged: northstar-api #50, `3399233`, with successful Linux CI; log-level provenance is outstanding ([register section 22](Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01)). Its tests are local and CI engineering evidence for the verification mechanism only. **No check or row of this plan changes status.**
 
+> **Note, 2026-12-02 (D05-T2-C).** This plan is not rewritten.
+>
+> - **Merged.** D05-T2, the Infrastructure filesystem reliability tests, is merged: northstar-infrastructure #74, `0998d42`, test-only, with successful Linux CI. The owner confirmed the log content ([register section 23](Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02)).
+> - **What it covers.** In local and CI environments, the E1 part of D05-12's "new evidence required" (V-8): an unreadable file; a non-writable directory, also with a read-only file; and a hot journal in a non-writable directory. It is also supporting local evidence for D05-06 and D05-18.
+> - **No status change.** No check or row changes status. **D05-12 stays PLANNED and is not VERIFIED.** T2 does not establish any of these, which stay deployment evidence (D05-X):
+>   - the deployment host's permissions;
+>   - the bind or named-volume mount;
+>   - the read-only Docker filesystem;
+>   - access as uid 10001;
+>   - manifest protection on the deployment machine;
+>   - operational startup and startup verification at each restart;
+>   - real backup and restore.
+
 ## 1. Identity
 
 | Item | Value |
