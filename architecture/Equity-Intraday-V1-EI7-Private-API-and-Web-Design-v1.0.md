@@ -2264,3 +2264,23 @@ Sections 29.1 to 29.6 record the state on 2026-11-30 and are not rewritten. The 
   It writes nothing, cannot approve a manifest and accepts any canonical matching manifest; approval and manifest authenticity stay with the sealing record and the D1 startup gate.
 - **Procedure (D05-R).** The [EI7E-D05 Sealed Synthetic Database Operational Runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md) maps lifecycle steps 1 to 7 to its stages P0, P1 and S1 to S5. It is **DRAFTED — NOT AUTHORIZED FOR EXECUTION**. The T1 merge does not make it executable.
 - **Unchanged.** EI7E-D05 is not satisfied; D05-X, the D1 activation and V1 are not authorized; the integration of the pre-serve gate into the E1 start command stays D1 scope and is not implemented.
+
+### 29.8 D05-T2 filesystem reliability tests (2026-12-02)
+
+Sections 29.1 to 29.7 are not rewritten. The record is in [register section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02); this section adds no decision.
+
+- **V-8 engineering coverage.** D05-T2 (northstar-infrastructure #74, merged as `0998d42`; test-only) answers V-8 of section 29.5 for engineering. `tests/test_ei7e_d05_t2_readonly_filesystem.py` drives the EI-7D readers, the EI7E-D02 probe and the EI-7C use cases that E1 serves. This is **TESTED** evidence: locally on Windows, and in Linux CI by the owner's confirmation. It covers three conditions:
+  - **An unreadable file.** A typed, retryable `DEPENDENCY_UNAVAILABLE`, never an empty answer or an integrity error; nothing is created.
+  - **A valid rollback-journal database in a directory without write permission**, also with a read-only file. Answers identical to those from a writable directory; every connection closed; no sidecar or temporary file.
+  - **A hot journal in such a directory.** Refused with `SQLITE_READONLY_ROLLBACK`; never recovered or deleted.
+- **How the conditions are made.** POSIX `chmod`, or a Windows deny access-control entry for the current user. Each is proven by attempting the forbidden operation, and a restriction that is not enforced (for example for root) skips the test instead of passing it.
+- **Why a non-writable directory is not a read-only mount.**
+  - Permission bits and access-control entries are checked against the calling identity. An identity that bypasses them (root) is not refused, and the file's owner can change the mode back.
+  - A read-only mount (a read-only bind mount or volume, or a read-only container root filesystem) is enforced by the kernel for every identity in the container. The refusal then comes from the mount (`EROFS`), not from a permission check (`EACCES`).
+  - Whether a given deployment refuses writes therefore depends on the storage form (Z5: host bind mount or named volume) and the container's mount options.
+  - The tests show E1's behaviour when the operating system refuses access. They do not show that the deployment's mount refuses it.
+- **Why the uid and gid stay separate acceptance requirements.**
+  - The tests ran as the developer's Windows account and the CI runner's account, whose uid is not recorded.
+  - The deployment runs E1 as uid 10001, against a file the operator creates with mode `0o600`, under a host ownership that is not yet decided (Z3; runbook OD-3).
+  - Whether uid 10001 can read the sealed file, and cannot write it, depends on the host ownership, the mount and any user-namespace mapping. Only the deployment machine shows it (D05-X; D05-12).
+- **Unchanged.** The sealed, one-off G2 database model (section 29.2), with no writer after sealing and no live-writer model. Z1 to Z4 are not broadened, and Z5 stays deferred. EI7E-D05 is not satisfied, and D05-12 stays **PLANNED**.

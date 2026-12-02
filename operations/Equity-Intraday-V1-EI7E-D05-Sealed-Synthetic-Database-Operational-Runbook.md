@@ -22,7 +22,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R) and [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence) and [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -626,19 +626,19 @@ The rows are defined in the [acceptance plan, section 5](../product/Equity-Intra
 | D05-03 Missing database handled | Existing E1 and Infrastructure tests; repeat under the deployment mount | 19 (row 2) |
 | D05-04 Safe initialization into a new empty target | Provisioning execution record A2 | 7 |
 | D05-05 Interrupted build never promoted | Discard-and-rebuild drill in a new target | 14.1 |
-| D05-06 E1 reads without changing files | Existing tests; repeat with the read-only mount | 16 |
+| D05-06 E1 reads without changing files | Existing tests; D05-T2 `test_b01_…` to `test_b03_…` (non-writable directory; local and CI only, section 23); repeat with the read-only mount | 16 |
 | D05-07 Schema mismatch refused | T1 `test_s03_…` to `test_s05_…`; A3 and A7 | 8, 15 |
 | D05-08 No unauthorized writer | Process, container and mount inspection after sealing | 10, 16 |
 | D05-09 Backup equals the sealed image | Backup drill A5 | 11 |
 | D05-10 Verified identical-image restore | Restore drill A6 | 12 |
 | D05-11 Invalid backup refused | Tampered or mismatched image drill (T1 12) | 11, 12 |
-| D05-12 Permission failure handled | Operator tests; T1 `test_f05_…` (POSIX); E1 unreadable file and read-only filesystem (D05-T2 if approved); deployment ownership check | 6, 23 |
+| D05-12 Permission failure handled | Operator tests; T1 `test_f05_…` (POSIX); D05-T2 E1 unreadable-file, non-writable-directory and hot-journal tests (merged, `0998d42`; local and CI only, section 23); the real read-only mount and the uid 10001 ownership check (D05-X) | 6, 23 |
 | D05-13 Lock contention handled | Existing fail-closed tests stay green. **Fail-closed handling is mandatory; a live-writer concurrency demonstration is not required for the sealed model; an unexpected lock blocks serving** until pre-serve verification passes again | 16, 19 (row 23) |
 | D05-14 Domain integrity after restore or rebuild | A6 (restore: identical); A4 for a rebuild (explicitly accepted) | 12, 13 |
 | D05-15 Deterministic restart | D1 gate tests; V1 restart tests; A7 on every start | 15 |
 | D05-16 Code rollback leaves the database untouched | V1 rollback rehearsal | 25 |
 | D05-17 Futures isolation | Mount inspection; Futures regression (D05-X) | 18 |
-| D05-18 Hot journal refused, never recovered | Existing Infrastructure tests; T1 6; post-seal response drill | 14.2 |
+| D05-18 Hot journal refused, never recovered | Existing Infrastructure tests; D05-T2 `test_b04_…` (hot journal in a non-writable directory; section 23); T1 6; post-seal response drill | 14.2 |
 
 ## 22. D05-T1 Linux CI evidence reconciliation
 
@@ -690,6 +690,8 @@ The match with the reported 140 is consistent with no other test skipping, but *
 
 ## 23. D05-T2 disposition analysis
 
+**Status: D05-T2 AUTHORIZED, MERGED AND CLOSED AS AN ENGINEERING SLICE; deployment evidence OUTSTANDING** (D05-T2-C, 2026-12-02). The owner authorized D05-T2 on 2026-12-01 as a test-only northstar-infrastructure slice. The analysis below was written before that decision and is kept as the record of the options. Its "Missing evidence" paragraph and its "not approved, waived or complete" statement are superseded by the outcome at the end of this section. The full record is [register section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02).
+
 D05-T2 was proposed as optional Infrastructure read-only filesystem testing (V-8; D05-12).
 
 **Existing evidence (local and CI only):**
@@ -708,6 +710,34 @@ D05-T2 was proposed as optional Infrastructure read-only filesystem testing (V-8
 
 **Recommendation: Option B.** It closes V-8 with cheap, deterministic evidence before D05-X, without making D05-X depend on a code slice that is not safety-critical (fail-closed behaviour is already shown for missing, locked, WAL and hot-journal cases, and D05-X must exercise the real mount anyway). **This is a recommendation only. D05-T2 is not approved, waived or complete;** the owner decides.
 
+**Outcome (D05-T2-C, 2026-12-02).** The evidence classes are those of register section 23.1. Owner-confirmed CI evidence is job-log content the owner read while signed in; it was not read independently for the record.
+
+| Item | Value | Evidence class |
+| --- | --- | --- |
+| Authorization | Owner, 2026-12-01: test-only, northstar-infrastructure. Whether as option B or C is not recorded; their test scope is the same | Owner authorization |
+| PR and merge | #74, head `a1f9f24`. Merged on 2026-12-02 at 15:58:58 UTC as the normal merge commit **`0998d42`** (parents `e9b8f28` and `a1f9f24`); tree identical to `a1f9f24` | Verified source fact |
+| Scope | One added file, `tests/test_ei7e_d05_t2_readonly_filesystem.py` (579 lines). No production, schema, adapter, dependency, lockfile, CI or deployment change | Verified source fact |
+| Tests | 12 test functions, **13 collected items** (`b01` runs as `file-rw` and `file-ro`) | Verified source fact |
+| Windows | 13 focused tests passed under deny access-control entries; full suite 3,979 passed, 27 skipped, 0 failed; Ruff, format and diff checks passed | Implementation report |
+| Linux CI runs | 46526085769 (`pull_request`, `a1f9f24`) and 46921235715 (`push`, `0998d42`): **success**; Ruff, format and test steps success | Verified CI metadata |
+| Linux result | 3,982 passed, 24 skipped, 339.29 s; the D05-T2 tests executed; core and application checkout revisions satisfactory | Owner-confirmed CI evidence |
+| Dependency SHAs | northstar-core `29bd34a`, northstar-application `1d17499`; not transcribed from the log | Static inference, consistent with the owner's confirmation |
+| Linux skips | 23 live Databento (opt-in), 1 register test (no `northstar-docs` in CI), 0 `tzset`, 0 D05-T2 | Static inference |
+
+**What D05-T2 establishes** (local and CI only):
+- **Unreadable file.** Every E1 reader family, the dependency probe and the use cases refuse with a typed, retryable unavailability (`DEPENDENCY_UNAVAILABLE` at the use cases). There is never an empty answer or an integrity error, and nothing is created or changed.
+- **Non-writable directory**, also with a read-only file. Reads answer exactly as from a writable directory, every connection closes, and no journal, `-wal`, `-shm` or temporary file is created.
+- **Hot journal in a non-writable directory.** Refused (`SQLITE_READONLY_ROLLBACK`), never recovered, deleted or repaired.
+- **Cleanup.** Every restriction is removed even when a test fails. A cleanup failure is never hidden, and an unenforced restriction skips the test rather than passing it.
+
+**What it does not establish** (deployment-only evidence, D05-X):
+- the real read-only bind mount or named volume (Z5; OD-1, OD-2);
+- the container's read-only root filesystem;
+- E1 as uid 10001 against the host's actual ownership and modes (Z3; OD-3);
+- the deployment host's filesystem.
+
+A directory without write permission is not a read-only mount ([design section 29.8](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#298-d05-t2-filesystem-reliability-tests-2026-12-02)). **D05-12 stays PLANNED.**
+
 ## 24. D05-R readiness and acceptance
 
 | Status | Meaning | Current |
@@ -719,7 +749,7 @@ D05-T2 was proposed as optional Infrastructure read-only filesystem testing (V-8
 **Criteria for APPROVED AS EXECUTABLE** (all required):
 1. PR #50 is merged into `northstar-api` `develop`, and sections 2 and 8 are re-confirmed against the merged revision. If it is squash-merged, the merged tree must equal `3b4b202`'s T1 files. *Status 2026-12-01: **met** (merge commit `3399233`, tree identical to `3b4b202`; section 22).*
 2. The T1 Linux CI evidence of section 22 is reconciled for the run that tested the merged content. That covers the run ID, the tested API commit, all three dependency checkout SHAs, the Ruff and format results, the outcomes of `f03`, `f05`, `r03` and `r06`, and the skip list. *Status 2026-12-01: **partly met**. The run IDs, the success conclusions and the Ruff, format and test step results are established. The checkout SHAs, the pytest summary, the skip list and the individual POSIX outcomes need the job logs.*
-3. D05-T2 is dispositioned by the owner (section 23), and any approved D05-T2 slice is merged with independent CI.
+3. D05-T2 is dispositioned by the owner (section 23), and any approved D05-T2 slice is merged with independent CI. *Status 2026-12-02: **met**. The owner authorized D05-T2 on 2026-12-01; it is merged as northstar-infrastructure #74 (`0998d42`), with successful Linux CI (section 23).*
 4. The verifier's actual capabilities match every procedure step.
 5. The new-target controls of section 7 are shown to be enforceable on the chosen host (E1 to E4).
 6. Manifest approval is independently controlled (section 9; OD-4 decided).
@@ -739,7 +769,7 @@ Non-circular order (register section 20.9; design section 29.6):
 | D05-G | Merged |
 | D05-V | Completed (read-only feasibility review) |
 | D05-T1 | **Merged**: northstar-api #50, merge commit `3399233`; CI runs successful; log-level provenance outstanding (section 22) |
-| D05-T2 | Conditional; owner decision pending (section 23) |
+| D05-T2 | **Merged**: northstar-infrastructure #74, merge commit `0998d42`; test-only; CI runs successful; engineering closed; deployment evidence outstanding (section 23) |
 | D05-R | DRAFTED and merged as a draft (northstar-docs #80, `ec9d091`); executable approval later (section 24) |
 | D05-X | Separately authorized provisioning and recovery acceptance; **NOT AUTHORIZED** |
 | D1 | Separately authorized private gateway and pre-start integration; **NOT AUTHORIZED** |
@@ -760,7 +790,7 @@ None is decided here.
 | OD-5 | Restore switch-over: new directory and mount switch, or in-place replacement, after the host's rename and mount semantics are verified | Owner | Section 12 |
 | OD-6 | Restart policy and failure behaviour of the pre-start gate, avoiding uncontrolled loops (Z4) | Owner, in D1 | S4 |
 | OD-7 | Host-specific command sequences (OS, shell) for P1 to S3 | Owner, after OD-1 | Section 24, criterion 10 |
-| OD-8 | D05-T2: Option A, B or C | Owner | Section 24, criterion 3 |
+| OD-8 | D05-T2: Option A, B or C. *2026-12-02: disposed. The owner authorized D05-T2 on 2026-12-01, and it is merged (section 23)* | Owner | Section 24, criterion 3 (met) |
 | OD-9 | Retention period and location of evidence records | Owner | Appendix A |
 
 ## Appendix A: record templates
@@ -883,7 +913,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20, 21 and 22
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20, 21, 22 and 23
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
