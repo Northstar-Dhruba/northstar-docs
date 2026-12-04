@@ -77,6 +77,12 @@
 > - **Closed.** D05-T2 is **CLOSED** as an engineering slice, and the engineering coverage of V-8 is resolved.
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-12 is not VERIFIED; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
 
+> **Note, 2026-12-04 (EI7E-D05-H2-X Option B evidence and Z5 host-access risk acceptance).** The bullets and notes above are not rewritten.
+>
+> - **Evidence.** Focused, operator-executed H2-I2 and H2-B smoke tests on the deployment host PARADOX passed for Option B, the Docker named volume, with the dedicated Equity image `sha256:9328a76a…7246a25`. They were not the complete 101-container H2-X procedure, and no archived evidence was independently reviewed ([section 24](#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04)).
+> - **Owner decision.** On **2026-12-04** the owner **accepted** the residual risk that Docker Desktop administrators and users with Docker daemon access can mount or modify named-volume contents, for PARADOX as a private, single-operator deployment with Option B preferred. This is risk acceptance, not authorization to provision.
+> - **Unchanged.** **Z5 stays DEFERRED**: its formal selection is pending ([section 24.6](#246-z5-and-what-remains)). **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -2980,4 +2986,119 @@ A Windows deny entry is a real Windows permission refusal. It is not POSIX permi
 | OD-1 to OD-7, OD-9 | **OPEN** (runbook section 26). OD-8 disposed (section 23.2) |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED**; D05-12 is not VERIFIED |
+| Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+## 24. EI7E-D05-H2-X Option B storage evidence and Z5 host-access risk acceptance (2026-12-04)
+
+This section records the operator-reported H2-I2 and H2-B results on the deployment host and the owner's host-access risk acceptance of 2026-12-04, and reconciles them with the H2-P2 Z5 acceptance criteria. It adds no decision beyond the owner's risk acceptance. Z1 to Z4 (section 21.3), EI7E-D05A to D05F (section 20) and sections 22 and 23 are unchanged. **EI7E-D05 is not satisfied.**
+
+### 24.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | H2-X Option B / Z5 documentation closeout, documentation only, 2026-12-04 |
+| Sources | The owner's instruction of 2026-12-04, which reports the H2-I2 and H2-B results and records the owner's decision. The EI7E-D05-H2-P2 hardened controlled storage test plan (engineering report of 2026-12-02, delivered in the engineering session and not committed to a repository): its section S, the Z5 acceptance matrix, and section C, the resource inventory |
+| Repository state read | northstar-core `29bd34a`, northstar-application `1d17499`, northstar-infrastructure `0998d42`, northstar-api `3399233`, northstar-web `1800537`, northstar-docs `bfdc614`; all `develop`, clean |
+
+**Evidence classes used in this section:**
+
+| Class | Meaning |
+| --- | --- |
+| **OPERATOR-REPORTED HOST EVIDENCE** | Results of operator-executed runs on PARADOX, as stated in the owner's instruction. Not re-run, not read from logs, and no archived evidence reviewed for this record |
+| **OWNER DECISION** | Recorded from the owner's instruction |
+| **H2-P2 CRITERION** | A row of the H2-P2 Z5 acceptance matrix |
+
+### 24.2 What was run (OPERATOR-REPORTED HOST EVIDENCE)
+
+- **Host:** PARADOX, the deployment machine.
+- **Image (H2-I2):** a dedicated Equity image, built successfully, `sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25`. This is H2-P2 image Path 2, a dedicated build.
+
+| Run | Coverage | Result |
+| --- | --- | --- |
+| v2 | Named-volume ownership; nine-stage G2 synthetic generation; T1 full verification | **PASS** |
+| v3, v4 | Filesystem read-only enforcement; G2 `NOT_WRITABLE` refusal | **PASS** |
+| v5 | Cross-process lock contention, graceful release and reacquisition | **PASS** |
+| v6 | Five Equity API endpoints returned HTTP 200 with read-only and read-write mounts; database inventories unchanged; response hashes matched | **PASS** |
+| v7 | Linux mode and permission enforcement; replaced-database detection (T1 exit 12) | **PASS** |
+| v8 | Nine `EROFS` refusals; four repeated T1 verifications; lock recovery after the holder's termination (exit 137); final database integrity; Futures snapshot unchanged | **PASS** |
+
+**Cleanup.** Every completed run reported cleanup of its own disposable containers and volumes.
+
+**Limits of this evidence:**
+- These were **focused smoke tests**. They are **not** the complete H2-X procedure of H2-P2, whose mandatory path is 101 containers across stages S2 to S9, with a step registry and per-step evidence.
+- The results are operator-reported. **No archived evidence was independently verified** for this record.
+- The sources do not report the H2-P2 S2 image check of the dedicated image: its four package source hashes, uid 10001 and the entry points.
+
+### 24.3 Owner decision: host-access residual risk (2026-12-04)
+
+| Item | Value |
+| --- | --- |
+| Decision | The owner **ACCEPTED** the residual risk that Docker Desktop administrators and users with Docker daemon access can potentially mount or modify Docker named-volume contents |
+| Host | PARADOX |
+| Intended deployment | Private, single operator |
+| Preferred storage | Option B, the Docker named volume |
+| Scope | Risk acceptance only. **Not** authorization for operational provisioning, D05-X, the D1 activation or V1, and **not** the formal Z5 selection |
+
+This disposes of the owner decision that H2-P2 criterion 4 required for Option B.
+
+### 24.4 Reconciliation with the H2-P2 Z5 acceptance matrix
+
+H2-P2 section S: "Nothing passes from configuration … a missing record means NOT PASSED". Its conclusion was that Option B is approvable only if every mandatory row passes and the owner accepts the residual exposure of row 4.
+
+| # | H2-P2 criterion | Class | Reported evidence | Reconciliation |
+| --- | --- | --- | --- | --- |
+| 1 | Read-only enforcement | Mandatory | v3/v4; v8 (nine `EROFS`); v6 (inventories unchanged) | **DEMONSTRATED** (operator-reported) |
+| 2 | UID 10001 access | Mandatory | v2 (named-volume ownership, G2, T1 VERIFIED); v6 (HTTP 200) | **DEMONSTRATED IN FUNCTION.** The uid value itself is not stated in the reported results |
+| 3 | Linux ownership and mode enforcement | Mandatory for a Linux seal | v7 | **DEMONSTRATED** (operator-reported) |
+| 4 | Windows-side modification exposure | Mandatory: a demonstrated control or owner decision (Option B) | — | **OWNER DECISION: residual risk ACCEPTED**, 2026-12-04 (section 24.3) |
+| 5 | Cross-process locking | Mandatory | v5; v8 (recovery after exit 137) | **DEMONSTRATED.** Not mapped step by step to the nine H2-P2 lock steps |
+| 6 | T1 compatibility | Mandatory | v2; v7 (exit 12 on replacement); v8 (four repeated verifications) | **DEMONSTRATED.** The absence of a false exit 13 is not reported separately |
+| 7 | SQLite nonmutation | Mandatory | v6 (inventories unchanged, response hashes matched); v8 (final integrity) | **DEMONSTRATED** (operator-reported) |
+| 8 | Container recreation | Mandatory (verification) | v8 (four repeated T1 verifications) | **PARTIAL.** Verification in each fresh container is not stated |
+| 13 | Isolation from Futures | Mandatory (run validity) | v8 (Futures snapshot unchanged) | **DEMONSTRATED at the end of v8.** The stage-by-stage snapshots of H2-P2 are not reported |
+| 17 | G2 provisioning on the storage | Mandatory | v2 (nine-stage G2 on the named volume) | **DEMONSTRATED** (operator-reported) |
+| 9 | Unexpected writer exposure | Advisory | — | Covered by the accepted risk (section 24.3) |
+| 10, 11 | Backup and restore complexity | Advisory | Not tested | **OPEN** (section 24.6) |
+| 16 | Compose compatibility | Advisory | Not tested | **OPEN.** Per H2-P2, Option B needs a D1 Compose change (`external: true`) (section 24.6) |
+| 12, 14, 15 | Operator error risk, reproducibility, auditability | Advisory | Not reported | Not assessed |
+
+No H2-P2 disqualifying condition is reported: no FAIL_STOP, false exit 13, non-exclusive lock, reader mutation or G2 failure on the named volume.
+
+### 24.5 Demonstrated behaviour and formal acceptance
+
+| Milestone | Status |
+| --- | --- |
+| Option B technical behaviour on PARADOX | **DEMONSTRATED** by focused, operator-reported smoke tests (sections 24.2 and 24.4) |
+| Host-access residual risk (row 4) | **ACCEPTED** by the owner, 2026-12-04 |
+| Complete H2-X procedure (101 containers, per-step evidence) | **NOT EXECUTED** |
+| Independent review of archived evidence | **NOT PERFORMED** |
+| Formal Z5 acceptance | **NOT GIVEN.** Z5 stays **DEFERRED** |
+
+### 24.6 Z5 and what remains
+
+**For formal Z5 closure.** Owner decisions only; no new test is implied:
+1. **Scope acceptance.** Either accept the focused, operator-reported v2 to v8 results as sufficient Z5 evidence, in place of the complete H2-X procedure and independent evidence review, or require the gaps of section 24.4 to be evidenced: rows 2, 5, 6, 8 and 13, and the S2 image check of section 24.2.
+2. **Z5 selection.** Formally select Option B, the Docker named volume, which disposes of runbook OD-1.
+
+**Carried forward to D05-X.** These are existing open items, not new milestones. They are not needed to close Z5, but they block provisioning:
+- **Backup and restore arrangement** for a named volume (H2-P2 rows 10 and 11; acceptance-plan checks D05-09 to D05-11; runbook OD-5).
+- **Deployment configuration:**
+  - the named-volume declaration in the D1 Compose configuration (H2-P2 row 16; D1 is NOT AUTHORIZED);
+  - the read-only transition and the ownership on the chosen storage (runbook OD-2 and OD-3);
+  - the host command sequences (runbook OD-7).
+
+### 24.7 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| H2-I2 (dedicated Equity image `sha256:9328a76a…7246a25`) | **BUILT** on PARADOX (operator-reported) |
+| H2-B focused tests v2 to v8 (Option B) | **PASS** (operator-reported; not the complete H2-X procedure; archived evidence not independently verified) |
+| Host-access residual risk for Option B | **ACCEPTED** by the owner, 2026-12-04 |
+| Z1, Z2, Z4; Z3 | Unchanged (section 21.3): approved; approved in principle |
+| Z5 | **DEFERRED.** Option B preferred; row-4 risk accepted; scope acceptance and formal selection pending (section 24.6) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| OD-1 | **OPEN**, pending the Z5 selection. OD-2 to OD-7 and OD-9 stay **OPEN**; OD-8 disposed (section 23.2) |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
