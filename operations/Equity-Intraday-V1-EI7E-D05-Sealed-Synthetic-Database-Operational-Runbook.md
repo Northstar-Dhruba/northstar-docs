@@ -22,7 +22,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence) and [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance) and [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -75,7 +75,7 @@
 - broker orders, fills or trading;
 - WAL, `immutable=1`, schema migration, E1 recovery or repair;
 - changes to the G2 operator, the T1 verifier, E1, Docker, Compose, Caddy, restart policies or Futures;
-- selecting the storage form (Z5, DEFERRED) or any host path;
+- selecting the storage form (Z5, DEFERRED) or any host path; *2026-12-04: the owner selected Z5 Option B, the Docker named volume (register section 25). This runbook still selects no host path or volume name*;
 - a signing or key-management system;
 - a general inspection CLI. EI7-CF7-6 stays binding under the narrow interpretation the owner approved:
   - T1 is a distinct D05 verification capability, not an EI-7G inspection or diagnostics CLI;
@@ -178,7 +178,7 @@ Every item below must be **established and recorded** on the actual deployment h
 | --- | --- | --- | --- |
 | E1 | Deployment host OS and filesystem type of the volume holding `<EQUITY_HOST_DIR>` | Rename, permission and lock semantics differ | V-3, V-8; Z5 |
 | E2 | Container runtime and its bind, volume and user-namespace behaviour | Ownership and read-only enforcement | V-3, V-6 |
-| E3 | Storage form: host bind or named volume | **Z5 is DEFERRED**: needs an owner decision. *2026-12-04: Option B (named volume) preferred; its host-access residual risk accepted; formal selection pending (register section 24)* | Z5 |
+| E3 | Storage form: host bind or named volume | **Z5 is DEFERRED**: needs an owner decision. *2026-12-04: Option B (named volume) preferred; its host-access residual risk accepted; formal selection pending (register section 24). 2026-12-04, later: **decided**: Z5 Option B, the Docker named volume, on PARADOX (register section 25)* | Z5 |
 | E4 | The exact host directory, newly created and empty | V-1 | Section 7 |
 | E5 | Separation of database, approved manifest, backups, evidence and quarantine locations | V-7; register section 20.7 | Section 4 |
 | E6 | UID and GID mappings: provisioning identity, file owner, E1 identity (candidate uid 10001) | The operator creates mode `0o600` (F8) | Z3; V-3 |
@@ -754,7 +754,7 @@ A directory without write permission is not a read-only mount ([design section 2
 5. The new-target controls of section 7 are shown to be enforceable on the chosen host (E1 to E4).
 6. Manifest approval is independently controlled (section 9; OD-4 decided).
 7. Every failure and recovery route in section 19 has an owner and an approved mechanism.
-8. Storage, ownership and deployment prerequisites (section 6; OD-1 to OD-3, OD-5) are resolved, or explicitly defined as mandatory pre-execution gates.
+8. Storage, ownership and deployment prerequisites (section 6; OD-1 to OD-3, OD-5) are resolved, or explicitly defined as mandatory pre-execution gates. *Status 2026-12-04: **not met**. OD-1 is resolved (Z5 Option B, register section 25); OD-2, OD-3 and OD-5 stay open.*
 9. No unapproved operational capability is assumed.
 10. The host-specific command sequences (OD-7) are written and reviewed.
 
@@ -783,7 +783,7 @@ None is decided here.
 
 | ID | Decision | Owner | Blocks |
 | --- | --- | --- | --- |
-| OD-1 | Storage form: host bind or named volume (Z5). *2026-12-04: still open. Option B (named volume) preferred, with operator-reported H2-B evidence on PARADOX and the host-access residual risk accepted by the owner; scope acceptance and the formal Z5 selection pending (register section 24.6)* | Owner | P0 (E3), S2, S3 |
+| OD-1 | Storage form: host bind or named volume (Z5). *2026-12-04: still open. Option B (named volume) preferred, with operator-reported H2-B evidence on PARADOX and the host-access residual risk accepted by the owner; scope acceptance and the formal Z5 selection pending (register section 24.6). 2026-12-04, later: **resolved**. The owner approved the H2-X evidence scope (Decision 1) and selected Z5 Option B, the Docker named volume, on PARADOX (register section 25)* | Owner | P0 (E3), S2, S3 |
 | OD-2 | The read-only transition mechanism on the chosen host | Owner, after deployment verification | S2 |
 | OD-3 | UID and GID mapping and host ownership (Z3 verification) | Owner, after deployment verification | P0 (E6) |
 | OD-4 | How the startup gate establishes the approved manifest's authenticity (A4 manifest SHA-256), and how its storage is protected | Owner, in D1 design | S4 |

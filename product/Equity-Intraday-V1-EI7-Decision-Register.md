@@ -83,6 +83,13 @@
 > - **Owner decision.** On **2026-12-04** the owner **accepted** the residual risk that Docker Desktop administrators and users with Docker daemon access can mount or modify named-volume contents, for PARADOX as a private, single-operator deployment with Option B preferred. This is risk acceptance, not authorization to provision.
 > - **Unchanged.** **Z5 stays DEFERRED**: its formal selection is pending ([section 24.6](#246-z5-and-what-remains)). **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
 
+> **Note, 2026-12-04 (Z5 final storage decision).** The bullets and notes above are not rewritten; this note supersedes "Z5 stays DEFERRED" in the note above.
+>
+> - **Decisions.** On **2026-12-04** the owner approved **Decision 1, the H2-X evidence scope**, accepting the focused H2-B v2 to v8 evidence in place of the 101-container H2-X procedure, and **Decision 2, Z5**, selecting **Option B, the Docker named volume**, on PARADOX ([section 25](#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04)).
+> - **Evidence class unchanged.** The H2-B results stay operator-reported. The full procedure was not executed, and no archived evidence was independently verified.
+> - **OD-1** of the runbook is **resolved** by the Z5 selection.
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3102,3 +3109,63 @@ No H2-P2 disqualifying condition is reported: no FAIL_STOP, false exit 13, non-e
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity exposure | **Prohibited** until EI7E-D05 is satisfied |
+
+## 25. Z5 final storage decision: H2-X evidence scope and Option B selection (2026-12-04)
+
+This section records two owner decisions that dispose of the two items of section 24.6, "For formal Z5 closure". Section 24 is not rewritten: its evidence classes, reconciliation and limitations stand. Z1 to Z4 (section 21.3) and EI7E-D05A to D05F (section 20) are unchanged. **EI7E-D05 is not satisfied.**
+
+### 25.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | Z5 final storage decision, documentation only, 2026-12-04 |
+| Source | The owner's final Z5 storage decision instruction of 2026-12-04 |
+| Repository state read | northstar-docs `c70b726` (`develop`, including section 24 as northstar-docs #83) |
+
+### 25.2 Owner decisions (2026-12-04)
+
+| ID | Decision | Status |
+| --- | --- | --- |
+| Decision 1: H2-X evidence scope | The focused, operator-reported H2-B v2 to v8 smoke-test evidence (section 24.2) is accepted in place of executing the 101-container H2-X procedure. The technical limitations and evidence-class distinctions of sections 24.2, 24.4 and 24.5 remain acknowledged and are accepted for this scoped decision | **APPROVED — 2026-12-04** |
+| Decision 2: Z5 storage form | **Option B, the Docker named volume.** Host PARADOX; private, single-operator Northstar Equity deployment. The Docker host-access residual risk was accepted earlier the same day (section 24.3) | **APPROVED — 2026-12-04** |
+
+**What these decisions are not:**
+- **Owner acceptance, not new evidence.** Decision 1 accepts the reported evidence as sufficient for Z5. It does not mean the 101-container procedure was executed, or that archived evidence was independently verified. The H2-B results remain **OPERATOR-REPORTED HOST EVIDENCE**, and the gaps listed in section 24.4 remain as recorded, accepted rather than closed.
+- **No operational authority.** Neither decision authorizes provisioning, the creation of a production or operational Equity database, D05-X, the D1 activation or V1.
+
+### 25.3 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Z5 (section 21.3: "Storage form (host bind mount or named volume)") | **Decided**: Option B, the Docker named volume. Section 21.3 is not rewritten; this section supersedes its "DEFERRED" |
+| Runbook OD-1 (storage form: host bind or named volume) | **Resolved** by the Z5 selection. The runbook's P0 prerequisite E3 is decided |
+| Runbook section 24, criterion 8 | OD-1 is resolved. OD-2, OD-3 and OD-5 stay open, so the criterion stays **not met** |
+| Runbook OD-7 (host command sequences, "after OD-1") | Its precondition, OD-1, is resolved. OD-7 itself stays **OPEN** |
+| Section 24.4 reconciliation | Unchanged. Its rows keep their reported status, and the scope acceptance covers them |
+
+### 25.4 What remains (unchanged requirements, not new ones)
+
+D05-X stays **NOT AUTHORIZED** and needs its own owner authorization (section 20.4). Before it, these existing items remain:
+- **Backup and restore:** acceptance-plan checks D05-09 to D05-11, and runbook OD-5 (restore switch-over).
+- **Deployment configuration:**
+  - the named-volume declaration in the D1 Compose configuration, including `external: true` (pending; D1 is **NOT AUTHORIZED**);
+  - runbook OD-2 (read-only transition) and OD-3 (UID, GID and ownership), each under its existing requirements;
+  - runbook OD-7 (host command sequences).
+- **D05-R:** criteria 4 to 10 of runbook section 24 stay open, and D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+- **Other open items:** OD-4, OD-6 and OD-9 are unchanged.
+
+### 25.5 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| H2-X evidence scope (Decision 1) | **APPROVED — 2026-12-04** (owner acceptance of operator-reported evidence) |
+| Z5 (storage form) | **APPROVED — 2026-12-04: Option B, Docker named volume**, PARADOX, private single-operator use |
+| Host-access residual risk | **ACCEPTED** (section 24.3) |
+| Z1, Z2, Z4; Z3 | Unchanged (section 21.3): approved; approved in principle |
+| OD-1 | **RESOLVED** (Z5) |
+| OD-2 to OD-7, OD-9 | **OPEN**; OD-8 disposed (section 23.2) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under these decisions |
