@@ -1478,6 +1478,13 @@ Before any operational exposure (D1 and V1, each separately authorized):
 
 > **Note, 2026-11-30 (EI7E-D05-G).** Items 1 and 5 above are refined in governance by EI7E-D05A to EI7E-D05F (a sealed synthetic database; verification and sealing; backup and restore; journal and recovery ownership). Neither item is satisfied: the D05-01 to D05-18 evidence of the [acceptance plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md) is owed by D05-V, D05-T, D05-R and D05-X ([section 29](#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30)).
 
+> **Note, 2026-12-05 (staged D05-10 acceptance; [register section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05)).** Item 1 is not rewritten. The owner split D05-10 into **Stage A** (restore integrity, owed by D05-X) and **Stage B** (restore serving through the pre-serve gate, with identical responses, owed by D1).
+>
+> - **For D1's entry,** item 1 is met when every EI7E-D05 obligation other than D05-10 Stage B is met, including Stage A.
+> - **For D1's acceptance,** Stage B must pass.
+> - **EI7E-D05 is fully satisfied** only after Stage B. V1 and any operational exposure still require it.
+> - **Items 2 to 7** are unchanged.
+
 ### 25.11 Implementation sequence
 
 ```text

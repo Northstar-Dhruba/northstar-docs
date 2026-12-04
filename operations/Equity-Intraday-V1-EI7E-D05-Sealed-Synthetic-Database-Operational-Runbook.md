@@ -508,7 +508,7 @@ Restores **only the approved sealed image**. Restoring different or older conten
 | R10 | Copy `equity.sqlite3` only, byte for byte, into the restore volume. Then apply the post-seal modes of section 10.1 and record them |
 | R11, R12 | Size and SHA-256 equal A4. `verify --full` on the restore volume, mounted read-only, against the approved manifest exits 0 |
 | R14 | No new manifest is created; the approved manifest stays authoritative |
-| R16 | **Switch-over (OD-5).** E1 may be pointed at the verified restore volume only through the approved D1 configuration and the pre-serve gate. **Not authorized**; see section 12.2 |
+| R16 | **Switch-over (OD-5).** E1 may be pointed at the verified restore volume only through the approved D1 configuration and the pre-serve gate. **Not authorized**; see section 12.2. *2026-12-05: R16 belongs to D05-10 Stage B (D1); R1 to R15 are Stage A (D05-X)* |
 
 **Failure.** If any step fails, **E1 stays stopped**. The restore volume is labelled FAILED, kept for diagnosis and never mounted into E1. Removing it needs its own authorization, and applies only to a volume this procedure created and recorded.
 
@@ -523,6 +523,17 @@ Restores **only the approved sealed image**. Restoring different or older conten
 - **The gate.** It is D1's to integrate (Z4; OD-4; OD-6). It is **NOT IMPLEMENTED** (section 15), and D1 is **NOT AUTHORIZED**.
 - **Verification alone is not completion.** A restore volume that passes R12 completes only the file verification. **D05-10 is not complete** until identical responses after a gated restart are demonstrated.
 - **The conflict.** D05-X does not require D1 (section 25), yet D05-10 cannot be completed without the D1 gate. This needs a **separate governance resolution** ([register section 26.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#263-unresolved-d05-10-and-d1-sequencing-dependency)). No interim bypass is chosen: E1 is never started on a restored volume outside the gate.
+
+> **Update, 2026-12-05: the conflict is resolved by staged acceptance** ([register section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05)). The text above is not rewritten.
+>
+> | Stage | Owed by | Covers |
+> | --- | --- | --- |
+> | **A: restore integrity** | **D05-X** | Section 12.1, steps R1 to R15. A fresh restore volume; the served volume untouched; `verify --full` exits 0; invalid-backup rejection (section 12.3); A5 and A6 evidence; failures STOP. **No E1 start and no switch-over** |
+> | **B: restore serving acceptance** | **D1** | R16 and the remainder. The pre-serve gate implemented and validated (section 15); E1 configured for the verified restore volume and started only after the gate succeeds; identical API responses against the required reference; the remaining A6 evidence |
+>
+> - **Acceptance.** D05-10 is accepted only when **both** stages pass.
+> - **D1 entry.** D1's entry needs Stage A, not Stage B.
+> - **Unchanged.** E1 is never started on a restored volume outside the gate, and no stage bypasses a security or integrity requirement.
 
 ### 12.3 Invalid-backup rejection drills (D05-11; 2026-12-05)
 
@@ -786,7 +797,7 @@ The rows are defined in the [acceptance plan, section 5](../product/Equity-Intra
 | D05-07 Schema mismatch refused | T1 `test_s03_…` to `test_s05_…`; A3 and A7 | 8, 15 |
 | D05-08 No unauthorized writer | Process, container and mount inspection after sealing | 10, 16 |
 | D05-09 Backup equals the sealed image | Backup drill A5 (named-volume sequence B1 to B7) | 11, 11.1 |
-| D05-10 Verified identical-image restore | Restore drill A6 (named-volume mapping); identical responses after a gated restart, blocked by the D1 dependency (12.2) | 12, 12.1, 12.2 |
+| D05-10 Verified identical-image restore | Restore drill A6 (named-volume mapping); identical responses after a gated restart, blocked by the D1 dependency (12.2). *2026-12-05: staged. Stage A, R1 to R15 under D05-X; Stage B, the gated restart and identical responses under D1. Accepted only when both pass* | 12, 12.1, 12.2 |
 | D05-11 Invalid backup refused | Local: T1 tests `m02` to `m05`, `m09`, `s01`. Deployment: drills 1 to 3 (A6) | 11, 12, 12.3 |
 | D05-12 Permission failure handled | Operator tests; T1 `test_f05_…` (POSIX); D05-T2 E1 unreadable-file, non-writable-directory and hot-journal tests (merged, `0998d42`; local and CI only, section 23); the real read-only mount and the uid 10001 ownership check (D05-X) | 6, 23 |
 | D05-13 Lock contention handled | Existing fail-closed tests stay green. **Fail-closed handling is mandatory; a live-writer concurrency demonstration is not required for the sealed model; an unexpected lock blocks serving** until pre-serve verification passes again | 16, 19 (row 23) |
@@ -932,6 +943,11 @@ Non-circular order (register section 20.9; design section 29.6):
 | V1 | Separately authorized deployment acceptance; **NOT AUTHORIZED** |
 
 **D05-X does not require the D1 activation or V1 acceptance.** It needs its own authorized safety, runbook, tooling, image and deployment-environment prerequisites (register section 20.4). D1 and V1 follow it and stay blocked until the EI7E-D05 evidence is complete. A runbook being available approves neither D1 nor V1.
+
+*Amendment, 2026-12-05 ([register section 27.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#273-the-circular-dependency-and-its-resolution)).*
+- **D1's entry** needs every EI7E-D05 obligation except D05-10 Stage B, including Stage A.
+- **Stage B** (the gated restart and identical responses) is a D1 acceptance obligation.
+- **V1 and operational exposure** still need EI7E-D05 fully satisfied, including Stage B.
 
 ## 26. Open decisions
 
