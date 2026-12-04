@@ -188,6 +188,17 @@ Every row is **PLANNED**; none is VERIFIED. "Blocking" means the row must pass b
 
 Unexpected operational lock behaviour never permits serving unverified or inconsistent data.
 
+**D05-10 staged acceptance (amendment, 2026-12-05; [register section 27](Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05)).** The D05-10 row above is not rewritten. Its requirements are unchanged and are now owed in two stages:
+
+| Stage | Owed by | Evidence |
+| --- | --- | --- |
+| **A: restore integrity** | **D05-X** | A fresh, isolated restore named volume; the served volume never overwritten; T1 `verify --full` against the approved manifest; invalid-backup rejection (with D05-11); A5 and A6 evidence; any failure STOPs and nothing invalid is served. No E1 start or volume switch-over |
+| **B: restore serving acceptance** | **D1** | The pre-serve gate implemented and validated; E1 configured for the verified restored volume; started only after the gate succeeds; identical API responses against the required reference; the remaining A6 evidence |
+
+- **Acceptance.** D05-10 is accepted **only when both stages pass**; T1 verification alone is insufficient.
+- **Deployment environment.** For D05-10, the environment note above ("produced under D05-X") applies to Stage A only.
+- **D1 entry.** D05-10 Stage B is a D1 acceptance obligation, not an entry condition of D1. EI7E-D05 is satisfied only after Stage B passes.
+
 ## 6. Slices
 
 As recorded in [register section 20.9](Equity-Intraday-V1-EI7-Decision-Register.md#209-slices-and-authorization-gates): D05-G (this package, authorized) → D05-V → D05-T (only if needed) → D05-R → D05-X.

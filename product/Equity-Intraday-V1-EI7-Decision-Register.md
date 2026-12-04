@@ -101,6 +101,15 @@
 > - **D05-10 dependency.** The D05-10 restart depends on the D1 pre-serve gate, which is neither implemented nor authorized. This sequencing conflict is recorded as **unresolved**.
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (staged D05-10 restore acceptance).** The bullets and notes above are not rewritten; this note supersedes "recorded as **unresolved**" in the note above.
+>
+> - **Decision.** The owner approved splitting **D05-10** into two stages, without removing any requirement ([section 27](#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05)):
+>   - **Stage A, restore integrity**, owed by **D05-X**;
+>   - **Stage B, restore serving acceptance**, owed by **D1**.
+> - **Acceptance.** D05-10 is fully accepted **only** when both stages pass. T1 verification alone is insufficient.
+> - **D1 entry.** As it applies to D1's entry, design section 25.10 item 1 is satisfied once every other EI7E-D05 obligation, including D05-10 Stage A, is met. Stage B is carried into D1 as a D1 acceptance obligation. **EI7E-D05 is fully satisfied only after Stage B passes.**
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3242,3 +3251,82 @@ This section records four owner-approved policies for backing up and restoring t
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; none may be created under these decisions |
+
+## 27. Staged D05-10 restore acceptance and D1 sequencing (2026-12-05)
+
+This section records the owner's decision that resolves the D05-10 and D1 sequencing conflict of section 26.3. It supersedes that section's "UNRESOLVED" status; section 26.3 itself is not rewritten. No D05-10 requirement is removed. Z5 (section 25), and OD-2, OD-3, OD-5 and the backup-destination policy (section 26), are unchanged. **EI7E-D05 is not satisfied.**
+
+### 27.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-10 and D1 sequencing governance, documentation only, 2026-12-05 |
+| Source | The owner's D05-10 and D1 sequencing instruction of 2026-12-05 |
+| Repository state read | northstar-docs `113b785` (`develop`, including section 26 as northstar-docs #85) |
+
+### 27.2 Owner decision (2026-12-05)
+
+**APPROVED — 2026-12-05.** D05-10 ([acceptance plan, section 5](Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md#5-acceptance-matrix-d05-01-to-d05-18)) is split into two stages. Every original requirement is kept.
+
+| Stage | Owed by | Responsibilities | Status |
+| --- | --- | --- | --- |
+| **Stage A: restore integrity** | **D05-X** | 1. Create a fresh, isolated restore destination on the Z5-approved Docker named-volume storage. 2. Restore the approved backup without overwriting the served volume. 3. Run T1 `verify --full` against the approved manifest. 4. Demonstrate invalid-backup rejection. 5. Record the evidence in A5, A6 and the other applicable records. 6. Ensure that failures stop the procedure and can never result in serving an invalid database. **Stage A requires neither starting E1 nor a volume switch-over** | Not implemented; not executed. D05-X **NOT AUTHORIZED** |
+| **Stage B: restore serving acceptance** | **D1** | 1. Implement and validate the mandatory pre-serve gate. 2. Configure E1 to use the verified restored named volume. 3. Start E1 only after the pre-serve gate succeeds. 4. Demonstrate identical API responses against the required reference. 5. Record the remaining D05-10 restore-serving evidence. **Stage B must not bypass any existing security or integrity requirement** | Not implemented. D1 **NOT AUTHORIZED** |
+
+**Overall acceptance.** D05-10 is fully accepted **only after both Stage A and Stage B pass**. Successful T1 verification alone is insufficient.
+
+### 27.3 The circular dependency and its resolution
+
+**The conflict, as recorded before this decision:**
+1. **D05-X owes D05-10.** The acceptance plan's D05-10 row names D05-R and D05-X. Its environment note says deployment evidence "is produced under D05-X, which does not require the D1 activation or V1 acceptance first".
+2. **Full D05-10 needs D1.** It requires an E1 restart through the pre-serve gate, which D1 integrates (Z4; OD-4; OD-6). Runbook section 12.2 and section 26.3 record this.
+3. **D1 waits for EI7E-D05.** D1's entry condition is [design section 25.10](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#2510-deployment-prerequisites), item 1: "EI7E-D05 satisfied". It applies to D1 through the D1 row of section 15.9 ("the approved deployment prerequisites"). It is restated in:
+   - section 20.4 ("Both stay blocked until the EI7E-D05 evidence is complete");
+   - the D05-X row of section 20.9;
+   - [design section 29.6](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#296-dependencies);
+   - runbook section 25.
+
+   That evidence includes all of D05-10, so D1 could never start.
+
+**The amendment.** This is the smallest change that breaks the cycle:
+
+| Gate | As amended on 2026-12-05 |
+| --- | --- |
+| **D05-X acceptance** | D05-X is evaluated against **D05-10 Stage A** and its other, unchanged obligations (D05-01 to D05-18 as assigned). The Stage B part of D05-10 is not a D05-X obligation |
+| **D1 entry** (design section 25.10 item 1, as applied through section 15.9 to D1) | Satisfied when every EI7E-D05 obligation **other than D05-10 Stage B** is met, **including D05-10 Stage A**. Every other D1 prerequisite (design section 25.10 items 2 to 7) is unchanged |
+| **D1 acceptance** | D1 owes **D05-10 Stage B**. D1 is not accepted until Stage B passes. How D1 sequences Stage B relative to enabling the gateway routes is part of D1's own authorization and design, and must keep the prohibition below |
+| **EI7E-D05 satisfaction** | Only when every D05-01 to D05-18 row passes, **including both stages of D05-10** |
+| **V1 and operational exposure** | Unchanged in substance: V1 requires EI7E-D05 to be fully satisfied, including Stage B. Operational Equity exposure stays **prohibited** until EI7E-D05 is satisfied |
+
+**What this does not change:**
+- D05-X does **not** start E1 or switch volumes.
+- No interim gate, bypass or E1 start outside the pre-serve gate is authorized.
+- D05-X, D1 and V1 each still need their own explicit owner authorization.
+
+### 27.4 Effect on existing records
+
+These are dated amendments; the historical text is not rewritten.
+
+| Record | Amendment |
+| --- | --- |
+| Section 26.3 (UNRESOLVED) | Resolved by section 27 |
+| Sections 20.4, 20.9 and 15.9; design sections 25.10 and 29.6 | "Until the EI7E-D05 evidence is complete" reads, for **D1's entry**, as section 27.3. A dated note is added at design section 25.10 |
+| Acceptance plan, section 5 (D05-10) | A dated staged-acceptance note: Stage A under D05-X, Stage B under D1 |
+| Runbook sections 12.1, 12.2, 21 and 25 | Dated notes: section 12.1 is Stage A; section 12.2's conflict is resolved; R16 and the identical-response comparison belong to Stage B |
+
+### 27.5 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| Staged D05-10 acceptance | **APPROVED — 2026-12-05** |
+| D05-10 | **PLANNED**. Stage A (D05-X): not implemented or executed. Stage B (D1): not implemented or authorized. Fully accepted only when both pass |
+| D05-10 and D1 sequencing | **RESOLVED** by staged acceptance (section 27.3) |
+| D05-X | **NOT AUTHORIZED**; evaluated against Stage A and its other unchanged obligations |
+| EI-7E D1 activation | **NOT AUTHORIZED**; entry per section 27.3; owes Stage B |
+| EI-7E V1 | **NOT AUTHORIZED**; requires EI7E-D05 fully satisfied |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| OD-7 | **OPEN** |
+| Z5; OD-2, OD-3, OD-5; backup destination | Unchanged (sections 25 and 26); backup path and operational configurations **pending** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this decision |
