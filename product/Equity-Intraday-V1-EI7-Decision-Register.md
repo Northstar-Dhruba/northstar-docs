@@ -90,6 +90,17 @@
 > - **OD-1** of the runbook is **resolved** by the Z5 selection.
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (D05-X named-volume backup and restore policies).** The bullets and notes above are not rewritten.
+>
+> - **Decisions.** On **2026-12-05** the owner approved four policies for the Option B named volume ([section 26](#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05)):
+>   - **OD-5:** restore switch-over;
+>   - the **backup destination**;
+>   - **OD-2:** sealing;
+>   - **OD-3:** database ownership.
+> - **Policy level only.** No backup path, volume name, command sequence or volume switch-over is approved. OD-7 stays open.
+> - **D05-10 dependency.** The D05-10 restart depends on the D1 pre-serve gate, which is neither implemented nor authorized. This sequencing conflict is recorded as **unresolved**.
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3165,6 +3176,68 @@ D05-X stays **NOT AUTHORIZED** and needs its own owner authorization (section 20
 | Z1, Z2, Z4; Z3 | Unchanged (section 21.3): approved; approved in principle |
 | OD-1 | **RESOLVED** (Z5) |
 | OD-2 to OD-7, OD-9 | **OPEN**; OD-8 disposed (section 23.2) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under these decisions |
+
+## 26. D05-X named-volume backup and restore policies: OD-2, OD-3, OD-5 and backup destination (2026-12-05)
+
+This section records four owner-approved policies for backing up and restoring the sealed database on the Z5 Option B named volume. They are **policies**: exact paths, volume names and command sequences stay pending (OD-7). Sections 20 to 25 are unchanged. **EI7E-D05 is not satisfied.**
+
+### 26.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-X named-volume backup and restore governance, documentation only, 2026-12-05 |
+| Source | The owner's D05-X named-volume backup and restore governance instruction of 2026-12-05 |
+| Repository state read | northstar-docs `aaac38c` (`develop`); northstar-api `3399233` (T1 source and tests, read only) |
+
+### 26.2 Owner decisions (2026-12-05)
+
+| Item | Approved policy | Status |
+| --- | --- | --- |
+| OD-5: restore switch-over | Restore into a fresh, isolated Docker named volume. Verify the restored database against the approved manifest with T1 `verify --full`. Never overwrite the served named volume during a restore. Switch E1 to the verified replacement only through the approved D1 deployment configuration and pre-serve gate. If verification fails, E1 stays stopped. **No volume switch-over is authorized yet** | **APPROVED — 2026-12-05** (policy) |
+| Backup destination | A separate, access-controlled **host** backup location: outside Docker-managed volumes, the Northstar source workspace and Futures resources; preferably on a different physical storage device or destination; never mounted into E1. The exact path, access permissions, retention and recovery arrangements remain deployment-planning requirements | **APPROVED — 2026-12-05** (policy). **No path is approved** |
+| OD-2: sealing | Linux filesystem ownership and permission controls are enforced. E1 mounts the approved sealed database read-only. Ordinary write-capable processes must not modify a sealed database. The exact, safe transition from writable generation to sealed storage is documented (runbook section 10). The Docker-administrator residual-risk acceptance of Z5 (section 24.3) is unchanged | **APPROVED — 2026-12-05** (policy); exact command sequences subject to review |
+| OD-3: database ownership | The database owner and the intended E1 reading identity are **UID 10001**. The existing `0600` database-file requirement is respected (runbook F8). Pre-seal and post-seal directory permissions and ownership transitions are defined (runbook section 10). Backup and restore use an explicitly authorized identity able to read the file. No privileged-container access or permission bypass may be introduced as an undocumented workaround | **APPROVED — 2026-12-05** (policy) |
+
+**What these decisions are not:**
+- **Not a path or a name.** No host backup path, volume name or retention period is approved. The backup-destination policy is recorded separately from its still-unselected physical location.
+- **Not commands.** Command sequences are host-specific and stay subject to review and validation (OD-7). Nothing in them is tested.
+- **Not execution.** Nothing authorizes provisioning, sealing, a backup, a restore, a drill, a volume switch-over, D05-X, the D1 activation or V1.
+
+### 26.3 Unresolved D05-10 and D1 sequencing dependency
+
+- **D05-10** (acceptance plan, section 5) requires a restore drill that ends with E1 restarted and identical responses ("E1 stopped; verify; restart").
+- **Restart path.** Runbook step R16 and the OD-5 policy permit an E1 restart, or a switch-over, only through the pre-serve gate and the approved D1 configuration.
+- **The gate belongs to D1.** Z4, OD-4 and OD-6 place it there. It is **NOT IMPLEMENTED** (runbook section 15), and D1 is **NOT AUTHORIZED**.
+- **Verification alone is not completion.** A successfully verified restore file does **not** complete D05-10; identical E1 responses after a gated restart are required.
+- **The conflict.** D05-X does not require D1, yet D05-10 cannot be completed without the D1 gate. This sequencing conflict **needs a separate governance resolution**. No interim bypass is chosen or authorized.
+
+### 26.4 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook OD-2, OD-3, OD-5 | **Decided at policy level**, 2026-12-05. Their exact mechanisms are recorded in the runbook as mandatory pre-execution gates, pending OD-7 |
+| Runbook OD-7 | **OPEN**: host-specific command sequences require review and validation |
+| Runbook P0 E5 | The backup-destination policy is decided; the physical location stays to be selected and recorded in the authorization record |
+| Runbook section 24, criterion 8 | OD-1 is resolved (section 25); OD-2, OD-3 and OD-5 are decided as policy. Whether the gates as documented meet criterion 8 is for the owner's executable review of D05-R. Not assessed as met here |
+| D05-09, D05-10, D05-11 | Stay **PLANNED**. The runbook now defines their named-volume procedures and drills (sections 11.1, 12.1 to 12.3) |
+
+### 26.5 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-5 (restore switch-over) | **APPROVED — 2026-12-05** (policy); switch-over **not authorized** |
+| Backup destination | **APPROVED — 2026-12-05** (policy); physical path **not selected** |
+| OD-2 (sealing) | **APPROVED — 2026-12-05** (policy); command sequences pending |
+| OD-3 (ownership, UID 10001) | **APPROVED — 2026-12-05** (policy) |
+| OD-7 | **OPEN** |
+| OD-4, OD-6, OD-9 | **OPEN** (unchanged); OD-1 resolved (section 25); OD-8 disposed (section 23.2) |
+| D05-10 and D1 sequencing | **UNRESOLVED**; needs separate governance resolution (section 26.3) |
+| Z5; H2-X evidence scope | Unchanged (section 25) |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
