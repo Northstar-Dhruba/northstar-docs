@@ -14,7 +14,7 @@
 | V1 deployment acceptance | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-R readiness | **DRAFTED** (section 24). Not approved as executable; not executed |
-| OD-7 host-specific templates | *2026-12-05:* **PREPARED — TEMPLATE — NOT EXECUTED** ([section 27](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)). Not reviewed; not validated on PARADOX. OD-7 stays **OPEN**. *2026-12-05, later:* PV-6 operator-reported for `verify --full`; PV-1 to PV-10 reconciled in section 27.10 (none fully demonstrated). OD-7 stays **OPEN**. *2026-12-05, later still:* PV-1 to PV-5 and PV-7 to PV-10 operator-reported PASS at focused or host-only scope; PV-6 **PARTIAL** (section 27.10). OD-7 stays **OPEN**. *2026-12-05, owner readiness:* decision matrix, OD-4 and OD-9 recommendations, template review findings and closure matrix prepared, none decided ([register section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05)). OD-7 stays **OPEN** |
+| OD-7 host-specific templates | *2026-12-05:* **PREPARED — TEMPLATE — NOT EXECUTED** ([section 27](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)). Not reviewed; not validated on PARADOX. OD-7 stays **OPEN**. *2026-12-05, later:* PV-6 operator-reported for `verify --full`; PV-1 to PV-10 reconciled in section 27.10 (none fully demonstrated). OD-7 stays **OPEN**. *2026-12-05, later still:* PV-1 to PV-5 and PV-7 to PV-10 operator-reported PASS at focused or host-only scope; PV-6 **PARTIAL** (section 27.10). OD-7 stays **OPEN**. *2026-12-05, owner readiness:* decision matrix, OD-4 and OD-9 recommendations, template review findings and closure matrix prepared, none decided ([register section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05)). OD-7 stays **OPEN**. *2026-12-05, template completion:* P1, S1, manifest placement, Futures snapshot, quarantine and drill 0 templates written; review findings 1 to 4 corrected; **not reviewed, not executed** ([register section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05)). *2026-12-06:* an independent safety review's BLOCKERS 1 to 3 and MAJOR 4 resolved; mock-tested (68 of 68), **not host-verified**. OD-7 stays **OPEN** |
 
 **Read this first.**
 - Nothing in this document has been run. It is not a validated procedure.
@@ -23,7 +23,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence) and [section 29](../product/Equity-Intraday-V1-EI7-Decision-Register.md#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05) (OD-7 PV evidence reconciliation and the PV-6 result) and [section 30](../product/Equity-Intraday-V1-EI7-Decision-Register.md#30-od-7-focused-and-host-only-pv-validation-results-2026-12-05) (OD-7 focused and host-only PV results) and [section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05) (OD-7 owner decision and closure readiness, proposals only);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence) and [section 29](../product/Equity-Intraday-V1-EI7-Decision-Register.md#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05) (OD-7 PV evidence reconciliation and the PV-6 result) and [section 30](../product/Equity-Intraday-V1-EI7-Decision-Register.md#30-od-7-focused-and-host-only-pv-validation-results-2026-12-05) (OD-7 focused and host-only PV results) and [section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05) (OD-7 owner decision and closure readiness, proposals only) and [section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05) (OD-7 host template completion);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -943,7 +943,7 @@ A directory without write permission is not a read-only mount ([design section 2
 7. Every failure and recovery route in section 19 has an owner and an approved mechanism.
 8. Storage, ownership and deployment prerequisites (section 6; OD-1 to OD-3, OD-5) are resolved, or explicitly defined as mandatory pre-execution gates. *Status 2026-12-04: **not met**. OD-1 is resolved (Z5 Option B, register section 25); OD-2, OD-3 and OD-5 stay open. Status 2026-12-05: OD-2, OD-3 and OD-5 are decided **as policy** (register section 26). Their mechanisms are documented as mandatory pre-execution gates (sections 10.1, 11.1, 12.1), pending OD-7. Whether this meets the criterion is for the owner's executable review; it is not assessed as met here.*
 9. No unapproved operational capability is assumed.
-10. The host-specific command sequences (OD-7) are written and reviewed. *Status 2026-12-05: **written as templates** (section 27); **not reviewed** and not validated on PARADOX. **Not met**. 2026-12-05, later: still **not met**. S1, P1 and Futures snapshot commands are not written, and the review found defects to correct ([register section 31.6](../product/Equity-Intraday-V1-EI7-Decision-Register.md#316-runbook-template-review-no-template-executed)).*
+10. The host-specific command sequences (OD-7) are written and reviewed. *Status 2026-12-05: **written as templates** (section 27); **not reviewed** and not validated on PARADOX. **Not met**. 2026-12-05, later: still **not met**. S1, P1 and Futures snapshot commands are not written, and the review found defects to correct ([register section 31.6](../product/Equity-Intraday-V1-EI7-Decision-Register.md#316-runbook-template-review-no-template-executed)). 2026-12-05, template completion: the missing templates are written and the defects corrected (register section 32). Still **not met**: the owner has not reviewed them. 2026-12-06: revised after an independent safety review (register section 32.4). Still **not met**.*
 
 **EXECUTED AND VERIFIED** additionally needs the D05-X records A1 to A7, reviewed against the acceptance plan.
 
@@ -981,7 +981,7 @@ None is decided here.
 | OD-4 | How the startup gate establishes the approved manifest's authenticity (A4 manifest SHA-256), and how its storage is protected. *2026-12-05: still **OPEN**. A storage and authenticity recommendation is **PROPOSED**, not decided; the path and the independent anchor location are owner choices ([register section 31.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#314-od-4-approved-manifest-storage-and-authenticity-proposed))* | Owner, in D1 design | S4 |
 | OD-5 | Restore switch-over: new directory and mount switch, or in-place replacement, after the host's rename and mount semantics are verified. *2026-12-05: **policy approved**: restore into a fresh, isolated named volume; never overwrite the served volume; switch only through the approved D1 configuration and the pre-serve gate; no switch-over authorized (section 12.1; register section 26)* | Owner | Section 12 |
 | OD-6 | Restart policy and failure behaviour of the pre-start gate, avoiding uncontrolled loops (Z4) | Owner, in D1 | S4 |
-| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated. 2026-12-05, later: templates written (section 27); review, PARADOX validation (PV-1 to PV-10) and the items of section 27.11 remain. Still **OPEN**. 2026-12-05, PV reconciliation: PV-6 operator-reported for `verify --full`; PV-2, PV-3 and PV-6 partial; seven items not tested (section 27.10; register section 29). Still **OPEN**. 2026-12-05, focused and host-only runs: PV-1 to PV-5 and PV-7 to PV-10 operator-reported PASS at their stated scope; PV-6 **PARTIAL** (section 27.10; register section 30). Template review and the remaining items of section 27.11 remain. Still **OPEN**. 2026-12-05, owner readiness: closure blockers identified: the S1, P1 and Futures snapshot commands; review findings 1 to 4; the owner's template review and PV acceptance ([register section 31.8](../product/Equity-Intraday-V1-EI7-Decision-Register.md#318-od-7-closure-matrix)). Still **OPEN**.* | Owner, after OD-1 | Section 24, criterion 10 |
+| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated. 2026-12-05, later: templates written (section 27); review, PARADOX validation (PV-1 to PV-10) and the items of section 27.11 remain. Still **OPEN**. 2026-12-05, PV reconciliation: PV-6 operator-reported for `verify --full`; PV-2, PV-3 and PV-6 partial; seven items not tested (section 27.10; register section 29). Still **OPEN**. 2026-12-05, focused and host-only runs: PV-1 to PV-5 and PV-7 to PV-10 operator-reported PASS at their stated scope; PV-6 **PARTIAL** (section 27.10; register section 30). Template review and the remaining items of section 27.11 remain. Still **OPEN**. 2026-12-05, owner readiness: closure blockers identified: the S1, P1 and Futures snapshot commands; review findings 1 to 4; the owner's template review and PV acceptance ([register section 31.8](../product/Equity-Intraday-V1-EI7-Decision-Register.md#318-od-7-closure-matrix)). Still **OPEN**. 2026-12-05, template completion: the template blockers are cleared (register section 32.7). The owner's template review and PV acceptance remain. Still **OPEN**. 2026-12-06: the independent review's BLOCKERS and MAJOR resolved in the templates (register section 32.4); still **OPEN**.* | Owner, after OD-1 | Section 24, criterion 10 |
 | OD-8 | D05-T2: Option A, B or C. *2026-12-02: disposed. The owner authorized D05-T2 on 2026-12-01, and it is merged (section 23)* | Owner | Section 24, criterion 3 (met) |
 | OD-9 | Retention period and location of evidence records. *2026-12-05: still **OPEN**. A recommendation is **PROPOSED**, not decided; the path, the off-host destination and the retention period are owner choices ([register section 31.5](../product/Equity-Intraday-V1-EI7-Decision-Register.md#315-od-9-evidence-location-and-retention-proposed))* | Owner | Appendix A |
 
@@ -1036,19 +1036,42 @@ Sections 10.1, 11.1, 12.1 and 12.3 stay in force. Where this section and those s
 | `<IMAGE_GID>` | The GID observed in NV6 | Recorded, never assumed. *2026-12-05:* observed as 999 in a disposable run (OPERATOR-REPORTED, register section 30.2); still read in NV6 and NV7 of each run |
 | `<RUN_ID>` | One per procedure run, in the form of the UID access test: `northstar-od7-<procedure>-<yyyymmddThhmmssZ, lower case>-<8 hex>` | Recorded in the record that run fills |
 
-**Settings block** (TEMPLATE — NOT EXECUTED). Every step below assumes these variables:
+**Settings block** (TEMPLATE — NOT EXECUTED). *Revised 2026-12-06 ([register section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05)).* Every procedure script pastes this block first, after its two header lines:
 
 ```powershell
-# TEMPLATE — NOT EXECUTED. Values in <ANGLE_BRACKETS> are fixed only in the authorization record.
+# [od7-settings] Settings block (section 27.2). TEMPLATE — NOT EXECUTED.
+# Values in <ANGLE_BRACKETS> are fixed only in the authorization or owner record named beside them.
+# An unset value STOPs the first function that needs it (Resolve-NsFullPath, Assert-NsA4Inputs, Get-NsFuturesSnapshot).
 $Image      = 'sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25'
 $BackupRoot = 'C:\Local Disk(E)\Codes\Northstar-Equity-Backups'
-$Served     = '<SERVED_EQUITY_VOLUME>'
-$Manifest   = '<APPROVED_MANIFEST_PATH>'     # host file; its SHA-256 equals A4's manifest identity
-$RunId      = '<RUN_ID>'
-$Ev         = Join-Path '<EVIDENCE_DIR>' $RunId
+$Served     = '<SERVED_EQUITY_VOLUME>'           # A1; naming policy below
+$Manifest   = '<APPROVED_MANIFEST_PATH>'         # OD-4; host file; its SHA-256 equals A4's manifest identity
+$RunId      = '<RUN_ID>'                         # one per procedure run, or the run being recovered
+$EvidenceRoot    = '<EVIDENCE_DIR>'              # OD-9; $Ev is created by Start-NsRun (H-0), never here
+$SourceWorkspace = '<NORTHSTAR_SOURCE_WORKSPACE>'  # A1; no Equity root may overlap it
+$FuturesDeploy       = '<FUTURES_DEPLOY_DIR>'      # A1; section 27.3.1
+$FuturesEvidenceRoot = '<FUTURES_EVIDENCE_ROOT>'   # A1; never used by Equity
+$ImageGid   = '999'                              # observed in the focus run (register section 30.2); NV6 and NV7 re-read it
+$VolumeNamePolicy = '<OWNER: run-id | ledger-only>'        # section 27.11, item 3
+$ServedAnchorPath = '<nv8-anchor.txt of the A2 provisioning run>'
+$T1SourceRevision = '<FROM THE H2-P2 S2 IMAGE CHECK>'      # section 27.11, item 10
+# A4 inputs: copied by the executor from the owner-signed A4 record, never computed by a script.
+$A4Reference      = '<A4_REFERENCE>'
+$A4Source         = '<WHERE THE OWNER-SIGNED A4 RECORD IS HELD>'
+$A4ManifestSha256 = '<A4_MANIFEST_SHA256>'      # upper-case hex
+$A4DatabaseSha256 = '<A4_DATABASE_SHA256>'      # upper-case hex
 $ManifestMount = "type=bind,source=$Manifest,target=/manifest/approved-manifest.json,readonly"
 $DataCover     = 'type=tmpfs,target=/data,tmpfs-size=1048576,tmpfs-mode=0700'
 ```
+
+**Run rules** (every block in this section):
+- **Saved scripts, terminating errors.** Each procedure is one saved script, run with `powershell.exe -NoProfile -File …` in a console window (not the ISE or a remote session).
+  - It starts with `$ErrorActionPreference = 'Stop'` and `Set-StrictMode -Version 2.0`; `Assert-NsSession` refuses to run otherwise.
+  - A failed statement, file read, JSON parse or native call therefore ends the procedure. No later step runs, and no stale value is used.
+- **No expected-failure probes.** Under `Stop`, Windows PowerShell 5.1 turns redirected native stderr (`2>$null`) into a terminating error. Absence is checked only with exact inventories: `Get-NsVolumeSet`, and `container ls --filter id=`.
+- **Paths:** no comma, `[`, `]`, `*`, `?`, `<`, `>`, `|` or `"`. `Resolve-NsFullPath` STOPs on them, and on an unset placeholder.
+- **Placeholders block execution.** Every `<ANGLE_BRACKET>` value is refused by the first function that needs it. A procedure run with the blocks as written STOPs before any Docker call (register section 32.3, test P01).
+
 
 ### 27.3 Standard helper profile, pre-start inspection and owned cleanup
 
@@ -1057,67 +1080,794 @@ Every container in this section is a **one-shot helper** created from the pinned
 **Mount rules (all helpers):**
 - An Equity named volume is mounted at **`/equity`**, the path of the D1-A overlay (F21). The only exception is the ownership initialization NV6 (section 27.4).
 - Because `/equity` is not the image's `VOLUME` path, **every** helper that mounts the volume at `/equity` also mounts `$DataCover`, a tmpfs at `/data`. Without it, Docker creates an anonymous volume for `VOLUME ["/data"]` (F22, E18; PV-4). The tmpfs is root-owned with mode `0700`, so UID 10001 cannot write to it.
-- Read-only mounts carry `readonly`. A writable mount is used only in NV6, P1, SL5, B3 (the new backup folder only) and R10 (the new restore volume only).
+- Read-only mounts carry `readonly`. A writable mount is used only in NV6, P1, SL5, B3 (the new backup folder only) and R10 (the new restore volume only). *2026-12-05: and CV4 (the new S1 capture folder only, section 27.5.2).*
 - No Futures volume, path, setting or credential, and no `NORTHSTAR_*` environment variable, is ever given to a helper (section 18; E12).
 
-**H-1: create.** TEMPLATE — NOT EXECUTED:
+**H-0: execution model and run library** (*revised 2026-12-06*). **Blocked while OD-9 is open:** `<EVIDENCE_DIR>` is not selected.
+
+Every procedure is one saved script with the same shape (sections 27.5.1 to 27.5.3 and 27.9 give the complete scripts):
+1. the header: `$ErrorActionPreference = 'Stop'` and `Set-StrictMode -Version 2.0`;
+2. pasted verbatim: the settings block (27.2), the Futures block (27.3.1), the run library below and, where needed, `Invoke-NsVolumeInit` (27.4);
+3. `Start-NsRun`, **inside** `try`;
+4. the steps;
+5. `catch`: `Write-NsFailure` records the original error, which is then rethrown;
+6. `finally`: `Invoke-NsPostRun` runs whenever the run folder exists.
+
+**`Start-NsRun` (H-0).** It STOPs before creating anything if any of these holds:
+- the session is unsafe;
+- `<RUN_ID>` is malformed;
+- the Docker CLI is missing;
+- the evidence root is unresolved, missing or not a restricted root, or it overlaps the backup root, the source workspace or a Futures path;
+- **any earlier run folder is not closed**;
+- **any run-labelled container exists**.
+
+It then writes, in this order:
+1. the new run folder `$Ev`, which inherits exactly the root's entries and is never reused;
+2. `run-state.txt`, naming the volumes to quarantine on failure;
+3. the volume baseline;
+4. the A4 inputs, when the procedure needs them;
+5. FS1.
+
+**`Invoke-NsPostRun`** runs in the `finally` block and in the recovery script. It never creates a resource.
+- **Helpers.** It lists containers by this run's label **and** by name. A container is removed only if all of these hold:
+  - a 64-hex ID;
+  - the name `<RUN_ID>-<step>`;
+  - both run labels matching;
+  - state `created` or `exited`.
+
+  Its state, mounts and logs are recorded before removal, which is by exact ID.
+  - A running container is left in place; recovery is rerun after it exits.
+  - An ambiguous container is never removed. It is reported, and the run stays open.
+- **Volumes.** It reports, and never removes, any volume that appeared or disappeared unexpectedly.
+- **Quarantine.** On failure it records each subject volume named in `run-state.txt` as **QUARANTINED**, in a new `quarantine-<n>.txt` that is never rewritten. The subject volume is the served volume for P1 and S1, and the restore volume for a restore. It is recorded only if it exists, or if this run spent its name at NV1.
+- **Futures.** It takes FS2 and compares it exactly with FS1. A missing FS1 is accepted only if the run failed before FS1 and owns no Docker resource.
+- **Record.** It writes `post-run-<n>.txt` with one outcome:
+
+  | Outcome | Meaning | The run is then |
+  | --- | --- | --- |
+  | `COMPLETE` | The procedure succeeded and reconciled; `run-complete.txt` is also written | Closed |
+  | `RECOVERED` | The procedure FAILED, and was reconciled cleanly | Closed |
+  | `INCOMPLETE` | Something could not be reconciled. This is a STOP | Open: every new run is refused until a later recovery ends `RECOVERED` |
+
+**Interruption.** If the process dies, `finally` does not run:
+- the run stays open, and `Start-NsRun` refuses every new run;
+- the recovery script below reopens the existing folder (access control checked; nothing created) and runs `Invoke-NsPostRun -Completed $false`;
+- a recovered run is always FAILED, and its subject volume is quarantined;
+- recovery may be repeated. It never overwrites, and records each attempt as a new `post-run-<n>.txt`.
+
+TEMPLATE — NOT EXECUTED (the run library, pasted verbatim into every procedure script):
 
 ```powershell
-# $Step names the step (for example 'b2-verify-source'); $Mounts and $Command are set by the step.
-$VolumesBefore = docker volume ls --quiet
-$Id = docker container create --pull never `
-    --name "$RunId-$Step" `
-    --label "northstar.od7.run=$RunId" --label "northstar.od7.step=$Step" `
-    --user 10001 --network none --read-only `
-    --cap-drop ALL --security-opt no-new-privileges:true --restart no `
-    @Mounts $Image @Command
-if ($LASTEXITCODE -ne 0) { throw "STOP: $Step was not created" }
+# [od7-lib] Run library (section 27.3, H-0). TEMPLATE — NOT EXECUTED.
+# Pasted verbatim into every procedure script, after the settings block (27.2) and the Futures block (27.3.1).
+# Requires: $ErrorActionPreference = 'Stop' and Set-StrictMode -Version 2.0 (Assert-NsSession checks both).
+
+function Assert-NsSession {
+    # Every procedure script runs with terminating errors and strict mode, in Windows PowerShell 5.1.
+    if ($ErrorActionPreference -ne 'Stop') { throw 'STOP: $ErrorActionPreference must be Stop in every procedure script' }
+    $strict = $true
+    try { $null = $__nsStrictModeProbe; $strict = $false } catch { $strict = $true }
+    if (-not $strict) { throw 'STOP: Set-StrictMode -Version 2.0 must be in force' }
+    $v = $PSVersionTable.PSVersion
+    if ($v.Major -ne 5 -or $v.Minor -ne 1) { throw "STOP: Windows PowerShell 5.1 is required; found $v" }
+}
+
+function Invoke-NsDocker {
+    # One Docker CLI call. STOP on a missing CLI or a non-zero exit; returns a flat string[] (never $null).
+    param([string[]]$Arguments)
+    $global:LASTEXITCODE = -1
+    $out = & docker @Arguments
+    if ($LASTEXITCODE -ne 0) { throw "STOP: docker $($Arguments -join ' ') failed (exit $LASTEXITCODE)" }
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($item in @($out)) {
+        if ($null -eq $item) { continue }
+        if ($item -isnot [string]) { throw "STOP: docker $($Arguments -join ' ') returned non-text output" }
+        $lines.Add($item)
+    }
+    return ,$lines.ToArray()
+}
+
+function ConvertFrom-NsJson {
+    # Strict JSON parse. STOP on empty or malformed text. Arrays are returned whole (assign, never wrap in @( )).
+    param([AllowNull()][string]$Text, [string]$What)
+    if ([string]::IsNullOrWhiteSpace($Text)) { throw "STOP: empty JSON for $What" }
+    try { $value = $Text | ConvertFrom-Json } catch { throw "STOP: malformed JSON for ${What}: $($_.Exception.Message)" }
+    return ,$value
+}
+
+function Get-NsProp {
+    # A property value, or $null if the object or the property is absent (Docker omits false and empty fields).
+    param([AllowNull()]$Object, [string]$Name)
+    if ($null -eq $Object) { return $null }
+    $p = $Object.PSObject.Properties[$Name]
+    if ($null -eq $p) { return $null }
+    return ,$p.Value
+}
+
+function Read-NsLines {
+    # All lines of an existing file. STOP if it is missing or unreadable; never returns a stale value.
+    param([string]$Path, [string]$What)
+    if (-not [System.IO.File]::Exists($Path)) { throw "STOP: $What not found: $Path" }
+    try { $lines = [System.IO.File]::ReadAllLines($Path) } catch { throw "STOP: $What unreadable: $($_.Exception.Message)" }
+    return ,([string[]]$lines)
+}
+
+function Read-NsBytes {
+    param([string]$Path, [string]$What)
+    if (-not [System.IO.File]::Exists($Path)) { throw "STOP: $What not found: $Path" }
+    try { $bytes = [System.IO.File]::ReadAllBytes($Path) } catch { throw "STOP: $What unreadable: $($_.Exception.Message)" }
+    return ,$bytes
+}
+
+function Get-NsSha256 {
+    param([string]$Path, [string]$What)
+    if (-not [System.IO.File]::Exists($Path)) { throw "STOP: $What not found: $Path" }
+    try { $h = (Get-FileHash -Algorithm SHA256 -LiteralPath $Path).Hash } catch { throw "STOP: $What could not be hashed: $($_.Exception.Message)" }
+    if ($h -cnotmatch '^[0-9A-F]{64}$') { throw "STOP: $What hash is malformed" }
+    return $h
+}
+
+function Resolve-NsFullPath {
+    # A resolved absolute Windows path. STOP on an unset placeholder, a relative path or an unsafe character.
+    param([AllowNull()][string]$Path, [string]$What)
+    if ([string]::IsNullOrWhiteSpace($Path) -or $Path -match '[<>"|?*,\[\]]' -or $Path -notmatch '^[A-Za-z]:\\') {
+        throw "STOP: $What '$Path' is not a resolved absolute Windows path (unset placeholder or unsafe character)"
+    }
+    return [System.IO.Path]::GetFullPath($Path).TrimEnd('\')
+}
+
+function Test-NsPathOverlap {
+    # True if either path equals or contains the other (case-insensitive). Both are validated first.
+    param([string]$A, [string]$B, [string]$WhatA = 'path', [string]$WhatB = 'path')
+    $x = (Resolve-NsFullPath $A $WhatA) + '\'
+    $y = (Resolve-NsFullPath $B $WhatB) + '\'
+    return ($x.StartsWith($y, [System.StringComparison]::OrdinalIgnoreCase) -or
+            $y.StartsWith($x, [System.StringComparison]::OrdinalIgnoreCase))
+}
+
+function ConvertTo-NsNameSet {
+    # Exact, ordinal, sorted set of Docker object names. STOP on a blank, malformed or duplicate line.
+    param([AllowNull()][string[]]$Lines, [string]$What)
+    $set = New-Object 'System.Collections.Generic.SortedSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($line in @($Lines)) {
+        if ($null -eq $line) { continue }
+        if ($line -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: malformed $What line '$line'" }
+        if (-not $set.Add($line)) { throw "STOP: duplicate $What '$line'" }
+    }
+    return ,([string[]]@($set))
+}
+
+function Get-NsVolumeSet {
+    $lines = Invoke-NsDocker @('volume', 'ls', '--format', '{{.Name}}')
+    return ,(ConvertTo-NsNameSet -Lines $lines -What 'volume')
+}
+
+function Assert-NsSetDelta {
+    # STOP unless After = Before + Added - Removed exactly (ordinal, case-sensitive).
+    param([AllowNull()][string[]]$Before, [AllowNull()][string[]]$After,
+          [string[]]$Added = @(), [string[]]$Removed = @(), [string]$What = 'volume')
+    $b = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    $a = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($n in @($Before)) { if ($null -ne $n) { [void]$b.Add($n) } }
+    foreach ($n in @($After))  { if ($null -ne $n) { [void]$a.Add($n) } }
+    $gotAdded   = New-Object 'System.Collections.Generic.SortedSet[string]' ([System.StringComparer]::Ordinal)
+    $gotRemoved = New-Object 'System.Collections.Generic.SortedSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($n in $a) { if (-not $b.Contains($n)) { [void]$gotAdded.Add($n) } }
+    foreach ($n in $b) { if (-not $a.Contains($n)) { [void]$gotRemoved.Add($n) } }
+    $wantAdded   = New-Object 'System.Collections.Generic.SortedSet[string]' ([System.StringComparer]::Ordinal)
+    $wantRemoved = New-Object 'System.Collections.Generic.SortedSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($n in @($Added))   { if ($null -ne $n) { [void]$wantAdded.Add($n) } }
+    foreach ($n in @($Removed)) { if ($null -ne $n) { [void]$wantRemoved.Add($n) } }
+    if (-not $gotAdded.SetEquals($wantAdded) -or -not $gotRemoved.SetEquals($wantRemoved)) {
+        throw ("STOP: unexpected $What change: added [" + (@($gotAdded) -join ',') + '] expected [' + (@($wantAdded) -join ',') +
+               '], removed [' + (@($gotRemoved) -join ',') + '] expected [' + (@($wantRemoved) -join ',') + ']')
+    }
+}
+
+function Get-NsAceKeys {
+    # 'SID|Allow|rights' for each access rule, sorted ordinally.
+    param([string]$Path)
+    try { $acl = Get-Acl -LiteralPath $Path } catch { throw "STOP: access control of $Path unreadable: $($_.Exception.Message)" }
+    $keys = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($r in $acl.Access) {
+        $sid = $r.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value
+        $keys.Add("$sid|$($r.AccessControlType)|$([int]$r.FileSystemRights)")
+    }
+    $arr = $keys.ToArray(); [System.Array]::Sort($arr, [System.StringComparer]::Ordinal)
+    return ,$arr
+}
+
+function Assert-NsRestrictedRoot {
+    # A root of owned folders: inheritance disabled; Allow-only; no generic rights; no broad principal;
+    # every entry applies to child folders and files.
+    param([string]$Path)
+    try { $acl = Get-Acl -LiteralPath $Path } catch { throw "STOP: access control of $Path unreadable: $($_.Exception.Message)" }
+    if (-not $acl.AreAccessRulesProtected) { throw "STOP: inheritance is enabled on $Path" }
+    if (@($acl.Access).Count -eq 0) { throw "STOP: $Path has no access entries" }
+    foreach ($r in $acl.Access) {
+        $sid = $r.IdentityReference.Translate([System.Security.Principal.SecurityIdentifier]).Value
+        if (@('S-1-1-0', 'S-1-5-11', 'S-1-5-32-545') -contains $sid) { throw "STOP: broad access entry $sid on $Path" }
+        if ($r.AccessControlType -ne [System.Security.AccessControl.AccessControlType]::Allow) { throw "STOP: non-Allow entry on $Path" }
+        if (([int]$r.FileSystemRights -band 0xF0000000) -ne 0) { throw "STOP: generic rights on $Path; comparison undefined" }
+        if ($r.InheritanceFlags -ne 'ContainerInherit, ObjectInherit' -or $r.PropagationFlags -ne 'None') { throw "STOP: entry for $sid on $Path is not inherited by children" }
+    }
+}
+
+function Assert-NsInheritedChildAcl {
+    # A child folder or file: inheritance enabled; every entry inherited; the same entries as its root.
+    param([string]$Path, [string]$Root)
+    try { $acl = Get-Acl -LiteralPath $Path } catch { throw "STOP: access control of $Path unreadable: $($_.Exception.Message)" }
+    if ($acl.AreAccessRulesProtected) { throw "STOP: inheritance is disabled on $Path" }
+    foreach ($r in $acl.Access) { if (-not $r.IsInherited) { throw "STOP: explicit access entry on $Path" } }
+    $childKeys = Get-NsAceKeys $Path; $rootKeys = Get-NsAceKeys $Root
+    if (($childKeys -join ';') -cne ($rootKeys -join ';')) { throw "STOP: the access entries of $Path differ from $Root" }
+}
+
+function New-NsOwnedFolder {
+    # A NEW, empty folder directly under a root, inheriting exactly its entries. Never reused.
+    param([string]$Root, [string]$Name)
+    if ($Name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') { throw "STOP: folder name '$Name' is not allowed" }
+    $path = [System.IO.Path]::Combine($Root, $Name)
+    try { [void](New-Item -ItemType Directory -Path $path -ErrorAction Stop) }
+    catch { throw "STOP: folder '$path' could not be created new: $($_.Exception.Message)" }
+    Assert-NsInheritedChildAcl -Path $path -Root $Root
+    if (@(Get-ChildItem -LiteralPath $path -Force).Count -ne 0) { throw "STOP: new folder '$path' is not empty" }
+    return $path
+}
+
+function Get-NsEvidencePath {
+    # A new file name directly inside $Ev; STOP if the name is unsafe or the file exists.
+    param([string]$Name)
+    if ($Name -cnotmatch '^[a-z0-9][a-z0-9._-]*$') { throw "STOP: evidence name '$Name' is not allowed" }
+    $path = [System.IO.Path]::Combine($Ev, $Name)
+    if ([System.IO.Path]::GetDirectoryName($path) -cne $Ev) { throw "STOP: evidence path '$path' is outside $Ev" }
+    if ([System.IO.File]::Exists($path) -or [System.IO.Directory]::Exists($path)) { throw "STOP: evidence '$path' already exists" }
+    return $path
+}
+
+function Get-NsNextEvidenceName {
+    # The first unused '<prefix>-<n><suffix>' in $Ev (for repeated recovery; never overwrites).
+    param([string]$Prefix, [string]$Suffix)
+    for ($n = 1; $n -le 999; $n++) {
+        $name = "$Prefix-$n$Suffix"
+        $path = [System.IO.Path]::Combine($Ev, $name)
+        if (-not [System.IO.File]::Exists($path) -and -not [System.IO.Directory]::Exists($path)) { return $name }
+    }
+    throw "STOP: no free evidence name for $Prefix"
+}
+
+function Write-NsEvidence {
+    # Write lines to a NEW evidence file (UTF-8, no BOM, LF). Never overwrites.
+    param([string]$Name, [AllowNull()][object[]]$Lines)
+    $path = Get-NsEvidencePath $Name
+    $text = (@(@($Lines) | Where-Object { $null -ne $_ } | ForEach-Object { [string]$_ }) -join "`n") + "`n"
+    $bytes = (New-Object System.Text.UTF8Encoding($false)).GetBytes($text)
+    try {
+        $fs = [System.IO.File]::Open($path, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+        try { $fs.Write($bytes, 0, $bytes.Length) } finally { $fs.Dispose() }
+    } catch { throw "STOP: evidence '$path' could not be created: $($_.Exception.Message)" }
+}
+
+function Assert-NsT1Result {
+    # The last non-empty stderr line of a T1 helper is the expected mode and result.
+    param([string]$StderrPath, [string]$Mode, [string]$Result = 'VERIFIED')
+    $lines = Read-NsLines $StderrPath 'T1 stderr'
+    $nonEmpty = @($lines | Where-Object { $_ -ne '' })
+    if ($nonEmpty.Count -eq 0) { throw "STOP: no T1 result line in $StderrPath" }
+    $r = ConvertFrom-NsJson $nonEmpty[$nonEmpty.Count - 1] 'T1 result line'
+    if ([string](Get-NsProp $r 'mode') -cne $Mode -or [string](Get-NsProp $r 'result') -cne $Result) {
+        throw "STOP: T1 result is $(Get-NsProp $r 'mode')/$(Get-NsProp $r 'result'), expected $Mode/$Result"
+    }
+}
+
+function Assert-NsManifestBytes {
+    # Bytes as T1 writes them (manifest.encode): one printable-ASCII JSON object and exactly one trailing LF.
+    param([string]$Path)
+    $b = Read-NsBytes $Path 'manifest'
+    if ($b.Length -lt 3 -or $b[0] -ne 0x7B -or $b[$b.Length - 2] -ne 0x7D -or $b[$b.Length - 1] -ne 0x0A) { throw "STOP: $Path is not one JSON object ending in a single LF" }
+    for ($i = 0; $i -lt $b.Length - 1; $i++) { if ($b[$i] -lt 0x20 -or $b[$i] -gt 0x7E) { throw "STOP: byte $i of $Path is not printable ASCII" } }
+}
+
+function Get-NsManifestDatabaseSha256 {
+    # The database SHA-256 a manifest records, upper-case.
+    param([string]$Path)
+    Assert-NsManifestBytes $Path
+    $m = ConvertFrom-NsJson ([System.Text.Encoding]::ASCII.GetString((Read-NsBytes $Path 'manifest'))) 'manifest'
+    $sha = [string](Get-NsProp (Get-NsProp $m 'database') 'sha256')
+    if ($sha -cnotmatch '^[0-9a-fA-F]{64}$') { throw "STOP: $Path records no database SHA-256" }
+    return $sha.ToUpperInvariant()
+}
+
+function Assert-NsA4Inputs {
+    # The owner-approved A4 inputs of the settings block: present, well formed, distinct,
+    # and unchanged since this run started (never derived during a run).
+    foreach ($n in @('A4Reference', 'A4Source', 'A4ManifestSha256', 'A4DatabaseSha256')) {
+        try { $v = Get-Variable -Name $n -ValueOnly } catch { throw "STOP: A4 input `$$n is not defined in the settings block" }
+        if ($v -isnot [string] -or [string]::IsNullOrWhiteSpace($v) -or $v -match '[<>|]') { throw "STOP: A4 input `$$n is unset or unsafe" }
+    }
+    if ($A4ManifestSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4ManifestSha256 is not an upper-case SHA-256' }
+    if ($A4DatabaseSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4DatabaseSha256 is not an upper-case SHA-256' }
+    if ($A4ManifestSha256 -ceq $A4DatabaseSha256) { throw 'STOP: the A4 manifest and database hashes are identical' }
+    $recorded = [System.IO.Path]::Combine($Ev, 'a4-inputs.txt')
+    $now = @("reference $A4Reference", "source $A4Source", "manifest-sha256 $A4ManifestSha256", "database-sha256 $A4DatabaseSha256")
+    if ([System.IO.File]::Exists($recorded)) {
+        if (((Read-NsLines $recorded 'A4 inputs record') -join "`n") -cne ($now -join "`n")) { throw 'STOP: the A4 inputs changed during this run' }
+    } else {
+        Write-NsEvidence -Name 'a4-inputs.txt' -Lines $now
+    }
+}
+
+function Assert-NsApprovedManifest {
+    # Before every use of the approved manifest: present, read-only, T1 bytes, SHA-256 equal to A4,
+    # and the database SHA-256 it records equal to A4's.
+    param([string]$Path)
+    Assert-NsA4Inputs
+    if (-not [System.IO.File]::Exists($Path)) { throw "STOP: approved manifest $Path is missing" }
+    if (-not (Get-Item -LiteralPath $Path).IsReadOnly) { throw "STOP: approved manifest $Path is not read-only" }
+    if ((Get-NsSha256 $Path 'approved manifest') -cne $A4ManifestSha256) { throw "STOP: approved manifest $Path does not match A4" }
+    if ((Get-NsManifestDatabaseSha256 $Path) -cne $A4DatabaseSha256) { throw 'STOP: the approved manifest and A4 disagree on the database SHA-256' }
+}
+
+function Assert-NsImageIdentity {
+    # NV2: the pinned image, user northstar, VOLUME /data, no entrypoint. Returns the inspect line.
+    $line = Invoke-NsDocker @('image', 'inspect', $Image, '--format', '{{.Id}} {{.Config.User}} {{json .Config.Volumes}} {{json .Config.Entrypoint}} {{json .RepoDigests}}')
+    if ($line.Count -ne 1 -or $line[0] -cnotmatch ('^' + [regex]::Escape($Image) + ' northstar \{"/data":\{\}\} null \[.*\]$')) { throw 'STOP: the image identity differs (NV2)' }
+    return $line[0]
+}
+
+function Get-NsVolumeIdentity {
+    param([string]$Vol)
+    $line = Invoke-NsDocker @('volume', 'inspect', $Vol, '--format', '{{.Name}}|{{.Driver}}|{{.Scope}}|{{.CreatedAt}}|{{json .Labels}}|{{json .Options}}')
+    if ($line.Count -ne 1) { throw "STOP: volume $Vol inspection is not one line" }
+    $p = $line[0].Split('|')
+    if ($p.Count -ne 6) { throw "STOP: volume $Vol inspection is malformed" }
+    return [pscustomobject]@{ Name = $p[0]; Driver = $p[1]; Scope = $p[2]; CreatedAt = $p[3]; Labels = $p[4]; Options = $p[5]; Line = $line[0] }
+}
+
+function Assert-NsNewVolumeIdentity {
+    # NV5: exactly the volume NV4 created: name, local driver and scope, no options, exactly the three labels.
+    param([string]$Vol, [string]$Role, [string]$Authorization)
+    $id = Get-NsVolumeIdentity $Vol
+    if ($id.Name -cne $Vol -or $id.Driver -cne 'local' -or $id.Scope -cne 'local' -or @('null', '{}') -cnotcontains $id.Options) { throw "STOP: volume $Vol identity differs: $($id.Line)" }
+    $labels = ConvertFrom-NsJson $id.Labels 'volume labels'
+    $want = [ordered]@{ 'northstar.equity.authorization' = $Authorization; 'northstar.equity.role' = $Role; 'northstar.od7.run' = $RunId }
+    $names = @($labels.PSObject.Properties | ForEach-Object { $_.Name })
+    if ($names.Count -ne 3) { throw "STOP: volume $Vol has $($names.Count) labels, expected 3" }
+    foreach ($k in $want.Keys) { if ([string](Get-NsProp $labels $k) -cne $want[$k]) { throw "STOP: volume $Vol label $k differs" } }
+    return $id
+}
+
+function Get-NsVolumeAnchor {
+    # The anchor line recorded at NV8 and re-checked at PB5, B1 and R4.
+    param([string]$Vol)
+    $line = Invoke-NsDocker @('volume', 'inspect', $Vol, '--format', '{{.Name}} {{.CreatedAt}} {{json .Labels}}')
+    if ($line.Count -ne 1 -or -not $line[0].StartsWith("$Vol ", [System.StringComparison]::Ordinal)) { throw "STOP: volume $Vol anchor is not one line" }
+    return $line[0]
+}
+
+function Assert-NsVolumeAnchor {
+    param([string]$Vol, [string]$AnchorPath)
+    if (-not (Test-NsPathOverlap $AnchorPath $EvidenceRoot 'anchor file' 'evidence root')) { throw 'STOP: the anchor file is not under the evidence root' }
+    $a = Read-NsLines $AnchorPath 'NV8 anchor'
+    if ($a.Count -ne 1) { throw 'STOP: the NV8 anchor file is not one line' }
+    if ((Get-NsVolumeAnchor $Vol) -cne $a[0]) { throw "STOP: volume $Vol differs from its NV8 anchor" }
+}
+
+function Assert-NsVolumeNameUnused {
+    # NV1: the naming policy holds; the name is no Futures volume, absent now, and in no earlier run's records.
+    param([string]$Vol)
+    if ($Vol -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: volume name '$Vol' is not allowed" }
+    if ($VolumeNamePolicy -ceq 'run-id') { if (-not $Vol.EndsWith("-$RunId", [System.StringComparison]::Ordinal)) { throw "STOP: volume name '$Vol' does not end with -$RunId" } }
+    elseif ($VolumeNamePolicy -cne 'ledger-only') { throw 'STOP: the volume naming policy is not approved (section 27.11, item 3)' }
+    if ($FuturesVolumes -ccontains $Vol) { throw "STOP: '$Vol' is a Futures volume" }
+    $present = Get-NsVolumeSet
+    if ($present -ccontains $Vol) { throw "STOP: volume '$Vol' already exists" }
+    foreach ($run in @(Get-ChildItem -LiteralPath $EvidenceRoot -Directory -Force)) {
+        $f = [System.IO.Path]::Combine($run.FullName, 'volume-name.txt')
+        if ([System.IO.File]::Exists($f)) {
+            if ((Read-NsLines $f 'volume-name record') -ccontains $Vol) { throw "STOP: volume name '$Vol' was used by run $($run.Name); names are never reused" }
+        }
+    }
+}
+
+function ConvertFrom-NsMountArgs {
+    # The step's --mount arguments as objects: Type, Source, Target, ReadOnly, SizeBytes, Mode.
+    param([string[]]$Mounts)
+    if ($Mounts.Count -eq 0 -or ($Mounts.Count % 2) -ne 0) { throw 'STOP: the mount arguments are not --mount pairs' }
+    $map = New-Object 'System.Collections.Generic.List[object]'
+    $targets = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    for ($i = 0; $i -lt $Mounts.Count; $i += 2) {
+        if ($Mounts[$i] -cne '--mount') { throw "STOP: unexpected mount argument '$($Mounts[$i])'" }
+        $kv = @{}; $ro = $false
+        foreach ($part in $Mounts[$i + 1].Split(',')) {
+            if ($part -ceq 'readonly') { $ro = $true; continue }
+            $eq = $part.IndexOf('=')
+            if ($eq -lt 1) { throw "STOP: malformed mount option '$part'" }
+            $k = $part.Substring(0, $eq); $v = $part.Substring($eq + 1)
+            if (@('type', 'source', 'target', 'tmpfs-size', 'tmpfs-mode') -cnotcontains $k -or $kv.ContainsKey($k)) { throw "STOP: mount option '$k' is not allowed or repeated" }
+            $kv[$k] = $v
+        }
+        foreach ($k in @('type', 'target')) { if (-not $kv.ContainsKey($k)) { throw "STOP: mount without $k" } }
+        $m = [pscustomobject]@{ Type = $kv['type']; Source = $null; Target = $kv['target']; ReadOnly = $ro; SizeBytes = $null; Mode = $null }
+        if ($m.Type -ceq 'tmpfs') {
+            if ($kv.ContainsKey('source') -or $ro) { throw 'STOP: a tmpfs mount has a source or readonly' }
+            $m.SizeBytes = [int64]$kv['tmpfs-size']; $m.Mode = [Convert]::ToInt32($kv['tmpfs-mode'], 8)
+        } else {
+            if (-not $kv.ContainsKey('source') -or $kv.ContainsKey('tmpfs-size') -or $kv.ContainsKey('tmpfs-mode')) { throw 'STOP: a volume or bind mount needs a source and no tmpfs options' }
+            $m.Source = $kv['source']
+        }
+        if (-not $targets.Add($m.Target)) { throw "STOP: two mounts target $($m.Target)" }
+        $map.Add($m)
+    }
+    return ,$map.ToArray()
+}
+
+function Assert-NsMountPolicy {
+    # Before create: only approved sources, no Futures resource, writable only where the step allows,
+    # and /data always covered (a tmpfs, or NV6's own volume).
+    param([string]$Step, [object[]]$Map)
+    $writable = @{ 'nv6-init' = '/data'; 'p1-build' = '/equity'; 'sl5-seal' = '/equity'; 'b3-copy' = '/backup'; 'r10-restore' = '/equity'; 'cv4-candidate' = '/capture' }
+    $dataCovered = $false
+    foreach ($m in $Map) {
+        if ($m.Type -ceq 'volume') {
+            if ($m.Source -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: volume source '$($m.Source)' is not a volume name" }
+            if ($FuturesVolumes -ccontains $m.Source) { throw "STOP: $Step would mount Futures volume $($m.Source)" }
+            if ($m.Target -ceq '/data') { if ($Step -cne 'nv6-init') { throw "STOP: only NV6 mounts a volume at /data" }; $dataCovered = $true }
+        } elseif ($m.Type -ceq 'bind') {
+            foreach ($f in @($FuturesDeploy, $FuturesEvidenceRoot)) { if (Test-NsPathOverlap $m.Source $f 'bind source' 'Futures path') { throw "STOP: $Step would bind Futures path $($m.Source)" } }
+            $ok = (Test-NsPathOverlap $m.Source $BackupRoot 'bind source' 'backup root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $BackupRoot 'backup root').Length)
+            if (-not $ok) { $ok = (Test-NsPathOverlap $m.Source $EvidenceRoot 'bind source' 'evidence root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $EvidenceRoot 'evidence root').Length) }
+            if (-not $ok) { $ok = (Resolve-NsFullPath $m.Source 'bind source') -ieq (Resolve-NsFullPath $Manifest 'approved manifest path') }
+            if (-not $ok) { throw "STOP: bind source $($m.Source) is not a backup or drill folder, a run evidence path or the approved manifest" }
+        } elseif ($m.Type -ceq 'tmpfs') {
+            if ($m.Target -cne '/data' -or $m.SizeBytes -ne 1048576 -or $m.Mode -ne 448) { throw "STOP: unexpected tmpfs at $($m.Target)" }
+            $dataCovered = $true
+        } else { throw "STOP: mount type '$($m.Type)' is not allowed" }
+        if (-not $m.ReadOnly -and $m.Type -cne 'tmpfs') {
+            if (-not $writable.ContainsKey($Step) -or $writable[$Step] -cne $m.Target) { throw "STOP: $Step may not mount $($m.Target) writable" }
+        }
+    }
+    if ($Step -ceq 'nv6-init' -and $Map.Count -ne 1) { throw 'STOP: NV6 must have exactly one mount' }
+    if (-not $dataCovered) { throw "STOP: $Step leaves /data uncovered (anonymous volume)" }
+}
+
+function Get-NsMountKey {
+    param([string]$Type, [AllowNull()][string]$Source, [string]$Target, [bool]$ReadOnly, $SizeBytes, $Mode)
+    $src = $Source
+    if ($Type -ceq 'bind') { $src = (Resolve-NsFullPath $Source 'bind source').ToLowerInvariant() }
+    return "$Type|$src|$Target|$ReadOnly|$SizeBytes|$Mode"
+}
+
+function Assert-NsHelperConfig {
+    # H-2: STOP before start unless Docker recorded exactly the helper this run asked for.
+    param([string]$Id, [string]$Step, [object[]]$Map, [string[]]$Command)
+    $name = Invoke-NsDocker @('container', 'inspect', $Id, '--format', '{{.Name}}')
+    $img  = Invoke-NsDocker @('container', 'inspect', $Id, '--format', '{{.Image}}')
+    $cfgT = Invoke-NsDocker @('container', 'inspect', $Id, '--format', '{{json .Config}}')
+    $hcT  = Invoke-NsDocker @('container', 'inspect', $Id, '--format', '{{json .HostConfig}}')
+    $mntT = Invoke-NsDocker @('container', 'inspect', $Id, '--format', '{{json .Mounts}}')
+    Write-NsEvidence -Name "$Step.config.json" -Lines $cfgT
+    Write-NsEvidence -Name "$Step.hostconfig.json" -Lines $hcT
+    Write-NsEvidence -Name "$Step.mounts.json" -Lines $mntT
+    if ($name.Count -ne 1 -or $name[0] -cne "/$RunId-$Step") { throw "STOP: $Step container name differs" }
+    if ($img.Count -ne 1 -or $img[0] -cne $Image) { throw "STOP: $Step image differs" }
+    if ($cfgT.Count -ne 1 -or $hcT.Count -ne 1 -or $mntT.Count -ne 1) { throw "STOP: $Step inspection is not one line per field" }
+    $cfg = ConvertFrom-NsJson $cfgT[0] "$Step Config"
+    $hc  = ConvertFrom-NsJson $hcT[0] "$Step HostConfig"
+    $eff = ConvertFrom-NsJson $mntT[0] "$Step Mounts"
+    # Identity and ownership
+    $labels = Get-NsProp $cfg 'Labels'
+    if ([string](Get-NsProp $labels 'northstar.od7.run') -cne $RunId -or [string](Get-NsProp $labels 'northstar.od7.step') -cne $Step) { throw "STOP: $Step run labels differ" }
+    foreach ($p in @($labels.PSObject.Properties)) {
+        if ($p.Name -like 'com.docker.compose.*') { throw "STOP: $Step carries Compose label $($p.Name)" }
+        if ($p.Name -like 'northstar.*' -and @('northstar.od7.run', 'northstar.od7.step') -cnotcontains $p.Name) { throw "STOP: $Step carries unexpected label $($p.Name)" }
+    }
+    # User, command, environment
+    if ([string](Get-NsProp $cfg 'User') -cne '10001') { throw "STOP: $Step user is not 10001" }
+    if ($null -ne (Get-NsProp $cfg 'Entrypoint')) { throw "STOP: $Step has an entrypoint" }
+    $cmdV = Get-NsProp $cfg 'Cmd'; $cmd = @($cmdV)      # assigned first: @( ) around the call would nest the array
+    if (($cmd -join "`0") -cne ($Command -join "`0")) { throw "STOP: $Step command differs" }
+    if ($null -eq $script:NsImageEnv) {
+        $envT = Invoke-NsDocker @('image', 'inspect', $Image, '--format', '{{json .Config.Env}}')
+        if ($envT.Count -ne 1) { throw 'STOP: image environment inspection is not one line' }
+        $ie = ConvertFrom-NsJson $envT[0] 'image Env'; $script:NsImageEnv = @($ie)
+    }
+    $envV = Get-NsProp $cfg 'Env'; $env = @($envV)
+    foreach ($e in $env) { if ([string]$e -like 'NORTHSTAR_*') { throw "STOP: $Step has a NORTHSTAR_ variable" } }
+    $ea = [string[]]@($env); $ia = [string[]]@($script:NsImageEnv)
+    [System.Array]::Sort($ea, [System.StringComparer]::Ordinal); [System.Array]::Sort($ia, [System.StringComparer]::Ordinal)
+    if (($ea -join "`0") -cne ($ia -join "`0")) { throw "STOP: $Step environment is not exactly the image's" }
+    # Isolation and privilege
+    if ([string](Get-NsProp $hc 'NetworkMode') -cne 'none') { throw "STOP: $Step network is not none" }
+    if ((Get-NsProp $hc 'ReadonlyRootfs') -ne $true) { throw "STOP: $Step root filesystem is not read-only" }
+    if ((Get-NsProp $hc 'Privileged') -eq $true) { throw "STOP: $Step is privileged" }
+    $capDrop = Get-NsProp $hc 'CapDrop'; if ((@($capDrop) -join ',') -cne 'ALL') { throw "STOP: $Step does not drop exactly ALL capabilities" }
+    $capAdd = Get-NsProp $hc 'CapAdd'; if ($null -ne $capAdd -and @($capAdd).Count -ne 0) { throw "STOP: $Step adds capabilities" }
+    $secOpt = Get-NsProp $hc 'SecurityOpt'; if ((@($secOpt) -join ',') -cne 'no-new-privileges:true') { throw "STOP: $Step security options differ" }
+    if ([string](Get-NsProp (Get-NsProp $hc 'RestartPolicy') 'Name') -cne 'no') { throw "STOP: $Step restart policy is not no" }
+    if ((Get-NsProp $hc 'AutoRemove') -eq $true) { throw "STOP: $Step is auto-removed" }
+    foreach ($f in @('Binds', 'VolumesFrom', 'Devices', 'Links', 'ExtraHosts')) { $fv = Get-NsProp $hc $f; if ($null -ne $fv -and @($fv).Count -ne 0) { throw "STOP: $Step has $f" } }
+    $tmpfsFlag = Get-NsProp $hc 'Tmpfs'
+    if ($null -ne $tmpfsFlag -and @($tmpfsFlag.PSObject.Properties).Count -ne 0) { throw "STOP: $Step has --tmpfs mounts" }
+    $ports = Get-NsProp $hc 'PortBindings'
+    if ($null -ne $ports -and @($ports.PSObject.Properties).Count -ne 0) { throw "STOP: $Step has port bindings" }
+    foreach ($f in @('PidMode', 'UsernsMode', 'UTSMode')) { if (-not [string]::IsNullOrEmpty([string](Get-NsProp $hc $f))) { throw "STOP: $Step $f is set" } }
+    if (@('', 'private', 'none') -cnotcontains [string](Get-NsProp $hc 'IpcMode')) { throw "STOP: $Step IPC mode is shared" }
+    # Requested mounts: exactly the step's map
+    $want = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($m in $Map) { $want.Add((Get-NsMountKey $m.Type $m.Source $m.Target $m.ReadOnly $m.SizeBytes $m.Mode)) }
+    $got = New-Object 'System.Collections.Generic.List[string]'
+    $hcMounts = Get-NsProp $hc 'Mounts'
+    foreach ($m in @($hcMounts)) {
+        if ($null -eq $m) { continue }
+        $t = [string](Get-NsProp $m 'Type'); $ro = ((Get-NsProp $m 'ReadOnly') -eq $true)
+        $tmp = Get-NsProp $m 'TmpfsOptions'
+        $size = $null; $mode = $null; $src = [string](Get-NsProp $m 'Source')
+        if ($t -ceq 'tmpfs') { $size = [int64](Get-NsProp $tmp 'SizeBytes'); $mode = [int](Get-NsProp $tmp 'Mode'); $src = $null }
+        $got.Add((Get-NsMountKey $t $src ([string](Get-NsProp $m 'Target')) $ro $size $mode))
+    }
+    $wa = $want.ToArray(); $ga = $got.ToArray()
+    [System.Array]::Sort($wa, [System.StringComparer]::Ordinal); [System.Array]::Sort($ga, [System.StringComparer]::Ordinal)
+    if (($wa -join "`n") -cne ($ga -join "`n")) { throw "STOP: $Step requested mounts differ from the step's mount map" }
+    # Effective mounts before start: type, destination, read-write and volume name match; nothing extra.
+    $byTarget = @{}; foreach ($m in $Map) { $byTarget[$m.Target] = $m }
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    foreach ($e in @($eff)) {
+        if ($null -eq $e) { continue }
+        $dest = [string](Get-NsProp $e 'Destination'); $type = [string](Get-NsProp $e 'Type')
+        if (-not $byTarget.ContainsKey($dest)) { throw "STOP: $Step has an unexpected effective mount at $dest" }
+        $m = $byTarget[$dest]
+        if ($type -cne $m.Type) { throw "STOP: $Step effective mount at $dest is $type, expected $($m.Type)" }
+        if ($type -cne 'tmpfs' -and ((Get-NsProp $e 'RW') -eq $true) -ne (-not $m.ReadOnly)) { throw "STOP: $Step effective mount at $dest has the wrong read-write mode" }
+        if ($type -ceq 'volume' -and [string](Get-NsProp $e 'Name') -cne $m.Source) { throw "STOP: $Step effective volume at $dest differs" }
+        [void]$seen.Add($dest)
+    }
+    foreach ($m in $Map) { if ($m.Type -cne 'tmpfs' -and -not $seen.Contains($m.Target)) { throw "STOP: $Step effective mounts lack $($m.Target)" } }
+}
+
+function Invoke-NsHelper {
+    # H-1 to H-4 for one one-shot helper. Any STOP leaves the helper for Invoke-NsPostRun.
+    param([string]$Step, [string[]]$Mounts, [string[]]$Command, [int[]]$ExpectedExitCodes = @(0))
+    if ($Step -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw "STOP: step name '$Step' is not allowed" }
+    $script:NsCurrentStep = $Step
+    $map = ConvertFrom-NsMountArgs $Mounts
+    Assert-NsMountPolicy -Step $Step -Map $map
+    $before = Get-NsVolumeSet
+    # H-1
+    $create = @('container', 'create', '--pull', 'never', '--name', "$RunId-$Step",
+                '--label', "northstar.od7.run=$RunId", '--label', "northstar.od7.step=$Step",
+                '--user', '10001', '--network', 'none', '--read-only',
+                '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges:true', '--restart', 'no') + $Mounts + @($Image) + $Command
+    $out = Invoke-NsDocker $create
+    if ($out.Count -ne 1 -or $out[0] -cnotmatch '^[0-9a-f]{64}$') { throw "STOP: $Step create did not return one container ID" }
+    $id = $out[0]
+    Write-NsEvidence -Name "$Step.id.txt" -Lines @($id)
+    # H-2: nothing starts unless every check passes
+    Assert-NsHelperConfig -Id $id -Step $Step -Map $map -Command $Command
+    $now = Get-NsVolumeSet
+    Assert-NsSetDelta -Before $before -After $now
+    # H-3: started once; signals are not forwarded (an interrupted procedure is FAILED; section 27.3)
+    $global:LASTEXITCODE = -1
+    & docker container start --attach --sig-proxy=false $id | Out-Null
+    $state = Invoke-NsDocker @('container', 'inspect', $id, '--format', '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}')
+    Write-NsEvidence -Name "$Step.state.txt" -Lines $state
+    $stdout = Get-NsEvidencePath "$Step.stdout.txt"
+    $stderr = Get-NsEvidencePath "$Step.stderr.txt"
+    $global:LASTEXITCODE = -1
+    cmd /d /c "docker container logs $id 1> `"$stdout`" 2> `"$stderr`""
+    if ($LASTEXITCODE -ne 0 -or -not [System.IO.File]::Exists($stdout) -or -not [System.IO.File]::Exists($stderr)) { throw "STOP: the output of $Step was not collected" }
+    $sm = $null
+    if ($state.Count -eq 1) { $sm = [regex]::Match($state[0], '^exited ([0-9]+) false$') }
+    if ($null -eq $sm -or -not $sm.Success) { throw "STOP: $Step ended '$($state -join ' ')', not a clean exit" }
+    $exit = [int]$sm.Groups[1].Value
+    if ($ExpectedExitCodes -notcontains $exit) { throw "STOP: $Step exited $exit, expected $($ExpectedExitCodes -join '|')" }
+    # H-4
+    $rm = Invoke-NsDocker @('container', 'rm', $id)
+    if ($rm.Count -ne 1 -or $rm[0] -cne $id) { throw "STOP: $Step was not removed" }
+    $left = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "id=$id", '--format', '{{.ID}}')
+    if ($left.Count -ne 0) { throw "STOP: $Step still exists" }
+    $after = Get-NsVolumeSet
+    Assert-NsSetDelta -Before $before -After $after
+    return [pscustomobject]@{ Id = $id; StdoutPath = $stdout; StderrPath = $stderr; ExitCode = $exit }
+}
+
+function Test-NsRunClosed {
+    param([string]$RunPath)
+    if ([System.IO.File]::Exists([System.IO.Path]::Combine($RunPath, 'run-complete.txt'))) { return $true }
+    foreach ($f in @(Get-ChildItem -LiteralPath $RunPath -Filter 'post-run-*.txt' -File -Force)) {
+        if ((Read-NsLines $f.FullName 'post-run record') -ccontains 'outcome RECOVERED') { return $true }
+    }
+    return $false
+}
+
+function Initialize-NsRunRoot {
+    Assert-NsSession
+    $script:NsImageEnv = $null; $script:NsCurrentStep = 'h0'
+    if ($RunId -cnotmatch '^northstar-od7-[a-z0-9]+-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$') { throw 'STOP: <RUN_ID> is malformed' }
+    if ($null -eq (Get-Command docker -CommandType Application -ErrorAction SilentlyContinue)) { throw 'STOP: the Docker CLI is not on PATH' }
+    $script:EvidenceRoot = Resolve-NsFullPath $EvidenceRoot 'evidence root'
+    if (-not [System.IO.Directory]::Exists($script:EvidenceRoot)) { throw 'STOP: the evidence root does not exist' }
+    $others = @(@($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))
+    foreach ($o in $others) { if (Test-NsPathOverlap $script:EvidenceRoot $o[0] 'evidence root' $o[1]) { throw "STOP: the evidence root overlaps the $($o[1])" } }
+    Assert-NsRestrictedRoot -Path $script:EvidenceRoot
+}
+
+function Start-NsRun {
+    # H-0: a new run. STOP if any earlier run is still open or any run-labelled container exists.
+    param([string]$Procedure, [string[]]$QuarantineOnFailure = @(), [switch]$RequiresA4)
+    Initialize-NsRunRoot
+    if ($Procedure -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw 'STOP: procedure name not allowed' }
+    foreach ($q in $QuarantineOnFailure) { if ($q -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: quarantine volume name '$q' is not allowed" } }
+    foreach ($d in @(Get-ChildItem -LiteralPath $script:EvidenceRoot -Directory -Force)) {
+        if (-not (Test-NsRunClosed $d.FullName)) { throw "STOP: run $($d.Name) is not closed; run the recovery procedure (section 27.3) first" }
+    }
+    $left = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', 'label=northstar.od7.run', '--format', '{{.ID}} {{.Names}}')
+    if ($left.Count -ne 0) { throw "STOP: run-labelled containers still exist: $($left -join '; ')" }
+    $script:Ev = New-NsOwnedFolder -Root $script:EvidenceRoot -Name $RunId
+    Write-NsEvidence -Name 'run-state.txt' -Lines @("run $RunId", "procedure $Procedure", "quarantine-on-failure $($QuarantineOnFailure -join ',')",
+        "started-utc $([DateTime]::UtcNow.ToString('o'))", "powershell $($PSVersionTable.PSVersion)")
+    $script:NsCurrentStep = 'h0'
+    Write-NsEvidence -Name 'run-volumes-before.txt' -Lines (Get-NsVolumeSet)
+    if ($RequiresA4) { Assert-NsA4Inputs }
+    $script:NsCurrentStep = 'fs1'
+    Write-NsEvidence -Name 'fs1-futures-before.txt' -Lines (Get-NsFuturesSnapshot)
+}
+
+function Open-NsRun {
+    # Recovery: reopen an existing run folder without creating anything.
+    Initialize-NsRunRoot
+    $path = [System.IO.Path]::Combine($script:EvidenceRoot, $RunId)
+    if (-not [System.IO.Directory]::Exists($path)) { throw "STOP: run folder $path does not exist" }
+    Assert-NsInheritedChildAcl -Path $path -Root $script:EvidenceRoot
+    $script:Ev = $path
+    $script:NsCurrentStep = 'recovery'
+}
+
+function Write-NsFailure {
+    # The procedure's catch block: keep the original error. Never throws.
+    param($ErrorRecord)
+    $lines = @("step $script:NsCurrentStep", "utc $([DateTime]::UtcNow.ToString('o'))")
+    try { $lines += "error $($ErrorRecord.Exception.Message)" } catch { $lines += 'error (message unavailable)' }
+    try { $lines += "at $($ErrorRecord.InvocationInfo.PositionMessage)"; $lines += "stack $($ErrorRecord.ScriptStackTrace)" } catch { $lines += 'position unavailable' }
+    try { Write-NsEvidence -Name (Get-NsNextEvidenceName 'failure' '.txt') -Lines $lines }
+    catch { Write-Host ("FAILURE NOT RECORDED IN EVIDENCE: " + ($lines -join ' | ') + " | " + $_.Exception.Message) }
+}
+
+function Invoke-NsPostRun {
+    # Always after a procedure (finally), and alone for recovery. Never creates a resource.
+    # Removes only this run's created or exited helpers, by exact ID; quarantines on failure; reconciles Futures.
+    param([bool]$Completed)
+    $issues = New-Object 'System.Collections.Generic.List[string]'
+    $log = New-Object 'System.Collections.Generic.List[string]'
+    $rec = Get-NsNextEvidenceName 'post-run' '.txt'
+    $tag = 'pr' + $rec.Substring(9, $rec.Length - 13)          # post-run-<n>.txt -> pr<n>: artifacts never match post-run-*.txt
+    $statePath = [System.IO.Path]::Combine($Ev, 'run-state.txt')
+    $quarantine = @()
+    if ([System.IO.File]::Exists($statePath)) {
+        $q = @((Read-NsLines $statePath 'run state') | Where-Object { $_.StartsWith('quarantine-on-failure ', [System.StringComparison]::Ordinal) })
+        if ($q.Count -eq 1) { $quarantine = @($q[0].Substring(22).Split(',') | Where-Object { $_ -ne '' }) } else { $issues.Add('run-state has no quarantine line') }
+    } else { $issues.Add('run-state.txt missing: owner review') }
+    if (-not $Completed -and @(Get-ChildItem -LiteralPath $Ev -Filter 'failure-*.txt' -File).Count -eq 0) { $log.Add('no failure record: the procedure was interrupted') }
+    # Helpers of this run
+    $runResources = 0
+    try {
+        $found = @{}
+        foreach ($f in @(@('--filter', "label=northstar.od7.run=$RunId"), @('--filter', "name=$RunId"))) {
+            foreach ($c in (Invoke-NsDocker (@('container', 'ls', '--all', '--no-trunc') + $f + @('--format', '{{json .}}')))) {
+                $o = ConvertFrom-NsJson $c 'run container'
+                $found[[string](Get-NsProp $o 'ID')] = $o
+            }
+        }
+        $runResources += $found.Count
+        foreach ($cid in @($found.Keys)) {
+            $o = $found[$cid]; $nm = [string](Get-NsProp $o 'Names'); $st = [string](Get-NsProp $o 'State'); $lab = [string](Get-NsProp $o 'Labels')
+            $stepName = $null
+            if ($nm.StartsWith("$RunId-", [System.StringComparison]::Ordinal)) { $stepName = $nm.Substring($RunId.Length + 1) }
+            $identified = ($cid -cmatch '^[0-9a-f]{64}$') -and ($null -ne $stepName) -and ($stepName -cmatch '^[a-z0-9][a-z0-9-]*$') -and
+                          ($lab -cmatch ('(^|,)northstar\.od7\.run=' + [regex]::Escape($RunId) + '(,|$)')) -and ($lab -cmatch ('(^|,)northstar\.od7\.step=' + [regex]::Escape([string]$stepName) + '(,|$)'))
+            if (-not $identified) { $issues.Add("AMBIGUOUS container $cid '$nm': not removed"); continue }
+            if (@('created', 'exited') -cnotcontains $st) { $issues.Add("container $cid ($stepName) is ${st}: not removed; rerun recovery when it has exited"); continue }
+            $short = $cid.Substring(0, 12)
+            Write-NsEvidence -Name "$tag-$short.state.json" -Lines (Invoke-NsDocker @('container', 'inspect', $cid, '--format', '{{json .State}}'))
+            Write-NsEvidence -Name "$tag-$short.mounts.json" -Lines (Invoke-NsDocker @('container', 'inspect', $cid, '--format', '{{json .Mounts}}'))
+            $o1 = Get-NsEvidencePath "$tag-$short.stdout.txt"; $o2 = Get-NsEvidencePath "$tag-$short.stderr.txt"
+            $global:LASTEXITCODE = -1
+            cmd /d /c "docker container logs $cid 1> `"$o1`" 2> `"$o2`""
+            if ($LASTEXITCODE -ne 0) { $issues.Add("logs of $cid not collected: not removed"); continue }
+            $rm = Invoke-NsDocker @('container', 'rm', $cid)
+            if ($rm.Count -ne 1 -or $rm[0] -cne $cid) { $issues.Add("container $cid not removed"); continue }
+            $log.Add("removed $st helper $cid ($stepName) after recording it")
+        }
+    } catch { $issues.Add("helper reconciliation failed: $($_.Exception.Message)") }
+    # Volumes: report, never remove
+    try {
+        $now = Get-NsVolumeSet
+        $beforePath = [System.IO.Path]::Combine($Ev, 'run-volumes-before.txt')
+        $ours = Invoke-NsDocker @('volume', 'ls', '--filter', "label=northstar.od7.run=$RunId", '--format', '{{.Name}}')
+        $runResources += $ours.Count
+        if ([System.IO.File]::Exists($beforePath)) {
+            $beforeAll = Read-NsLines $beforePath 'volume baseline'; $before = @($beforeAll | Where-Object { $_ -ne '' })
+            foreach ($v in $now) { if ($before -cnotcontains $v -and $ours -cnotcontains $v -and $quarantine -cnotcontains $v) { $issues.Add("unexpected volume ${v}: not removed") } }
+            foreach ($v in $before) { if ($now -cnotcontains $v) { $issues.Add("volume $v disappeared during the run") } }
+        } elseif ($runResources -eq 0) { $log.Add('no volume baseline: the run failed before it and owns no Docker resource') }
+        else { $issues.Add('no volume baseline although the run owns Docker resources: volume reconciliation impossible') }
+        if (-not $Completed) {
+            foreach ($v in $quarantine) {
+                $done = $false
+                foreach ($qf in @(Get-ChildItem -LiteralPath $Ev -Filter 'quarantine-*.txt' -File)) { if ((Read-NsLines $qf.FullName 'quarantine record')[0] -ceq "QUARANTINED $v") { $done = $true } }
+                if ($done) { $log.Add("quarantine of $v already recorded"); continue }
+                $spentPath = [System.IO.Path]::Combine($Ev, 'volume-name.txt')
+                $spent = [System.IO.File]::Exists($spentPath) -and ((Read-NsLines $spentPath 'volume-name record') -ccontains $v)
+                if ($now -ccontains $v) { $ident = Get-NsVolumeAnchor $v }
+                elseif ($spent) { $ident = 'NOT CREATED; the name was spent at NV1 and is never reused' }
+                else { $log.Add("subject volume $v neither exists nor was named by this run: nothing to quarantine"); continue }
+                Write-NsEvidence -Name (Get-NsNextEvidenceName 'quarantine' '.txt') -Lines @("QUARANTINED $v", "identity $ident", "run $RunId", "step $script:NsCurrentStep", 'never mounted writable, sealed, served or reused; disposition by the owner only (Q6)')
+                $log.Add("quarantined $v")
+            }
+        }
+    } catch { $issues.Add("volume reconciliation failed: $($_.Exception.Message)") }
+    # Futures
+    try {
+        $fs1 = [System.IO.Path]::Combine($Ev, 'fs1-futures-before.txt')
+        if ([System.IO.File]::Exists($fs1)) {
+            $after = Get-NsFuturesSnapshot
+            Write-NsEvidence -Name "$tag-fs2-futures-after.txt" -Lines $after
+            $fs1All = Read-NsLines $fs1 'FS1'; $fs1Lines = @($fs1All | Where-Object { $_ -ne '' })
+            try { Assert-NsSetDelta -Before $fs1Lines -After $after -What 'Futures resource' }
+            catch { $issues.Add("FUTURES CHANGED: $($_.Exception.Message)") }
+        } elseif ($runResources -eq 0) { $log.Add('FS1 not taken: the run failed before FS1 and owns no Docker resource') }
+        else { $issues.Add('FS1 missing although the run owns Docker resources: Futures comparison impossible') }
+    } catch { $issues.Add("Futures snapshot failed: $($_.Exception.Message)") }
+    # Outcome
+    if ($issues.Count -eq 0 -and $Completed) { $outcome = 'outcome COMPLETE' }
+    elseif ($issues.Count -eq 0) { $outcome = 'outcome RECOVERED' }
+    else { $outcome = 'outcome INCOMPLETE' }
+    Write-NsEvidence -Name $rec -Lines (@($outcome, "completed $Completed") + @($log) + @($issues | ForEach-Object { "issue $_" }))
+    if ($outcome -ceq 'outcome COMPLETE') { Write-NsEvidence -Name 'run-complete.txt' -Lines @("run $RunId complete") }
+    if ($outcome -ceq 'outcome INCOMPLETE') { throw "STOP: post-run INCOMPLETE ($($issues.Count) issue(s)); see $rec" }
+}
 ```
 
-`--user 10001` names the UID only. Docker then takes the primary group from the image's user database, which gives `<IMAGE_GID>`; no group is forced. `--network none` applies to every helper: no step needs network access, and none is approved.
-
-**H-2: inspect before start.** TEMPLATE — NOT EXECUTED:
+TEMPLATE — NOT EXECUTED (the recovery script):
 
 ```powershell
-docker container inspect $Id --format '{{json .Mounts}}' | Set-Content -Encoding UTF8 "$Ev\$Step.mounts.json"
-docker container inspect $Id --format '{{.Image}} {{.Config.User}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}} {{.HostConfig.Privileged}} {{json .HostConfig.CapDrop}} {{json .HostConfig.CapAdd}} {{json .HostConfig.SecurityOpt}} {{json .HostConfig.Mounts}}' | Set-Content -Encoding UTF8 "$Ev\$Step.config.txt"
-docker container inspect $Id --format '{{json .Config.Env}}' | Set-Content -Encoding UTF8 "$Ev\$Step.env.json"
-Compare-Object $VolumesBefore (docker volume ls --quiet)   # must print nothing
+# [od7-recovery] Recovery script: after an interruption, or a post-run that ended INCOMPLETE. TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2) with $RunId = the run to recover, the Futures block (27.3.1) and the run library (27.3).
+$Ev = $null
+Open-NsRun                                    # existing folder only; nothing is created
+Invoke-NsPostRun -Completed $false            # a recovered run is FAILED; its subject volume is quarantined
 ```
 
-The helper may be started only if **all** of the following hold:
-- the image equals `$Image`;
-- the user is `10001`;
-- the network mode is `none`;
-- the root filesystem is read-only, and the helper is not privileged;
-- the dropped capabilities are `["ALL"]`, with none added;
-- the security options are `["no-new-privileges:true"]`;
-- the environment holds no `NORTHSTAR_*` variable;
-- the mount list equals the step's mount map exactly: type, volume name or host source, destination and read-write flag, with nothing more;
-- no Docker volume appeared.
+**H-1 to H-4: one helper** (`Invoke-NsHelper`). Every container in this section is created, inspected, started once, read and removed by `Invoke-NsHelper`. A template comment "H-1, H-2, H-3, H-4" means one call to it with the step's `$Step`, `$Mounts` and `$Command`. `docker run`, `--rm`, `-v` and `--volume` are never used.
+- **Before create: mount policy.** `ConvertFrom-NsMountArgs` parses the step's `--mount` arguments. `Assert-NsMountPolicy` then STOPs, before any container exists, on any of these:
+  - a Futures volume;
+  - a bind source outside the backup root, the evidence root and the approved manifest file, or touching a Futures path;
+  - a writable mount the step is not allowed. Only these are allowed: `nv6-init` `/data`, `p1-build` `/equity`, `sl5-seal` `/equity`, `b3-copy` `/backup`, `r10-restore` `/equity`, `cv4-candidate` `/capture`;
+  - `/data` left uncovered.
+- **H-1.** `docker container create --pull never` with a fixed profile:
+  - name `<RUN_ID>-<step>`, with both run labels;
+  - `--user 10001`, `--network none`, `--read-only`;
+  - `--cap-drop ALL`, `--security-opt no-new-privileges:true`, `--restart no`.
 
-Whether `.Mounts` lists the tmpfs mount for a container that has not started is PV-5. `.HostConfig.Mounts` lists every requested mount either way. **On any difference, STOP:** remove the unstarted helper (H-4) and record the difference.
+  The output must be exactly one 64-hex ID.
+- **H-2 (`Assert-NsHelperConfig`): executable, before start.** It STOPs unless Docker recorded all of the following, and the volume set is unchanged:
+  - **Identity:** the name and both run labels; no Compose label and no other `northstar.*` label; the pinned image.
+  - **User and command:** user `10001`; no entrypoint; exactly the step's command.
+  - **Environment:** exactly the image's environment, with no `NORTHSTAR_*` variable.
+  - **Isolation:** network `none`; read-only root; not privileged; capabilities dropped exactly `ALL`, none added; security options exactly `no-new-privileges:true`; restart `no`.
+  - **Nothing extra:** no auto-remove, binds, volumes-from, devices, links, extra hosts, `--tmpfs` or port bindings; no shared PID, user or UTS namespace; no shared IPC.
+  - **Requested mounts** (`HostConfig.Mounts`): exactly the step's map — type, source, target, read-only, and tmpfs size and mode.
+  - **Effective mounts** (`.Mounts`): nothing at an unexpected destination (an anonymous `/data` volume is caught here); matching type, read-write mode and volume name.
+- **H-3.** Started once with `--sig-proxy=false`, so Ctrl+C does not signal the helper; an interrupted procedure is FAILED (above). The state, stdout and stderr are recorded, and the exit code must be one of the step's expected codes.
+- **H-4.** Removal by exact ID; absence confirmed with `container ls --filter id=`; volume set unchanged.
 
-**H-3: start once and collect.** TEMPLATE — NOT EXECUTED:
-
-```powershell
-docker container start --attach $Id
-docker container inspect $Id --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' | Set-Content -Encoding UTF8 "$Ev\$Step.state.txt"
-cmd /d /c "docker container logs $Id 1> `"$Ev\$Step.stdout.txt`" 2> `"$Ev\$Step.stderr.txt`""
-```
-
-- **The recorded exit code is the one from `inspect`.** The state must read `exited <code> false`.
-- `cmd` does the redirection so that Windows PowerShell 5.1 does not rewrite stderr as error records (PV-8).
-- **Not for manifest capture.** This collection is for result lines and listings only. A candidate manifest's stdout must be captured byte for byte; that method is not covered here (section 27.11).
-- **Never restarted.** A helper is never started a second time.
-
-**H-4: owned cleanup.** TEMPLATE — NOT EXECUTED:
-
-```powershell
-docker container rm $Id                                    # no --force, no --volumes; never prune
-docker container inspect $Id 2>$null; if ($LASTEXITCODE -eq 0) { throw "STOP: $Step still exists" }
-Compare-Object $VolumesBefore (docker volume ls --quiet)   # nothing, except a volume this run created explicitly (NV4)
-```
+**What the gate cannot verify before start.** These are blocking first-use prerequisites. Each fails closed: a difference on PARADOX is a STOP, not a pass.
+- How Docker 29.8.0 on Docker Desktop records a bind source in `HostConfig.Mounts`. The gate expects the Windows path as given.
+- Whether `.Mounts` lists a tmpfs mount before start. The gate accepts either; PV-5 reports the inspections passed, but not their format.
+- The exact field forms `CapDrop: ["ALL"]`, `SecurityOpt: ["no-new-privileges:true"]` and `IpcMode`.
+- The effective GID and capability set at run time. NV6 and NV7 read the GID.
 
 **Cleanup boundaries:**
 - **Exact IDs only.** Only a helper this run created, identified by its exact ID and its `northstar.od7.run` label, is removed.
@@ -1126,7 +1876,125 @@ Compare-Object $VolumesBefore (docker volume ls --quiet)   # nothing, except a v
   - a backup or drill folder;
   - any other container.
 - **Anonymous volume.** If an anonymous volume appeared despite the tmpfs cover, `rm` without `--volumes` leaves it in place. That is a **STOP**: record its name; it may be removed only by that exact name, with the owner's approval.
-- **Futures.** The protected Futures resources are snapshotted before and after every procedure, and must be unchanged. The snapshot method is the one H2-B v8 and the UID access test used. Its exact commands are not recorded in governance (section 27.11).
+- **Futures.** The protected Futures resources are snapshotted before and after every procedure, and must be unchanged. The snapshot method is the one H2-B v8 and the UID access test used. Its exact commands are not recorded in governance (section 27.11). *2026-12-05: that method is still not recorded. Section 27.3.1 defines the snapshot used from now on.*
+
+#### 27.3.1 Futures protected-resource snapshot (FS1, FS2)
+
+*Added 2026-12-05; revised 2026-12-06.* **TEMPLATE — NOT EXECUTED.**
+- **Unchanged policy.** Section 18 and EI7-CF5-A stand: Equity and Futures share no database, directory, setting, backup destination, lock, provisioning target or write-access volume.
+- **What it does.** The snapshot **proves** that an Equity procedure changed no protected Futures identity.
+- **What it never does.** Inspect Futures data; mount, start, stop or change a Futures resource.
+- **Blocked until the owner decides** its scope and the `.env` handling: `$FuturesScopeApproval` and `$FuturesEnvMode` are unset, so FS1, and therefore every run, STOPs.
+
+**Inventory.** Derived from the Futures source and the Futures runbook. Presence on PARADOX is **recorded, not assumed**: an absent item is recorded as `ABSENT`, and must stay absent.
+
+| Resource | Identities recorded | Source |
+| --- | --- | --- |
+| Docker engine | Engine ID | — |
+| India stack volumes `northstar-india-data`, `northstar-india-caddy-data`, `northstar-india-caddy-config` (pinned names) | Name, driver, scope, `CreatedAt`, labels, options. Every container that mounts one must belong to Compose project `northstar-india` | api `deploy/india/compose.yaml`; [Futures drill](Indian-Futures-Windows-SQLite-Backup-and-Restore-Drill.md) |
+| CME stack volumes `northstar_northstar-data`, `northstar_caddy-data`, `northstar_caddy-config` | As above, with project `northstar`. Presence on PARADOX is not established | api `deploy/compose.yaml` (project `northstar`) |
+| Images `northstar-api:india`, `northstar-web:india`, `northstar-api:local`, `northstar-web:local` | Full image ID per reference, or `ABSENT` | Both compose files |
+| Containers of Compose projects `northstar-india` and `northstar` | ID, name, image, creation time. **Only** a one-off run of service `india-operations` in project `northstar-india` is excluded: the scheduled task creates and removes it hourly. Every other container, one-off or not, is compared | Both compose files; Futures drill |
+| `compose.yaml` in `<FUTURES_DEPLOY_DIR>` | SHA-256 | Futures drill: `C:\Local Disk(E)\Codes\Northstar\northstar-api\deploy\india` for "the Windows deployment machine". Confirmed for PARADOX in A1 |
+| `.env` in `<FUTURES_DEPLOY_DIR>` | Per the owner's decision: SHA-256, length and last-write time, or excluded. **Its contents are never read into evidence** | As above |
+| Scheduled task `Northstar India Operations` | SHA-256 of its exported definition (not its run state) | Futures drill |
+| `<FUTURES_EVIDENCE_ROOT>` | Not read. No Equity root may overlap it (H-0, MP3) | Futures drill: `C:\Local Disk(E)\Codes\NorthstarEvidence`. Confirmed in A1 |
+
+**Not snapshotted, by design:**
+- the Futures database contents and lock file. The scheduled operation writes them hourly, and reading them would need a mount of a Futures volume, which section 18 forbids;
+- Futures networks, and the India `Caddyfile` bound from the deployment folder. Adding them is an owner choice (below); the snapshot's access is not widened without one.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| FS1 | Before | `Start-NsRun`, before any step: `fs1-futures-before.txt` | The scope or `.env` handling not approved; any query fails or returns malformed JSON; an image reference resolving to other than one ID; a container outside a volume's own project mounting that Futures volume; a Futures file or the task missing |
+| FS2 | After | `Invoke-NsPostRun`, also after any STOP: `pr<n>-fs2-futures-after.txt`, compared exactly with FS1 | Any line added or removed: the run is **INCOMPLETE**, the owner is informed, and nothing on the Futures side is "repaired" |
+
+**Owner decisions for the snapshot** (none made here). Until both are made, FS1 STOPs.
+
+| Decision | Alternatives | Default if undecided |
+| --- | --- | --- |
+| Scope (`$FuturesScopeApproval`) | (a) The inventory above, as written. (b) Plus Futures networks and the `Caddyfile` hash. (c) Docker metadata only, with no read of Futures host files or the task | **Blocked** |
+| `.env` handling (`$FuturesEnvMode`) | `hash`: detects any change, but keeps a hash of a secrets file in Equity evidence. `metadata`: length and last-write time; misses a same-length rewrite in place. `exclude`: no access; changes go undetected | **Blocked** |
+
+Proposed approval wording (PROPOSED — NOT APPROVED): "The OD-7 Futures snapshot may read, without changing, the Docker metadata, `compose.yaml` hash and scheduled-task definition listed in runbook section 27.3.1, with `.env` handled as `<hash | metadata | exclude>`. No other Futures resource is read."
+
+TEMPLATE — NOT EXECUTED (pasted after the settings block):
+
+```powershell
+# [od7-futures] Futures snapshot (section 27.3.1). TEMPLATE — NOT EXECUTED.
+# Scope and .env handling are owner decisions: unset values STOP the snapshot, and therefore every run (FS1).
+$FuturesScopeApproval = '<OWNER APPROVAL REFERENCE FOR THE SNAPSHOT SCOPE>'
+$FuturesEnvMode       = '<OWNER: hash | metadata | exclude>'
+$FuturesVolumes  = @('northstar-india-data', 'northstar-india-caddy-data', 'northstar-india-caddy-config',
+                     'northstar_northstar-data', 'northstar_caddy-data', 'northstar_caddy-config')
+$FuturesVolumeProject = @{ 'northstar-india-data' = 'northstar-india'; 'northstar-india-caddy-data' = 'northstar-india'; 'northstar-india-caddy-config' = 'northstar-india';
+                           'northstar_northstar-data' = 'northstar'; 'northstar_caddy-data' = 'northstar'; 'northstar_caddy-config' = 'northstar' }
+$FuturesImages   = @('northstar-api:india', 'northstar-web:india', 'northstar-api:local', 'northstar-web:local')
+$FuturesProjects = @('northstar-india', 'northstar')
+$FuturesComposeFile = "$FuturesDeploy\compose.yaml"
+$FuturesEnvFile     = "$FuturesDeploy\.env"
+$FuturesTask     = 'Northstar India Operations'
+function Get-NsFuturesSnapshot {
+    # Identity lines of the protected Futures resources (section 27.3.1). Read-only queries.
+    # Blocked until the owner approves its scope and the .env handling.
+    if ([string]::IsNullOrWhiteSpace($FuturesScopeApproval) -or $FuturesScopeApproval -match '[<>]') { throw 'STOP: the Futures snapshot scope is not approved' }
+    if (@('hash', 'metadata', 'exclude') -cnotcontains $FuturesEnvMode) { throw 'STOP: the Futures .env handling is not approved' }
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $engine = Invoke-NsDocker @('info', '--format', '{{.ID}}')
+    if ($engine.Count -ne 1 -or $engine[0] -eq '') { throw 'STOP: no Docker engine ID' }
+    $lines.Add("engine $($engine[0])")
+    $present = Get-NsVolumeSet
+    foreach ($v in $FuturesVolumes) {
+        if ($present -cnotcontains $v) { $lines.Add("volume $v ABSENT"); continue }
+        $id = Get-NsVolumeIdentity $v
+        $lines.Add("volume $($id.Line)")
+        $users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$v", '--format', '{{json .}}')
+        foreach ($c in $users) {
+            $o = ConvertFrom-NsJson $c "container using $v"
+            if ([string](Get-NsProp $o 'Labels') -cnotmatch ('(^|,)com\.docker\.compose\.project=' + [regex]::Escape($FuturesVolumeProject[$v]) + '(,|$)')) {
+                throw "STOP: container $(Get-NsProp $o 'ID') outside project $($FuturesVolumeProject[$v]) mounts Futures volume $v"
+            }
+        }
+    }
+    foreach ($ref in $FuturesImages) {
+        $ids = Invoke-NsDocker @('image', 'ls', '--no-trunc', '--filter', "reference=$ref", '--format', '{{.ID}}')
+        if ($ids.Count -eq 0) { $lines.Add("image $ref ABSENT") }
+        elseif ($ids.Count -eq 1 -and $ids[0] -cmatch '^sha256:[0-9a-f]{64}$') { $lines.Add("image $ref $($ids[0])") }
+        else { throw "STOP: image reference $ref does not resolve to exactly one image ID" }
+    }
+    foreach ($p in $FuturesProjects) {
+        $members = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "label=com.docker.compose.project=$p", '--format', '{{json .}}')
+        foreach ($c in $members) {
+            $o = ConvertFrom-NsJson $c "container of project $p"
+            $lab = [string](Get-NsProp $o 'Labels')
+            # Only the scheduled india-operations one-off run is transient; every other container is compared.
+            if ($p -ceq 'northstar-india' -and $lab -cmatch '(^|,)com\.docker\.compose\.oneoff=True(,|$)' -and $lab -cmatch '(^|,)com\.docker\.compose\.service=india-operations(,|$)') { continue }
+            $lines.Add("container $p $(Get-NsProp $o 'ID') $(Get-NsProp $o 'Names') $(Get-NsProp $o 'Image') $(Get-NsProp $o 'CreatedAt')")
+        }
+    }
+    $lines.Add("file compose.yaml " + (Get-NsSha256 $FuturesComposeFile 'Futures compose.yaml'))
+    if ($FuturesEnvMode -ceq 'hash') { $lines.Add("file .env " + (Get-NsSha256 $FuturesEnvFile 'Futures .env')) }
+    elseif ($FuturesEnvMode -ceq 'metadata') {
+        if (-not [System.IO.File]::Exists($FuturesEnvFile)) { throw 'STOP: Futures .env not found' }
+        $fi = New-Object System.IO.FileInfo($FuturesEnvFile)
+        $lines.Add("file .env length $($fi.Length) written $($fi.LastWriteTimeUtc.ToString('o'))")
+    } else { $lines.Add('file .env EXCLUDED') }
+    try { $xml = [string](Export-ScheduledTask -TaskName $FuturesTask -ErrorAction Stop) } catch { throw "STOP: scheduled task '$FuturesTask' not readable" }
+    if ([string]::IsNullOrWhiteSpace($xml)) { throw "STOP: scheduled task '$FuturesTask' exported nothing" }
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try { $hash = [System.BitConverter]::ToString($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($xml))).Replace('-', '') } finally { $sha.Dispose() }
+    $lines.Add("task $FuturesTask $hash")
+    $arr = $lines.ToArray(); [System.Array]::Sort($arr, [System.StringComparer]::Ordinal)
+    return ,$arr
+}
+```
+
+**First-use prerequisites** (the template STOPs if any is not met):
+- `docker info` reports an engine ID on Docker 29.8.0;
+- `{{json .}}` from `container ls` carries `Labels` as one comma-separated string;
+- the operator account may run `Export-ScheduledTask` and hash the deployment files.
+
+`<FUTURES_DEPLOY_DIR>`, `<FUTURES_EVIDENCE_ROOT>` and the presence of the CME stack are confirmed in A1.
 
 ### 27.4 Named-volume initialization (NV1 to NV8)
 
@@ -1143,42 +2011,78 @@ Compare-Object $VolumesBefore (docker volume ls --quiet)   # nothing, except a v
 
 | # | Step | Requirement | STOP if |
 | --- | --- | --- | --- |
-| NV1 | Authorization and snapshot | A1 (served volume) or A6 (restore volume) names the volume name, labels, image ID and `<RUN_ID>`. Futures snapshot taken | Any field missing |
+| NV1 | Authorization, name and snapshot | A1 (served volume) or A6 (restore volume) names the volume name, labels, image ID and `<RUN_ID>`. Futures snapshot taken. *2026-12-06:* `Assert-NsVolumeNameUnused` applies the naming policy (section 27.11, item 3) and refuses a Futures name, a present name, and any name recorded in any run's `volume-name.txt`. The name is then recorded, and is spent even if creation fails | Any field missing; any refusal |
 | NV2 | Image identity | Image configuration as below | ID, user or volumes differ |
-| NV3 | Name absent | `docker volume inspect` must fail. `docker volume create` returns an existing volume of the same name **without an error**, so creation alone proves nothing | The name exists |
-| NV4 | Explicit creation | `docker volume create` with the labels | Non-zero exit |
-| NV5 | Identity | Name, driver `local`, scope `local`, `CreatedAt` after NV3, exactly the three labels, no options. The volume list gained exactly this name | Any difference |
+| NV3 | Name absent | The name is absent from the exact volume inventory (`Get-NsVolumeSet`). `docker volume create` returns an existing volume of the same name **without an error**, so creation alone proves nothing. *2026-12-06: replaces the expected failure of `docker volume inspect`* | The name exists |
+| NV4 | Explicit creation | `docker volume create` with the labels; its output must be exactly the name | Non-zero exit; other output |
+| NV5 | Identity | By script: the volume list gained exactly this name; name, driver `local`, scope `local`, no options, and exactly the three labels with this run's values. A volume created by someone else between NV3 and NV4 fails the label check | Any difference |
 | NV6 | Ownership initialization | Helper mounting the volume at `/data` (writable), with no other mount | Exit non-zero, or output differs |
 | NV7 | Independent check | Fresh helper; volume **read-only** at `/equity`; `$DataCover` | Not `10001`, `<IMAGE_GID>`, `700`, empty |
-| NV8 | Record | Helpers removed (H-4); identity (name, `CreatedAt`, labels) recorded as the volume's anchor for every later re-check; Futures snapshot unchanged | Any difference |
+| NV8 | Record | Helpers removed (H-4); `nv8-anchor.txt` written by script, in the exact form that PB5, CV1, B1 and R4 re-check (`Assert-NsVolumeAnchor`); Futures snapshot unchanged (post-run) | Any difference |
 
-TEMPLATE — NOT EXECUTED:
+TEMPLATE — NOT EXECUTED (pasted into the P1 and restore procedure scripts):
 
 ```powershell
-# NV2: expected 'sha256:9328a76a…7246a25 northstar {"/data":{}} null'
-docker image inspect $Image --format '{{.Id}} {{.Config.User}} {{json .Config.Volumes}} {{json .Config.Entrypoint}}'
-
-# NV3 to NV5 ($Vol is $Served, or the restore volume in section 27.8; $Role is 'served' or 'restore')
-docker volume inspect $Vol 2>$null
-if ($LASTEXITCODE -eq 0) { throw 'STOP: the volume name already exists' }
-docker volume create --driver local --label "northstar.equity.role=$Role" `
-    --label "northstar.equity.authorization=<A1 or A6 reference>" --label "northstar.od7.run=$RunId" $Vol
-docker volume inspect $Vol --format '{{.Name}} {{.Driver}} {{.Scope}} {{.CreatedAt}} {{json .Labels}} {{json .Options}}'
-
-# NV6: the only mount of a volume at /data. Expected last line: /data:10001:<IMAGE_GID>:700:directory
-$Step = 'nv6-init'
-$Mounts = @('--mount', "type=volume,source=$Vol,target=/data")
-$Command = @('sh', '-c', 'set -eu; stat -c %u:%g:%a /data; test $(stat -c %u /data) = 10001; test $(ls -A /data | wc -l) -eq 0; chmod 0700 /data; stat -c %n:%u:%g:%a:%F /data')
-# H-1, H-2, H-3, H-4
-
-# NV7: expected '/equity:10001:<IMAGE_GID>:700:directory' then '0'
-$Step = 'nv7-check'
-$Mounts = @('--mount', "type=volume,source=$Vol,target=/equity,readonly", '--mount', $DataCover)
-$Command = @('sh', '-c', 'set -eu; stat -c %n:%u:%g:%a:%F /equity; ls -A /equity | wc -l')
-# H-1, H-2, H-3, H-4
+# [od7-nv] Named-volume initialization, NV1 to NV8 (section 27.4). TEMPLATE — NOT EXECUTED.
+function Invoke-NsVolumeInit {
+    param([string]$Vol, [string]$Role, [string]$Authorization)
+    if (@('served', 'restore') -cnotcontains $Role) { throw 'STOP: the role must be served or restore' }
+    if ([string]::IsNullOrWhiteSpace($Authorization) -or $Authorization -match '[<>|,=]') { throw 'STOP: the A1 or A6 reference is unset or unsafe' }
+    # NV1: policy, no reuse; the name is spent from here on, even if creation fails
+    $script:NsCurrentStep = 'nv1'
+    Assert-NsVolumeNameUnused -Vol $Vol
+    Write-NsEvidence -Name 'volume-name.txt' -Lines @($Vol)
+    # NV2
+    $script:NsCurrentStep = 'nv2'
+    Write-NsEvidence -Name 'nv2-image.txt' -Lines @(Assert-NsImageIdentity)
+    # NV3, NV4: absent, then created explicitly
+    $script:NsCurrentStep = 'nv3'
+    $beforeNv4 = Get-NsVolumeSet
+    if ($beforeNv4 -ccontains $Vol) { throw 'STOP: the volume name already exists' }
+    $script:NsCurrentStep = 'nv4'
+    $created = Invoke-NsDocker @('volume', 'create', '--driver', 'local', '--label', "northstar.equity.role=$Role",
+        '--label', "northstar.equity.authorization=$Authorization", '--label', "northstar.od7.run=$RunId", $Vol)
+    if ($created.Count -ne 1 -or $created[0] -cne $Vol) { throw 'STOP: NV4 did not return the volume name' }
+    # NV5: exactly this name was added, with exactly this identity (labels prove it is this run's volume)
+    $script:NsCurrentStep = 'nv5'
+    $afterNv4 = Get-NsVolumeSet
+    Assert-NsSetDelta -Before $beforeNv4 -After $afterNv4 -Added @($Vol)
+    $identity = Assert-NsNewVolumeIdentity -Vol $Vol -Role $Role -Authorization $Authorization
+    Write-NsEvidence -Name 'nv5-identity.txt' -Lines @($identity.Line)
+    # NV6: the only mount of a volume at /data
+    $r = Invoke-NsHelper -Step 'nv6-init' -Mounts @('--mount', "type=volume,source=$Vol,target=/data") `
+        -Command @('sh', '-c', 'set -eu; stat -c %u:%g:%a /data; test $(stat -c %u /data) = 10001; test $(ls -A /data | wc -l) -eq 0; chmod 0700 /data; stat -c %n:%u:%g:%a:%F /data')
+    $out = Read-NsLines $r.StdoutPath 'NV6 output'
+    if ($out.Count -ne 2 -or $out[1] -cne "/data:10001:${ImageGid}:700:directory") { throw 'STOP: NV6 output differs; the GID is not the recorded <IMAGE_GID>, or the mode is not 700' }
+    # NV7: independent read-only check
+    $r = Invoke-NsHelper -Step 'nv7-check' -Mounts @('--mount', "type=volume,source=$Vol,target=/equity,readonly", '--mount', $DataCover) `
+        -Command @('sh', '-c', 'set -eu; stat -c %n:%u:%g:%a:%F /equity; ls -A /equity | wc -l')
+    $out = Read-NsLines $r.StdoutPath 'NV7 output'
+    if ($out.Count -ne 2 -or $out[0] -cne "/equity:10001:${ImageGid}:700:directory" -or $out[1] -cne '0') { throw 'STOP: NV7 output differs' }
+    # NV8: the anchor every later step re-checks
+    $script:NsCurrentStep = 'nv8'
+    Write-NsEvidence -Name 'nv8-anchor.txt' -Lines @(Get-NsVolumeAnchor $Vol)
+}
 ```
 
-The sh scripts contain no double quotes and their `stat` formats contain no spaces. This is deliberate: Windows PowerShell 5.1 does not escape embedded double quotes when it passes an argument to a native program.
+**Notes:**
+- **No double quotes.** The sh scripts contain no double quotes, and their `stat` formats contain no spaces. Windows PowerShell 5.1 does not escape embedded double quotes when it passes an argument to a native program.
+- **GID.** `$ImageGid` is 999, as observed in the focus run (register section 30.2). The pinned image cannot change its group database, so a different value in NV6 or NV7 means a different image or runtime behaviour. It is a **STOP** for owner review. `--user 10001` stays UID-only; the GID is never forced.
+
+#### 27.4.1 Failed-volume quarantine (Q1 to Q6)
+
+*Added 2026-12-05; revised 2026-12-06.* **TEMPLATE — NOT EXECUTED.** This is the named-volume form of sections 7 ("quarantine the directory") and 14.1. It applies to any Equity volume whose procedure is FAILED or uncertain: an NV, P1 or S1 failure on a served volume, a refused restore volume (section 27.8), or an interrupted run. It is **non-destructive**: nothing is deleted, pruned, repaired or resumed.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| Q1 | Identify | **By `Invoke-NsPostRun`.** The subject volumes are named in `run-state.txt`. Each is identified by its anchor line (name, `CreatedAt`, labels), or recorded as never created if this run spent its name | — |
+| Q2 | Stop use | **By `Invoke-NsPostRun`.** This run's created or exited helpers are recorded and removed by exact ID; running or ambiguous containers are never removed | A running or ambiguous container: **INCOMPLETE**; the run stays open |
+| Q3 | Record | **By `Invoke-NsPostRun`.** `quarantine-<n>.txt` in `$Ev`: `QUARANTINED <name>`, its identity, the run and step. Written once, never rewritten; repeated recovery finds it and adds nothing. Also recorded as **QUARANTINED** in the governing record (A2 for P1 and S1, A6 for a restore). Docker labels cannot be changed, so the status lives only in the records | — |
+| Q4 | Prohibitions | The volume is never mounted writable again, never mounted into E1, never sealed, backed up, restored from or served, and never adopted by a retry. Section 7: a new attempt needs a new A1 and a **new** volume name | — |
+| Q5 | Diagnosis | Only read-only helpers (`readonly` at `/equity`, `$DataCover`), each separately approved by the owner and recorded | Any writable mount |
+| Q6 | Disposition | **Owner only.** Keep it, or remove it by its exact name with a recorded owner authorization (`docker volume rm <exact name>`; never `--force`, never `prune`). After removal, the name stays in `volume-name.txt` and is **never reused** (NV1) | Removal without the authorization record |
+
+**Not automatic:** no failed procedure is assumed to leave a clean state. Post-run reports what it cannot reconcile, and leaves it for the owner.
 
 ### 27.5 Provisioning container profile (interface to section 7)
 
@@ -1191,9 +2095,240 @@ $Command = @('sh', '-c', 'set -eu; test $(stat -c %u:%a /equity) = 10001:700; te
 ```
 
 **Profile notes:**
+- *2026-12-06:* the executable form, with the H-2 gate, is the P1 procedure script of section 27.5.1.
 - **The pre-build guards are point-in-time observations.** Section 7 step 3 still applies: the guarantee comes from the new volume and exclusive access, not from `test`.
 - **Network.** `--network none` meets section 20.3's "no network if feasible". The journey's synthetic sources read no file, environment or clock (acceptance plan section 4.1).
-- **Expected inventory afterwards:** `equity.sqlite3` and `equity.sqlite3.equity-operator.lock`, both owned by UID 10001 with mode `0600` (F8). It is checked in SL3.
+- **Expected inventory afterwards:** `equity.sqlite3` and `equity.sqlite3.equity-operator.lock`, both owned by UID 10001 with mode `0600` (F8). It is checked in SL3. *2026-12-05: and first in PB8 (section 27.5.1).*
+
+#### 27.5.1 P1 procedure script (PB1 to PB9)
+
+*Added 2026-12-05; revised 2026-12-06.* **TEMPLATE — NOT EXECUTED.** The named-volume form of section 7. It is part of D05-X and is **not authorized**: it needs A1, D05-R approved as executable, D05-X's own authorization, and a P0 record (E1 to E19) accepted by the owner (section 6). Section 7's rules are unchanged: one build, a new target, no retry, no adoption of an existing or partial target.
+
+| # | Step | Requirement | Evidence | STOP if |
+| --- | --- | --- | --- | --- |
+| PB1 | Preconditions | A1 names the purpose, image ID, `<SERVED_EQUITY_VOLUME>`, its labels, the executor and `<RUN_ID>`; P0 accepted. `Start-NsRun` (H-0, FS1), naming the served volume for quarantine on failure | `run-state.txt`; `fs1-futures-before.txt` | Any H-0 or FS1 STOP |
+| PB2 | Image identity | NV2 | `nv2-image.txt` | ID, user, volumes or entrypoint differ |
+| PB3 | Volume name | NV1: the naming policy; no Futures, present or previously used name. **The name itself is an owner choice** (section 27.11, item 3) | `volume-name.txt` | Any refusal |
+| PB4 | Initialization | NV3 to NV8 | NV evidence; `nv8-anchor.txt` | Any NV STOP |
+| PB5 | Pre-build state | The volume equals its NV8 anchor; no container uses it | — | Any difference |
+| PB6 | Build | `Invoke-NsHelper` `p1-build`: the H-2 gate checks the exact mount map (the volume writable at `/equity`, and `$DataCover`), the user, network, root filesystem, capabilities and environment before start. Started **once** | Helper evidence | Any gate difference, or a non-zero exit |
+| PB7 | Acceptance | Section 7, step 6: nine `stage` lines with F3's outcomes in order; last line exactly `result: BUILT (stages recording new facts: 1,2,3,4,5,6,7,8,9)` | `pb7-accepted.txt` | Any difference, including `ALREADY_BUILT` (F4) or fewer stages (F5) |
+| PB8 | Inventory | Read-only helper: exactly the database and lock file; `/equity` `700`; both files `600`; owner 10001; group `$ImageGid`; no sidecar | Helper output | Any other file or mode |
+| PB9 | Record | The anchor unchanged. `Invoke-NsPostRun`: FS2, then `COMPLETE`. A2 is SUCCESS only after `COMPLETE` | `post-run-<n>.txt`; A2 | Any difference |
+
+**On any STOP or interruption** the attempt is **FAILED**, and post-run (or the recovery script) quarantines the served volume (Q1 to Q3). It is never retried, and its name is never reused.
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-p1] P1 procedure script, PB1 to PB9 (section 27.5.1). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the Futures block (27.3.1), the run library (27.3), Invoke-NsVolumeInit (27.4).
+$P1Authorization = '<A1_REFERENCE>'
+$Ev = $null; $Completed = $false
+try {
+    Start-NsRun -Procedure 'p1' -QuarantineOnFailure @($Served)          # PB1: H-0, FS1
+    Invoke-NsVolumeInit -Vol $Served -Role 'served' -Authorization $P1Authorization   # PB2 to PB4: NV1 to NV8
+    # PB5
+    $script:NsCurrentStep = 'pb5'
+    Assert-NsVolumeAnchor -Vol $Served -AnchorPath ([System.IO.Path]::Combine($Ev, 'nv8-anchor.txt'))
+    $users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$Served", '--format', '{{.ID}}')
+    if ($users.Count -ne 0) { throw 'STOP: a container uses the served volume before P1' }
+    # PB6: one build, started once
+    $r = Invoke-NsHelper -Step 'p1-build' -Mounts @('--mount', "type=volume,source=$Served,target=/equity", '--mount', $DataCover) `
+        -Command @('sh', '-c', 'set -eu; test $(stat -c %u:%a /equity) = 10001:700; test $(ls -A /equity | wc -l) -eq 0; exec northstar-equity-operator journey build --database /equity/equity.sqlite3')
+    # PB7: section 7, step 6
+    $script:NsCurrentStep = 'pb7'
+    $out = Read-NsLines $r.StdoutPath 'P1 output'
+    $stages = @($out | Where-Object { $_ -cmatch '^stage [0-9]+ ' })
+    $f3 = @('APPENDED', 'ISSUED', 'COMMITTED', 'PUBLISHED', 'DECLARED', 'COMMITTED', 'ISSUED', 'DECLARED', 'APPENDED')
+    if ($stages.Count -ne 9) { throw 'STOP: P1 did not report nine stages; FAILED' }
+    for ($i = 0; $i -lt 9; $i++) {
+        if ($stages[$i] -cnotmatch ('^stage ' + ($i + 1) + ' .+: ' + $f3[$i] + '$')) { throw "STOP: stage $($i + 1) differs from F3; FAILED" }
+    }
+    if ($out.Count -eq 0 -or $out[$out.Count - 1] -cne 'result: BUILT (stages recording new facts: 1,2,3,4,5,6,7,8,9)') { throw 'STOP: not a full first build; FAILED' }
+    Write-NsEvidence -Name 'pb7-accepted.txt' -Lines @('P1 accepted: nine stages per F3; BUILT 1 to 9')
+    # PB8
+    $r = Invoke-NsHelper -Step 'pb8-inventory' -Mounts @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', $DataCover) `
+        -Command @('sh', '-c', 'set -eu; ls -A /equity; stat -c %n:%u:%g:%a:%s /equity /equity/equity.sqlite3 /equity/equity.sqlite3.equity-operator.lock')
+    $out = Read-NsLines $r.StdoutPath 'P1 inventory'
+    if ($out.Count -ne 5 -or $out[0] -cne 'equity.sqlite3' -or $out[1] -cne 'equity.sqlite3.equity-operator.lock' -or
+        $out[2] -cnotmatch "^/equity:10001:${ImageGid}:700:[0-9]+$" -or
+        $out[3] -cnotmatch "^/equity/equity\.sqlite3:10001:${ImageGid}:600:[0-9]+$" -or
+        $out[4] -cnotmatch "^/equity/equity\.sqlite3\.equity-operator\.lock:10001:${ImageGid}:600:[0-9]+$") { throw 'STOP: the P1 inventory differs; FAILED' }
+    # PB9: anchor unchanged; FS2 and the A2 outcome follow in Invoke-NsPostRun
+    $script:NsCurrentStep = 'pb9'
+    Assert-NsVolumeAnchor -Vol $Served -AnchorPath ([System.IO.Path]::Combine($Ev, 'nv8-anchor.txt'))
+    $Completed = $true
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }   # quarantines $Served unless completed
+}
+```
+
+**Not proven by these checks** (section 7 still applies): the guards are point-in-time observations. Exclusive write access comes from the new volume, PB5's empty container list and the absence of any other writer, not from `test`.
+
+#### 27.5.2 S1 candidate verification and byte-exact manifest capture (CV1 to CV9)
+
+*Added 2026-12-05; revised 2026-12-06.* **TEMPLATE — NOT EXECUTED.** The named-volume form of section 8. **A candidate manifest is an observation, never an approval** (section 9; F16). Nothing in S1 makes it an approved A4 manifest: that needs the owner's acceptance in A4, and placement by MP1 to MP8.
+
+**How the bytes are kept exact:**
+- **Not through text.** The candidate is **not** collected through `docker container logs` or a PowerShell pipeline; both treat output as text lines.
+- **Straight to a file.** Inside the helper, `sh` redirects T1's stdout into a new file named `candidate-manifest.json.partial`, in a new evidence folder, with `set -C` (no overwrite) and `umask 077`.
+- **T1's own form.** T1 writes the canonical manifest with `sys.stdout.buffer`, as printable ASCII ending in exactly one LF (`manifest.encode`).
+- **Final name last.** The host gives the file its final name (`[System.IO.File]::Move`, which never overwrites) only after CV5's checks. A failed or partial capture therefore never carries the name `candidate-manifest.json`.
+
+| # | Step | Requirement | Evidence | STOP if |
+| --- | --- | --- | --- | --- |
+| CV1 | Preconditions | P1 accepted (A2 SUCCESS). `Start-NsRun` naming the served volume; the volume equals its NV8 anchor (`$ServedAnchorPath`); no container uses it | `run-state.txt` | Any unmet |
+| CV2 | Capture folder | `New-NsOwnedFolder` creates `s1-capture` in `$Ev`: new, empty, inheriting `$Ev`'s entries | Folder | It exists, or its access entries differ |
+| CV3 | Provenance | Image identity (NV2), and the T1 source revision from the recorded H2-P2 S2 image check (section 27.11, item 10) | `cv3-provenance.txt` | The ID differs; the revision is not recorded |
+| CV4 | Candidate | Helper: the volume **read-only** at `/equity`; the capture folder **writable** at `/capture` (its only writable mount); `$DataCover`. It records the file identity, then runs `candidate`, writing stdout to `.partial` | Four files; helper evidence | Not a clean exit 0 |
+| CV5 | Accept the capture | Exactly the four files; `candidate-exit.txt` is `0`; the result line is `"mode":"candidate","result":"VERIFIED"`; the `.partial` bytes are one ASCII JSON object with one trailing LF. Then it gets its final name, its SHA-256 is recorded, and the files are set read-only | `cv5-candidate-sha256.txt` | Any difference: **FAILED — NOT A MANIFEST** |
+| CV6 | Self-check | Fresh helper: the volume read-only; the captured manifest as a **single-file read-only bind**; `$DataCover`. `verify --full` against it, with the file identity printed before and after | Helper evidence | Not exit 0; not `verify-full`/`VERIFIED` |
+| CV7 | Unchanged | The three identity lines (CV4 before, CV6 before and after) are equal; the manifest SHA-256 still equals CV5's | `cv7-unchanged.txt` | Any difference |
+| CV8 | Record | A3: T1 source revision and image; profile; file name, size and SHA-256 (from the manifest); candidate manifest SHA-256; both result lines and exit codes; outcome VERIFIED. Labelled **CANDIDATE — NOT APPROVED**. Post-run `COMPLETE` | A3 | Missing evidence |
+| CV9 | Failure | DO NOT SEAL. The capture stays in place, recorded in A3 as **FAILED — NOT A MANIFEST**. Post-run quarantines the served volume: an S1 failure ends this provisioning event, and a new attempt is new provisioning (section 13) | A3; quarantine record | — |
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-s1] S1 procedure script, CV1 to CV9 (section 27.5.2). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the Futures block (27.3.1) and the run library (27.3).
+$Ev = $null; $Completed = $false
+try {
+    Start-NsRun -Procedure 's1' -QuarantineOnFailure @($Served)
+    # CV1
+    $script:NsCurrentStep = 'cv1'
+    Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
+    $users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$Served", '--format', '{{.ID}}')
+    if ($users.Count -ne 0) { throw 'STOP: a container uses the served volume' }
+    # CV2
+    $capture = New-NsOwnedFolder -Root $Ev -Name 's1-capture'
+    # CV3
+    $script:NsCurrentStep = 'cv3'
+    if ([string]::IsNullOrWhiteSpace($T1SourceRevision) -or $T1SourceRevision -match '[<>]') { throw 'STOP: the T1 source revision (H2-P2 S2 image check) is not recorded' }
+    Write-NsEvidence -Name 'cv3-provenance.txt' -Lines @((Assert-NsImageIdentity), "T1 source revision $T1SourceRevision")
+    # CV4: stdout goes to a .partial file; it gets its final name only after CV5's checks
+    $r = Invoke-NsHelper -Step 'cv4-candidate' `
+        -Mounts @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', "type=bind,source=$capture,target=/capture", '--mount', $DataCover) `
+        -Command @('sh', '-c', 'set -eu; set -C; umask 077; test $(ls -A /capture | wc -l) -eq 0; stat -c %n:%u:%g:%a:%s:%Y:%i /equity/equity.sqlite3 >/capture/db-identity-before.txt; rc=0; northstar-equity-db-verify candidate --database /equity/equity.sqlite3 >/capture/candidate-manifest.json.partial 2>/capture/candidate-result.txt || rc=$?; echo $rc >/capture/candidate-exit.txt; exit $rc')
+    # CV5
+    $script:NsCurrentStep = 'cv5'
+    $names = [string[]]@(Get-ChildItem -LiteralPath $capture -Force -Name)
+    [System.Array]::Sort($names, [System.StringComparer]::Ordinal)
+    if (($names -join ',') -cne 'candidate-exit.txt,candidate-manifest.json.partial,candidate-result.txt,db-identity-before.txt') { throw 'STOP: the capture folder holds other files; FAILED - NOT A MANIFEST' }
+    $exit = Read-NsLines ([System.IO.Path]::Combine($capture, 'candidate-exit.txt')) 'candidate exit record'
+    if ($exit.Count -ne 1 -or $exit[0] -cne '0') { throw 'STOP: candidate did not exit 0; FAILED - NOT A MANIFEST' }
+    Assert-NsT1Result -StderrPath ([System.IO.Path]::Combine($capture, 'candidate-result.txt')) -Mode 'candidate'
+    $partial = [System.IO.Path]::Combine($capture, 'candidate-manifest.json.partial')
+    Assert-NsManifestBytes $partial
+    $candidatePath = [System.IO.Path]::Combine($capture, 'candidate-manifest.json')
+    try { [System.IO.File]::Move($partial, $candidatePath) } catch { throw "STOP: the candidate could not be given its final name: $($_.Exception.Message)" }
+    $candidateSha256 = Get-NsSha256 $candidatePath 'candidate manifest'
+    Write-NsEvidence -Name 'cv5-candidate-sha256.txt' -Lines @("$candidateSha256  candidate-manifest.json  CANDIDATE - NOT APPROVED")
+    foreach ($file in @(Get-ChildItem -LiteralPath $capture -Force -File)) { $file.IsReadOnly = $true }
+    # CV6: self-check through a single-file read-only bind
+    $r = Invoke-NsHelper -Step 'cv6-self-check' `
+        -Mounts @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', "type=bind,source=$candidatePath,target=/manifest/candidate-manifest.json,readonly", '--mount', $DataCover) `
+        -Command @('sh', '-c', 'set -eu; stat -c %n:%u:%g:%a:%s:%Y:%i /equity/equity.sqlite3; rc=0; northstar-equity-db-verify verify --full --database /equity/equity.sqlite3 --manifest /manifest/candidate-manifest.json || rc=$?; stat -c %n:%u:%g:%a:%s:%Y:%i /equity/equity.sqlite3; exit $rc')
+    Assert-NsT1Result -StderrPath $r.StderrPath -Mode 'verify-full'
+    # CV7
+    $script:NsCurrentStep = 'cv7'
+    $before = Read-NsLines ([System.IO.Path]::Combine($capture, 'db-identity-before.txt')) 'database identity before'
+    $around = Read-NsLines $r.StdoutPath 'database identity around the self-check'
+    if ($before.Count -ne 1 -or $around.Count -ne 2 -or $around[0] -cne $before[0] -or $around[1] -cne $before[0]) { throw 'STOP: the database identity changed during S1' }
+    if ((Get-NsSha256 $candidatePath 'candidate manifest') -cne $candidateSha256) { throw 'STOP: the captured manifest changed' }
+    Write-NsEvidence -Name 'cv7-unchanged.txt' -Lines @($before[0], $candidateSha256)
+    $Completed = $true                                                  # CV8: A3, labelled CANDIDATE - NOT APPROVED
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }       # CV9: an S1 failure quarantines the served volume
+}
+```
+
+**First-use prerequisites** (each a STOP if not met; no workaround):
+- T1 and G2 run under the full H-1 profile, with a read-only root and no `/tmp` (register section 31.6, observation 6; section 27.11);
+- `sh` redirection writes through the capture bind mount as UID 10001. The UID access test showed a plain file only.
+
+#### 27.5.3 Approved manifest placement (MP1 to MP8)
+
+*Added 2026-12-05; revised 2026-12-06.* **TEMPLATE — NOT EXECUTED. BLOCKED while OD-4 is open:** `<APPROVED_MANIFEST_PATH>` and the location of the independent A4 hash anchor are not selected (register section 31.4). The placeholders are kept, and `Resolve-NsFullPath` refuses them.
+
+**A4 inputs.** `$A4Reference`, `$A4Source`, `$A4ManifestSha256` and `$A4DatabaseSha256` are set **only** in the settings block, copied by the executor from the owner-signed A4 record. No script computes them.
+
+`Assert-NsA4Inputs` STOPs if any of them is:
+- undefined, or still a placeholder;
+- a malformed hash (the hashes must be upper-case SHA-256);
+- equal to the other hash;
+- different from the values recorded at the start of the same run (`a4-inputs.txt`). A value assigned during a run is therefore refused.
+
+`Assert-NsApprovedManifest` also requires the database SHA-256 that the approved manifest records to equal `$A4DatabaseSha256`. The same inputs serve MP, SL, B, R and every drill.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| MP1 | Owner approval | A4 records the owner's acceptance (reference and time) of the **exact** candidate bytes: the CV5 SHA-256. The settings block carries it; `Start-NsRun -RequiresA4` records it | Any A4 input refused |
+| MP2 | OD-4 decided | `<APPROVED_MANIFEST_PATH>` and the anchor location are recorded in A4 | Unresolved: **BLOCKED** |
+| MP3 | Protected storage | The manifest folder is outside every Equity root, the backup root, the source workspace and the Futures paths; it passes `Assert-NsRestrictedRoot`; the target file does not exist | Overlap; wider access; the file exists (**never overwritten**) |
+| MP4 | Source check | The accepted candidate is an S1 `candidate-manifest.json` under the evidence root, read-only, with the A4 SHA-256 and the A4 database SHA-256 | Any difference |
+| MP5 | Placement | `[System.IO.File]::Copy` with overwrite **false**: a byte copy. The new file inherits the folder's access entries, not the source's | The copy fails |
+| MP6 | Verify | Inherited access entries only; read-only attribute set; `Assert-NsApprovedManifest` | Any difference: remove nothing; post-run records the run FAILED |
+| MP7 | Anchor | A4's SHA-256 is also recorded at the OD-4 anchor location, off the host's writable paths | Not recorded |
+| MP8 | Use | Containers see the manifest only through `$ManifestMount` (single file, `readonly`; PV-7). `Assert-NsApprovedManifest` runs before SL1, SL4, SL7, B2, B4, B5, R6, R7, R12, drill 0 and every drill | Any check fails: STOP; do not seal, back up, restore or serve; never regenerate the manifest (section 19, rows 18 and 19) |
+
+**Replacement.** An approved manifest is **never** replaced, overwritten or deleted. A different manifest means a rebuild or a new acceptance (section 13): a new A4, a new file name, and the old file kept.
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-mp] Approved manifest placement, MP1 to MP8 (section 27.5.3). TEMPLATE — NOT EXECUTED. BLOCKED while OD-4 is open.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the Futures block (27.3.1) and the run library (27.3).
+$AcceptedCandidatePath = '<candidate-manifest.json of the S1 run that A4 accepts>'
+$Ev = $null; $Completed = $false
+try {
+    Start-NsRun -Procedure 'mp' -RequiresA4                              # MP1: the A4 inputs, recorded at run start
+    # MP2, MP3
+    $script:NsCurrentStep = 'mp3'
+    $manifestFull = Resolve-NsFullPath $Manifest 'approved manifest path (OD-4)'
+    $manifestDir = [System.IO.Path]::GetDirectoryName($manifestFull)
+    foreach ($o in @(@($EvidenceRoot, 'evidence root'), @($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))) {
+        if (Test-NsPathOverlap $manifestDir $o[0] 'manifest folder' $o[1]) { throw "STOP: the manifest folder overlaps the $($o[1])" }
+    }
+    Assert-NsRestrictedRoot -Path $manifestDir
+    if ([System.IO.File]::Exists($manifestFull)) { throw 'STOP: an approved manifest already exists at this path; never overwritten' }
+    # MP4
+    $script:NsCurrentStep = 'mp4'
+    $candidate = Resolve-NsFullPath $AcceptedCandidatePath 'accepted candidate'
+    if ([System.IO.Path]::GetFileName($candidate) -cne 'candidate-manifest.json' -or -not (Test-NsPathOverlap $candidate $EvidenceRoot 'accepted candidate' 'evidence root')) { throw 'STOP: the accepted candidate is not an S1 capture' }
+    if (-not (Get-Item -LiteralPath $candidate).IsReadOnly) { throw 'STOP: the accepted candidate is not read-only' }
+    if ((Get-NsSha256 $candidate 'accepted candidate') -cne $A4ManifestSha256) { throw 'STOP: the accepted candidate does not match A4' }
+    if ((Get-NsManifestDatabaseSha256 $candidate) -cne $A4DatabaseSha256) { throw 'STOP: the accepted candidate and A4 disagree on the database SHA-256' }
+    # MP5: a byte copy that never overwrites
+    $script:NsCurrentStep = 'mp5'
+    try { [System.IO.File]::Copy($candidate, $manifestFull, $false) } catch { throw "STOP: the manifest could not be placed: $($_.Exception.Message)" }
+    # MP6
+    $script:NsCurrentStep = 'mp6'
+    Assert-NsInheritedChildAcl -Path $manifestFull -Root $manifestDir
+    Set-ItemProperty -LiteralPath $manifestFull -Name IsReadOnly -Value $true
+    Assert-NsApprovedManifest -Path $manifestFull
+    Write-NsEvidence -Name 'mp6-manifest-placed.txt' -Lines @("$A4ManifestSha256  $manifestFull  A4 $A4Reference")
+    $Completed = $true                                                   # MP7: the owner's anchor record (OD-4)
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }
+}
+```
 
 ### 27.6 Sealing transition (OD-2, OD-3; SL1 to SL9)
 
@@ -1224,14 +2359,16 @@ The modes add a second barrier and make an unexpected writer visible. They canno
 | SL8 | No later writable mount | All helpers removed; the container list for the volume is empty; identity unchanged. From here on the served volume is mounted only `readonly`. A writable mount is allowed only in a separately authorized recovery step, never while E1 serves (section 10.1) | Any writable mount |
 | SL9 | Record | A4 completed and signed off by the owner: modes before and after (SL3, SL6), the SL4 and SL7 result lines, the helper IDs, the volume identity, and the manifest hash re-confirmed | Missing evidence |
 
-TEMPLATE — NOT EXECUTED:
+TEMPLATE — NOT EXECUTED (fragments; *revised 2026-12-06*: they run inside a procedure script shaped as in section 27.3, started with `Start-NsRun -RequiresA4`):
 
 ```powershell
-# SL1: manifest identity (compare with A4, case-insensitively)
-(Get-FileHash -Algorithm SHA256 -LiteralPath $Manifest).Hash
+# SL1: the approved manifest (section 27.5.3) and its A4 inputs
+Assert-NsApprovedManifest -Path $Manifest
 
-# SL2: every container that mounts the volume, in any state
-docker container ls --all --filter "volume=$Served" --format '{{.ID}} {{.Names}} {{.State}} {{.Label "northstar.od7.run"}}'
+# SL2: no container mounts the volume, in any state (Invoke-NsHelper removed this run's P1 and S1 helpers); identity unchanged
+$users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$Served", '--format', '{{.ID}} {{.Names}} {{.State}}')
+if ($users.Count -ne 0) { throw "STOP: containers use the served volume: $($users -join '; ')" }
+Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
 
 # SL3 and SL6 (read-only). SL3 expects modes 700/600/600; SL6 expects 500/400/600
 $Mounts = @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', $DataCover)
@@ -1247,7 +2384,7 @@ $Command = @('northstar-equity-db-verify', 'verify', '--full', '--database', '/e
 $Step = 'sl5-seal'
 $Mounts = @('--mount', "type=volume,source=$Served,target=/equity", '--mount', $DataCover)
 $Command = @('sh', '-c', 'set -eu; test $(stat -c %u:%a /equity) = 10001:700; test $(stat -c %u:%a /equity/equity.sqlite3) = 10001:600; chmod 0400 /equity/equity.sqlite3; chmod 0500 /equity; stat -c %n:%u:%g:%a /equity /equity/equity.sqlite3 /equity/equity.sqlite3.equity-operator.lock')
-# Each block: H-1, H-2, H-3, H-4, with its own $Step
+# Each block: $r = Invoke-NsHelper -Step $Step -Mounts $Mounts -Command $Command (H-1 to H-4, with the H-2 gate), then its output is checked
 ```
 
 **No live sealing operation is authorized** by this section.
@@ -1271,16 +2408,15 @@ Section 11's requirements 1 to 8 and section 11.1 apply. This section is **stric
 | B6 | Inventory and identity | On Windows, the folder holds exactly `equity.sqlite3`. Its length and `Get-FileHash` SHA-256 equal A4's size and SHA-256. This is independent of T1. The served volume identity is unchanged | Any difference |
 | B7 | Record | A5 is COMPLETE only if B1 to B6 passed; otherwise FAILED, and the folder is kept for diagnosis and never restored. The FAILED status lives in A5; nothing is written into the folder to mark it | — |
 
-TEMPLATE — NOT EXECUTED:
+TEMPLATE — NOT EXECUTED (fragments, run inside a procedure script started with `Start-NsRun -RequiresA4`; *revised 2026-12-06*):
 
 ```powershell
 # B1
 $BackupId  = '<BACKUP_ID>'                       # for example backup-<yyyymmddThhmmssZ>-<8 hex>; recorded in A5
-$BackupDir = Join-Path $BackupRoot $BackupId
-New-Item -ItemType Directory -Path $BackupDir -ErrorAction Stop | Out-Null   # fails if it exists: never reuse
-(Get-ChildItem -LiteralPath $BackupDir -Force | Measure-Object).Count      # must be 0
-(Get-Acl -LiteralPath $BackupDir).Access | Format-Table IdentityReference, FileSystemRights, AccessControlType, IsInherited
-docker volume inspect $Served --format '{{.Name}} {{.CreatedAt}} {{json .Labels}}'   # equals the anchor
+Assert-NsRestrictedRoot -Path $BackupRoot
+Assert-NsApprovedManifest -Path $Manifest
+$BackupDir = New-NsOwnedFolder -Root $BackupRoot -Name $BackupId   # new, empty, inherits exactly the root's entries (PV-10); never reused
+Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
 
 # B3: copy helper
 $Step = 'b3-copy'
@@ -1294,9 +2430,11 @@ $Mounts = @('--mount', "type=bind,source=$BackupDir,target=/backup,readonly", '-
 $Command = @('northstar-equity-db-verify', 'verify', '--full', '--database', '/backup/equity.sqlite3', '--manifest', '/manifest/approved-manifest.json')
 
 # B6: independent of T1
-Get-ChildItem -LiteralPath $BackupDir -Force | Select-Object Name, Length
-(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $BackupDir 'equity.sqlite3')).Hash
-# Each helper: H-1, H-2, H-3, H-4. B2 and B5 use the SL4 block with their own $Step.
+$names = [string[]]@(Get-ChildItem -LiteralPath $BackupDir -Force -Name)
+if ($names.Count -ne 1 -or $names[0] -cne 'equity.sqlite3') { throw 'STOP: the backup folder does not hold exactly equity.sqlite3' }
+if ((Get-NsSha256 ([System.IO.Path]::Combine($BackupDir, 'equity.sqlite3')) 'backup copy') -cne $A4DatabaseSha256) { throw 'STOP: the backup copy does not match A4' }
+Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
+# Each helper: Invoke-NsHelper (H-1 to H-4). B2 and B5 use the SL4 block with their own $Step.
 ```
 
 **Bind-mount notes:**
@@ -1326,13 +2464,18 @@ Stage A is owed by D05-X (register section 27). R1 to R15 of section 12, as mapp
 TEMPLATE — NOT EXECUTED:
 
 ```powershell
+# Fragments (revised 2026-12-06), run inside a procedure script started with
+# Start-NsRun -Procedure 'restore' -QuarantineOnFailure @($Restore) -RequiresA4
 $Restore   = '<RESTORE_EQUITY_VOLUME>'
-$BackupDir = Join-Path $BackupRoot '<BACKUP_ID>'   # the folder of a COMPLETE A5 backup
+$BackupDir = [System.IO.Path]::Combine((Resolve-NsFullPath $BackupRoot 'backup root'), '<BACKUP_ID>')   # the folder of a COMPLETE A5 backup
 # R4 and R15
-docker volume inspect $Served --format '{{.Name}} {{.CreatedAt}} {{json .Labels}}'
-docker container ls --all --filter "volume=$Served" --format '{{.ID}} {{.Names}} {{.State}}'
+Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
+$users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$Served", '--format', '{{.ID}} {{.Names}} {{.State}}')
+Write-NsEvidence -Name 'r4-served-users.txt' -Lines $users
+if ($users.Count -ne 0) { throw 'STOP: a container uses the served volume' }
 
-# R8, R9: NV1 to NV7 with $Vol = $Restore, $Role = 'restore'
+# R8, R9: NV1 to NV8 with the restore volume
+Invoke-NsVolumeInit -Vol $Restore -Role 'restore' -Authorization '<A6_REFERENCE>'
 
 # R10: expected 'equity.sqlite3', '/equity:10001:<IMAGE_GID>:500', '/equity/equity.sqlite3:10001:<IMAGE_GID>:400'
 $Step = 'r10-restore'
@@ -1379,36 +2522,131 @@ Section 12.3 applies. Drills use **separate disposable drill copies**, made on t
 | 3. Mismatched file name | Identical bytes, named `equity-drill.sqlite3` | **12** | **12**. The name is compared before `--full` runs any check | As drill 1 |
 | 4. Mismatched image | A different but valid image | Local evidence only: `m09` and `m04`, exit 12 in both modes | — | Not producible on PARADOX without a new provisioning event (section 13; the EI7-CF7-2 amendment stays inoperative). Owner decision (section 27.11). Never a Futures database |
 
+**Drill 0: PV-6 positive checkpoint** (*added 2026-12-05; revised 2026-12-06; mandatory; register section 31.7*). **TEMPLATE — NOT EXECUTED.**
+- **When.** At the first authorized D05-11 drill, **before** any altered drill copy is created or tested. The drill script below refuses to start until drill 0's evidence exists.
+- **Why.** Drills 1 to 3 are refused on the file name, size or SHA-256 before T1 opens SQLite, so they cannot show plain `verify`'s SQLite path through a read-only bind mount. Drill 0 does.
+- **Not a demonstration yet.** PV-6 stays **PARTIAL** until drill 0 has been executed with evidence.
+
+| # | Requirement | STOP if |
+| --- | --- | --- |
+| D0-1 | `Assert-NsApprovedManifest`; the COMPLETE A5 copy's SHA-256 equals A4's; a new `drill-0-…` folder (`New-NsOwnedFolder`) holding a no-overwrite byte copy of it | Any check fails; the folder exists or differs in access entries |
+| D0-2 | The drill-0 copy's SHA-256 equals A4's database SHA-256 | Any difference |
+| D0-3 | `Invoke-NsHelper` `d0-plain-verify`: the drill-0 folder **read-only** at `/backup`, `$ManifestMount`, `$DataCover`; plain `verify` (no `--full`) | Not exit 0; the result line is not `"mode":"verify","result":"VERIFIED"` |
+| D0-4 | Afterwards: the folder holds exactly `equity.sqlite3` (no sidecar created); its SHA-256 still equals A4's; `Assert-NsApprovedManifest` passes again; stdout and stderr kept in `$Ev` | Any difference |
+| D0-5 | Recorded in A6 as the PV-6 runtime evidence (`d0-pv6-checkpoint.txt`), with the result line and exit code. The drill-0 folder is never altered, reused or restored, and stays until OD-9 sets retention | Missing evidence |
+
+**On failure: STOP.** Drills 1 to 3 do not proceed, and no workaround is improvised. An environmental refusal, such as exit 4 from SQLite locking on the bind mount, is recorded for the owner's decision (section 27.11, item 7).
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-drill0] Drill 0, the PV-6 positive checkpoint (section 27.9). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the Futures block (27.3.1) and the run library (27.3).
+$A5BackupId = '<BACKUP_ID of a COMPLETE A5 backup>'
+$Drill0Id   = '<DRILL_0_ID>'                                             # for example drill-0-<yyyymmddThhmmssZ>-<8 hex>
+$Ev = $null; $Completed = $false
+try {
+    Start-NsRun -Procedure 'drill0' -RequiresA4
+    # D0-1, D0-2
+    $script:NsCurrentStep = 'd0-1'
+    Assert-NsApprovedManifest -Path $Manifest
+    $source = [System.IO.Path]::Combine((Resolve-NsFullPath $BackupRoot 'backup root'), $A5BackupId, 'equity.sqlite3')
+    if ((Get-NsSha256 $source 'A5 backup copy') -cne $A4DatabaseSha256) { throw 'STOP: the A5 backup does not match A4' }
+    $drill0Dir = New-NsOwnedFolder -Root (Resolve-NsFullPath $BackupRoot 'backup root') -Name $Drill0Id
+    $copy = [System.IO.Path]::Combine($drill0Dir, 'equity.sqlite3')
+    try { [System.IO.File]::Copy($source, $copy, $false) } catch { throw "STOP: the drill 0 copy failed: $($_.Exception.Message)" }
+    if ((Get-NsSha256 $copy 'drill 0 copy') -cne $A4DatabaseSha256) { throw 'STOP: the drill 0 copy does not match A4' }
+    # D0-3: plain verify through the read-only Windows bind
+    $r = Invoke-NsHelper -Step 'd0-plain-verify' `
+        -Mounts @('--mount', "type=bind,source=$drill0Dir,target=/backup,readonly", '--mount', $ManifestMount, '--mount', $DataCover) `
+        -Command @('northstar-equity-db-verify', 'verify', '--database', '/backup/equity.sqlite3', '--manifest', '/manifest/approved-manifest.json')
+    Assert-NsT1Result -StderrPath $r.StderrPath -Mode 'verify'
+    # D0-4
+    $script:NsCurrentStep = 'd0-4'
+    $names = [string[]]@(Get-ChildItem -LiteralPath $drill0Dir -Force -Name)
+    if ($names.Count -ne 1 -or $names[0] -cne 'equity.sqlite3') { throw 'STOP: the drill 0 folder holds other files' }
+    if ((Get-NsSha256 $copy 'drill 0 copy') -cne $A4DatabaseSha256) { throw 'STOP: the drill 0 copy changed' }
+    Assert-NsApprovedManifest -Path $Manifest
+    Write-NsEvidence -Name 'd0-pv6-checkpoint.txt' -Lines @("drill 0 VERIFIED (plain verify, read-only bind) $drill0Dir $A4DatabaseSha256")
+    $Completed = $true                                                   # D0-5: A6
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }
+}
+```
+
 **Notes on the drills:**
 - **Tampering inside the header** (bytes 0 to 99) is not drill 1. Plain `verify` would refuse with 5 (magic) or 6 (bytes 18 and 19) before hashing, or 12 for other header bytes.
 - **Truncation below 100 bytes** gives 5 in both modes, so it is not drill 2.
 - **Unexpected codes.** A plain-mode code other than the expected one is still a refusal, but it differs from this runbook, so it is recorded as a deviation for owner review (section 5, rule 4).
 - **Exit 0 on any drill copy is a critical STOP:** T1 did not refuse a copy known to be invalid.
 
-TEMPLATE — NOT EXECUTED (PV-9):
+TEMPLATE — NOT EXECUTED (PV-9; a complete saved script, one run per drill; *revised 2026-12-06*):
 
 ```powershell
-# One new drill folder per drill, holding one drill copy; apply ONLY that drill's alteration.
-# $BackupDir is the folder of a COMPLETE A5 backup. The copy's hash must equal A4 before the alteration.
-$DrillDir = Join-Path $BackupRoot '<DRILL_ID>'               # for example drill-1-<yyyymmddThhmmssZ>-<8 hex>
-New-Item -ItemType Directory -Path $DrillDir -ErrorAction Stop | Out-Null
-Copy-Item -LiteralPath (Join-Path $BackupDir 'equity.sqlite3') -Destination (Join-Path $DrillDir 'equity.sqlite3')
-(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $DrillDir 'equity.sqlite3')).Hash
-
-# Drill 1: one byte at a recorded offset of at least 100, with its old and new values recorded
-$Offset = <OFFSET>
-$f = [System.IO.File]::Open((Join-Path $DrillDir 'equity.sqlite3'), 'Open', 'ReadWrite', 'None')
-try { $f.Position = $Offset; $old = $f.ReadByte(); $f.Position = $Offset; $f.WriteByte($old -bxor 0x01) } finally { $f.Dispose() }
-
-# Drill 2: append one byte
-$f = [System.IO.File]::Open((Join-Path $DrillDir 'equity.sqlite3'), 'Append', 'Write', 'None')
-try { $f.WriteByte(0) } finally { $f.Dispose() }
-
-# Drill 3: the copy under another name
-Rename-Item -LiteralPath (Join-Path $DrillDir 'equity.sqlite3') -NewName 'equity-drill.sqlite3'
-
-# T1 on the drill copy: the B4 block with source=$DrillDir, in two fresh helpers:
-#   'verify --database /backup/<file> ...' and 'verify --full --database /backup/<file> ...'
+# [od7-drill] Drills 1 to 3 (section 27.9). TEMPLATE — NOT EXECUTED. One run per drill, only after drill 0 passed.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the Futures block (27.3.1) and the run library (27.3).
+$DrillNumber    = '<1 | 2 | 3>'
+$DrillId        = '<DRILL_ID>'                                           # for example drill-1-<yyyymmddThhmmssZ>-<8 hex>
+$DrillOffset    = '<OFFSET>'                                             # drill 1 only: at least 100
+$A5BackupId     = '<BACKUP_ID of a COMPLETE A5 backup>'
+$Drill0Evidence = '<d0-pv6-checkpoint.txt of the passed drill 0 run>'
+$Ev = $null; $Completed = $false
+try {
+    Start-NsRun -Procedure 'drill' -RequiresA4
+    $script:NsCurrentStep = 'drill-setup'
+    if (@('1', '2', '3') -cnotcontains $DrillNumber) { throw 'STOP: the drill number must be 1, 2 or 3' }
+    if (-not (Test-NsPathOverlap $Drill0Evidence $EvidenceRoot 'drill 0 evidence' 'evidence root')) { throw 'STOP: the drill 0 evidence is not under the evidence root' }
+    $d0 = Read-NsLines (Resolve-NsFullPath $Drill0Evidence 'drill 0 evidence') 'drill 0 evidence'
+    if ($d0.Count -lt 1 -or -not $d0[0].StartsWith('drill 0 VERIFIED ', [System.StringComparison]::Ordinal)) { throw 'STOP: drill 0 has not passed' }
+    Assert-NsApprovedManifest -Path $Manifest
+    $root = Resolve-NsFullPath $BackupRoot 'backup root'
+    $source = [System.IO.Path]::Combine($root, $A5BackupId, 'equity.sqlite3')
+    if ((Get-NsSha256 $source 'A5 backup copy') -cne $A4DatabaseSha256) { throw 'STOP: the A5 backup does not match A4' }
+    $drillDir = New-NsOwnedFolder -Root $root -Name $DrillId
+    $file = [System.IO.Path]::Combine($drillDir, 'equity.sqlite3')
+    try { [System.IO.File]::Copy($source, $file, $false) } catch { throw "STOP: the drill copy failed: $($_.Exception.Message)" }
+    if ((Get-NsSha256 $file 'drill copy') -cne $A4DatabaseSha256) { throw 'STOP: the drill copy does not match A4 before its alteration' }
+    # The one alteration of this drill, recorded
+    $script:NsCurrentStep = "drill$DrillNumber-alter"
+    $name = 'equity.sqlite3'
+    if ($DrillNumber -ceq '1') {
+        try { $offset = [int64]$DrillOffset } catch { throw 'STOP: the drill 1 offset is not a number' }
+        if ($offset -lt 100 -or $offset -ge (New-Object System.IO.FileInfo($file)).Length) { throw 'STOP: the drill 1 offset is outside the file or inside the SQLite header' }
+        $fs = [System.IO.File]::Open($file, 'Open', 'ReadWrite', 'None')
+        try { $fs.Position = $offset; $old = $fs.ReadByte(); $fs.Position = $offset; $fs.WriteByte($old -bxor 0x01) } finally { $fs.Dispose() }
+        $what = "offset $offset old $old new $($old -bxor 0x01)"
+    } elseif ($DrillNumber -ceq '2') {
+        $fs = [System.IO.File]::Open($file, 'Append', 'Write', 'None')
+        try { $fs.WriteByte(0) } finally { $fs.Dispose() }
+        $what = 'appended 1 byte'
+    } else {
+        $name = 'equity-drill.sqlite3'
+        Rename-Item -LiteralPath $file -NewName $name
+        $what = "renamed to $name"
+    }
+    Write-NsEvidence -Name 'drill-alteration.txt' -Lines @("drill $DrillNumber", $what, "sha256-after $(Get-NsSha256 ([System.IO.Path]::Combine($drillDir, $name)) 'altered drill copy')")
+    # Both T1 modes must refuse. Exit 0 is a critical STOP; any non-zero code is a refusal, recorded.
+    $mounts = @('--mount', "type=bind,source=$drillDir,target=/backup,readonly", '--mount', $ManifestMount, '--mount', $DataCover)
+    $plain = Invoke-NsHelper -Step "d$DrillNumber-verify" -Mounts $mounts -Command @('northstar-equity-db-verify', 'verify', '--database', "/backup/$name", '--manifest', '/manifest/approved-manifest.json') -ExpectedExitCodes (1..13)
+    $full = Invoke-NsHelper -Step "d$DrillNumber-verify-full" -Mounts $mounts -Command @('northstar-equity-db-verify', 'verify', '--full', '--database', "/backup/$name", '--manifest', '/manifest/approved-manifest.json') -ExpectedExitCodes (1..13)
+    $deviation = ''
+    if ($plain.ExitCode -ne 12) { $deviation = 'DEVIATION for owner review: plain verify did not exit 12' }
+    if ($DrillNumber -ceq '3' -and $full.ExitCode -ne 12) { $deviation = 'DEVIATION for owner review: verify --full did not exit 12 for a renamed copy' }
+    Write-NsEvidence -Name 'drill-result.txt' -Lines @("plain exit $($plain.ExitCode)", "full exit $($full.ExitCode)", $deviation)
+    $Completed = $true
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }
+}
 ```
 
 **Recording.** Each drill records in A6: the drill folder, the alteration (offset, old and new byte, or the appended length), the hashes before and after, both result lines and exit codes, and the pass condition.
@@ -1441,7 +2679,7 @@ Each item must be established before the step that depends on it is executed. Ho
 | PV-3 | Focus run: disposable named volume root mode `0700` | Operator-reported | **PASS** (focused disposable scope) | The mode before `chmod` is not reported | Reuse. NV6 records it at first use |
 | PV-4 | Focus run: tmpfs at `/data`; no unplanned anonymous volume; Docker volume inventory unchanged | Operator-reported | **PASS** (focused disposable scope) | None | Reuse |
 | PV-5 | Focus run: requested and effective mount inspections passed before container start | Operator-reported | **PASS** (focused disposable scope) | None. H-2 still applies to every helper | Reuse |
-| PV-6 | Run `northstar-od7-pv6-20261205t074324z-dfa631db`: `verify --full` **VERIFIED** on a copy through a read-only bind mount of a backup-location subfolder; SHA-256 and inventory unchanged. Plain `verify`: not run; its file and SQLite operations are a subset of `--full`'s (`verifier.py`, `storage.py` at `3399233`). The focus run adds no plain-`verify`-through-bind evidence | Operator-reported (`--full`); source-confirmed (plain subset, not runtime proof) | **PARTIAL** | Plain `verify` at runtime. B4 and R7 use `--full` only; plain `verify` is needed only for the drills | **Do not repeat PV-6.** Owner accepts the source finding, or plain `verify` is checked at the first drill under the STOP rules of sections 27.7 and 27.9. *2026-12-05, later:* drills 1 to 3 refuse before SQLite is opened, so they cannot show the SQLite path. A pre-alteration plain `verify` (exit 0) is **PROPOSED** ([register section 31.7](../product/Equity-Intraday-V1-EI7-Decision-Register.md#317-pv-6-disposition-proposed)) |
+| PV-6 | Run `northstar-od7-pv6-20261205t074324z-dfa631db`: `verify --full` **VERIFIED** on a copy through a read-only bind mount of a backup-location subfolder; SHA-256 and inventory unchanged. Plain `verify`: not run; its file and SQLite operations are a subset of `--full`'s (`verifier.py`, `storage.py` at `3399233`). The focus run adds no plain-`verify`-through-bind evidence | Operator-reported (`--full`); source-confirmed (plain subset, not runtime proof) | **PARTIAL** | Plain `verify` at runtime. B4 and R7 use `--full` only; plain `verify` is needed only for the drills | **Do not repeat PV-6.** Owner accepts the source finding, or plain `verify` is checked at the first drill under the STOP rules of sections 27.7 and 27.9. *2026-12-05, later:* drills 1 to 3 refuse before SQLite is opened, so they cannot show the SQLite path. A pre-alteration plain `verify` (exit 0) is **PROPOSED** ([register section 31.7](../product/Equity-Intraday-V1-EI7-Decision-Register.md#317-pv-6-disposition-proposed)). *Template completion:* written as drill 0 (section 27.9); mock-tested, **not executed**. PV-6 stays **PARTIAL** |
 | PV-7 | Focus run: a read-only single-file manifest bind was a regular, non-symbolic-link file; T1 **VERIFIED**. The exported manifest (SHA-256 `C8A281EA…EF7720F2`) is disposable test evidence, **not** an A4 manifest | Operator-reported | **PASS** (focused disposable scope) | T1 mode not reported. OD-4 unaffected | Reuse |
 | PV-8 | Focus run: Windows PowerShell 5.1.26100.9818; stderr captured byte-exact, separately from stdout | Operator-reported | **PASS** (focused disposable scope) | Whether the script used H-3's `cmd` redirection exactly is not reported | Reuse. Align H-3 with the tested capture at template review (section 27.11, item 1) |
 | PV-9 | Host-only run, scratch fixtures: exact one-byte change at offset 512 (size and prefix unchanged); one-byte append (prefix preserved); wrong file name (identical bytes); exact two-byte mismatch with a different SHA-256. No Docker or database | Operator-reported | **PASS** (host-only fixture scope) | Not on drill copies of a COMPLETE A5 backup. **The T1 rejection outcomes of section 27.9 are not demonstrated** | Reuse for the alteration mechanics. T1 outcomes only in D05-11 drills under D05-X |
@@ -1488,6 +2726,24 @@ These are existing obligations, or details that the existing ones leave open; no
   4. Quarantine of a failed named volume (sections 7 and 14.1) has no named-volume statement.
 - **OD-7 closure scope.** Items 3 to 6, 8, 10 and 14 to 16 are D05-X prerequisites, not OD-7 closure conditions ([register section 31.2](../product/Equity-Intraday-V1-EI7-Decision-Register.md#312-what-od-7-closure-requires)).
 
+*2026-12-05, template completion ([register section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05)); nothing above is decided by it:*
+- **Written** (TEMPLATE — NOT EXECUTED; not reviewed):
+  - item 11: the Futures snapshot (section 27.3.1);
+  - item 12: byte-exact S1 capture (section 27.5.2);
+  - item 13: the P1 and S1 host templates (sections 27.5.1, 27.5.2);
+  - approved manifest placement (section 27.5.3);
+  - failed-volume quarantine (section 27.4.1);
+  - the PV-6 checkpoint as drill 0 (section 27.9).
+- **Corrected:** findings 1 and 2 (H-0 to H-4, section 27.3), 3 (section 27.5.3) and 4 (section 27.4.1).
+- **Item 1** is no longer blocked by missing templates. It is **OPEN** for the owner's review.
+- **Still blocking execution, not template writing:**
+  - OD-9 (`<EVIDENCE_DIR>`) blocks H-0, and so every procedure;
+  - OD-4 blocks MP1 to MP8 and every step that uses the approved manifest;
+  - item 3 (the naming policy) blocks NV1;
+  - item 10 blocks CV3;
+  - the Futures snapshot scope and `.env` handling block FS1.
+- *2026-12-06:* revised after an independent safety review. Its BLOCKERS 1 to 3 and MAJOR 4 are resolved, and MINOR 10, 13 and 14 are owner decisions. The full table and the proposed wording are in [register section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05) (sections 32.4 and 32.8).
+
 **Carried to D1, not D05-X:** the staged D1-A overlay mounts a tmpfs at `/tmp` but **not** at `/data`, so under that overlay E1 would create an anonymous volume for `VOLUME ["/data"]` (E18). D1 needs to address `/data` when it declares the named volume (`external: true`). This is recorded only; nothing is changed, and D1 stays **NOT AUTHORIZED**.
 
 ### 27.12 Status
@@ -1500,7 +2756,8 @@ These are existing obligations, or details that the existing ones leave open; no
 | PV-6 (2026-12-05) | **OPERATOR-REPORTED PASS for `verify --full`** (register section 29.2); plain `verify` not run; not a validation of D05-09 |
 | PV-1 to PV-10 (2026-12-05) | Reconciled (section 27.10): none demonstrated as worded; PV-2, PV-3, PV-6 partial; seven not tested. *Later:* PV-1 to PV-5, PV-7, PV-8 **OPERATOR-REPORTED PASS** (focused disposable scope); PV-9, PV-10 **OPERATOR-REPORTED PASS** (host-only scope; not drill acceptance); PV-6 **PARTIAL** (register section 30) |
 | OD-7 | **OPEN**. *2026-12-05:* not ready for closure; blockers in [register section 31.8](../product/Equity-Intraday-V1-EI7-Decision-Register.md#318-od-7-closure-matrix) |
-| Section 27.11 owner decisions (2026-12-05) | Recommendations **PROPOSED**; none approved. Item 1 **BLOCKED** (register section 31.3) |
+| Section 27.11 owner decisions (2026-12-05) | Recommendations **PROPOSED**; none approved. Item 1 **BLOCKED** (register section 31.3). *Template completion:* item 1 **OPEN** for owner review (register section 32) |
+| Templates completed (2026-12-05) | P1 (27.5.1), S1 (27.5.2), manifest placement (27.5.3, **BLOCKED** by OD-4), Futures snapshot (27.3.1), quarantine (27.4.1), drill 0 (27.9), H-0 to H-4 corrected: **TEMPLATE — NOT EXECUTED**; not reviewed. *2026-12-06:* revised after the independent safety review: run library, executable H-2 gate, post-STOP and recovery handling, drills 1 to 3 as a script; mock-tested 68 of 68 (register section 32.3); **not host-verified** |
 | D05-09, D05-10 (Stage A and Stage B), D05-11 | **PLANNED** |
 | D05-R | **DRAFTED; NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
@@ -1637,7 +2894,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation), 29 (OD-7 PV evidence reconciliation), 30 (OD-7 focused and host-only PV results) and 31 (OD-7 owner decision and closure readiness)
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation), 29 (OD-7 PV evidence reconciliation), 30 (OD-7 focused and host-only PV results), 31 (OD-7 owner decision and closure readiness) and 32 (OD-7 host template completion)
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
