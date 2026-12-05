@@ -14,7 +14,7 @@
 | V1 deployment acceptance | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-R readiness | **DRAFTED** (section 24). Not approved as executable; not executed |
-| OD-7 host-specific templates | *2026-12-05:* **PREPARED — TEMPLATE — NOT EXECUTED** ([section 27](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)). Not reviewed; not validated on PARADOX. OD-7 stays **OPEN** |
+| OD-7 host-specific templates | *2026-12-05:* **PREPARED — TEMPLATE — NOT EXECUTED** ([section 27](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)). Not reviewed; not validated on PARADOX. OD-7 stays **OPEN**. *2026-12-05, later:* PV-6 operator-reported for `verify --full`; PV-1 to PV-10 reconciled in section 27.10 (none fully demonstrated). OD-7 stays **OPEN** |
 
 **Read this first.**
 - Nothing in this document has been run. It is not a validated procedure.
@@ -23,7 +23,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence) and [section 29](../product/Equity-Intraday-V1-EI7-Decision-Register.md#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05) (OD-7 PV evidence reconciliation and the PV-6 result);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -981,7 +981,7 @@ None is decided here.
 | OD-4 | How the startup gate establishes the approved manifest's authenticity (A4 manifest SHA-256), and how its storage is protected | Owner, in D1 design | S4 |
 | OD-5 | Restore switch-over: new directory and mount switch, or in-place replacement, after the host's rename and mount semantics are verified. *2026-12-05: **policy approved**: restore into a fresh, isolated named volume; never overwrite the served volume; switch only through the approved D1 configuration and the pre-serve gate; no switch-over authorized (section 12.1; register section 26)* | Owner | Section 12 |
 | OD-6 | Restart policy and failure behaviour of the pre-start gate, avoiding uncontrolled loops (Z4) | Owner, in D1 | S4 |
-| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated. 2026-12-05, later: templates written (section 27); review, PARADOX validation (PV-1 to PV-10) and the items of section 27.11 remain. Still **OPEN**.* | Owner, after OD-1 | Section 24, criterion 10 |
+| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated. 2026-12-05, later: templates written (section 27); review, PARADOX validation (PV-1 to PV-10) and the items of section 27.11 remain. Still **OPEN**. 2026-12-05, PV reconciliation: PV-6 operator-reported for `verify --full`; PV-2, PV-3 and PV-6 partial; seven items not tested (section 27.10; register section 29). Still **OPEN**.* | Owner, after OD-1 | Section 24, criterion 10 |
 | OD-8 | D05-T2: Option A, B or C. *2026-12-02: disposed. The owner authorized D05-T2 on 2026-12-01, and it is merged (section 23)* | Owner | Section 24, criterion 3 (met) |
 | OD-9 | Retention period and location of evidence records | Owner | Appendix A |
 
@@ -1013,7 +1013,7 @@ Sections 10.1, 11.1, 12.1 and 12.3 stay in force. Where this section and those s
 | A volume mounted empty over an image directory receives that directory's ownership and mode ("copy-up") | **DOCKER-DOCUMENTED** | H2-B v2 reported named-volume ownership **PASS**, but its commands are not recorded, so equivalence with NV6 is **not established**. PV-3 |
 | A tmpfs mount at `/data` stops Docker creating an anonymous volume for `VOLUME ["/data"]` | **DOCKER-DOCUMENTED** | PV-4 |
 | UID 10001 writes and reads a file through the bind mount of the backup directory; the NTFS ACL stays unchanged | **OPERATOR-REPORTED** | UID access test, run `northstar-od7-uid-20261205t060729z-861ea564` (register section 28.3) |
-| T1 reads a SQLite file through a **read-only** Windows bind mount (SQLite locking on Docker Desktop host-path mounts) | **NOT TESTED** | The UID access test wrote and read a plain file only. PV-6 |
+| T1 reads a SQLite file through a **read-only** Windows bind mount (SQLite locking on Docker Desktop host-path mounts) | **NOT TESTED**. *2026-12-05, later:* **OPERATOR-REPORTED** for `verify --full`; plain `verify` not run | The UID access test wrote and read a plain file only. PV-6; run `northstar-od7-pv6-20261205t074324z-dfa631db` (register section 29.2) |
 | Linux owner and mode enforcement on the named volume; `EROFS` on read-only mounts | **OPERATOR-REPORTED** | H2-B v7, v3, v4 and v8 |
 | `chmod` leaves T1's pinned identity unchanged | **SOURCE-CONFIRMED** | T1 pins device, inode, size and modification time (`storage.FileState`). `chmod` changes only the inode change time |
 | `Get-FileHash`, `Get-Acl`, `New-Item`, `Copy-Item`, `System.IO.File` | PowerShell and .NET built-ins | Drill templates: PV-9 |
@@ -1302,6 +1302,7 @@ Get-ChildItem -LiteralPath $BackupDir -Force | Select-Object Name, Length
 **Bind-mount notes:**
 - **File modes mean nothing on the Windows side.** Inside a container, files on a Windows bind mount do not carry meaningful POSIX owner or mode bits. The copy is protected by the NTFS access control of the backup root, not by `chmod`.
 - **The UID access test is not B4.** It established that UID 10001 can write and read a plain file through this bind mount with the ACL unchanged. It did **not** establish that T1 can open a SQLite file through a read-only bind mount (PV-6).
+- *2026-12-05, later:* **The PV-6 run is not B3 or D05-09.** It showed T1 `verify --full` passing on a copy through a read-only bind mount of a temporary subfolder (register section 29.2). Its copy method, helper profile, manifest mount and folder access control were not those of B1, B3, B4 and B6, so it evidences only the T1-through-read-only-bind question of B4.
 - **If B4 fails for an environmental reason,** for example exit 4 from SQLite locking on the host-path mount, the backup is **FAILED**, and no workaround is improvised. An alternative full verification of the copy (for example, verifying it only after a Stage A restore into a named volume) needs an owner decision (section 27.11).
 
 ### 27.8 D05-10 Stage A: isolated restore (R1 to R15)
@@ -1431,6 +1432,23 @@ Each item must be established before the step that depends on it is executed. Ho
 | PV-9 | The drill alteration templates change exactly what they state, on a drill copy only | Drills |
 | PV-10 | A new `<backup-id>` or `drill-…` folder gets the backup root's restriction, with no wider access-control entry | B1, drills |
 
+**Evidence reconciliation, 2026-12-05** (register section 29). The table above is unchanged. Each item is assessed against existing evidence only; implementation in source is not counted as runtime validation, and a subcheck is not counted as the whole item. H2-B and the UID access test are not reopened or repeated.
+
+| PV | Existing evidence | Class | Assessment | Remaining gap | Recommended action |
+| --- | --- | --- | --- | --- | --- |
+| PV-1 | None. The UID access test and the PV-6 run used Docker Desktop, but their versions and command lines are not recorded | Missing | **NOT TESTED** | Desktop and Engine versions; `--pull never`, tmpfs `--mount` options, `--filter volume=` | Focused validation: record `docker version`; the features are exercised by the first H-1 and SL2 commands |
+| PV-2 | Image ID used in H2-B v2 to v8, the UID test and PV-6; T1 and G2 ran in it (operator-reported). `Dockerfile.api` builds on `python:3.13-slim` (source-confirmed for that file only; the H2-I2 build file is in no repository) | Operator-reported (identity, entry points); tools inferred | **PARTIAL** | NV2 output (user, volumes, entrypoint); presence of `sh`, `stat`, `chmod`, `cp`, `ls`, `wc`. Whether PV-6 copied with `cp` in the image is not reported | Focused validation: NV2, plus one tool probe |
+| PV-3 | H2-B v2 and PV-6 step 1: a fresh disposable volume was initialized and G2 wrote to it as UID 10001 (operator-reported). Mechanism not recorded | Operator-reported (outcome only) | **PARTIAL** | NV6 and NV7 as written: owner, `<IMAGE_GID>`, copied mode, `chmod 0700` | Focused validation: NV3 to NV7 on a disposable volume |
+| PV-4 | The UID test reported no Docker volume created, but its mount map is not recorded. PV-6: not reported | Missing | **NOT TESTED** | Volume list unchanged after creating a `/equity` helper with `$DataCover` | Focused validation, with PV-3 |
+| PV-5 | None | Missing | **NOT TESTED** | `.Mounts` and `.HostConfig.Mounts` of an unstarted helper, including the tmpfs | Focused validation, with PV-3 (H-2 of NV7) |
+| PV-6 | Run `northstar-od7-pv6-20261205t074324z-dfa631db`: `verify --full` **VERIFIED** on a copy through a read-only bind mount of a backup-location subfolder; SHA-256 and inventory unchanged. Plain `verify`: not run; its file and SQLite operations are a subset of `--full`'s (`verifier.py`, `storage.py` at `3399233`) | Operator-reported (`--full`); source-confirmed (plain subset) | **DEMONSTRATED for `verify --full`; PARTIAL as worded** | Plain `verify` at runtime. B4 and R7 use `--full` only; plain `verify` is needed only for the drills | **Do not repeat PV-6.** Owner accepts the source finding, or plain `verify` is checked at the first drill (an unexpected code is already a recorded deviation) |
+| PV-7 | PV-6 read the candidate manifest from the disposable volume, not a single-file bind. T1 refuses a symbolic-link or non-regular manifest with exit 11 (source-confirmed: fail-closed, not runtime) | Missing (runtime) | **NOT TESTED** | One T1 run reading the manifest through `$ManifestMount` | Focused validation, with PV-3 |
+| PV-8 | PV-6 observed T1 result lines; the collection method is not recorded | Missing | **NOT TESTED** | PowerShell edition; H-3 keeps the stderr result line intact | Focused validation: `$PSVersionTable`, and one H-3 collection |
+| PV-9 | None | Missing | **NOT TESTED** | The drill alterations change exactly the stated bytes | Host-only, no Docker: run on a scratch copy, or rely on the drill record (offset, old and new byte, hashes before and after) at first use |
+| PV-10 | PV-6 created an isolated subfolder; only the root access control is reported unchanged. The subfolder's own access control is not reported | Operator-reported (root only) | **NOT TESTED** | `Get-Acl` of a new child folder against the root, with no wider entry | Host-only, no Docker: one read check, or B1's own STOP check at first use |
+
+**Summary.** No item is demonstrated as worded. PV-6 is demonstrated for `verify --full`; PV-2, PV-3 and PV-6 are partial; PV-1, PV-4, PV-5, PV-7, PV-8, PV-9 and PV-10 are not tested. PV-1 to PV-5, PV-7 and PV-8 can share one disposable-volume validation; PV-9 and PV-10 need no Docker. Test-only synthetic operations such as the PV-6 run are not operational provisioning, and none of them is a D05-09, D05-10 or D05-11 execution.
+
 ### 27.11 Remaining prerequisites before a D05-X authorization
 
 These are existing obligations, or details that the existing ones leave open; no new milestone is created. **OD-7 is not closed** by this section.
@@ -1442,8 +1460,10 @@ These are existing obligations, or details that the existing ones leave open; no
 4. The location and protection of `<APPROVED_MANIFEST_PATH>`, related to OD-4.
 5. `<EVIDENCE_DIR>`, and evidence and backup retention (OD-9).
 6. Drill 4: accept the local `m09` and `m04` evidence, or authorize a separately provisioned disposable image.
-7. If PV-6 fails: the alternative full verification of a backup copy.
+7. If PV-6 fails: the alternative full verification of a backup copy. *2026-12-05: not triggered; PV-6 passed for `verify --full` (section 27.10). B4's STOP rule still applies at first use.*
 8. Whether D05-X proceeds with a same-device local backup only. The backup-destination policy *prefers* a different physical device (register section 26.2), and the selected folder is a local drill destination, not disaster recovery.
+
+*2026-12-05:* the shortest outstanding checklist, after the PV reconciliation of section 27.10, is in [register section 29.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#294-shortest-outstanding-checklist-for-od-7). The same-device limitation is accepted for local backup and restore drills only; that acceptance does not extend to independent disaster recovery.
 
 **Facts to record:**
 9. The `<IMAGE_GID>` of the pinned image.
@@ -1468,6 +1488,8 @@ These are existing obligations, or details that the existing ones leave open; no
 | Section 27 templates | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; not validated on PARADOX |
 | Backup root | **Selected** by the owner (register section 28.2); local drill destination, not disaster recovery |
 | UID access test | **OPERATOR-REPORTED** (register section 28.3); not a validation of this section |
+| PV-6 (2026-12-05) | **OPERATOR-REPORTED PASS for `verify --full`** (register section 29.2); plain `verify` not run; not a validation of D05-09 |
+| PV-1 to PV-10 (2026-12-05) | Reconciled (section 27.10): none demonstrated as worded; PV-2, PV-3, PV-6 partial; seven not tested |
 | OD-7 | **OPEN** |
 | D05-09, D05-10 (Stage A and Stage B), D05-11 | **PLANNED** |
 | D05-R | **DRAFTED; NOT AUTHORIZED FOR EXECUTION** |
@@ -1605,7 +1627,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, and 28 (OD-7 preparation)
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation) and 29 (OD-7 PV evidence reconciliation)
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
