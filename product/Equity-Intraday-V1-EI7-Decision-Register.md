@@ -135,6 +135,19 @@
 > - **Closure.** OD-7 is **not ready for closure**. Its genuine blockers are: unwritten S1 and P1 host templates and Futures snapshot commands; template defects found in review; and the owner's template review and PV acceptance.
 > - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 to 2026-12-06 (OD-7 host template completion, review and remediation).** The bullets and notes above are not rewritten.
+>
+> - **Written.** The missing host templates are now in the runbook, all **TEMPLATE — NOT EXECUTED** and not reviewed by the owner ([section 32](#32-od-7-host-template-completion-2026-12-05)):
+>   - a run library with an executable pre-start safety gate, and post-STOP and recovery handling;
+>   - P1 provisioning and S1 byte-exact manifest capture;
+>   - approved manifest placement, which stays **BLOCKED** by OD-4;
+>   - the Futures snapshot, **blocked** until the owner decides its scope and the `.env` handling;
+>   - failed-volume quarantine;
+>   - drill 0 (the PV-6 checkpoint) and drills 1 to 3.
+> - **Reviewed and remediated.** An independent safety review found three BLOCKERS (fail-open errors, undefined A4 inputs, an unenforced pre-start gate) and one MAJOR (no post-STOP handling). All four are resolved in the templates. The evidence is 68 mock-tested scenarios in Windows PowerShell 5.1, with no Docker; **nothing is host-verified**.
+> - **Closure.** The template blockers of section 31.8 are cleared. The owner's template review and PV acceptance remain, so **OD-7 stays OPEN**. PV-6 stays **PARTIAL**.
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3963,6 +3976,238 @@ The manifest trust model of runbook section 9 is unchanged: the **A4 record**, n
 | PV-6 | **PARTIAL** |
 | OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; review findings recorded |
 | OD-7 | **OPEN**. Not ready for closure (section 31.8, E) |
+| OD-4, OD-6, OD-9 | **OPEN** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 32. OD-7 host template completion (2026-12-05)
+
+This section records the completion of the OD-7 host command templates in [runbook section 27](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05), their independent safety review, the remediation of that review, and the reconciliation that results. It is **documentation only**:
+- no template was executed, and no Docker command was run;
+- no owner decision is recorded, and no governance identifier is added. Step labels such as PB1, CV1, MP1, Q1, FS1 and D0-1 are procedure-local, like NV1 and B1.
+
+Sections 24 to 31 are unchanged. Where section 31's blockers, the status of item 1 or the closure position differ from this section, this section supersedes them. **OD-7 stays OPEN. EI7E-D05 is not satisfied.**
+
+### 32.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 template completion, independent safety review and remediation; documentation only; 2026-12-05 to 2026-12-06 |
+| Sources | The owner's OD-7 template completion instruction (2026-12-05); the independent template safety review (2026-12-05: BLOCKERS 1 to 3, MAJOR 4, MINOR 5 to 16); the owner's remediation instruction (2026-12-06) |
+| Repository state read | northstar-docs `46bd0a2` (`develop`, including section 31 as northstar-docs #90). Read only, from northstar-api `3399233`: T1 `cli.py`, `manifest.py` (`encode`: ASCII, one trailing LF) and `verifier.py`; the operator's `cli.py` (`_render`); `deploy/compose.yaml` and `deploy/india/compose.yaml` (Futures inventory) |
+
+### 32.2 What was written
+
+All are **TEMPLATE — NOT EXECUTED**; none is reviewed by the owner.
+
+| Unit | Runbook | Form | Execution blocked by |
+| --- | --- | --- | --- |
+| Settings block | 27.2 | Variables only; every `<ANGLE_BRACKET>` value is refused when used | Owner and A1 values |
+| Run library: `Start-NsRun`, `Invoke-NsHelper` with the H-2 gate, `Invoke-NsPostRun`, checked I/O and inventories | 27.3 | Pasted verbatim into every procedure script | OD-9 (`<EVIDENCE_DIR>`) |
+| Recovery script | 27.3 | Complete script | As above |
+| Futures snapshot | 27.3.1 | Settings and function | The owner's scope and `.env` decisions; A1 paths |
+| `Invoke-NsVolumeInit` (NV1 to NV8) | 27.4 | Function | Item 3 (naming policy); A1 or A6 |
+| Failed-volume quarantine (Q1 to Q6) | 27.4.1 | Q1 to Q3 automatic in post-run; Q4 to Q6 policy | — |
+| P1 (PB1 to PB9) | 27.5.1 | Complete script | A1; D05-R executable; D05-X |
+| S1 (CV1 to CV9) | 27.5.2 | Complete script | As P1; item 10 (T1 provenance) |
+| Approved manifest placement (MP1 to MP8) | 27.5.3 | Complete script | **OD-4**; A4 |
+| SL, B and R steps | 27.6 to 27.8 | Fragments inside the same script shape; their bare `docker` calls replaced by checked calls | A4; D05-X |
+| Drill 0 (PV-6 checkpoint) and drills 1 to 3 | 27.9 | Complete scripts | A4, A5, A6; D05-X |
+
+**Key properties:**
+- **Fail-closed by construction**, not by convention:
+  - every script runs with `$ErrorActionPreference = 'Stop'` and strict mode, which `Assert-NsSession` checks;
+  - every file read, JSON parse and Docker call goes through a checked function;
+  - absence is shown by exact inventories, never by an expected failure.
+- **Candidate versus approval.** S1 ends in a **candidate**, labelled CANDIDATE — NOT APPROVED. Only the owner's A4 acceptance of the exact CV5 SHA-256, followed by MP1 to MP8, gives an approved manifest. The A4 inputs are typed from the signed record and never computed.
+- **Byte-exact capture.** `sh` redirects T1's stdout to a `.partial` file with no overwrite. The host checks T1's byte form, then gives the file its final name without overwriting.
+- **No reuse, no destruction.** A failed volume is quarantined and never deleted or pruned; its name is spent at NV1 and never reused. Only this run's created or exited helpers are removed, by exact ID, after they are recorded.
+- **Futures.** The snapshot is read-only and identity-only. It is blocked until the owner decides its scope and the `.env` handling.
+
+### 32.3 Evidence classes and validation
+
+| Class | Meaning here | What it covers |
+| --- | --- | --- |
+| **Source-reviewed** | Read in merged source; not run | T1 manifest form and result lines; the operator's stage and result lines; the Futures inventory |
+| **Mock-tested** | Run in Windows PowerShell 5.1 (5.1.26100.9711, the engineering machine) against a local mock of the Docker CLI | Template logic: stop propagation, inventories, gate checks, failure handling, recovery |
+| **Host-verified** | Run on PARADOX | Only the earlier PV runs (sections 29 and 30). **Nothing in this section** |
+| **Pending owner approval** | A proposal or a blocked setting | Section 32.8 |
+| **Not tested** | — | Real Docker 29.8.0 output formats and behaviour; PARADOX access control; the templates as a whole on any host |
+
+**Mock testing: method.**
+- **No real Docker or Futures call was possible.** `docker`, `cmd` and `Export-ScheduledTask` were replaced by local test functions, and a dummy `docker.cmd` was placed first on `PATH`. The engineering machine has no Docker CLI.
+- **The documented code is the tested code.** Each scenario ran in a fresh `powershell.exe` process, composed of the units **extracted from the runbook text**: settings, Futures block, run library, `Invoke-NsVolumeInit` and the procedure script.
+- **What the mock emulates:**
+  - Docker's silent `volume create` of an existing name;
+  - automatic creation of a missing `--mount` volume;
+  - an anonymous `/data` volume when nothing covers `/data`;
+  - Go's omission of false and empty fields;
+  - Docker Desktop's bind-source translation.
+- **Scratch only.** All files were in scratch folders, removed afterwards. Every mocked call was logged, so each test could show that no later step ran and that nothing was changed.
+
+**Result: 68 scenarios, 68 passed.**
+
+| Area | Scenarios (expected result, demonstrated) |
+| --- | --- |
+| Session and reads | EAP not `Stop`; strict mode off; missing file; locked file; stale value after a failed read (library and raw); malformed JSON. All STOP, and the next step never ran |
+| Docker results | Zero, one and many volumes; JSON arrays of 0, 1 and 2; an empty `Devices` array not mistaken for a device; a native failure STOPs |
+| A4 inputs | Undefined, placeholder, lower-case, short, identical, or changed during a run: STOP. Valid: accepted. An approved manifest whose database hash disagrees with A4: STOP |
+| Evidence and paths | No overwrite; an unresolved placeholder STOPs with a clear message |
+| Futures | Only the `india-operations` one-off is excluded; a one-off `india-api` run is detected; a cross-project mount of a Futures volume, an unapproved scope or `.env` handling: STOP; `metadata` and `exclude` modes |
+| Procedures | The runbook settings **as written** STOP before any Docker call. P1, S1, MP, drill 0 and drill 1 complete. A second MP refuses to overwrite. Plain `verify` exit 0 in a drill is a critical STOP. Unset A4 STOPs before any helper |
+| H-2 gate (no `container start` logged) | User, network, writable root, privileged, added capability, missing `no-new-privileges`, a `NORTHSTAR_*` variable, any other environment difference, an extra requested mount, a flipped read-only flag, an unexpected effective mount, a wrong effective read-write mode, a differing command, a Compose label, an invalid create output |
+| Mount policy (no `container create` logged) | A Futures volume; a bind into the Futures deployment folder; a bind outside the approved roots; `/data` uncovered; a writable mount not allowed for the step |
+| Failure handling | Failure after start; partial candidate output (no final-named manifest); a forged final name; an NV4 race with a pre-existing volume; a native failure mid-run. Each ends `RECOVERED`, with helpers recorded then removed and the subject volume quarantined |
+| Interruption and recovery | Process killed mid-helper: no post-run runs, and new runs are refused. Recovery 1 leaves the running helper in place (`INCOMPLETE`). Recovery 2 records and removes it, and quarantines (`RECOVERED`). Recovery 3 is idempotent, with nothing overwritten |
+| Identity | A run-label mismatch and two ambiguous containers are never removed (`INCOMPLETE`); new runs are refused until the owner resolves them. A spent volume name is refused after the owner's removal. An anchor mismatch STOPs at CV1 |
+| Syntax | Every PowerShell block in runbook section 27 parses in Windows PowerShell 5.1 |
+
+**Defects found and fixed during remediation** (in templates written for this slice; none had been executed):
+1. `$script:NsImageEnv` was read before being set. Strict mode caught it.
+2. `@( … )` around functions that return arrays nested them. The same happened when piping `Get-NsProp` output to `Where-Object`: an empty array would have caused a false STOP.
+3. `"$var:"` interpolation is parsed as a scope qualifier.
+4. A run that failed before its volume baseline or FS1 could never close, and would have blocked every later run.
+5. Post-run artifact names matched the post-run record pattern.
+6. The state check relied on `$Matches` after `-cnotmatch`.
+
+### 32.4 Resolution of the independent review findings
+
+| # | Severity | Finding | Resolution | Evidence class |
+| --- | --- | --- | --- | --- |
+| 1 | BLOCKER | Non-terminating errors let STOP checks be skipped | **Resolved.** `$ErrorActionPreference = 'Stop'` and strict mode in every script, enforced by `Assert-NsSession`. Checked reads, JSON parsing and Docker calls. NV3 and H-4 use exact inventories instead of `2>$null` probes (which `Stop` would itself break) | Mock-tested |
+| 2 | BLOCKER | Undefined A4 variables skipped the drill checks | **Resolved.** The A4 inputs are in the settings block; `Assert-NsA4Inputs` STOPs on undefined, placeholder, malformed or identical values, and on a change during the run. `Assert-NsApprovedManifest` cross-checks the database hash. Used by MP, SL, B, R, drill 0 and drills 1 to 3 | Mock-tested |
+| 3 | BLOCKER | The H-2 gate was not enforced | **Resolved.** `Assert-NsHelperConfig` runs before start and STOPs on any of the listed differences, including requested and effective mounts, environment, user, network, capabilities and privileges. The mount policy STOPs before create. Properties not reliably inspectable before start are listed as blocking first-use prerequisites (runbook section 27.3) | Mock-tested; Docker format **not tested** |
+| 4 | MAJOR | No post-STOP handling | **Resolved.** The try/catch/finally script shape; `Write-NsFailure` keeps the original error; `Invoke-NsPostRun` reconciles helpers, volumes, quarantine and Futures; a recovery script for interruption; open-run and leftover-container guards; repeatable, non-overwriting recovery | Mock-tested |
+| 5 | MINOR | One-off exclusion too broad; cross-project mounts accepted | **Resolved.** Only the `india-operations` one-off is excluded; each Futures volume is tied to its own project | Mock-tested |
+| 6 | MINOR | NV5 identity printed, not asserted | **Resolved.** `Assert-NsNewVolumeIdentity` checks name, driver, scope, options and exactly three labels; an NV4 race is detected. `CreatedAt` is recorded, not compared with the host clock (VM clock skew) | Mock-tested |
+| 7 | MINOR | The PB5 anchor had to be typed | **Resolved.** NV8 writes `nv8-anchor.txt`; `Assert-NsVolumeAnchor` re-checks it at PB5, PB9, CV1, SL2, B1, B6 and R4 | Mock-tested (PB, CV); fragments parse-checked |
+| 8 | MINOR | Name reuse checked manually | **Resolved.** NV1 refuses any name in any run's `volume-name.txt`; the naming policy is a blocking setting (section 32.8) | Mock-tested |
+| 9 | MINOR | A partial candidate kept the manifest name | **Resolved.** `.partial` until CV5, then a non-overwriting rename | Mock-tested |
+| 10 | MINOR | No `/tmp` tmpfs | **Owner decision** (section 32.8); default-safe: a failure is a STOP | Not tested |
+| 11 | MINOR | Ctrl+C forwarded to the helper; no timeout | **Partly resolved.** `--sig-proxy=false`; an interrupted procedure is FAILED and quarantined (recovery script). **No timeout**: the executor observes the run | Mock-tested (interruption) |
+| 12 | MINOR | Container ID not validated | **Resolved.** Exactly one 64-hex line | Mock-tested |
+| 13 | MINOR | Snapshot omits networks, the `Caddyfile` and CME deployment files | **Owner decision** (scope; section 32.8). Access is not widened without approval | — |
+| 14 | MINOR | `.env` hash in Equity evidence | **Owner decision** (`hash`, `metadata` or `exclude`); blocked until decided | Mock-tested (modes) |
+| 15 | MINOR | Misleading overlap diagnostic; no source-workspace check | **Resolved.** `Resolve-NsFullPath` names the unresolved path; `<NORTHSTAR_SOURCE_WORKSPACE>` added to the overlap checks (A1) | Mock-tested |
+| 16 | MINOR | Overstated claims | **Resolved.** The "fail-closed" claims now rest on the mechanisms above. The coverage matrix is rebuilt (section 32.5), and every claim is classed per section 32.3 | — |
+
+### 32.5 STOP-condition coverage
+
+The [runbook section 19](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#19-failure-and-stop-matrix) rows that apply from P1 to S3 are covered by these template steps. Unless marked, each mechanism is mock-tested.
+
+| Section 19 rows | Covered by |
+| --- | --- |
+| 1, 2 Invalid or missing path | Mount policy and H-2 requested-mount check; T1 exit 3 in CV4, CV6, drill 0 (any exit other than expected is a STOP) |
+| 3 Existing target | NV1 (spent names), NV3 (present names), NV5 (labels); PB5 empty container list; the in-container empty test |
+| 4 Unexpected contents | PB8, CV5, D0-4 inventories; SL3 and B6 (fragments) |
+| 5 to 7 G2 incomplete, unexpected or non-zero | PB6 exit, PB7 (nine F3 stages, exact `BUILT`); then quarantine |
+| 8 to 17 T1 database refusals | Any exit other than the expected codes STOPs in `Invoke-NsHelper` (CV4, CV6, drill 0; SL4, SL7, B2 to B5, R7, R12 as fragments) |
+| 18, 19 Missing or invalid manifest | MP3 to MP6; `Assert-NsApprovedManifest` before each use; T1 exit 11 |
+| 20 Manifest mismatch | Drills 1 to 3 and drill 0; MP4 and MP6 hash checks; B4, R7, R12 (fragments) |
+| 21 File changed during verification | T1 exit 13; CV7 identity lines; D0-4 hash |
+| 22 Permission failure | NV6 (`chmod`); PB8 owner and group; restricted-root and inherited-entry checks (H-0, CV2, MP, drill folders) |
+| 23 Lock contention | T1 exit 4; PB5 and SL2 container lists |
+| 24 Disk full | Checked evidence writes; CV5 byte form; B6 hash |
+| 25, 26 Backup mismatch or interruption | B4, B6 (fragments); post-run on interruption |
+| 27, 31 Interrupted restore; different content | Runbook section 27.8; quarantine of the restore volume |
+| 28 Read-only mount failure | **H-2 gate**: requested read-only flags and effective read-write modes (mock-tested); `EROFS` behaviour (H2-B, accepted scope) |
+| 29 Unexpected writer | PB5, SL2 and R4 container lists; post-run's container reconciliation |
+| 32 Futures database selected | Mount policy (no Futures volume or path); H-2 environment check; FS1 and FS2 |
+| 30 Startup gate | **D1 scope (S4)**; not in OD-7 |
+
+**New STOP conditions with no section 19 row:**
+- **Session and inputs:** an unsafe session; a malformed `<RUN_ID>`; an unresolved placeholder; an unapproved Futures scope.
+- **Run state:** an open earlier run; a leftover run-labelled container; an ambiguous container.
+- **Evidence and resources:** an evidence overwrite; a volume-set difference; a spent or present volume name; an NV4 race.
+- **Values:** a GID other than 999; an A4 input changed during a run.
+- **Drills:** drill 0 failing.
+- **Futures:** any Futures identity changing.
+
+### 32.6 Reconciliation
+
+| Reference | Position |
+| --- | --- |
+| Section 31.6 findings 1 to 4 | Corrected (section 31's proposals, then this review's BLOCKERS 1 to 3 and MAJOR 4) |
+| Section 31.6 observations 5 to 7 | 5: the gate and the checks are now scripted. 6: a blocking first-use prerequisite, with an owner decision on `/tmp`. 7: a path rule, enforced by `Resolve-NsFullPath` |
+| Runbook section 27.10 | PV-1 to PV-5 and PV-7 to PV-10: unchanged. PV-6: **PARTIAL**; drill 0 written and mock-tested, **not executed** |
+| Runbook section 27.11 | Items 11 to 13 written. Item 1 **OPEN**, for owner review. Items 2 to 6, 8 and 10 unchanged; item 7 not triggered |
+| Runbook section 24, criterion 10 | **Not met**: written, not reviewed |
+| Runbook section 24, criteria 4 and 7 | Not assessed as met; for the owner's executable review |
+| S4 | **D1 scope**, unchanged |
+
+### 32.7 OD-7 closure position
+
+| Section 31.8 E blocker | Position |
+| --- | --- |
+| 1. Unwritten templates (items 11 to 13) | **Cleared** as written templates |
+| 2. Review findings | **Cleared**: section 31.6 findings 1 to 4, and the independent review's BLOCKERS 1 to 3 and MAJOR 4 (section 32.4). MINOR 10, 13 and 14 are owner decisions |
+| 3. Owner template review (item 1; runbook section 24, criterion 10) | **Open** |
+| 4. Owner acceptance of the PV validation (item 2), with the PV-6 disposition | **Open** |
+
+**OD-7 is not closed and not declared ready for closure.** Under its definition (section 31.2), it can close once the owner has reviewed and approved the templates and accepted the PV validation, without operational execution. Completing the templates does not make D05-R executable: criteria 2 and 4 to 10 of runbook section 24 stay as recorded.
+
+### 32.8 Owner decisions, first-use prerequisites and placeholders
+
+**Owner decisions** (none is made here; every one is PROPOSED — NOT APPROVED):
+
+| # | Decision | Alternatives | Default until decided | Proposed approval wording |
+| --- | --- | --- | --- | --- |
+| 1 | Template review (section 27.11, item 1) | Approve; approve with changes; reject | **Blocked**: no execution | "The OD-7 templates of runbook section 27, as revised on 2026-12-06, are approved as templates for D05-X, subject to their first-use prerequisites." |
+| 2 | PV validation and PV-6 (item 2; section 31.7) | Accept the focused and host-only runs, with drill 0 as the PV-6 checkpoint; or require more | PV-6 **PARTIAL** | As section 31.3, item 2, and section 31.7 |
+| 3 | Volume naming (item 3) | `run-id`: `equity-served-<RUN_ID>` and `equity-restore-<RUN_ID>`, unique by construction. `ledger-only`: free names, checked against `volume-name.txt` records. **Recommended: `run-id`** | **Blocked** (`$VolumeNamePolicy` unset) | "Equity volumes are named `equity-served-<RUN_ID>` or `equity-restore-<RUN_ID>`, are never reused, and are checked at NV1." |
+| 4 | **OD-4** manifest folder and anchor (item 4; section 31.4) | As section 31.4 | **Blocked** (MP and later steps) | As section 31.4 |
+| 5 | **OD-9** evidence root, off-host copy, retention (item 5; section 31.5) | As section 31.5 | **Blocked** (H-0, so every procedure) | As section 31.5 |
+| 6 | Futures snapshot scope | (a) As written; (b) plus networks and `Caddyfile`; (c) Docker metadata only | **Blocked** (FS1) | Runbook section 27.3.1 |
+| 7 | Futures `.env` handling | `hash`; `metadata`; `exclude` (tradeoffs in runbook section 27.3.1) | **Blocked** (FS1) | Runbook section 27.3.1 |
+| 8 | `/tmp` for T1 and G2 helpers | (a) None, as written: if T1 or G2 needs a writable `/tmp`, it fails, and that is a STOP. (b) Add a size-limited tmpfs at `/tmp`: a template and gate-policy change, then reviewed | (a); a failure is a STOP, never a workaround | "Helpers keep a read-only root with no `/tmp`; a failure caused by it is a STOP for a separate decision." |
+| 9 | Drill 4; same-device backup (items 6, 8) | As section 31.3 | As section 31.3 | As section 31.3 |
+| 10 | A1 confirmations | `<FUTURES_DEPLOY_DIR>`, `<FUTURES_EVIDENCE_ROOT>`, `<NORTHSTAR_SOURCE_WORKSPACE>`, presence of the CME stack | **Blocked** (H-0) | Recorded in A1 |
+
+**First-use prerequisites** (each fails closed; a difference on PARADOX is a STOP):
+
+| Area | Prerequisite |
+| --- | --- |
+| **Docker 29.8.0 formats** | `HostConfig.Mounts` bind sources as given; `.Mounts` before start; `CapDrop`, `SecurityOpt` and `IpcMode` field forms; `docker info` engine ID; `{{json .}}` labels |
+| **Access control on PARADOX** | The backup and evidence roots pass `Assert-NsRestrictedRoot`, which requires every entry to be inheritable and free of generic rights |
+| **Host behaviour** | T1 and G2 under a read-only root; `sh` writing through the capture bind mount; GID 999 at NV6 |
+| **Records** | The H2-P2 S2 image check, recorded before CV3 |
+| **Console** | Run from a console window, not the ISE or a remote session |
+| **No timeout** | `docker container start --attach` has none; the executor observes the run |
+
+**Unresolved placeholders:**
+
+| Kind | Placeholders |
+| --- | --- |
+| Paths | `<EVIDENCE_DIR>`; `<APPROVED_MANIFEST_PATH>`; `<FUTURES_DEPLOY_DIR>`; `<FUTURES_EVIDENCE_ROOT>`; `<NORTHSTAR_SOURCE_WORKSPACE>` |
+| Names and identifiers | `<SERVED_EQUITY_VOLUME>`; `<RESTORE_EQUITY_VOLUME>`; `<RUN_ID>`; `<BACKUP_ID>`; `<DRILL_0_ID>`; `<DRILL_ID>`; `<OFFSET>`; the drill number |
+| From owner records | `<A1_REFERENCE>`; `<A6_REFERENCE>`; `<A4_REFERENCE>`; the A4 source; `<A4_MANIFEST_SHA256>`; `<A4_DATABASE_SHA256>`; the volume naming policy; the Futures scope approval; the `.env` mode |
+| From run records | The NV8 anchor path; the accepted S1 candidate path; the drill 0 evidence path; the T1 source revision |
+
+### 32.9 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook sections 27.2 to 27.9 | Templates written, corrected and revised; marked with dated notes |
+| Runbook sections 24 (criterion 10), 26 (OD-7) and 27.10 to 27.12 | Dated notes |
+| Section 31.3, item 1 | **BLOCKED** superseded by **OPEN** (for owner review) |
+| Section 31.8, E blockers 1 and 2 | Cleared (section 32.7) |
+| OD-4, OD-9 | **OPEN**; MP and H-0 blocked from execution |
+| D05-09, D05-10, D05-11 | **PLANNED** |
+
+### 32.10 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-7 templates (runbook section 27) | **COMPLETE AS TEMPLATES — NOT EXECUTED**; mock-tested (68 of 68); not host-verified; not reviewed by the owner |
+| Independent review BLOCKERS 1 to 3; MAJOR 4 | **Resolved in the templates** (mock-tested) |
+| Independent review MINOR 5 to 16 | Resolved, partly resolved (11), or owner decisions (10, 13, 14) |
+| Section 27.11 item 1 (template review) | **OPEN** (for owner review) |
+| PV-1 to PV-5, PV-7 to PV-10 | Unchanged (section 30) |
+| PV-6 | **PARTIAL**; drill 0 written and mock-tested, not executed |
+| OD-7 | **OPEN**. Not closed; closure needs the owner's template review and PV acceptance |
 | OD-4, OD-6, OD-9 | **OPEN** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
