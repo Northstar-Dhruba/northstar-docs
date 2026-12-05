@@ -14,6 +14,7 @@
 | V1 deployment acceptance | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-R readiness | **DRAFTED** (section 24). Not approved as executable; not executed |
+| OD-7 host-specific templates | *2026-12-05:* **PREPARED — TEMPLATE — NOT EXECUTED** ([section 27](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)). Not reviewed; not validated on PARADOX. OD-7 stays **OPEN** |
 
 **Read this first.**
 - Nothing in this document has been run. It is not a validated procedure.
@@ -22,7 +23,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B) and [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -54,6 +55,7 @@
 24. [D05-R readiness and acceptance](#24-d05-r-readiness-and-acceptance)
 25. [Dependencies: D05-X, D1 and V1](#25-dependencies-d05-x-d1-and-v1)
 26. [Open decisions](#26-open-decisions)
+27. [OD-7 host-specific procedures on PARADOX (templates, 2026-12-05)](#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05)
 - [Appendix A: record templates](#appendix-a-record-templates)
 - [Appendix B: verifier and operator result reference](#appendix-b-verifier-and-operator-result-reference)
 - [Related documents](#related-documents)
@@ -143,7 +145,7 @@ These are **placeholders, not configured values**. Each is fixed only in the aut
 | `<EQUITY_HOST_DIR>` | The dedicated host directory that holds the database | New for each provisioning event; Equity only; no Futures content; maps to `NORTHSTAR_EQUITY_SQLITE_HOST_DIR` in the D1-A overlay (F21) |
 | `<EQUITY_DATABASE_PATH>` | `<EQUITY_HOST_DIR>/equity.sqlite3` on the host, or its absolute in-container path | File name **must** be `equity.sqlite3` (F15) |
 | `<APPROVED_MANIFEST_PATH>` | The protected location of the approved manifest bytes | Outside `<EQUITY_HOST_DIR>` and outside every backup directory; never writable by E1 |
-| `<SEALED_BACKUP_LOCATION>` | Root of the sealed-image backups | Outside `<EQUITY_HOST_DIR>` (register section 20.7; V-7); not mounted into E1 |
+| `<SEALED_BACKUP_LOCATION>` | Root of the sealed-image backups | Outside `<EQUITY_HOST_DIR>` (register section 20.7; V-7); not mounted into E1. *2026-12-05: selected by the owner: `C:\Local Disk(E)\Codes\Northstar-Equity-Backups`, a local drill destination ([register section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05); section 27.2)* |
 | `<PROVISIONING_CONTAINER_IDENTITY>` | The image reference and digest, container user and mounts of the one-shot provisioning run | Recorded before the run; no Futures mount or setting |
 | `<EVIDENCE_DIR>` | Where run records, captured stdout and stderr are kept | Outside `<EQUITY_HOST_DIR>`; never served |
 | `<QUARANTINE_LOCATION>` | Where a failed or uncertain target is kept for diagnosis | Never mounted into E1; never promoted |
@@ -157,6 +159,11 @@ These are **placeholders, not configured values**. Each is fixed only in the aut
   - never mounted into E1.
 
   **No path is approved.** The path, access permissions, retention and recovery arrangements are deployment-planning requirements, fixed in the authorization record.
+
+  *Update, 2026-12-05 ([register section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05)). The text above is not rewritten.*
+  - **Selected path.** The owner selected `C:\Local Disk(E)\Codes\Northstar-Equity-Backups`, on drive C:, with a restricted NTFS access control (operator-reported).
+  - **Local only.** It is a **local** backup and restore-drill destination, **not** an independent disaster-recovery copy.
+  - **Still open.** Retention and recovery arrangements.
 - **The staged overlay still bind-mounts a host directory** (F21). Declaring the named volume in the D1 configuration (for example `external: true`) is D1 work and is **NOT AUTHORIZED**.
 
 **Settings.**
@@ -191,7 +198,7 @@ Every item below must be **established and recorded** on the actual deployment h
 | E2 | Container runtime and its bind, volume and user-namespace behaviour | Ownership and read-only enforcement | V-3, V-6 |
 | E3 | Storage form: host bind or named volume | **Z5 is DEFERRED**: needs an owner decision. *2026-12-04: Option B (named volume) preferred; its host-access residual risk accepted; formal selection pending (register section 24). 2026-12-04, later: **decided**: Z5 Option B, the Docker named volume, on PARADOX (register section 25)* | Z5 |
 | E4 | The exact host directory, newly created and empty | V-1 | Section 7 |
-| E5 | Separation of database, approved manifest, backups, evidence and quarantine locations. *2026-12-05: backup-destination policy approved (section 4 notes); the physical location is still to be selected and recorded* | V-7; register section 20.7 | Section 4 |
+| E5 | Separation of database, approved manifest, backups, evidence and quarantine locations. *2026-12-05: backup-destination policy approved (section 4 notes); the physical location is still to be selected and recorded. 2026-12-05, later: physical location **selected** (register section 28.2; section 27.2); still recorded in A1* | V-7; register section 20.7 | Section 4 |
 | E6 | UID and GID mappings: provisioning identity, file owner, E1 identity (candidate uid 10001). *2026-12-05: OD-3 policy approved: owner and E1 reading identity UID 10001; transitions in section 10.1* | The operator creates mode `0o600` (F8) | Z3; V-3 |
 | E7 | Directory traversal permissions on every parent of `<EQUITY_HOST_DIR>` | E1 must reach the file | V-3 |
 | E8 | File creation and read permissions for the provisioning identity; read for E1 | Required outcome of register section 20.5 | EI7E-D05C |
@@ -204,7 +211,7 @@ Every item below must be **established and recorded** on the actual deployment h
 | E15 | The verifier executable `northstar-equity-db-verify` is present in that image | T1 must run in the recorded environment | F9 |
 | E16 | The expected E1 process identity (command, user) | F21 | D1 |
 | E17 | Actual restart behaviour of the chosen runtime and policy | `unless-stopped` today (F21); section 15 | Z4 |
-| E18 | The image's anonymous `/data` volume: present or not, and never used for Equity | INFERENCE V-6 | V-6 |
+| E18 | The image's anonymous `/data` volume: present or not, and never used for Equity. *2026-12-05: section 27.3 covers `/data` with a tmpfs in every helper that mounts the volume at `/equity` (PV-4)* | INFERENCE V-6 | V-6 |
 | E19 | Explicit owner authorization for this exact run (A1) | Register section 20.4, condition 3 | EI7E-D05B |
 
 **Expected result:** a completed preflight record (A1 attachment) with every item established. **Next:** Stage P1. **Owner approval:** the owner accepts the preflight record before P1.
@@ -374,6 +381,8 @@ The sealing record is **not** created or approved by this documentation task.
 2. The reviewed command sequence for the transition.
 3. Verification on PARADOX that the resulting modes and the read-only mount refuse every write by E1.
 
+*Update, 2026-12-05.* Templates for prerequisites 1 and 2 are prepared in [section 27.4](#274-named-volume-initialization-nv1-to-nv8) (initialization) and [section 27.6](#276-sealing-transition-od-2-od-3-sl1-to-sl9) (sealing). They are **TEMPLATE — NOT EXECUTED** and depend on PV-1 to PV-5. Prerequisite 3 is unchanged.
+
 ## 11. Stage S3: backup
 
 Valid only for an **already sealed and quiescent** database (register section 20.7). This is a byte copy of a file that no process writes. It is **not** an online SQLite backup of a live-writer database; that model is DEFERRED and not authorized here.
@@ -438,6 +447,13 @@ Valid only for an **already sealed and quiescent** database (register section 20
 3. **Host-location semantics.** It is verified how Docker Desktop writes to the approved host location as UID 10001, and what host-side access control results.
 4. **Anonymous volume.** The helper covers `/data` explicitly, so Docker creates no anonymous volume.
 5. **Mount verification and owned cleanup.** The mount inspection before start and the removal of only the run's own helper are defined and reviewed.
+
+*Update, 2026-12-05.* Command templates now exist in [section 27.7](#277-d05-09-named-volume-backup-b1-to-b7), so "No Docker command template is given" above no longer describes the document. They stay **TEMPLATE — NOT EXECUTED**. The prerequisites stand as follows:
+- **1:** addressed by NV3 to NV5 and the anchor re-checks.
+- **2:** INFERRED (PV-2).
+- **3:** the UID access test is operator-reported; T1 through the bind mount is PV-6.
+- **4:** tmpfs at `/data` (PV-4).
+- **5:** H-2 and H-4 are defined, not reviewed.
 
 **Sequence.** Each step is a STOP on failure; the evidence goes into A5.
 
@@ -517,6 +533,8 @@ Restores **only the approved sealed image**. Restoring different or older conten
 - The reviewed method for creating `<RESTORE_EQUITY_VOLUME>` explicitly, with labels.
 - Prerequisite 1 of section 10.1: UID 10001 ownership of a fresh volume root without privilege.
 
+*Update, 2026-12-05.* Stage A templates: [section 27.8](#278-d05-10-stage-a-isolated-restore-r1-to-r15). **TEMPLATE — NOT EXECUTED.** Docker volume labels cannot be changed after creation, so a FAILED restore volume is recorded as FAILED in A6, not by a label.
+
 ### 12.2 D05-10 completion and the D1 pre-serve gate (unresolved)
 
 - **Requirement.** D05-10 ([acceptance plan, section 5](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md#5-acceptance-matrix-d05-01-to-d05-18)) requires a restored, verified image (R1 to R15). Then an E1 restart **through the pre-serve gate** (R16), and **identical API responses**, compared with the sealing record (D05-10, D05-14).
@@ -568,6 +586,8 @@ Restores **only the approved sealed image**. Restoring different or older conten
 **Rule.** An invalid backup is never restored to service: a refused R7 or R12 leaves E1 stopped (register section 20.7).
 
 **Evidence.** Each drill's result line, exit status and pass condition go into A6, under "Failure conditions met".
+
+*Update, 2026-12-05.* Templates and T1 behaviour confirmed from source are in [section 27.9](#279-d05-11-invalid-backup-rejection-drills). Plain `verify`'s exit 12 in drills 1 and 2 holds only if the change leaves the 100-byte SQLite header intact. A header change can give 5 or 6, and a file shorter than 100 bytes gives 5.
 
 ## 13. Rebuild as a new provisioning event
 
@@ -923,7 +943,7 @@ A directory without write permission is not a read-only mount ([design section 2
 7. Every failure and recovery route in section 19 has an owner and an approved mechanism.
 8. Storage, ownership and deployment prerequisites (section 6; OD-1 to OD-3, OD-5) are resolved, or explicitly defined as mandatory pre-execution gates. *Status 2026-12-04: **not met**. OD-1 is resolved (Z5 Option B, register section 25); OD-2, OD-3 and OD-5 stay open. Status 2026-12-05: OD-2, OD-3 and OD-5 are decided **as policy** (register section 26). Their mechanisms are documented as mandatory pre-execution gates (sections 10.1, 11.1, 12.1), pending OD-7. Whether this meets the criterion is for the owner's executable review; it is not assessed as met here.*
 9. No unapproved operational capability is assumed.
-10. The host-specific command sequences (OD-7) are written and reviewed.
+10. The host-specific command sequences (OD-7) are written and reviewed. *Status 2026-12-05: **written as templates** (section 27); **not reviewed** and not validated on PARADOX. **Not met**.*
 
 **EXECUTED AND VERIFIED** additionally needs the D05-X records A1 to A7, reviewed against the acceptance plan.
 
@@ -961,9 +981,498 @@ None is decided here.
 | OD-4 | How the startup gate establishes the approved manifest's authenticity (A4 manifest SHA-256), and how its storage is protected | Owner, in D1 design | S4 |
 | OD-5 | Restore switch-over: new directory and mount switch, or in-place replacement, after the host's rename and mount semantics are verified. *2026-12-05: **policy approved**: restore into a fresh, isolated named volume; never overwrite the served volume; switch only through the approved D1 configuration and the pre-serve gate; no switch-over authorized (section 12.1; register section 26)* | Owner | Section 12 |
 | OD-6 | Restart policy and failure behaviour of the pre-start gate, avoiding uncontrolled loops (Z4) | Owner, in D1 | S4 |
-| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated* | Owner, after OD-1 | Section 24, criterion 10 |
+| OD-7 | Host-specific command sequences (OS, shell) for P1 to S3. *2026-12-05: still **OPEN**. The named-volume prerequisites of sections 10.1, 11.1 and 12.1 must be resolved, and the commands written, reviewed and validated. 2026-12-05, later: templates written (section 27); review, PARADOX validation (PV-1 to PV-10) and the items of section 27.11 remain. Still **OPEN**.* | Owner, after OD-1 | Section 24, criterion 10 |
 | OD-8 | D05-T2: Option A, B or C. *2026-12-02: disposed. The owner authorized D05-T2 on 2026-12-01, and it is merged (section 23)* | Owner | Section 24, criterion 3 (met) |
 | OD-9 | Retention period and location of evidence records | Owner | Appendix A |
+
+## 27. OD-7 host-specific procedures on PARADOX (templates, 2026-12-05)
+
+**Every command in this section is a TEMPLATE — NOT EXECUTED.** None of it has been run, on PARADOX or anywhere else. This section prepares the host-specific command sequences that OD-7 requires, for the owner's review. It does not close OD-7, and it authorizes no step: D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**, and D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**. The governing record is [register section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05).
+
+Sections 10.1, 11.1, 12.1 and 12.3 stay in force. Where this section and those sections differ, the **stricter** requirement applies. Step labels such as NV1, SL1, H-1 and PV-1 are procedure-local labels, like B1 and R1. They are not governance identifiers.
+
+### 27.1 Evidence classes and command status
+
+| Class | Meaning |
+| --- | --- |
+| **SOURCE-CONFIRMED** | Read in merged source at northstar-api `3399233` or northstar-infrastructure `0998d42` |
+| **DOCKER-DOCUMENTED** | Standard Docker CLI or Engine behaviour, as documented by Docker. **Not validated on PARADOX's Docker Desktop** |
+| **INFERRED** | Follows from a source fact but is not established for the pinned image or host |
+| **OPERATOR-REPORTED** | A PARADOX result stated by the owner (H2-B, register section 24.2; the UID access test, register section 28.3). Not re-run; no archived evidence independently reviewed |
+| **PV-n** | Needs PARADOX validation before the step may be executed (section 27.10). Each unresolved PV item is a STOP (section 5, rule 7) |
+
+| Capability the templates rely on | Status | Basis |
+| --- | --- | --- |
+| T1 commands, options, result line and exit codes | **SOURCE-CONFIRMED** | `equity_db_verify/cli.py`, `verifier.py`, `storage.py` (F9 to F15) |
+| T1 and the G2 operator run in the pinned image `sha256:9328a76a…7246a25` | **OPERATOR-REPORTED** | H2-B v2 to v8 (register section 24.2) |
+| The image user is UID 10001 | **SOURCE-CONFIRMED** for `deploy/Dockerfile.api`; **OPERATOR-REPORTED** for the pinned image | H2-B; the UID access test |
+| The image user's **GID** | **NOT ESTABLISHED** | `Dockerfile.api` runs `useradd --system --uid 10001` with no `--gid`, so the `northstar` group gets a system-assigned GID. **GID 10001 is not assumed anywhere below.** The observed GID is recorded as `<IMAGE_GID>` |
+| The image declares `VOLUME ["/data"]`, with `/data` owned by the image user | **SOURCE-CONFIRMED** for `Dockerfile.api`; owner-stated for the pinned image | Checked from the image configuration in NV2 (PV-2) |
+| `sh`, `stat`, `chmod`, `cp`, `ls`, `wc` inside the pinned image | **INFERRED** | `Dockerfile.api` builds on `python:3.13-slim` (Debian, whose essential packages include these tools). The build file of the dedicated H2-I2 image is in no repository. PV-2 |
+| `docker container create --pull never`, `--mount` (volume, bind, tmpfs), `--read-only`, `--cap-drop`, `--security-opt`, `docker volume create --label`, `docker container ls --filter volume=` | **DOCKER-DOCUMENTED** | PV-1 |
+| A volume mounted empty over an image directory receives that directory's ownership and mode ("copy-up") | **DOCKER-DOCUMENTED** | H2-B v2 reported named-volume ownership **PASS**, but its commands are not recorded, so equivalence with NV6 is **not established**. PV-3 |
+| A tmpfs mount at `/data` stops Docker creating an anonymous volume for `VOLUME ["/data"]` | **DOCKER-DOCUMENTED** | PV-4 |
+| UID 10001 writes and reads a file through the bind mount of the backup directory; the NTFS ACL stays unchanged | **OPERATOR-REPORTED** | UID access test, run `northstar-od7-uid-20261205t060729z-861ea564` (register section 28.3) |
+| T1 reads a SQLite file through a **read-only** Windows bind mount (SQLite locking on Docker Desktop host-path mounts) | **NOT TESTED** | The UID access test wrote and read a plain file only. PV-6 |
+| Linux owner and mode enforcement on the named volume; `EROFS` on read-only mounts | **OPERATOR-REPORTED** | H2-B v7, v3, v4 and v8 |
+| `chmod` leaves T1's pinned identity unchanged | **SOURCE-CONFIRMED** | T1 pins device, inode, size and modification time (`storage.FileState`). `chmod` changes only the inode change time |
+| `Get-FileHash`, `Get-Acl`, `New-Item`, `Copy-Item`, `System.IO.File` | PowerShell and .NET built-ins | Drill templates: PV-9 |
+
+### 27.2 Host facts, resource identities and settings
+
+| Item | Value | Status |
+| --- | --- | --- |
+| Host | PARADOX; private, single operator (Z5) | Register section 25 |
+| Container runtime | Docker Desktop; Linux containers; named volumes inside Docker Desktop's Linux VM | Version to be recorded (PV-1) |
+| Shell for the templates | Windows PowerShell | Edition to be recorded (PV-8) |
+| Image | `sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25` (H2-I2), always referenced by full ID with `--pull never` | Named in A1; its H2-P2 S2 image check is not reported (register section 24.2) |
+| Backup root, `<SEALED_BACKUP_LOCATION>` | `C:\Local Disk(E)\Codes\Northstar-Equity-Backups` | **Selected by the owner, 2026-12-05.** On drive C: despite its parent folder's name. A **local** backup and restore-drill destination, **not** an independent disaster-recovery copy (register section 28.2) |
+| Backup root access control | `PARADOX\dhrub` Modify; `NT AUTHORITY\SYSTEM` and `BUILTIN\Administrators` Full Control; inheritance disabled; no Users or Authenticated Users entries; empty after preparation | **OPERATOR-REPORTED** (approved ACL preparation script) |
+| Backup root housekeeping | A sibling of the Northstar source workspace. Keep it out of repository cleanup and unrelated workspace operations | Owner instruction |
+| `<SERVED_EQUITY_VOLUME>` | One Docker named volume per provisioning event | **Name not approved.** Fixed in A1 |
+| `<RESTORE_EQUITY_VOLUME>` | One fresh Docker named volume per restore | **Name not approved.** Fixed in A6 |
+| `<APPROVED_MANIFEST_PATH>` | A host file outside every volume and every `<backup-id>` folder | **Location not selected** (section 27.11) |
+| `<EVIDENCE_DIR>` | Host folder for records and captured output | **Not selected** (OD-9) |
+| `<IMAGE_GID>` | The GID observed in NV6 | Recorded, never assumed |
+| `<RUN_ID>` | One per procedure run, in the form of the UID access test: `northstar-od7-<procedure>-<yyyymmddThhmmssZ, lower case>-<8 hex>` | Recorded in the record that run fills |
+
+**Settings block** (TEMPLATE — NOT EXECUTED). Every step below assumes these variables:
+
+```powershell
+# TEMPLATE — NOT EXECUTED. Values in <ANGLE_BRACKETS> are fixed only in the authorization record.
+$Image      = 'sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25'
+$BackupRoot = 'C:\Local Disk(E)\Codes\Northstar-Equity-Backups'
+$Served     = '<SERVED_EQUITY_VOLUME>'
+$Manifest   = '<APPROVED_MANIFEST_PATH>'     # host file; its SHA-256 equals A4's manifest identity
+$RunId      = '<RUN_ID>'
+$Ev         = Join-Path '<EVIDENCE_DIR>' $RunId
+$ManifestMount = "type=bind,source=$Manifest,target=/manifest/approved-manifest.json,readonly"
+$DataCover     = 'type=tmpfs,target=/data,tmpfs-size=1048576,tmpfs-mode=0700'
+```
+
+### 27.3 Standard helper profile, pre-start inspection and owned cleanup
+
+Every container in this section is a **one-shot helper** created from the pinned image. It is created, inspected, started once, read and removed by its exact ID. `docker run`, `--rm`, `-v` and `--volume` are not used: `--rm` would remove the evidence before inspection, and `-v` silently creates a missing volume or host folder.
+
+**Mount rules (all helpers):**
+- An Equity named volume is mounted at **`/equity`**, the path of the D1-A overlay (F21). The only exception is the ownership initialization NV6 (section 27.4).
+- Because `/equity` is not the image's `VOLUME` path, **every** helper that mounts the volume at `/equity` also mounts `$DataCover`, a tmpfs at `/data`. Without it, Docker creates an anonymous volume for `VOLUME ["/data"]` (F22, E18; PV-4). The tmpfs is root-owned with mode `0700`, so UID 10001 cannot write to it.
+- Read-only mounts carry `readonly`. A writable mount is used only in NV6, P1, SL5, B3 (the new backup folder only) and R10 (the new restore volume only).
+- No Futures volume, path, setting or credential, and no `NORTHSTAR_*` environment variable, is ever given to a helper (section 18; E12).
+
+**H-1: create.** TEMPLATE — NOT EXECUTED:
+
+```powershell
+# $Step names the step (for example 'b2-verify-source'); $Mounts and $Command are set by the step.
+$VolumesBefore = docker volume ls --quiet
+$Id = docker container create --pull never `
+    --name "$RunId-$Step" `
+    --label "northstar.od7.run=$RunId" --label "northstar.od7.step=$Step" `
+    --user 10001 --network none --read-only `
+    --cap-drop ALL --security-opt no-new-privileges:true --restart no `
+    @Mounts $Image @Command
+if ($LASTEXITCODE -ne 0) { throw "STOP: $Step was not created" }
+```
+
+`--user 10001` names the UID only. Docker then takes the primary group from the image's user database, which gives `<IMAGE_GID>`; no group is forced. `--network none` applies to every helper: no step needs network access, and none is approved.
+
+**H-2: inspect before start.** TEMPLATE — NOT EXECUTED:
+
+```powershell
+docker container inspect $Id --format '{{json .Mounts}}' | Set-Content -Encoding UTF8 "$Ev\$Step.mounts.json"
+docker container inspect $Id --format '{{.Image}} {{.Config.User}} {{.HostConfig.NetworkMode}} {{.HostConfig.ReadonlyRootfs}} {{.HostConfig.Privileged}} {{json .HostConfig.CapDrop}} {{json .HostConfig.CapAdd}} {{json .HostConfig.SecurityOpt}} {{json .HostConfig.Mounts}}' | Set-Content -Encoding UTF8 "$Ev\$Step.config.txt"
+docker container inspect $Id --format '{{json .Config.Env}}' | Set-Content -Encoding UTF8 "$Ev\$Step.env.json"
+Compare-Object $VolumesBefore (docker volume ls --quiet)   # must print nothing
+```
+
+The helper may be started only if **all** of the following hold:
+- the image equals `$Image`;
+- the user is `10001`;
+- the network mode is `none`;
+- the root filesystem is read-only, and the helper is not privileged;
+- the dropped capabilities are `["ALL"]`, with none added;
+- the security options are `["no-new-privileges:true"]`;
+- the environment holds no `NORTHSTAR_*` variable;
+- the mount list equals the step's mount map exactly: type, volume name or host source, destination and read-write flag, with nothing more;
+- no Docker volume appeared.
+
+Whether `.Mounts` lists the tmpfs mount for a container that has not started is PV-5. `.HostConfig.Mounts` lists every requested mount either way. **On any difference, STOP:** remove the unstarted helper (H-4) and record the difference.
+
+**H-3: start once and collect.** TEMPLATE — NOT EXECUTED:
+
+```powershell
+docker container start --attach $Id
+docker container inspect $Id --format '{{.State.Status}} {{.State.ExitCode}} {{.State.OOMKilled}}' | Set-Content -Encoding UTF8 "$Ev\$Step.state.txt"
+cmd /d /c "docker container logs $Id 1> `"$Ev\$Step.stdout.txt`" 2> `"$Ev\$Step.stderr.txt`""
+```
+
+- **The recorded exit code is the one from `inspect`.** The state must read `exited <code> false`.
+- `cmd` does the redirection so that Windows PowerShell 5.1 does not rewrite stderr as error records (PV-8).
+- **Not for manifest capture.** This collection is for result lines and listings only. A candidate manifest's stdout must be captured byte for byte; that method is not covered here (section 27.11).
+- **Never restarted.** A helper is never started a second time.
+
+**H-4: owned cleanup.** TEMPLATE — NOT EXECUTED:
+
+```powershell
+docker container rm $Id                                    # no --force, no --volumes; never prune
+docker container inspect $Id 2>$null; if ($LASTEXITCODE -eq 0) { throw "STOP: $Step still exists" }
+Compare-Object $VolumesBefore (docker volume ls --quiet)   # nothing, except a volume this run created explicitly (NV4)
+```
+
+**Cleanup boundaries:**
+- **Exact IDs only.** Only a helper this run created, identified by its exact ID and its `northstar.od7.run` label, is removed.
+- **Never deleted:**
+  - a named volume (not even a FAILED restore volume, section 27.8);
+  - a backup or drill folder;
+  - any other container.
+- **Anonymous volume.** If an anonymous volume appeared despite the tmpfs cover, `rm` without `--volumes` leaves it in place. That is a **STOP**: record its name; it may be removed only by that exact name, with the owner's approval.
+- **Futures.** The protected Futures resources are snapshotted before and after every procedure, and must be unchanged. The snapshot method is the one H2-B v8 and the UID access test used. Its exact commands are not recorded in governance (section 27.11).
+
+### 27.4 Named-volume initialization (NV1 to NV8)
+
+**What is verified and what is not:**
+- **Verified (operator-reported).** H2-B v2 reported named-volume ownership **PASS**: G2 built and T1 verified on a named volume as UID 10001 (register section 24.2). The commands that achieved the ownership are not recorded.
+- **Not verified.** The mechanism below has not been run as written. It is chosen because it needs no privilege and no root step.
+
+**The mechanism.** When an **empty** named volume is mounted over a directory that exists in the image, Docker copies that directory's contents, ownership and mode into the volume. This is DOCKER-DOCUMENTED; on PARADOX it is PV-3. The image's `/data` is owned by the image user, UID 10001 (`Dockerfile.api`: `mkdir /data && chown northstar:northstar /data`). Mounting the new volume at `/data` once therefore gives its root to UID 10001. The same mount also covers `VOLUME ["/data"]`, so no anonymous volume is created.
+
+**Why the image's ownership alone is not relied on:**
+- **The mode is not `0700`.** The copied mode is that of the image's `/data`, which is not `0700` (by inference `0755`). NV6 changes it to `0700` as UID 10001, and NV7 checks the result.
+- **The copy may repeat.** Docker may copy again whenever a still-empty volume is mounted over `/data`. That could undo `0700`. So every later mount uses `/equity`, which is absent from the image and is never copied into. P1 re-checks owner and mode immediately before the build.
+- **Failure is safe.** If the copy does not happen, the volume root stays root-owned. The `chmod` in NV6 then fails, and the procedure **STOPs**. There is **no** root, `--privileged`, `--user 0` or `chown` fallback (OD-3).
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| NV1 | Authorization and snapshot | A1 (served volume) or A6 (restore volume) names the volume name, labels, image ID and `<RUN_ID>`. Futures snapshot taken | Any field missing |
+| NV2 | Image identity | Image configuration as below | ID, user or volumes differ |
+| NV3 | Name absent | `docker volume inspect` must fail. `docker volume create` returns an existing volume of the same name **without an error**, so creation alone proves nothing | The name exists |
+| NV4 | Explicit creation | `docker volume create` with the labels | Non-zero exit |
+| NV5 | Identity | Name, driver `local`, scope `local`, `CreatedAt` after NV3, exactly the three labels, no options. The volume list gained exactly this name | Any difference |
+| NV6 | Ownership initialization | Helper mounting the volume at `/data` (writable), with no other mount | Exit non-zero, or output differs |
+| NV7 | Independent check | Fresh helper; volume **read-only** at `/equity`; `$DataCover` | Not `10001`, `<IMAGE_GID>`, `700`, empty |
+| NV8 | Record | Helpers removed (H-4); identity (name, `CreatedAt`, labels) recorded as the volume's anchor for every later re-check; Futures snapshot unchanged | Any difference |
+
+TEMPLATE — NOT EXECUTED:
+
+```powershell
+# NV2: expected 'sha256:9328a76a…7246a25 northstar {"/data":{}} null'
+docker image inspect $Image --format '{{.Id}} {{.Config.User}} {{json .Config.Volumes}} {{json .Config.Entrypoint}}'
+
+# NV3 to NV5 ($Vol is $Served, or the restore volume in section 27.8; $Role is 'served' or 'restore')
+docker volume inspect $Vol 2>$null
+if ($LASTEXITCODE -eq 0) { throw 'STOP: the volume name already exists' }
+docker volume create --driver local --label "northstar.equity.role=$Role" `
+    --label "northstar.equity.authorization=<A1 or A6 reference>" --label "northstar.od7.run=$RunId" $Vol
+docker volume inspect $Vol --format '{{.Name}} {{.Driver}} {{.Scope}} {{.CreatedAt}} {{json .Labels}} {{json .Options}}'
+
+# NV6: the only mount of a volume at /data. Expected last line: /data:10001:<IMAGE_GID>:700:directory
+$Step = 'nv6-init'
+$Mounts = @('--mount', "type=volume,source=$Vol,target=/data")
+$Command = @('sh', '-c', 'set -eu; stat -c %u:%g:%a /data; test $(stat -c %u /data) = 10001; test $(ls -A /data | wc -l) -eq 0; chmod 0700 /data; stat -c %n:%u:%g:%a:%F /data')
+# H-1, H-2, H-3, H-4
+
+# NV7: expected '/equity:10001:<IMAGE_GID>:700:directory' then '0'
+$Step = 'nv7-check'
+$Mounts = @('--mount', "type=volume,source=$Vol,target=/equity,readonly", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; stat -c %n:%u:%g:%a:%F /equity; ls -A /equity | wc -l')
+# H-1, H-2, H-3, H-4
+```
+
+The sh scripts contain no double quotes and their `stat` formats contain no spaces. This is deliberate: Windows PowerShell 5.1 does not escape embedded double quotes when it passes an argument to a native program.
+
+### 27.5 Provisioning container profile (interface to section 7)
+
+Section 7 is unchanged: one build, a new target, no retry. On a named volume, the P1 helper has this profile. It is listed so that NV7 and SL2 have a defined predecessor; it is part of D05-X and is **not authorized**. TEMPLATE — NOT EXECUTED:
+
+```powershell
+$Step = 'p1-build'
+$Mounts = @('--mount', "type=volume,source=$Served,target=/equity", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; test $(stat -c %u:%a /equity) = 10001:700; test $(ls -A /equity | wc -l) -eq 0; exec northstar-equity-operator journey build --database /equity/equity.sqlite3')
+```
+
+**Profile notes:**
+- **The pre-build guards are point-in-time observations.** Section 7 step 3 still applies: the guarantee comes from the new volume and exclusive access, not from `test`.
+- **Network.** `--network none` meets section 20.3's "no network if feasible". The journey's synthetic sources read no file, environment or clock (acceptance plan section 4.1).
+- **Expected inventory afterwards:** `equity.sqlite3` and `equity.sqlite3.equity-operator.lock`, both owned by UID 10001 with mode `0600` (F8). It is checked in SL3.
+
+### 27.6 Sealing transition (OD-2, OD-3; SL1 to SL9)
+
+**Target state** (section 10.1, unchanged):
+
+| | Before sealing | After sealing |
+| --- | --- | --- |
+| Volume root `/equity` | UID 10001, `0700` | UID 10001, `0500` |
+| `equity.sqlite3` | UID 10001, `0600` | UID 10001, `0400` |
+| `equity.sqlite3.equity-operator.lock` | UID 10001, `0600` | Unchanged (V-7) |
+| E1 | Not running | Mounts the sealed volume **read-only** (D1; not authorized) |
+
+**Permission bits are not the seal.** The file's owner, UID 10001, may always change its modes back. E1 runs as the same UID. Any UID 10001 process with a **writable** mount could therefore undo `0400` and `0500`. Docker administrators can mount anything; that residual risk was accepted under Z5 (register section 24.3). The controls that actually prevent writes are two, and **both are mandatory**:
+1. E1 and every later helper mount the served volume **read-only**;
+2. no write-capable process may mount the volume after SL5.
+
+The modes add a second barrier and make an unexpected writer visible. They cannot replace the read-only mount.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| SL1 | Preconditions and manifest preservation | S1 passed (A3). The owner accepted the candidate manifest's exact bytes, with A4 drafted. The approved manifest is stored at `<APPROVED_MANIFEST_PATH>`, outside the volume and every backup folder, and its `Get-FileHash` SHA-256 equals A4's manifest identity. The backup and restore plan is complete (sections 11, 12, 27.7, 27.8). The sealing approval is in force | Any precondition unmet |
+| SL2 | Stop and exclude writers | Every container that mounts the volume, in any state, is listed. Only this run's exited P1 and S1 helpers, by their recorded IDs, may appear, and none may be running. They are removed (H-4); the list must then be empty. The volume identity equals the NV8 anchor. Until SL8, only the SL5 helper may mount the volume | Any other container, a running one, or an identity change |
+| SL3 | Sidecars and unresolved transactions | Read-only helper. The inventory is exactly the database and the lock file, with no `-journal`, `-wal` or `-shm`. In rollback-journal mode an unresolved transaction can only show as a `-journal` file; one is an incident, never deleted (section 14.1). Owner and modes recorded | Any other file |
+| SL4 | Final T1 verification | `verify --full` against the approved manifest, volume read-only: exit 0 | Any non-zero exit |
+| SL5 | Permission transition | The one writable helper. It checks the pre-seal owner and modes, then runs `chmod 0400` on the file and `chmod 0500` on the root, as UID 10001 | Exit non-zero, or output differs |
+| SL6 | Verify ownership and modes | Fresh read-only helper: `/equity` is `10001:<IMAGE_GID>:500`; the database is `10001:<IMAGE_GID>:400`; the lock is `10001:<IMAGE_GID>:600`; the inventory is unchanged | Any difference |
+| SL7 | Post-seal T1 | Two fresh read-only helpers: `verify --full`, then `verify` (pre-serve mode). Both exit 0 | Any non-zero exit |
+| SL8 | No later writable mount | All helpers removed; the container list for the volume is empty; identity unchanged. From here on the served volume is mounted only `readonly`. A writable mount is allowed only in a separately authorized recovery step, never while E1 serves (section 10.1) | Any writable mount |
+| SL9 | Record | A4 completed and signed off by the owner: modes before and after (SL3, SL6), the SL4 and SL7 result lines, the helper IDs, the volume identity, and the manifest hash re-confirmed | Missing evidence |
+
+TEMPLATE — NOT EXECUTED:
+
+```powershell
+# SL1: manifest identity (compare with A4, case-insensitively)
+(Get-FileHash -Algorithm SHA256 -LiteralPath $Manifest).Hash
+
+# SL2: every container that mounts the volume, in any state
+docker container ls --all --filter "volume=$Served" --format '{{.ID}} {{.Names}} {{.State}} {{.Label "northstar.od7.run"}}'
+
+# SL3 and SL6 (read-only). SL3 expects modes 700/600/600; SL6 expects 500/400/600
+$Mounts = @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; ls -A /equity; stat -c %n:%u:%g:%a:%s /equity /equity/equity.sqlite3 /equity/equity.sqlite3.equity-operator.lock')
+
+# SL4 and SL7: T1 (read-only volume and manifest). Expected stderr:
+#   {"detail":"the database matches the approved manifest.","mode":"verify-full","result":"VERIFIED"}
+# (SL7 second helper: the same without --full; "mode":"verify")
+$Mounts = @('--mount', "type=volume,source=$Served,target=/equity,readonly", '--mount', $ManifestMount, '--mount', $DataCover)
+$Command = @('northstar-equity-db-verify', 'verify', '--full', '--database', '/equity/equity.sqlite3', '--manifest', '/manifest/approved-manifest.json')
+
+# SL5: the only writable mount after provisioning
+$Step = 'sl5-seal'
+$Mounts = @('--mount', "type=volume,source=$Served,target=/equity", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; test $(stat -c %u:%a /equity) = 10001:700; test $(stat -c %u:%a /equity/equity.sqlite3) = 10001:600; chmod 0400 /equity/equity.sqlite3; chmod 0500 /equity; stat -c %n:%u:%g:%a /equity /equity/equity.sqlite3 /equity/equity.sqlite3.equity-operator.lock')
+# Each block: H-1, H-2, H-3, H-4, with its own $Step
+```
+
+**No live sealing operation is authorized** by this section.
+
+### 27.7 D05-09 named-volume backup (B1 to B7)
+
+Section 11's requirements 1 to 8 and section 11.1 apply. This section is **stricter** than section 11.1 in one respect: the copy helper mounts no manifest, and T1 runs only in separate verification helpers.
+
+**The backup root and its folders:**
+- **Exposure.** The backup root is **never mounted** into any container. Each backup gets a **new** `<backup-id>` folder, created on the Windows side, and only that folder is mounted, so earlier backups are never exposed to a helper.
+- **No overwrite.** `New-Item` fails if the folder exists, so a backup never overwrites another.
+- **Never into E1.** The backup root and its folders are never mounted into E1.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| B1 | Authorization, destination and source identity | A4 approved; the volume is sealed (SL6 state). A new, empty `<backup-id>` folder exists, and its access control matches the backup root's restriction (PV-10). The served volume's identity equals its anchor | The folder exists, is not empty, or has a wider ACL; identity differs |
+| B2 | Source verification before the copy | SL4 template on the served volume: `verify --full` exits 0 | Any non-zero exit |
+| B3 | Copy | Copy helper: served volume **read-only** at `/equity`; the new `<backup-id>` folder writable at `/backup`; `$DataCover`; nothing else. It copies `equity.sqlite3` only, never the lock file or a sidecar, into an empty folder | Exit non-zero; the listing is not exactly `equity.sqlite3` |
+| B4 | Verification of the copy | Fresh helper: the `<backup-id>` folder **read-only**, the manifest, and `$DataCover`. The served volume is **not** mounted. `verify --full` on the copy exits 0 (PV-6) | Any non-zero exit |
+| B5 | Source verification after the copy | Fresh helper; SL4 template: `verify --full` exits 0. The manifest fixes the SHA-256, so the source still has the approved SHA-256 | Any non-zero exit |
+| B6 | Inventory and identity | On Windows, the folder holds exactly `equity.sqlite3`. Its length and `Get-FileHash` SHA-256 equal A4's size and SHA-256. This is independent of T1. The served volume identity is unchanged | Any difference |
+| B7 | Record | A5 is COMPLETE only if B1 to B6 passed; otherwise FAILED, and the folder is kept for diagnosis and never restored. The FAILED status lives in A5; nothing is written into the folder to mark it | — |
+
+TEMPLATE — NOT EXECUTED:
+
+```powershell
+# B1
+$BackupId  = '<BACKUP_ID>'                       # for example backup-<yyyymmddThhmmssZ>-<8 hex>; recorded in A5
+$BackupDir = Join-Path $BackupRoot $BackupId
+New-Item -ItemType Directory -Path $BackupDir -ErrorAction Stop | Out-Null   # fails if it exists: never reuse
+(Get-ChildItem -LiteralPath $BackupDir -Force | Measure-Object).Count      # must be 0
+(Get-Acl -LiteralPath $BackupDir).Access | Format-Table IdentityReference, FileSystemRights, AccessControlType, IsInherited
+docker volume inspect $Served --format '{{.Name}} {{.CreatedAt}} {{json .Labels}}'   # equals the anchor
+
+# B3: copy helper
+$Step = 'b3-copy'
+$Mounts = @('--mount', "type=volume,source=$Served,target=/equity,readonly",
+            '--mount', "type=bind,source=$BackupDir,target=/backup", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; umask 077; test $(ls -A /backup | wc -l) -eq 0; cp /equity/equity.sqlite3 /backup/equity.sqlite3; ls -A /backup')
+
+# B4: T1 on the copy (read-only); expected "mode":"verify-full","result":"VERIFIED"
+$Step = 'b4-verify-copy'
+$Mounts = @('--mount', "type=bind,source=$BackupDir,target=/backup,readonly", '--mount', $ManifestMount, '--mount', $DataCover)
+$Command = @('northstar-equity-db-verify', 'verify', '--full', '--database', '/backup/equity.sqlite3', '--manifest', '/manifest/approved-manifest.json')
+
+# B6: independent of T1
+Get-ChildItem -LiteralPath $BackupDir -Force | Select-Object Name, Length
+(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $BackupDir 'equity.sqlite3')).Hash
+# Each helper: H-1, H-2, H-3, H-4. B2 and B5 use the SL4 block with their own $Step.
+```
+
+**Bind-mount notes:**
+- **File modes mean nothing on the Windows side.** Inside a container, files on a Windows bind mount do not carry meaningful POSIX owner or mode bits. The copy is protected by the NTFS access control of the backup root, not by `chmod`.
+- **The UID access test is not B4.** It established that UID 10001 can write and read a plain file through this bind mount with the ACL unchanged. It did **not** establish that T1 can open a SQLite file through a read-only bind mount (PV-6).
+- **If B4 fails for an environmental reason,** for example exit 4 from SQLite locking on the host-path mount, the backup is **FAILED**, and no workaround is improvised. An alternative full verification of the copy (for example, verifying it only after a Stage A restore into a named volume) needs an owner decision (section 27.11).
+
+### 27.8 D05-10 Stage A: isolated restore (R1 to R15)
+
+Stage A is owed by D05-X (register section 27). R1 to R15 of section 12, as mapped to named volumes in section 12.1, apply. **E1 is not started and no volume is switched.** R16 is Stage B, owed by D1.
+
+| # | Named-volume requirement on PARADOX | STOP if |
+| --- | --- | --- |
+| R1 | A6 drill authorization naming A4, a COMPLETE A5, the `<RESTORE_EQUITY_VOLUME>` name and labels, and `<RUN_ID>` | Missing |
+| R2, R3 | No E1 container exists or runs, for either volume (D1 is not authorized). Container list recorded | Any E1 container |
+| R4 | The served volume's identity and container list are recorded before the restore, and again at R15. **No restore helper mounts the served volume** | Any change |
+| R5, R6 | Image identity from A4. The manifest's `Get-FileHash` equals A4's manifest identity | Mismatch |
+| R7 | B4 template on the A5 `<backup-id>` folder (read-only): `verify --full` exits 0. B6 hash check repeated | Any non-zero exit or mismatch |
+| R8 | NV1 to NV5 with `$Role = 'restore'`, a fresh name, and the A6 reference as the authorization label | The name exists; any identity difference |
+| R9 | NV6 and NV7: the restore volume root is `10001:<IMAGE_GID>:700` and empty | Any difference |
+| R10 | Restore helper: the `<backup-id>` folder **read-only** at `/backup`; the restore volume writable at `/equity`; `$DataCover`. It copies `equity.sqlite3` only, then applies the post-seal modes. This is the restore volume's last writable mount | Exit non-zero, or output differs |
+| R11, R12 | Fresh read-only helpers. The modes are `500` and `400` (SL6 template on the restore volume). `verify --full` on the restore volume exits 0. Byte equality with the approved manifest covers size and SHA-256 (F14) | Any difference or non-zero exit |
+| R13, R14 | Covered by R12. No new manifest is created; a `candidate` run, if any, is diagnostic only | A new manifest |
+| R15 | A6 completed. The served volume is unchanged; helpers removed; the restore volume kept, never mounted into E1. Stage A also needs the drills of section 27.9 | Missing evidence |
+
+TEMPLATE — NOT EXECUTED:
+
+```powershell
+$Restore   = '<RESTORE_EQUITY_VOLUME>'
+$BackupDir = Join-Path $BackupRoot '<BACKUP_ID>'   # the folder of a COMPLETE A5 backup
+# R4 and R15
+docker volume inspect $Served --format '{{.Name}} {{.CreatedAt}} {{json .Labels}}'
+docker container ls --all --filter "volume=$Served" --format '{{.ID}} {{.Names}} {{.State}}'
+
+# R8, R9: NV1 to NV7 with $Vol = $Restore, $Role = 'restore'
+
+# R10: expected 'equity.sqlite3', '/equity:10001:<IMAGE_GID>:500', '/equity/equity.sqlite3:10001:<IMAGE_GID>:400'
+$Step = 'r10-restore'
+$Mounts = @('--mount', "type=bind,source=$BackupDir,target=/backup,readonly",
+            '--mount', "type=volume,source=$Restore,target=/equity", '--mount', $DataCover)
+$Command = @('sh', '-c', 'set -eu; umask 077; test $(stat -c %u:%a /equity) = 10001:700; test $(ls -A /equity | wc -l) -eq 0; cp /backup/equity.sqlite3 /equity/equity.sqlite3; chmod 0400 /equity/equity.sqlite3; chmod 0500 /equity; ls -A /equity; stat -c %n:%u:%g:%a /equity /equity/equity.sqlite3')
+
+# R12: SL4 block with source=$Restore (read-only); expected "mode":"verify-full","result":"VERIFIED"
+```
+
+**Failure.** On any failure, STOP, and E1 stays stopped; it is not started in Stage A in any case.
+- **The restore volume** is kept for diagnosis and never mounted into E1.
+- **FAILED lives in A6.** Docker volume labels cannot be changed after creation, so the FAILED status is recorded in A6, not on the volume. Removing the volume needs its own authorization, by exact name.
+- **Restored inventory:** `equity.sqlite3` only; the lock file is not part of the image (section 12).
+
+### 27.9 D05-11 invalid-backup rejection drills
+
+Section 12.3 applies. Drills use **separate disposable drill copies**, made on the Windows side from a COMPLETE A5 backup into new `drill-…` folders under the backup root.
+- **Never used as a drill copy:** the A5 copy itself, the served volume, a restore volume, or E1.
+- **Each drill stops at R7.** No restore volume is created for a drill.
+
+**T1 behaviour, confirmed from source** (`verifier.verify_approved`, `storage.py`, northstar-api `3399233`):
+- **Plain `verify`**, in order:
+  1. manifest decoding and its built-in schema and evidence checks (11);
+  2. database path (3, or 4 if permission is denied);
+  3. **file name against the manifest (12)**;
+  4. sidecars (6);
+  5. header magic (5) and header bytes 18 and 19 (6);
+  6. **size (12)**, **SHA-256 (12)** and header fields (12);
+  7. journal mode (6) and schema (9 or 12);
+  8. identity re-check (13).
+- **`verify --full`**, in order:
+  1. the same checks up to the file name (12);
+  2. **every candidate check**, which can refuse with 4, 5, 6, 7, 8, 9 or 10;
+  3. the identity re-check (13);
+  4. only then, byte equality with the approved manifest (12).
+- **Exit 12 is not guaranteed under `--full`.** A tampered copy can be refused before the comparison is reached, so **never assume exit 12** for a full-verification failure.
+- **Any internal failure is exit 1.** Only exit 0 is success (F11).
+
+| Drill | Drill copy | Plain `verify` (expected) | `verify --full` | Pass condition |
+| --- | --- | --- | --- | --- |
+| 1. One-byte tamper | Exactly one byte XOR `0x01`, at a recorded offset **at or above 100**, outside the SQLite header | **12** (SHA-256 differs; size and header intact) | **Non-zero**: 12 if every candidate check still passes, otherwise 4, 5, 7, 8, 9 or 10, depending on what the byte hits | Both exits non-zero; the restore stops at R7; nothing restored or served |
+| 2. Mismatched size | One byte appended; header intact | **12** (size differs) | **Non-zero** (12, or a candidate-check code) | As drill 1 |
+| 3. Mismatched file name | Identical bytes, named `equity-drill.sqlite3` | **12** | **12**. The name is compared before `--full` runs any check | As drill 1 |
+| 4. Mismatched image | A different but valid image | Local evidence only: `m09` and `m04`, exit 12 in both modes | — | Not producible on PARADOX without a new provisioning event (section 13; the EI7-CF7-2 amendment stays inoperative). Owner decision (section 27.11). Never a Futures database |
+
+**Notes on the drills:**
+- **Tampering inside the header** (bytes 0 to 99) is not drill 1. Plain `verify` would refuse with 5 (magic) or 6 (bytes 18 and 19) before hashing, or 12 for other header bytes.
+- **Truncation below 100 bytes** gives 5 in both modes, so it is not drill 2.
+- **Unexpected codes.** A plain-mode code other than the expected one is still a refusal, but it differs from this runbook, so it is recorded as a deviation for owner review (section 5, rule 4).
+- **Exit 0 on any drill copy is a critical STOP:** T1 did not refuse a copy known to be invalid.
+
+TEMPLATE — NOT EXECUTED (PV-9):
+
+```powershell
+# One new drill folder per drill, holding one drill copy; apply ONLY that drill's alteration.
+# $BackupDir is the folder of a COMPLETE A5 backup. The copy's hash must equal A4 before the alteration.
+$DrillDir = Join-Path $BackupRoot '<DRILL_ID>'               # for example drill-1-<yyyymmddThhmmssZ>-<8 hex>
+New-Item -ItemType Directory -Path $DrillDir -ErrorAction Stop | Out-Null
+Copy-Item -LiteralPath (Join-Path $BackupDir 'equity.sqlite3') -Destination (Join-Path $DrillDir 'equity.sqlite3')
+(Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $DrillDir 'equity.sqlite3')).Hash
+
+# Drill 1: one byte at a recorded offset of at least 100, with its old and new values recorded
+$Offset = <OFFSET>
+$f = [System.IO.File]::Open((Join-Path $DrillDir 'equity.sqlite3'), 'Open', 'ReadWrite', 'None')
+try { $f.Position = $Offset; $old = $f.ReadByte(); $f.Position = $Offset; $f.WriteByte($old -bxor 0x01) } finally { $f.Dispose() }
+
+# Drill 2: append one byte
+$f = [System.IO.File]::Open((Join-Path $DrillDir 'equity.sqlite3'), 'Append', 'Write', 'None')
+try { $f.WriteByte(0) } finally { $f.Dispose() }
+
+# Drill 3: the copy under another name
+Rename-Item -LiteralPath (Join-Path $DrillDir 'equity.sqlite3') -NewName 'equity-drill.sqlite3'
+
+# T1 on the drill copy: the B4 block with source=$DrillDir, in two fresh helpers:
+#   'verify --database /backup/<file> ...' and 'verify --full --database /backup/<file> ...'
+```
+
+**Recording.** Each drill records in A6: the drill folder, the alteration (offset, old and new byte, or the appended length), the hashes before and after, both result lines and exit codes, and the pass condition.
+- **Drill folders.** They stay in place until the owner sets retention (OD-9).
+- **No reuse.** A drill copy is never reused for another drill, and never restored.
+
+### 27.10 PARADOX validation items
+
+Each item must be established before the step that depends on it is executed. How and when they are validated is an owner decision (section 27.11). **None was run for this section, and the UID access test is not to be repeated.**
+
+| # | To establish | Blocks |
+| --- | --- | --- |
+| PV-1 | Docker Desktop and Engine versions; support for `--pull never`, the tmpfs `--mount` options and `--filter volume=` | All |
+| PV-2 | The pinned image's configuration (NV2) and the presence of `sh`, `stat`, `chmod`, `cp`, `ls` and `wc` in it | All helpers |
+| PV-3 | NV6's copy behaviour: the volume root becomes UID 10001 with `<IMAGE_GID>`; the copied mode is recorded; `chmod 0700` by UID 10001 succeeds | NV6, R9 |
+| PV-4 | A tmpfs at `/data` stops anonymous volume creation at `docker container create` | Every `/equity` helper |
+| PV-5 | What `docker container inspect` shows for a created, unstarted helper, including tmpfs mounts | H-2 |
+| PV-6 | T1 `verify` and `verify --full` on a SQLite file through a **read-only** Windows bind mount, including SQLite locking on that mount | B4, R7, drills |
+| PV-7 | A single-file read-only bind mount of the manifest appears to T1 as a regular, non-symlink file | All T1 helpers |
+| PV-8 | The PowerShell edition, and that the H-3 collection keeps stderr intact | H-3 |
+| PV-9 | The drill alteration templates change exactly what they state, on a drill copy only | Drills |
+| PV-10 | A new `<backup-id>` or `drill-…` folder gets the backup root's restriction, with no wider access-control entry | B1, drills |
+
+### 27.11 Remaining prerequisites before a D05-X authorization
+
+These are existing obligations, or details that the existing ones leave open; no new milestone is created. **OD-7 is not closed** by this section.
+
+**Owner reviews and decisions:**
+1. Review and approval of this section's templates. This is the review half of OD-7 and section 24, criterion 10.
+2. How the PV items are validated. Either a narrowly scoped, separately authorized validation, or as STOP-gated checkpoints at the start of D05-X.
+3. The served and restore volume names, and their label values.
+4. The location and protection of `<APPROVED_MANIFEST_PATH>`, related to OD-4.
+5. `<EVIDENCE_DIR>`, and evidence and backup retention (OD-9).
+6. Drill 4: accept the local `m09` and `m04` evidence, or authorize a separately provisioned disposable image.
+7. If PV-6 fails: the alternative full verification of a backup copy.
+8. Whether D05-X proceeds with a same-device local backup only. The backup-destination policy *prefers* a different physical device (register section 26.2), and the selected folder is a local drill destination, not disaster recovery.
+
+**Facts to record:**
+9. The `<IMAGE_GID>` of the pinned image.
+10. The H2-P2 S2 image check of the pinned image: its four package source hashes, UID 10001 and its entry points (register section 24.2; P0 E13 to E15).
+11. The Futures protected-resource snapshot method.
+
+**Procedures not yet written:**
+12. Byte-exact capture of the S1 candidate manifest on PARADOX (section 8). H-3 is not suitable.
+13. The S1 and P1 host templates beyond the profile of section 27.5.
+
+**D05-R and authorization:**
+14. D05-R's other open criteria: section 24, criteria 2 and 4 to 9.
+15. The conditions of the EI7-CF7-2 amendment (register section 20.4).
+16. A1, and D05-X's own explicit owner authorization.
+
+**Carried to D1, not D05-X:** the staged D1-A overlay mounts a tmpfs at `/tmp` but **not** at `/data`, so under that overlay E1 would create an anonymous volume for `VOLUME ["/data"]` (E18). D1 needs to address `/data` when it declares the named volume (`external: true`). This is recorded only; nothing is changed, and D1 stays **NOT AUTHORIZED**.
+
+### 27.12 Status
+
+| Item | Status |
+| --- | --- |
+| Section 27 templates | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; not validated on PARADOX |
+| Backup root | **Selected** by the owner (register section 28.2); local drill destination, not disaster recovery |
+| UID access test | **OPERATOR-REPORTED** (register section 28.3); not a validation of this section |
+| OD-7 | **OPEN** |
+| D05-09, D05-10 (Stage A and Stage B), D05-11 | **PLANNED** |
+| D05-R | **DRAFTED; NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
+| EI7E-D05 | **NOT SATISFIED** |
 
 ## Appendix A: record templates
 
@@ -1023,6 +1532,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Approved manifest storage location | |
 | Approved directory inventories (original; restored) | |
 | Read-only transition evidence | |
+| Sealing helpers (section 27.6): IDs, SL3 and SL6 owner and mode output, SL4 and SL7 result lines, removal | |
 | Recovery restrictions | Identical image only; rebuild is new provisioning |
 
 ### A5. Backup record
@@ -1037,6 +1547,8 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Integrity evidence | Per `verify --full` |
 | Source named-volume identity (name, creation time, labels), before and after (section 11.1) | |
 | Copy helper identity: image ID, user, mount map verified before start (section 11.1) | |
+| `<backup-id>` folder: created new, empty, access control checked (section 27.7, B1) | |
+| Windows length and `Get-FileHash` SHA-256 of the copy (section 27.7, B6) | |
 | Outcome | COMPLETE / FAILED (reason) |
 
 ### A6. Restore and restore-drill record
@@ -1053,6 +1565,8 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Served volume untouched: identity before and after (section 12.1, R4) | |
 | Switch-over (OD-5) | Not performed unless separately authorized under D1 |
 | Invalid-backup drill results (section 12.3), if a drill | |
+| Drill copies (section 27.9): folder, alteration, hashes before and after, plain and `--full` result lines and exit codes | |
+| Helper IDs, mount maps and removal (section 27.3) | |
 | Final acceptance by the owner | |
 
 ### A7. Pre-serve record
@@ -1091,7 +1605,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20, 21, 22 and 23
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, and 28 (OD-7 preparation)
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
