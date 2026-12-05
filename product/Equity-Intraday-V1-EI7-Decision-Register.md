@@ -123,6 +123,12 @@
 > - **Reconciliation.** PV-1 to PV-10 are reconciled against existing evidence: none is fully demonstrated as worded; PV-6 is demonstrated for `verify --full`; PV-2, PV-3 and PV-6 are partial; the rest are not tested.
 > - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (OD-7 focused and host-only PV results).** The bullets and notes above are not rewritten.
+>
+> - **Results.** Two further operator-reported runs passed: a focused disposable-volume run for PV-1 to PV-5, PV-7 and PV-8, and a host-only run, without Docker or a database, for PV-9 and PV-10 ([section 30](#30-od-7-focused-and-host-only-pv-validation-results-2026-12-05)). PV-6 stays **PARTIAL**: plain `verify` was not run.
+> - **Limits.** Neither run executed D05-09, D05-10 or D05-11, or showed T1 rejecting a drill copy. No manifest was approved, and OD-4 and OD-9 are not decided.
+> - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3591,6 +3597,139 @@ Item 7 (the fallback if PV-6 fails) is not triggered by the current evidence. B4
 | EI7E-D05 | **NOT SATISFIED** |
 | PV-6 | **OPERATOR-REPORTED PASS for `verify --full`**; plain `verify` not run; not a validation of D05-09 |
 | PV-1 to PV-10 | None fully demonstrated; PV-2, PV-3 and PV-6 partial; seven not tested (section 29.3) |
+| OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed |
+| OD-7 | **OPEN**. Not ready for closure |
+| OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 30. OD-7 focused and host-only PV validation results (2026-12-05)
+
+This section records two operator-reported PARADOX runs and updates the PV reconciliation of section 29 accordingly. It adds no governance decision and no identifier. Section 29 is not rewritten; where its PV assessments, checklist or status differ from this section, this section supersedes them. The H2-X evidence scope and Z5 (section 25) are not reopened. **OD-7 stays OPEN. EI7E-D05 is not satisfied.**
+
+### 30.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 focused and host-only PV evidence, documentation only, 2026-12-05 |
+| Source | The owner's OD-7 documentation reconciliation instruction of 2026-12-05, which reports both runs |
+| Repository state read | northstar-docs `323828c` (`develop`, including section 29 as northstar-docs #88) |
+
+**Evidence class:** **OPERATOR-REPORTED HOST EVIDENCE**, as in section 24.1: stated in the owner's instruction, not re-run, and no archived evidence independently reviewed.
+
+### 30.2 Focused disposable-volume run: PV-1 to PV-5, PV-7, PV-8
+
+| Item | Value |
+| --- | --- |
+| Run ID | `northstar-od7-pvfocus-20261205t120708z-b5f3a911` |
+| Script | `northstar_od7_pv1_5_7_8_focus_v2.ps1` (not in a repository) |
+| Outcome | `OD7 PV1-5-7-8 FOCUS PASS` |
+| Runtime | Docker CLI and Engine 29.8.0, context `desktop-linux`. Windows PowerShell 5.1.26100.9818 |
+| Image | `sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25` (H2-I2) |
+
+**Reported results:**
+- **PV-2:** the required tools are present; the image user is UID 10001 with **GID 999**.
+- **PV-3:** the root of a disposable named volume had mode `0700`.
+- **PV-4:** with a tmpfs at `/data`, no unplanned anonymous volume was created.
+- **PV-5:** the requested and effective mount inspections passed before the container started.
+- **PV-7:** a read-only single-file bind mount of a manifest appeared to T1 as a regular, non-symbolic-link file, and T1 returned **VERIFIED**.
+- **PV-8:** stderr was captured byte-exact, separately from stdout.
+- **Disposable manifest:** a manifest exported during the run had SHA-256 `C8A281EAF24E377A40C4847A33735E66586FC014C840B52E050045B1EF7720F2`. It is disposable test evidence, **not** an approved A4 manifest.
+- **Cleanup:** six owned disposable containers, the named volume, the temporary manifest and the temporary folder were removed. The protected Futures snapshot, the backup root's access control, the empty backup root and the Docker volume inventory were unchanged.
+
+**Boundaries:**
+- **Scope.** A focused test on disposable resources. Not NV1 to NV8, sealing, a backup or a restore on an authorized volume.
+- **Not stated in the report:**
+  - the Docker Desktop application version (PV-1);
+  - the volume root's mode before `chmod` (PV-3);
+  - the T1 mode used for the PV-7 check;
+  - whether the stderr capture used H-3's `cmd` redirection exactly (PV-8).
+- **GID.** GID 999 is an observed value. The templates still read `<IMAGE_GID>` in NV6 and NV7 of each run, and GID 10001 is not assumed.
+- **Manifest.** The disposable manifest is not a byte-exact S1 capture under runbook section 8, and it says nothing about OD-4.
+
+### 30.3 Host-only run: PV-9, PV-10
+
+| Item | Value |
+| --- | --- |
+| Run ID | `northstar-od7-pv9pv10-20261205t122448z-491ce742` |
+| Script | `northstar_od7_pv9_pv10_host_only_v1.ps1` (not in a repository) |
+| Outcome | `OD7 PV9 PV10 HOST PASS` |
+| Docker or database operations | None |
+
+**Reported results:**
+- **PV-9:**
+  - an exact one-byte change at offset 512, with the size and prefix unchanged;
+  - a one-byte append, with the prefix preserved;
+  - a wrong file name, with byte-identical contents;
+  - an exact two-byte mismatch, with a different SHA-256.
+- **PV-10:** a `<backup-id>` folder and all four drill folders inherited exactly the three approved access-control entries and their rights.
+- **Cleanup:** the owned scratch folder was removed. The backup root's access control was unchanged, and the root was empty.
+
+**Boundaries:**
+- **PV-9 is fixture scope.** The alterations ran on scratch fixtures, not on drill copies of a COMPLETE A5 backup. **No T1 rejection outcome** of runbook section 27.9 was run or demonstrated.
+- **PV-10 is access-control scope.** No backup was taken into the folders. B1 still checks each new folder at first use.
+- **Not D05-11.** Neither part is a D05-11 drill or its acceptance.
+
+### 30.4 Updated PV assessment
+
+| PV | Assessment | Basis |
+| --- | --- | --- |
+| PV-1, PV-2, PV-3, PV-4, PV-5, PV-7, PV-8 | **OPERATOR-REPORTED PASS**, at focused disposable host-test scope | Section 30.2 |
+| PV-9 | **OPERATOR-REPORTED PASS**, at host-only fixture scope | Section 30.3 |
+| PV-10 | **OPERATOR-REPORTED PASS**, at host-only access-control scope | Section 30.3 |
+| PV-6 | **PARTIAL**, unchanged | Section 29.2: `verify --full` passed; plain `verify` was not run. Its subset relationship with `--full` in source is not runtime proof |
+
+The item-by-item matrix is [runbook section 27.10](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#2710-paradox-validation-items).
+
+**Not established by either run:**
+- that D05-09 steps B1, B3, B4 or B6 have run;
+- that the T1 rejection outcomes of runbook section 27.9 hold;
+- any part of D05-10 or D05-11;
+- the OD-4 manifest location and authenticity, or the OD-9 evidence location and retention.
+
+### 30.5 Remaining OD-7 checklist
+
+This supersedes the technical part of section 29.4. The owner decisions are unchanged.
+
+**Technical:**
+1. **PV-6, plain `verify`.** Either the owner accepts the source finding of section 29.2, or plain `verify` is checked at the first drill. The first-drill STOP conditions of runbook sections 27.7 and 27.9 stay in force:
+   - an environmental failure, such as exit 4, makes the run FAILED, with no improvised workaround;
+   - an exit code other than the expected one is a recorded deviation for owner review;
+   - exit 0 on any drill copy is a critical STOP.
+2. **The H2-P2 S2 image check** of the pinned image: its four package source hashes and entry points (runbook section 27.11, item 10).
+3. **The Futures snapshot method** in governance (item 11). The runs report snapshots, but the method is not recorded.
+4. **Byte-exact capture of the S1 candidate manifest** (item 12), and the **S1 and P1 host templates** (item 13).
+
+**Owner decisions** (runbook section 27.11; none decided here):
+- review of the section 27 templates (item 1, and runbook section 24, criterion 10);
+- the PV validation method (item 2): whether the operator-reported runs of sections 29 and 30 are accepted as the PV validation, and how PV-6 is disposed;
+- the served and restore volume names and labels (item 3);
+- the approved manifest location and protection, OD-4 (item 4);
+- `<EVIDENCE_DIR>`, and evidence and backup retention, OD-9 (item 5);
+- drill 4 (item 6);
+- whether D05-X proceeds with a same-device local backup (item 8). The same-device limitation is accepted only for local backup and restore drills (section 28.2), not for independent disaster recovery.
+
+**Recorded as an operator-reported fact:** item 9, `<IMAGE_GID>` observed as 999 (section 30.2). Item 7 stays not triggered.
+
+### 30.6 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook sections 27.1, 27.2 and 27.10 to 27.12 | Dated notes; the section 27.10 matrix is updated in place |
+| Runbook OD-7 (section 26) | Dated note; still **OPEN** |
+| Runbook section 24, criterion 10 | Unchanged: **not met** (templates not reviewed) |
+| D05-09, D05-10, D05-11 | **PLANNED**. No backup, restore or drill has been executed |
+
+### 30.7 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| PV-1 to PV-5, PV-7, PV-8 | **OPERATOR-REPORTED PASS** (focused disposable host-test scope) |
+| PV-9, PV-10 | **OPERATOR-REPORTED PASS** (host-only fixture and access-control scope); not drill acceptance |
+| PV-6 | **PARTIAL** (`verify --full` only) |
 | OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed |
 | OD-7 | **OPEN**. Not ready for closure |
 | OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
