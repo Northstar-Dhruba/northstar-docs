@@ -117,6 +117,12 @@
 > - **Templates.** Host-specific command templates for named-volume initialization, sealing, D05-09 backup, D05-10 Stage A restore and D05-11 rejection drills are prepared in the runbook. Every one is **TEMPLATE — NOT EXECUTED**, not reviewed and not validated on PARADOX. **OD-7 stays OPEN.**
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (OD-7 PV evidence reconciliation).** The bullets and notes above are not rewritten.
+>
+> - **PV-6 result.** An operator-reported run verified a copied, disposable synthetic database with T1 `verify --full` through a **read-only** Windows bind mount of the backup location: **VERIFIED** ([section 29](#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05)). Plain `verify` was not run. It does **not** show that the D05-09 backup procedure has run.
+> - **Reconciliation.** PV-1 to PV-10 are reconciled against existing evidence: none is fully demonstrated as worded; PV-6 is demonstrated for `verify --full`; PV-2, PV-3 and PV-6 are partial; the rest are not tested.
+> - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3467,6 +3473,126 @@ The complete list is runbook section 27.11. In summary:
 | OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; not validated on PARADOX |
 | OD-7 | **OPEN** |
 | OD-2, OD-3, OD-5; backup-destination policy | Unchanged (section 26) |
+| OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 29. OD-7 PV-1 to PV-10 evidence reconciliation and PV-6 read-only bind result (2026-12-05)
+
+This section records the operator-reported PV-6 result and reconciles the PARADOX validation items PV-1 to PV-10 ([runbook section 27.10](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#2710-paradox-validation-items)) against the evidence already on record. It adds no governance decision and no identifier. Sections 24 to 28 are unchanged, and the H2-X evidence scope and Z5 (section 25) are not reopened. **OD-7 stays OPEN. EI7E-D05 is not satisfied.**
+
+### 29.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 PV evidence reconciliation, documentation only, 2026-12-05 |
+| Source | The owner's OD-7 PV-1 to PV-10 evidence reconciliation instruction of 2026-12-05, which reports the PV-6 run |
+| Repository state read | northstar-docs `ef8d91e` (`develop`, including section 28 as northstar-docs #87); northstar-api `3399233` (T1 `verifier.py` and `storage.py`, read only) |
+
+**Evidence classes:** **OPERATOR-REPORTED HOST EVIDENCE**, as in section 24.1: stated in the owner's instruction, not re-run, and no archived evidence independently reviewed. **SOURCE FACT**: read in the merged source above.
+
+### 29.2 PV-6 run (OPERATOR-REPORTED HOST EVIDENCE, 2026-12-05)
+
+| Item | Value |
+| --- | --- |
+| Run ID | `northstar-od7-pv6-20261205t074324z-dfa631db` |
+| Image | `sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25` (H2-I2, section 24.2) |
+| Bind source | An isolated, temporary subfolder of the selected backup location `C:\Local Disk(E)\Codes\Northstar-Equity-Backups` (section 28.2) |
+| Database SHA-256 | `B8396C5EE7E7AD654BAB2BD96A6C30E2919DC2AA8177A6593CD62635AD811C95` (disposable synthetic test database) |
+| Final result | `OD7 PV6 READONLY BIND PASS` |
+
+**Reported sequence and results:**
+1. A disposable named volume was initialized.
+2. G2 generated the full nine-stage synthetic database on it.
+3. A T1 candidate manifest was generated and verified.
+4. The original database passed `verify --full`.
+5. Only `equity.sqlite3` was copied to the isolated Windows subfolder.
+6. The Windows-side SHA-256 of the copy equalled the original's.
+7. T1 `verify --full` returned **VERIFIED** on the copy, read through a **read-only** Windows bind mount, against the original candidate manifest read from the disposable volume.
+8. The database SHA-256 and inventory were unchanged.
+9. The six test containers, the disposable volume, the copied file and the temporary folder were removed.
+10. The backup location's access control and the protected Futures resources were unchanged.
+
+**What it establishes:** T1 `verify --full` can open, read and verify a SQLite file through a read-only Docker Desktop bind mount of the selected backup location, without SQLite locking failure and without changing the file.
+
+**What it does not establish:**
+- **Plain `verify`** through the bind mount: not run. Its file and SQLite operations are a subset of `verify --full`'s (SOURCE FACT: both use `PinnedFile`, `require_no_sidecars` and `read_only_database`; `verifier.py` at `3399233`), but that is a static finding, not a runtime result.
+- **The D05-09 backup procedure.** The run is a test-only synthetic operation, not a backup. It differs from runbook section 27.7 as follows:
+
+| Aspect | PV-6 run (as reported) | Runbook section 27.7 | Consequence |
+| --- | --- | --- | --- |
+| Copy method | Not reported | B3: a helper with the source volume read-only at `/equity`, the new folder writable at `/backup`, `$DataCover`, `umask 077`, an empty-folder check and `cp` | **B3 is not evidenced** |
+| Source | Unsealed disposable volume | Sealed served volume (`0500`/`0400`) | Copy from a sealed volume not evidenced |
+| Manifest | Candidate manifest read from the disposable volume | Approved manifest through a single-file read-only bind (`$ManifestMount`) | PV-7 not evidenced |
+| B4 mounts | The disposable volume was mounted with the copy | The source volume is **not** mounted in B4 | B4's exact mount map not evidenced |
+| Helper profile | Not reported | H-1 to H-4 (user, network, read-only root, capabilities, pre-start inspection) | PV-5 and PV-8 not evidenced |
+| Folder | An isolated subfolder; its access control not reported | B1: `New-Item` new folder with its access control checked | PV-10 not evidenced |
+| Windows hash | Matched; method not reported | B6: `Get-FileHash` and length against A4 | Method not evidenced |
+
+**Conclusion.** PV-6's evidence extends only to the T1-through-read-only-bind question that B4, R7 and the drills share. It does not extend to B1, B3 or B6, or to D05-09 as a whole. PV-6 is **not to be repeated**.
+
+### 29.3 PV-1 to PV-10 reconciliation
+
+The item-by-item table is in [runbook section 27.10](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#2710-paradox-validation-items). In summary:
+
+| Assessment | Items |
+| --- | --- |
+| **DEMONSTRATED** as worded | None |
+| **PARTIAL** | PV-2 (image identity and entry points only); PV-3 (UID 10001 write access to a fresh volume, mechanism not recorded); PV-6 (`verify --full` demonstrated; plain `verify` not run) |
+| **NOT TESTED** | PV-1, PV-4, PV-5, PV-7, PV-8, PV-9, PV-10 |
+
+**Unresolved host and image prerequisites:**
+- **Docker CLI** (PV-1, PV-4, PV-5): Docker Desktop and Engine versions; `--pull never`, the tmpfs `--mount` options and `--filter volume=`; tmpfs cover of `VOLUME ["/data"]`; `inspect` of an unstarted helper.
+- **Image tools** (PV-2): `sh`, `stat`, `chmod`, `cp`, `ls` and `wc` in the pinned image, whose build file is in no repository; the NV2 configuration line.
+- **Filesystem** (PV-3, PV-7, PV-10): the copy-up result of NV6 (owner, `<IMAGE_GID>`, copied mode, `chmod 0700`); the single-file manifest bind; the access control of a new child folder of the backup location.
+- **PowerShell** (PV-8, PV-9): the edition, the H-3 stderr capture, and the drill alteration templates.
+- **Image GID.** Still **not established**; GID 10001 is not assumed.
+
+### 29.4 Shortest outstanding checklist for OD-7
+
+**Technical validation.** Either one narrowly scoped, separately authorized validation on a disposable volume, or STOP-gated checkpoints at the start of D05-X; the choice is the owner's (runbook section 27.11, item 2). It need not repeat PV-6, the UID access test or H2-B:
+1. PV-1: record the Docker versions; confirm the three CLI features with the first created helper.
+2. PV-2: NV2 output; one probe for the six tools; record `<IMAGE_GID>` (runbook section 27.11, item 9).
+3. PV-3, PV-4, PV-5: NV3 to NV7 as written on a disposable volume, with the pre-start inspection of H-2.
+4. PV-7: one T1 run reading the manifest through `$ManifestMount`.
+5. PV-8: the PowerShell edition, and one H-3 collection of a T1 result line.
+6. PV-9 and PV-10, host-only, with no Docker: the drill alteration templates on a scratch copy, and the access control of a new child folder. Both are also self-evidencing at first use (drill records; the B1 STOP check).
+7. PV-6, plain `verify`: the owner accepts the source finding of section 29.2, or plain `verify` is checked at the first drill.
+
+**Facts and procedures** (runbook section 27.11, items 10 to 13): the H2-P2 S2 image check; the Futures snapshot method; byte-exact S1 manifest capture; the S1 and P1 host templates.
+
+**Owner decisions** (runbook section 27.11; none decided here):
+- review of the section 27 templates (item 1, and runbook section 24, criterion 10);
+- the PV validation method (item 2);
+- the served and restore volume names and labels (item 3);
+- the approved manifest location and protection, OD-4 (item 4);
+- `<EVIDENCE_DIR>`, and evidence and backup retention, OD-9 (item 5);
+- drill 4 (item 6);
+- whether D05-X proceeds with a same-device local backup (item 8). The same-device limitation is accepted only for the local backup and restore-drill classification of section 28.2; that acceptance is **not** extended to independent disaster recovery.
+
+Item 7 (the fallback if PV-6 fails) is not triggered by the current evidence. B4's own STOP rule still applies at first use.
+
+### 29.5 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook section 27.1 | Dated note: T1 through a read-only bind mount is OPERATOR-REPORTED for `verify --full` |
+| Runbook sections 27.7, 27.10, 27.11 and 27.12 | Dated notes: PV-6 result and limits; the PV-1 to PV-10 reconciliation; item 7 not triggered |
+| Runbook OD-7 (section 26) | Dated note; still **OPEN** |
+| Runbook section 24, criterion 10 | Unchanged: **not met** (templates not reviewed) |
+| D05-09, D05-10, D05-11 | **PLANNED**. No backup, restore or drill has been executed |
+
+### 29.6 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| PV-6 | **OPERATOR-REPORTED PASS for `verify --full`**; plain `verify` not run; not a validation of D05-09 |
+| PV-1 to PV-10 | None fully demonstrated; PV-2, PV-3 and PV-6 partial; seven not tested (section 29.3) |
+| OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed |
+| OD-7 | **OPEN**. Not ready for closure |
 | OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
