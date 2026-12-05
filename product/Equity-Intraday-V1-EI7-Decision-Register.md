@@ -110,6 +110,13 @@
 > - **D1 entry.** As it applies to D1's entry, design section 25.10 item 1 is satisfied once every other EI7E-D05 obligation, including D05-10 Stage A, is met. Stage B is carried into D1 as a D1 acceptance obligation. **EI7E-D05 is fully satisfied only after Stage B passes.**
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (OD-7 host-specific procedure preparation).** The bullets and notes above are not rewritten.
+>
+> - **Backup location selected.** The owner selected `C:\Local Disk(E)\Codes\Northstar-Equity-Backups` on PARADOX, prepared with a restricted NTFS access control. It is a **local** backup and restore-drill destination, **not** an independent disaster-recovery copy ([section 28](#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05)).
+> - **UID access evidence.** An operator-reported test showed UID 10001 writing and reading through that folder's bind mount, with the access control unchanged and no Docker volume created. It is **not** a validation of the backup procedure.
+> - **Templates.** Host-specific command templates for named-volume initialization, sealing, D05-09 backup, D05-10 Stage A restore and D05-11 rejection drills are prepared in the runbook. Every one is **TEMPLATE — NOT EXECUTED**, not reviewed and not validated on PARADOX. **OD-7 stays OPEN.**
+> - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3330,3 +3337,138 @@ These are dated amendments; the historical text is not rewritten.
 | Z5; OD-2, OD-3, OD-5; backup destination | Unchanged (sections 25 and 26); backup path and operational configurations **pending** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; none may be created under this decision |
+
+## 28. OD-7 host-specific procedure preparation: backup location and UID access evidence (2026-12-05)
+
+This section records three things:
+- the owner's selection of the physical backup location;
+- the operator-reported UID 10001 access test;
+- the preparation of host-specific command templates for OD-7, in [runbook section 27](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#27-od-7-host-specific-procedures-on-paradox-templates-2026-12-05).
+
+It adds no governance decision and no identifier. Sections 20 to 27 are unchanged. **OD-7 stays OPEN. EI7E-D05 is not satisfied.**
+
+### 28.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 host-specific procedure finalization, documentation only, 2026-12-05 |
+| Source | The owner's OD-7 host-specific procedure instruction of 2026-12-05, which reports the backup-location selection, its access-control preparation and the UID access test |
+| Repository state read | northstar-docs `4b1d167` (`develop`, including section 27 as northstar-docs #86); northstar-api `3399233` (T1, the G2 operator, `deploy/Dockerfile.api` and the staged D1-A overlay, read only); northstar-infrastructure `0998d42` (the read-only connection, read only) |
+
+**Evidence classes:** **OWNER SELECTION** and **OPERATOR-REPORTED HOST EVIDENCE**, as in section 24.1: stated in the owner's instruction, not re-run, and no archived evidence independently reviewed. **SOURCE FACT**: read in the merged source above.
+
+### 28.2 Backup location (OWNER SELECTION, 2026-12-05)
+
+| Item | Value |
+| --- | --- |
+| Selected path | `C:\Local Disk(E)\Codes\Northstar-Equity-Backups`, on PARADOX |
+| Drive | **C:**, despite the parent folder's name |
+| Replaces | The earlier proposal `C:\Northstar-Equity-Backups`, made in an engineering session and never recorded in governance |
+| Preparation | Created and verified with the approved access-control preparation script (OPERATOR-REPORTED) |
+| NTFS access control | `PARADOX\dhrub`: Modify. `NT AUTHORITY\SYSTEM`: Full Control. `BUILTIN\Administrators`: Full Control. Inheritance disabled. No general Users or Authenticated Users entries. Empty after preparation (OPERATOR-REPORTED) |
+| Classification | A **local** backup and restore-drill destination. **Not** an independent disaster-recovery copy |
+| Housekeeping | A sibling of the Northstar source workspace. It stays excluded from repository cleanup and unrelated workspace operations |
+
+**Against the backup-destination policy of section 26.2:**
+- **Met** (as reported):
+  - a host location;
+  - outside Docker-managed volumes;
+  - outside the source workspace (a sibling, not a child);
+  - outside Futures resources;
+  - access-controlled.
+- **Never mounted into E1.** This stays a rule (runbook section 27.7).
+- **Not met: the stated preference** for a different physical storage device or destination. The owner's classification above records this; whether D05-X may proceed with a same-device local backup is listed in section 28.6.
+- **Still open:** retention and recovery arrangements.
+
+### 28.3 UID 10001 access test (OPERATOR-REPORTED HOST EVIDENCE, 2026-12-05)
+
+| Item | Value |
+| --- | --- |
+| Run ID | `northstar-od7-uid-20261205t060729z-861ea564` |
+| Image | `sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25` (the H2-I2 image of section 24.2) |
+
+**Results:**
+- UID 10001 wrote and read a temporary file through the approved Windows bind mount of the backup folder, and the Windows-side readback passed.
+- The restricted NTFS access control was unchanged.
+- No Docker volume was created.
+- The exact temporary container and file were removed, and the folder was empty afterwards.
+- The protected Futures resources were unchanged.
+
+**What it does not establish:**
+- that T1 can open and verify a SQLite file through a **read-only** bind mount of this folder (runbook PV-6);
+- the copy of a database file;
+- named-volume initialization, the sealing transition, a restore or a rejection drill;
+- any complete procedure.
+
+The test is **not to be repeated** for this record. It does not validate the backup procedure.
+
+### 28.4 Procedure preparation (runbook section 27)
+
+| Area | Runbook | Status |
+| --- | --- | --- |
+| Host conventions, helper profile, pre-start inspection, exact-resource cleanup | 27.2, 27.3 | **TEMPLATE — NOT EXECUTED** |
+| Named-volume initialization with UID 10001 ownership | 27.4 | **TEMPLATE — NOT EXECUTED**. Relies on Docker's copy of the image's `/data` ownership into an empty volume, which is DOCKER-DOCUMENTED. H2-B v2's ownership PASS is operator-reported, and its mechanism is not recorded, so equivalence is **not established** |
+| OD-2 and OD-3 sealing transition (`0700`/`0600` to `0500`/`0400`) | 27.6 | **TEMPLATE — NOT EXECUTED** |
+| D05-09 backup (B1 to B7) | 27.7 | **TEMPLATE — NOT EXECUTED** |
+| D05-10 Stage A restore (R1 to R15) | 27.8 | **TEMPLATE — NOT EXECUTED** |
+| D05-11 invalid-backup rejection drills | 27.9 | **TEMPLATE — NOT EXECUTED** |
+| PARADOX validation items PV-1 to PV-10 | 27.10 | **Not validated** |
+
+**Source facts found during preparation** (northstar-api `3399233`):
+1. **Image GID not established.** `deploy/Dockerfile.api` creates the image user with `useradd --system --uid 10001` and no `--gid`, so its group has a system-assigned GID. OD-3 fixes the **UID** at 10001. GID 10001 is not assumed; the observed GID is recorded.
+2. **`VOLUME ["/data"]` and `/equity`.** The image declares `VOLUME ["/data"]`. A container that mounts the Equity volume at `/equity` (the D1-A path) and leaves `/data` uncovered makes Docker create an anonymous volume. The templates cover `/data` with a tmpfs. The **staged D1-A overlay** mounts a tmpfs at `/tmp` but not at `/data`; this is recorded for D1 and is not changed (D1 is **NOT AUTHORIZED**).
+3. **Plain `verify` exit codes.** Plain `verify` compares the file name before anything else in the database, and the header before size and SHA-256 (`verifier.verify_approved`). A one-byte change or size change gives exit 12 only if the 100-byte header is intact. A header change can give 5 or 6, and a file shorter than 100 bytes gives 5.
+4. **`verify --full` exit codes.** `verify --full` compares the file name first (12), then reruns every candidate check, and compares manifests last. Any of 4 to 10, 12 or 13 can therefore be returned, and exit 12 is **never assumed** for a full-verification failure.
+
+**Docker behaviour the templates take into account (DOCKER-DOCUMENTED, not validated on PARADOX):**
+- `docker volume create` returns an existing volume of the same name without an error. A volume's absence must therefore be checked first.
+- Volume labels cannot be changed after creation, so a FAILED restore volume is recorded in A6, not by a label.
+
+### 28.5 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Section 26.2, backup destination | Policy unchanged. The physical location is now **selected** (section 28.2) |
+| Runbook section 4 (`<SEALED_BACKUP_LOCATION>`) and P0 E5 | Dated notes: location selected; still recorded in A1 |
+| Runbook OD-2, OD-3 | Policies unchanged. Proposed command sequences are in runbook sections 27.4 and 27.6, not reviewed |
+| Runbook OD-7 | **OPEN**. Templates written; review, PARADOX validation and runbook section 27.11 remain |
+| Runbook section 24, criterion 10 | Written as templates, not reviewed: **not met** |
+| D05-09, D05-10, D05-11 | **PLANNED** |
+| Acceptance plan | Unchanged |
+
+### 28.6 Remaining prerequisites before a D05-X authorization
+
+The complete list is runbook section 27.11. In summary:
+- **Owner review** of the section 27 templates.
+- **PV validation.** How PV-1 to PV-10 are validated: a narrowly scoped, separately authorized validation, or STOP-gated checkpoints at the start of D05-X.
+- **Names and locations:**
+  - the served and restore volume names;
+  - the approved manifest's location and protection (OD-4);
+  - the evidence location and retention (OD-9).
+- **Drill and backup decisions:**
+  - the mismatched-image drill: accept the local `m09` and `m04` evidence, or authorize a disposable image;
+  - the fallback if T1 cannot verify a copy through the bind mount;
+  - whether a same-device local backup suffices for D05-X.
+- **Facts to record:**
+  - the image GID;
+  - the H2-P2 S2 image check (section 24.2);
+  - the Futures snapshot method.
+- **Procedures not yet written:** byte-exact capture of the S1 candidate manifest, and the S1 and P1 host templates.
+- **D05-R:** the other open criteria (runbook section 24).
+- **Authorization:** the EI7-CF7-2 amendment conditions (section 20.4), A1, and D05-X's own owner authorization.
+
+### 28.7 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| Backup location | **SELECTED** by the owner, 2026-12-05: `C:\Local Disk(E)\Codes\Northstar-Equity-Backups`; local drill destination, not disaster recovery |
+| UID 10001 bind-mount access test | **OPERATOR-REPORTED PASS**; not a validation of any procedure |
+| OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; not validated on PARADOX |
+| OD-7 | **OPEN** |
+| OD-2, OD-3, OD-5; backup-destination policy | Unchanged (section 26) |
+| OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
