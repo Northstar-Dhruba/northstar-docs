@@ -129,6 +129,12 @@
 > - **Limits.** Neither run executed D05-09, D05-10 or D05-11, or showed T1 rejecting a drill copy. No manifest was approved, and OD-4 and OD-9 are not decided.
 > - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-05 (OD-7 owner decision and closure readiness).** The bullets and notes above are not rewritten.
+>
+> - **Prepared, not decided.** A decision matrix for runbook section 27.11, recommendations for OD-4 (manifest storage and authenticity) and OD-9 (evidence retention), a PV-6 disposition, a review of the section 27 templates and an OD-7 closure matrix ([section 31](#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05)). **No owner decision is recorded**; every recommendation is **PROPOSED**.
+> - **Closure.** OD-7 is **not ready for closure**. Its genuine blockers are: unwritten S1 and P1 host templates and Futures snapshot commands; template defects found in review; and the owner's template review and PV acceptance.
+> - **Unchanged.** **OD-7 stays OPEN**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -3733,6 +3739,231 @@ This supersedes the technical part of section 29.4. The owner decisions are unch
 | OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed |
 | OD-7 | **OPEN**. Not ready for closure |
 | OD-4, OD-6, OD-9 | **OPEN** (unchanged) |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 31. OD-7 owner decision and closure readiness reconciliation (2026-12-05)
+
+This section prepares the owner decisions that remain in [runbook section 27.11](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#2711-remaining-prerequisites-before-a-d05-x-authorization), reviews the section 27 templates, and reconciles OD-7 against its acceptance definition. It is analysis and recommendation only. **It records no owner decision and adds no governance identifier.** Statuses: **APPROVED** (an owner decision on record), **PROPOSED** (a recommendation ready for decision), **OPEN** (no recommendation can yet be made, or an owner choice is still needed) and **BLOCKED** (cannot be decided until a named prerequisite exists). Sections 24 to 30 are unchanged; the H2-X evidence scope and Z5 (section 25) are not reopened. **OD-7 stays OPEN. EI7E-D05 is not satisfied.**
+
+### 31.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 owner decision and operational readiness reconciliation, documentation only, 2026-12-05 |
+| Source | The owner's OD-7 owner decision and readiness instruction of 2026-12-05 |
+| Repository state read | northstar-docs `aec75a6` (`develop`, including section 30 as northstar-docs #89); northstar-api `3399233` (T1 `verifier.py` and `storage.py`, read only) |
+| Evidence used | Sections 24.2, 28.3, 29.2, 30.2 and 30.3, all **OPERATOR-REPORTED**; T1 source (**SOURCE FACT**); one Windows PowerShell 5.1 language check of `Compare-Object`, with no Docker, database or Northstar resource (section 31.6) |
+
+### 31.2 What OD-7 closure requires
+
+The governing definition is the OD-7 row of [runbook section 26](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#26-open-decisions): host-specific command sequences **for P1 to S3**; the named-volume prerequisites of runbook sections 10.1, 11.1 and 12.1 resolved; and the commands **written, reviewed and validated**. Runbook section 24, criterion 10 requires them **written and reviewed**.
+
+**What closure does not require:**
+- **Operational execution.** No governing text requires D05-X, a seal, a backup, a restore or a drill to have run before OD-7 closes. Execution evidence belongs to D05-X (D05-01 to D05-18).
+- **Everything in runbook section 27.11.** That list is the wider set of prerequisites **before a D05-X authorization**, not only OD-7's.
+- **S4.** The pre-serve gate (runbook section 15) is outside OD-7's P1-to-S3 scope. It is D1 work, with OD-4 (its gate part) and OD-6.
+- **Fixed placeholders.** By design, volume names, `<APPROVED_MANIFEST_PATH>` and `<EVIDENCE_DIR>` are fixed in A1, A4 and A6 (runbook section 4). Templates that carry them are written. Choosing them is a D05-X prerequisite.
+
+### 31.3 Owner decision matrix (runbook section 27.11, items 1 to 8)
+
+| # | Decision | Governing requirement | Existing approval and evidence | Recommended decision | Alternatives and tradeoffs | Residual risk | Missing before decision | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Review and approval of the section 27 templates | Runbook section 24, criterion 10; OD-7 "reviewed" | None. Templates **PREPARED — NOT EXECUTED**; PV evidence in sections 29 and 30 | Approve sections 27.3, 27.4 and 27.6 to 27.9 **after** findings 1 to 4 of section 31.6 are corrected, and the missing templates are written and reviewed | Approve now with defects noted: faster, but known defects would be found at first use. Defer all review until D05-X: no benefit | Manual STOP enforcement in several steps (section 31.6, finding 5) | S1 capture and P1 templates (items 12, 13); Futures snapshot commands (item 11); findings 1 to 4 corrected | **BLOCKED** |
+| 2 | How the PV items are validated | Runbook section 27.10 ("established before the step that depends on it") | PV-1 to PV-5, PV-7, PV-8: operator-reported PASS, focused scope; PV-9, PV-10: host-only scope; PV-6 PARTIAL (sections 29, 30) | Accept the focused and host-only runs as the PV validation at their stated scope. Every dependent step's own STOP checks stay mandatory at first use in D05-X. PV-6 as section 31.7 | Require a full H-1-profile rehearsal of NV1 to B7 on disposable resources: stronger, but repeats PASS work and still is not D05-X | The reports do not state whether every test helper used the full H-1 profile (read-only root, no `/tmp`) (section 31.6, finding 6) | None | **PROPOSED** |
+| 3 | Served and restore volume names and labels | Runbook sections 27.2, 27.4 (NV1, NV4), A1, A6 | None. NV4 fixes the three label keys | Approve the constraints only: one new name per provisioning or restore event, never reused, distinct from every Futures and existing volume, checked absent at NV3, with NV4's labels. Exact names are fixed in A1 and A6 | Approve fixed names now: simpler records, but names would be reused across events, which NV3 forbids | None beyond NV3's STOP | None for the constraints. The exact names are owner choices at A1 and A6 | **PROPOSED** (constraints); names **OPEN** |
+| 4 | `<APPROVED_MANIFEST_PATH>` location and protection (OD-4) | Runbook sections 9, 27.2, 27.6 (SL1); OD-4 | None. A disposable manifest (section 30.2) is not an A4 manifest | Section 31.4 | Section 31.4 | Section 31.4 | The host path; the independent anchor location | **PROPOSED** (policy); path **OPEN** |
+| 5 | `<EVIDENCE_DIR>`, evidence and backup retention (OD-9) | Runbook sections 4, 27.2, 27.9 (drill folders kept until OD-9) and Appendix A | None | Section 31.5 | Section 31.5 | Section 31.5 | The host path; the off-host destination; the retention period | **PROPOSED** (policy); path, destination and period **OPEN** |
+| 6 | Drill 4 (mismatched image) | Runbook sections 12.3, 27.9 | Local T1 tests `m09`, `m04` (TESTED, local and CI only) | Accept the local `m09` and `m04` evidence for drill 4 | Authorize a separately provisioned disposable image: real deployment evidence, but needs a new provisioning event (runbook section 13) and its own A1 | T1's file-level refusal of a different image is shown only locally | None | **PROPOSED** |
+| 7 | Fallback if PV-6 fails | Runbook section 27.11, item 7 | PV-6 passed for `verify --full` (section 29.2) | No decision now. B4's STOP rule stays: an environmental failure makes the backup FAILED, with no workaround | — | If B4 fails at first use, D05-09 stops until the owner decides | — | **OPEN** (contingent; not triggered) |
+| 8 | Same-device local backup for D05-X | Section 26.2 (a different device is *preferred*); section 28.2 | Location selected; classified local, not disaster recovery (section 28.2) | Approve the same-device location for D05-X's backup, restore and drill evidence (D05-09 to D05-11), recorded as **not** disaster recovery | Require a different device before D05-X: closer to the policy preference, but adds hardware and a path decision, and D05-09 to D05-11 do not require it | Loss of drive C: loses the database and its backup together | None | **PROPOSED** |
+
+**Proposed approval wording** (PROPOSED — NOT APPROVED; for the owner's use only):
+- **Item 2.** "The operator-reported runs `northstar-od7-pvfocus-20261205t120708z-b5f3a911` and `northstar-od7-pv9pv10-20261205t122448z-491ce742` are accepted as the PARADOX validation of PV-1 to PV-5 and PV-7 to PV-10 at their recorded scope. Every STOP check of the dependent steps stays mandatory at first use. PV-6 is disposed as register section 31.7."
+- **Item 3.** "Equity volume names are fixed per event in A1 or A6. Each is new, never reused, distinct from every Futures and existing Docker volume, absent at NV3, and carries the NV4 labels."
+- **Item 6.** "Drill 4 relies on the local T1 evidence `m09` and `m04`. No separately provisioned image is authorized for it."
+- **Item 8.** "D05-X may use the selected local backup location, `C:\Local Disk(E)\Codes\Northstar-Equity-Backups`, for D05-09 to D05-11 evidence. It is not an independent disaster-recovery copy, and this approval does not extend to disaster recovery."
+- **OD-4 and OD-9:** sections 31.4 and 31.5.
+
+**Other section 27.11 items:**
+
+| Item | Status |
+| --- | --- |
+| 9 `<IMAGE_GID>` | Observed as 999 (OPERATOR-REPORTED, section 30.2). Still read in NV6 and NV7 of each run |
+| 10 H2-P2 S2 image check | **OPEN**. A D05-X P0 fact (E13 to E15), not an OD-7 item |
+| 11 Futures snapshot method | **OPEN**. The templates require a snapshot (NV1, NV8, H-4), but its commands are not written. **OD-7 blocker** |
+| 12 Byte-exact S1 manifest capture | **OPEN**. Not written. **OD-7 blocker** |
+| 13 S1 and P1 host templates | **OPEN**. P1 is a profile only (runbook section 27.5); S1 has no host template. **OD-7 blocker** |
+| 14, 15, 16 D05-R criteria, EI7-CF7-2 conditions, A1 and D05-X authorization | **OPEN**. D05-R and D05-X authorization, not OD-7 |
+
+### 31.4 OD-4: approved manifest storage and authenticity (PROPOSED)
+
+The manifest trust model of runbook section 9 is unchanged: the **A4 record**, not the manifest file, is the trust anchor, and T1 cannot establish approval (F16). Only an A4-approved manifest qualifies. The disposable manifest `C8A281EA…EF7720F2` (section 30.2) and any S1 candidate before A4 are not approved manifests.
+
+| Element | Recommendation |
+| --- | --- |
+| Storage | One dedicated host folder for approved manifests, outside every Docker volume, the backup root, `<EVIDENCE_DIR>`, the source workspace and Futures resources. One file per A4, never overwritten. **Path: owner choice** |
+| Windows access control | The same restricted pattern as the backup root (section 28.2): the operator account Modify; SYSTEM and Administrators Full Control; inheritance disabled; no Users or Authenticated Users entries. The file is set read-only after placement |
+| Container access | Only a single-file **read-only** bind mount (`$ManifestMount`, PV-7). Never a folder mount, never writable, never into a backup or drill helper as a writable path |
+| Independent anchor | A4 records the manifest's SHA-256. A copy of that hash is also kept **off the host's writable paths**. Recording it in this register at sealing is one option; an off-host evidence copy (section 31.5) is another. **Choice: owner** |
+| Placement | From the self-checked S1 capture (runbook section 8) into the manifest folder by a reviewed copy step. `Get-FileHash` of the placed file must equal A4's manifest identity before SL1 |
+| Check before every use | `Get-FileHash` equals A4 before SL1, B2 to B5, R6 and every drill. In D1, the pre-serve gate needs the same check (runbook section 9); how the expected hash reaches the gate stays D1 design |
+| Deployment configuration | The D1 configuration that names the manifest path and the expected hash is changed only by an owner-approved D1 change. D1 work; not designed here |
+| Digest change | A manifest is never replaced in place. A different manifest means a rebuild or new acceptance (runbook section 13): new A4, new file, old file retained |
+| Tampering detection | A hash mismatch against A4 detects replacement or modification. T1 adds exit 11 for an invalid manifest and exit 12 when the database does not match. Neither proves approval |
+| Failure and STOP | A missing manifest, a hash mismatch or T1 exit 11 is a **STOP**: do not seal, back up, restore or serve; never regenerate the manifest from the database; recover only from the protected record (runbook section 19, rows 18 and 19); escalate to the owner |
+
+**Residual risk.** On a single-operator host, the same account can change the manifest folder and the host's own records. Only an off-host anchor detects a coordinated change to both. Docker administrator access stays under the risk accepted in section 24.3.
+
+**Owner choices still missing:**
+1. the manifest folder path;
+2. where the independent A4 hash is kept;
+3. whether a split is accepted: storage and protection decided before D05-X, and the pre-serve gate mechanism decided in D1 design (runbook section 26, OD-4).
+
+### 31.5 OD-9: evidence location and retention (PROPOSED)
+
+| Element | Recommendation |
+| --- | --- |
+| Per-event folders | `<EVIDENCE_DIR>\<RUN_ID>`, created new by `New-Item -ErrorAction Stop`; never reused (section 31.6, finding 2) |
+| Host storage | Outside every Docker volume, the backup root, the manifest folder, the source workspace and Futures resources. Never mounted into a container except as a new, writable capture folder for one run |
+| Access control | The restricted pattern of section 28.2. Completed records set read-only |
+| Off-host copy | After each completed procedure, the run folder and its hash list are copied to an owner-selected off-host destination. The approval records (A1, A4, A6) are included |
+| Integrity | A SHA-256 list per run folder, with the `<RUN_ID>`, recorded in the run's record. Approval records are recorded by hash in the governing record when they are signed |
+| Retention: alternatives | (a) for the life of the sealed image plus a fixed period after its replacement; (b) indefinitely, until the owner deletes; (c) a fixed period from creation. **No period is selected; owner choice** |
+| Scope | The same rule applies to FAILED backup folders, drill folders and failed restore volumes. Runbook sections 27.7 to 27.9 keep these until OD-9 is decided |
+| Deletion authority | The owner only, by exact `<RUN_ID>`, folder or volume name, with the deletion recorded. Never a bulk or pattern cleanup |
+| Recovery and audit | The off-host copy is the audit source of record. Its hashes are re-checked against the host copy when an audit or recovery needs them |
+
+**Owner choices still missing:**
+1. the `<EVIDENCE_DIR>` path;
+2. the off-host destination;
+3. the retention period;
+4. whether one retention applies to evidence, backups and drill folders.
+
+### 31.6 Runbook template review (no template executed)
+
+**Findings that need a correction before approval:**
+1. **Empty volume list.** `Compare-Object $VolumesBefore (docker volume ls --quiet)` (H-2, H-4) throws in Windows PowerShell 5.1 when either side is `$null`, as it is when `docker volume ls --quiet` prints nothing. This was checked locally, with no Docker. Proposed correction: wrap both sides in `@( … )`.
+2. **Evidence folder never created.** `$Ev` is defined (runbook section 27.2), but no template creates it, so every H-2 and H-3 `Set-Content` would fail. Proposed correction: a `New-Item -ItemType Directory -Path $Ev -ErrorAction Stop` step at the start of each run.
+3. **Approved manifest placement.** SL1 requires the approved manifest at `<APPROVED_MANIFEST_PATH>`, but no step moves the accepted S1 capture there and checks its hash. It depends on item 12 and OD-4.
+4. **Quarantine on a named volume.** Runbook sections 7 and 14.1 require quarantine of a failed target. On a named volume, no template states it. By analogy with runbook section 27.8, it would mean: keep the volume, record it FAILED in A2, never mount it into E1, and never remove it without authorization.
+
+**Residual observations** (first-use STOP rules cover them; no correction required):
+5. **Manual STOP checks.** Several STOP conditions are checked by the operator reading the output, not by the script. Examples: NV4's exit status, the H-2 comparison and the H-4 removal. This is acceptable for an observed procedure if it is stated in the review.
+6. **Full H-1 profile not reported.** The reports do not state whether T1 and G2 ran under the full H-1 profile, which has a read-only root and no `/tmp` tmpfs. A failure at first use is a STOP.
+7. **No commas in mount paths.** `--mount` values are comma-separated, so `<APPROVED_MANIFEST_PATH>`, `<EVIDENCE_DIR>` and backup paths must not contain a comma. The selected backup path, with its space and parentheses, was bound successfully in sections 29.2 and 30.2.
+
+| Stage | Template | Syntactically complete | Inputs and paths defined | Named-volume architecture | Unsupported host assumption | Evidence of success | Failure that must STOP | Owner authorization |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Common | H-1 to H-4 (section 27.3) | Yes, except findings 1 and 2 | Placeholders until A1; `$Ev` not created | Yes | None after the findings are corrected | H-2 records equal the step's mount map; state `exited 0 false` | Any H-2 difference; any new volume; non-zero exit | Per procedure |
+| Volume | NV1 to NV8 (section 27.4) | Yes | Names fixed in A1 or A6 (item 3) | Yes | None (PV-1 to PV-5, focused) | NV6 and NV7 output `10001:<IMAGE_GID>:700`, empty; NV8 anchor | Name exists; ownership or mode differs | A1 or A6 |
+| P1 | Profile only (section 27.5) | **No**: profile, not a procedure (item 13) | Partly | Yes | — | Runbook section 7 step 6: exit 0, nine stages, `BUILT`, exact inventory | Any rejected outcome of runbook section 7 | A1; D05-X |
+| S1 | None in section 27 | **No** (items 12, 13) | Runbook section 8 only | — | Byte-exact capture method not defined | Candidate VERIFIED; self-check `verify --full` exit 0; capture hash recorded | Non-zero exit; capture fails self-check | A1; D05-X |
+| S2 | SL1 to SL9 (section 27.6) | Yes, except finding 3 | Manifest path (OD-4) | Yes | None | SL6 modes `500`/`400`/`600`; SL4 and SL7 VERIFIED; A4 signed | Any other container; a sidecar; non-zero exit; mode differs | A4 (owner) |
+| S3 backup | B1 to B7 (section 27.7) | Yes | Manifest path (OD-4); `<backup-id>` | Yes | None (UID test; PV-6 `--full`; PV-10) | B4 VERIFIED; B6 length and hash equal A4; A5 COMPLETE | Folder exists; non-zero exit; listing or hash differs | A4 scope; D05-X |
+| S3 restore | R1 to R15 (section 27.8) | Yes | Restore name (item 3); A5 | Yes | None | R11 and R12 modes and VERIFIED; served volume unchanged; A6 | Any R-step difference; E1 present | A6; D05-X |
+| S3 drills | Drills 1 to 3 (section 27.9) | Yes; `<OFFSET>` is a placeholder | Drill folder; A5 | Yes | None (PV-9 fixture) | Both modes refuse; restore stops at R7 | Exit 0 on a drill copy (critical); unexpected code (deviation) | A6; D05-X |
+| S4 | Runbook section 15 concept only | Not an OD-7 template | — | D1 | Gate **NOT IMPLEMENTED** | A7 | Any non-zero gate exit | D1 |
+
+### 31.7 PV-6 disposition (PROPOSED)
+
+| Evidence level | PV-6 status |
+| --- | --- |
+| Source analysis | Plain `verify`'s file and SQLite operations are a subset of `verify --full`'s (section 29.2). **Not runtime evidence** |
+| Focused host verification | `verify --full` through a read-only Windows bind mount: OPERATOR-REPORTED PASS (section 29.2). Plain `verify`: **not run** |
+| Full operational acceptance | None. D05-09 to D05-11 are **PLANNED** |
+
+**Finding (SOURCE FACT, `verifier.verify_approved` at `3399233`).** Plain `verify` refuses on the file name (drill 3) and on size or SHA-256 (drills 1 and 2) **before** it opens SQLite. Drills 1 to 3 as written therefore exercise plain `verify`'s file reads through the bind mount, but **never** its SQLite open or locking. A plain `verify` that is meant to succeed through a bind mount appears in no template: B4 and R7 use `--full`, and SL7 and the S4 gate read a named volume, not a bind mount.
+
+**Recommended disposition.** PV-6 stays **PARTIAL** until runtime evidence exists. The owner may approve a **mandatory, STOP-gated checkpoint at the first authorized drill**: before drill 1's alteration, plain `verify` on the unaltered drill copy must exit 0.
+- **Any other exit is a STOP,** with no workaround (runbook section 27.7).
+- **Template amendment.** This adds one step to runbook section 27.9, needing the owner's template approval (item 1).
+- **Alternative: accept the residual,** because no template relies on plain `verify` succeeding through a bind mount. It is cheaper, but PV-6 then stays PARTIAL permanently.
+- **Not recommended:** a separate re-run, which would repeat PV-6.
+
+**Proposed approval wording** (PROPOSED — NOT APPROVED): "PV-6 remains PARTIAL. At the first authorized D05-11 drill, plain `verify` on the unaltered drill copy, through the read-only bind mount, must exit 0 before any alteration. Any other result is a STOP, and the drill does not proceed."
+
+### 31.8 OD-7 closure matrix
+
+| Requirement | Evidence | Missing | Owner decision | Future milestone | Status |
+| --- | --- | --- | --- | --- | --- |
+| UID 10001 root of a fresh volume, without privilege (runbook sections 10.1 prerequisite 1; 12.1) | NV templates; PV-3; H2-B v2 | Pre-`chmod` mode not reported | Item 2 | D05-X NV6, NV7 | **B** focused scope |
+| Sealing command sequence (10.1, prerequisite 2) | SL1 to SL9 | Finding 3; review | Item 1 | D05-X S2 | **E** blocker |
+| Modes and read-only mount refuse E1 writes (10.1, prerequisite 3) | H2-B v3, v4, v7, v8 (accepted H2-X scope) | Sealed-state check with E1 | — | D05-X SL6 to SL8; D1, V1 | **D** deferred |
+| No implicit volume creation (11.1, prerequisite 1) | NV3 to NV5; anchors; PV-1 | — | Item 2 | D05-X | **B** |
+| Copy capability (11.1, prerequisite 2) | PV-2 tools | B3 not run | Item 2 | D05-X B3, B6 | **B** |
+| Host-location semantics (11.1, prerequisite 3) | UID test; PV-6 `--full`; PV-10 | Plain `verify` (PV-6) | Item 2; section 31.7 | First drill | **B**, PV-6 **PARTIAL** |
+| Anonymous volume (11.1, prerequisite 4) | PV-4 | — | Item 2 | — | **B** |
+| Mount verification and owned cleanup (11.1, prerequisite 5) | H-2, H-4; PV-5 | Findings 1, 2 | Item 1 | — | **E** blocker |
+| Explicit restore-volume creation (12.1) | NV3 to NV5 with `$Role = 'restore'` | — | Items 2, 3 | D05-X R8 | **B** |
+| P1 commands written | Profile only | Item 13; finding 4 | Item 1 | D05-X P1 | **E** blocker |
+| S1 commands written | None | Items 12, 13 | Item 1 | D05-X S1 | **E** blocker |
+| Futures snapshot commands | Snapshots reported, method unrecorded | Item 11 | Item 1 | — | **E** blocker |
+| Commands reviewed (criterion 10) | None | Review | Item 1 | — | **E** blocker (owner) |
+| Commands validated | Sections 29, 30 | PV-6 plain `verify` | Item 2; section 31.7 | First drill | **C** owner decision |
+| Volume names; manifest path; evidence location | None | Owner choices | Items 3, 4, 5 | A1, A4, A6 | **C** (D05-X prerequisite, not OD-7) |
+| Drill 4; same-device backup | Local `m09`, `m04`; section 28.2 | — | Items 6, 8 | D05-X | **C** (D05-X prerequisite) |
+| `<IMAGE_GID>` | 999 (section 30.2) | — | — | Re-read at NV6 | **B** |
+| H2-P2 S2 image check | Not reported | Item 10 | — | D05-X P0 (E13 to E15) | **D** |
+| S4 pre-serve gate | Concept (runbook section 15); **NOT IMPLEMENTED** | OD-4 gate part; OD-6 | — | D1 | **D** (outside OD-7) |
+
+**A. Fully resolved** (owner decisions on record; not reopened): Z5 Option B and the H2-X evidence scope (section 25); the OD-2, OD-3 and OD-5 policies and the backup-destination policy (section 26); staged D05-10 acceptance (section 27); the backup location (section 28.2).
+
+**B. Resolved only at focused or host-only test scope:**
+- PV-1 to PV-5, PV-7 and PV-8 (focused);
+- PV-9 and PV-10 (host-only);
+- `<IMAGE_GID>`;
+- runbook sections 10.1 prerequisite 1, 11.1 prerequisites 1 to 4, and 12.1, subject to item 2.
+
+**C. Owner decisions:** items 2, 3, 4 (OD-4), 5 (OD-9), 6 and 8, and the PV-6 disposition.
+
+**D. Deferred to authorized work:**
+- **D05-X:** the H2-P2 S2 image check; the operational evidence for D05-01 to D05-18; the sealed-state write refusal.
+- **D1:** the S4 gate; the OD-4 gate part; OD-6; D05-10 Stage B.
+- **V1:** deployment acceptance.
+
+**E. Genuine OD-7 closure blockers:**
+1. **Unwritten templates:** S1 byte-exact capture and S1 host template (items 12, 13); P1 host template (item 13); Futures snapshot commands (item 11).
+2. **Review defects:** findings 1 to 4 corrected (section 31.6).
+3. **Owner template review** (item 1; runbook section 24, criterion 10).
+4. **Owner acceptance of the PV validation** (item 2), including the PV-6 disposition.
+
+**Reconciliation with runbook section 24 (D05-R executable-readiness).** No criterion's status changes.
+
+| Criterion | Status |
+| --- | --- |
+| 1, 3 | Met |
+| 2 | Partly met |
+| 4 | Not met until S1 is written |
+| 5 | Not assessed as met; P0 E1 to E4 under D05-X |
+| 6 | Not met: OD-4 open |
+| 7 | Not assessed as met; finding 4 |
+| 8 | Owner's executable review |
+| 9 | Not assessed |
+| 10 | **Not met** |
+
+### 31.9 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook sections 24 (criterion 10), 26 (OD-4, OD-7, OD-9), 27.10, 27.11 and 27.12 | Dated notes pointing to this section |
+| Runbook templates (section 27) | **Not changed.** Findings 1 to 4 and the PV-6 checkpoint are proposals for the owner's template review |
+| OD-4, OD-9 | **OPEN**; recommendations **PROPOSED** |
+| D05-09, D05-10, D05-11 | **PLANNED** |
+
+### 31.10 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| Section 27.11 items 2, 3 (constraints), 6, 8; OD-4 policy; OD-9 policy; PV-6 checkpoint | **PROPOSED**; not approved |
+| Section 27.11 item 1 (template review) | **BLOCKED** (section 31.3) |
+| PV-6 | **PARTIAL** |
+| OD-7 templates (runbook section 27) | **PREPARED — TEMPLATE — NOT EXECUTED**; not reviewed; review findings recorded |
+| OD-7 | **OPEN**. Not ready for closure (section 31.8, E) |
+| OD-4, OD-6, OD-9 | **OPEN** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
