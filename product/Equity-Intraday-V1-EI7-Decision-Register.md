@@ -181,6 +181,23 @@
 > - **Out of scope.** Database backups.
 > - **Unchanged.** OD-4 stays **POLICY APPROVED, HOST DETAILS PENDING**. OD-9 stays **POLICY APPROVED, HOST DETAILS PENDING**, with its off-host destination now conditionally selected; it is **not operationally closed**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
 
+> **Note, 2026-12-06 (OD-4 and OD-9 conditional host-path selection).** The bullets and notes above are not rewritten. This note supersedes the OD-4 and OD-9 statuses of the two notes above.
+>
+> - **Decisions.** The owner approved **conditional** host-path selections ([section 36](#36-od-4-and-od-9-conditional-host-path-selection-2026-12-06)):
+>   - **OD-4 manifest folder:** `C:\ProgramData\Northstar-Equity\approved-manifest`;
+>   - **OD-9 local evidence root:** `C:\Northstar-Equity-Evidence`;
+>   - **OD-9 off-host archives:** the folder `Northstar-Equity-OD9-Archives` under the configured personal OneDrive root on PARADOX. This is a folder name, not an absolute path;
+>   - **A4 trust anchor:** the authoritative A4 SHA-256 values come from a separately owner-controlled approval record, protected independently of PARADOX's manifest placement. A local `a4-anchor` directory may hold a protected runtime copy, but never becomes the source of truth.
+> - **Selection, not verification.** Each path is an **APPROVED CONDITIONAL PATH SELECTION**. None is an **OPERATIONALLY VERIFIED HOST CONFIGURATION**:
+>   - the directories do not exist;
+>   - the Futures locations are not authoritatively confirmed;
+>   - isolation, reparse and overlap checks, and the ACLs, are not verified;
+>   - the A4 hashes do not exist;
+>   - the OneDrive conditions of section 35.4 are unverified;
+>   - BitLocker protection is **UNKNOWN** ([section 36.4](#364-mandatory-conditions)).
+> - **Status.** **OD-4:** POLICY APPROVED; CONDITIONAL PATH SELECTED; OPERATIONAL VERIFICATION PENDING. **OD-9:** POLICY APPROVED; CONDITIONAL LOCAL AND OFF-HOST PATHS SELECTED; OPERATIONAL VERIFICATION PENDING. Neither is operationally closed.
+> - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -4599,6 +4616,143 @@ All seven are required before the destination is operationally accepted. **None 
 | OD-9 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; off-host destination **CONDITIONALLY SELECTED — 2026-12-06** (personal Microsoft OneDrive, encrypted A1 to A7 evidence archives only); **not operationally closed** |
 | OD-9 off-host destination, operational acceptance | **NOT GIVEN**; conditions 1 to 7 of section 35.4 **PENDING** |
 | Off-host copy of database backups | **Out of scope** of this decision; not decided |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); unchanged |
+| PV-6 | **PARTIAL**; unchanged |
+| OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 36. OD-4 and OD-9 conditional host-path selection (2026-12-06)
+
+This section records the owner's **conditional** selection of the OD-4 and OD-9 host paths and of the A4 trust-anchor model.
+- **Selection, not verification.** Every path here is an **APPROVED CONDITIONAL PATH SELECTION**, never an **OPERATIONALLY VERIFIED HOST CONFIGURATION** (section 36.3). Nothing here creates a directory, changes an access control, uploads, authorizes, executes or host-verifies anything. Neither OD-4 nor OD-9 is operationally closed.
+- **Sections 34 and 35 are not rewritten.** This section supersedes them only where they list as pending:
+  - the manifest directory path (sections 34.2 and 34.5);
+  - the anchor location, for the anchor model only (sections 34.2 and 34.5);
+  - the evidence root (sections 34.3, 34.5 and 35.7);
+  - the exact OneDrive archive destination (section 35.4, condition 1, and section 35.7).
+
+  Every other host detail stays pending (section 36.7).
+- **No governance identifier is added.** "CONDITIONAL PATH SELECTED" and "OPERATIONAL VERIFICATION PENDING" are statuses, not new decision identifiers.
+
+### 36.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-4 and OD-9 host-path selection record, documentation only, 2026-12-06 |
+| Source | The owner's OD-4 and OD-9 host-path selection instruction of 2026-12-06 |
+| Repository state read | northstar-docs `3f8cef4` (`develop`, including section 35 as northstar-docs #94) |
+
+### 36.2 Owner decisions (2026-12-06)
+
+| # | Decision | Selected value | Status |
+| --- | --- | --- | --- |
+| 1 | **OD-4 approved manifest directory** (section 34.2, element 1) | `C:\ProgramData\Northstar-Equity\approved-manifest` | **APPROVED — 2026-12-06; CONDITIONAL PATH SELECTION** |
+| 2 | **OD-9 local evidence root**, `<EVIDENCE_DIR>` (section 34.3, element 1) | `C:\Northstar-Equity-Evidence` | **APPROVED — 2026-12-06; CONDITIONAL PATH SELECTION** |
+| 3 | **OD-9 off-host archive folder** (section 35.4, condition 1) | `Northstar-Equity-OD9-Archives`, a folder **name** under the configured **personal** OneDrive root on PARADOX. It is **not an absolute path**. The profile path of the OneDrive root is not recorded | **APPROVED — 2026-12-06; CONDITIONAL PATH SELECTION** |
+| 4 | **A4 trust anchor** (section 34.2, element 4) | The **authoritative** A4 manifest and database SHA-256 values must originate from a **separately owner-controlled approval record**, protected independently of PARADOX's normal manifest-placement process. A local `a4-anchor` directory may hold a **protected runtime copy**, but **must not** become the independent source of truth | **APPROVED — 2026-12-06** (anchor model). The `a4-anchor` path is not selected |
+
+**What these decisions are not:**
+- **Not host configuration.** No directory, ACL, archive or A4 record exists or was made under this record.
+- **Not hash values.** No A4 SHA-256 value is recorded or implied (section 36.4, C5).
+- **Not authorization.** D05-R stays a draft; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+- **Not a reopening of OD-7**, and not new engineering scope. No template is changed.
+
+### 36.3 Selection versus verification
+
+| Status | Meaning |
+| --- | --- |
+| **APPROVED CONDITIONAL PATH SELECTION** | The owner has chosen the path, and records may name it. No procedure may rely on it until every applicable condition of section 36.4 is met and evidenced |
+| **OPERATIONALLY VERIFIED HOST CONFIGURATION** | The path exists, was created under a separate authorization, and has passed the checks of section 36.4, with recorded evidence |
+
+| Path or record | Approved conditional path selection | Operationally verified host configuration |
+| --- | --- | --- |
+| `C:\ProgramData\Northstar-Equity\approved-manifest` | **Yes** — 2026-12-06 | **No.** It does not exist. Its ACL, isolation and reparse and overlap checks are not verified |
+| `C:\Northstar-Equity-Evidence` | **Yes** — 2026-12-06 | **No.** As above |
+| OneDrive `Northstar-Equity-OD9-Archives` | **Yes** — 2026-12-06 | **No.** It does not exist. Section 35.4, conditions 2 to 7, are unverified |
+| Local `a4-anchor` directory | **No**: permitted as a runtime copy only; no path selected | **No** |
+| Owner-controlled A4 approval record | **No path is involved.** The anchor model is approved | **No.** It cannot exist before an authorized S1 and an independent A4 approval |
+
+### 36.4 Mandatory conditions
+
+All are preserved from the owner's instruction. **None is met** on 2026-12-06.
+
+| # | Condition | Applies to | Status |
+| --- | --- | --- | --- |
+| C1 | **Futures locations.** The exact active Futures deployment and evidence locations need authoritative confirmation. The runbook's values are documented defaults for "the Windows deployment machine", to be confirmed for PARADOX in A1 (runbook section 27.3.1; section 33.6, A1 confirmations) | Every isolation check (C2) | **PENDING** |
+| C2 | **Isolation, reparse and overlap.** The final paths must pass isolation and reparse and overlap verification against the paths each must stay apart from: for the manifest, section 34.2, element 2, and runbook MP3; for the evidence root, runbook H-0 | Manifest directory; evidence root; any `a4-anchor` directory | **PENDING** |
+| C3 | **Not created.** The directories do **not** currently exist (owner-reported). Creating them needs a separate authorization | All three selected paths | **NOT CREATED** |
+| C4 | **Restricted ACLs.** Restricted NTFS ACLs must be **verified after** the separately authorized creation | The local directories; for OneDrive, section 35.4, condition 7 | **PENDING** |
+| C5 | **A4 values.** The actual A4 manifest and database SHA-256 values remain pending an **authorized S1 verification** and a **separate owner approval** | OD-4; runbook MP1, MP4, MP6 to MP8 and every later check | **PENDING** |
+| C6 | **OneDrive.** Archive capacity, client-side encryption, independent versioning, retention, integrity and restoration remain **unverified** (section 35.4, conditions 2 to 6) | The OneDrive archive folder | **UNVERIFIED** |
+| C7 | **BitLocker.** BitLocker protection of PARADOX's storage is **UNKNOWN**. No at-rest encryption of the local paths is assumed | All local paths, including the OneDrive local root (on C:, section 35.3) | **UNKNOWN** |
+
+### 36.5 Observations from the runbook (not decisions)
+
+1. **Reparse points are not checked by the templates.** `Test-NsPathOverlap` (runbook section 27.3) compares resolved path strings from `GetFullPath`. It does not follow junctions, symbolic links or other reparse points, and no template tests for them. The reparse part of C2 therefore needs its own evidence; the H-0 and MP3 overlap checks alone do not show it. This record changes no template.
+2. **Folder, not file.** `<APPROVED_MANIFEST_PATH>` is a file path. MP3 treats its parent folder as the restricted root. Decision 1 selects that folder. The file name is fixed per acceptance in A4, and a replacement uses a new name (runbook section 27.5.3, "Replacement"), so the placeholder stays unfilled.
+3. **Inherited access.** The inspected existing ancestor directories contain broad write grants. The proposed directories do not yet exist, so their effective ACLs are unverified. Provisioning must establish restricted permissions and satisfy the runbook's ACL checks, including for the intermediate `C:\ProgramData\Northstar-Equity` directory. Inheritance protection, or another verified restrictive ACL configuration, may be necessary. MP3 checks only the manifest folder itself, not the intermediate `C:\ProgramData\Northstar-Equity`. Its access belongs to the C4 verification.
+4. **String comparison only.** As strings, neither selected local path overlaps the backup root or the runbook's documented Futures defaults. This is **not** C2 verification: the Futures locations (C1) and the source workspace (A1) are unconfirmed, and reparse points are unchecked.
+5. **A4 inputs already come from the owner's record.** The settings block's A4 inputs are copied by the executor from the owner-signed A4 record (runbook section 27.5.3). Under decision 4 they are never taken from the local `a4-anchor` copy. MP7's anchor location, "off the host's writable paths", is the owner-controlled approval record, not that copy.
+6. **The OneDrive folder is local first.** The archive folder sits under the OneDrive local root on C: (section 35.3). Only its cloud-side copy is off-host. It holds encrypted archives only (section 35.5), never the evidence root itself.
+
+### 36.6 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Sections 34.2 and 34.5: the manifest directory path | **Conditionally selected** (decision 1). Its ACL verification stays pending (C4) |
+| Sections 34.2 and 34.5: the anchor location | **Anchor model approved** (decision 4). Recording the owner-controlled approval record in A4 (runbook MP2) stays pending |
+| Sections 34.3, 34.5 and 35.7: `<EVIDENCE_DIR>` | **Conditionally selected** (decision 2). Its ACL verification stays pending (C4) |
+| Section 35.4, condition 1 | Folder **conditionally selected** (decision 3); not created or verified. Conditions 2 to 7 unchanged and **PENDING** |
+| Sections 34.6 and 35.8: OD-4 and OD-9 rows | Superseded by section 36.8 |
+| Runbook section 24, criterion 6 | Dated note. Still **not met** |
+| Runbook section 26, OD-4 and OD-9 rows | Dated notes |
+| Runbook section 27.2: the `<APPROVED_MANIFEST_PATH>` and `<EVIDENCE_DIR>` rows | Dated notes |
+| Runbook section 27.3 (H-0) and section 27.5.3 (MP1 to MP8) | Dated notes. Both stay **BLOCKED** |
+| Runbook section 27.11, items 4 and 5; section 27.12 | Dated notes; dated row |
+| The settings block, every placeholder and every template | **Unchanged and unfilled.** `<APPROVED_MANIFEST_PATH>`, `<EVIDENCE_DIR>` and the A4 inputs stay placeholders until the paths are operationally verified and recorded in A1 and A4 |
+| Sections 28.2, 33 and 35.5 | Unchanged |
+
+### 36.7 Outstanding first-use requirements
+
+Before any procedure may use a selected path:
+1. **Futures and workspace locations**: authoritative confirmation of the active Futures deployment and evidence locations, and of the source workspace (C1; the A1 confirmations of section 33.6).
+2. **Creation**: a separate authorization to create the manifest directory, the evidence root and the OneDrive archive folder (C3).
+3. **Access**: restricted NTFS ACL verification after creation, including the intermediate `C:\ProgramData\Northstar-Equity` (C4; observation 3).
+4. **Isolation**: isolation and reparse and overlap verification of the final paths, with evidence (C2; observation 1).
+5. **Anchor**:
+   - the location of the owner-controlled A4 approval record, recorded in A4 (runbook MP2, MP7);
+   - the `a4-anchor` path and its protection, if a runtime copy is used.
+6. **A4 values**: an authorized S1 and a separate owner approval of the A4 manifest and database SHA-256 values (C5), and the approved manifest's file name (observation 2).
+7. **OneDrive**: section 35.4, conditions 2 to 7, and the transfer method (C6; section 35.7).
+8. **BitLocker**: protection status is **UNKNOWN** (C7). Whether it is required is not decided.
+
+**Other decisions** stay as recorded in sections 33.6 and 34.5:
+- the volume naming policy;
+- the Futures snapshot scope and `.env` handling;
+- `/tmp` for T1 and G2 helpers;
+- drill 4;
+- the same-device backup for D05-X;
+- OD-6;
+- the H2-P2 S2 check;
+- runbook section 24, criteria 2 and 4 to 9;
+- the EI7-CF7-2 conditions;
+- D05-X authorization.
+
+### 36.8 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-4 | **POLICY APPROVED; CONDITIONAL PATH SELECTED — 2026-12-06; OPERATIONAL VERIFICATION PENDING**; not operationally closed |
+| OD-9 | **POLICY APPROVED; CONDITIONAL LOCAL AND OFF-HOST PATHS SELECTED — 2026-12-06; OPERATIONAL VERIFICATION PENDING**; not operationally closed |
+| Selected paths (section 36.2) | **APPROVED CONDITIONAL PATH SELECTION**; not created; **NOT OPERATIONALLY VERIFIED** |
+| A4 trust-anchor model | **APPROVED — 2026-12-06**; A4 SHA-256 values **PENDING** (C5) |
+| OneDrive conditions 2 to 7 (section 35.4) | **UNVERIFIED** |
+| BitLocker protection | **UNKNOWN** |
+| Off-host copy of database backups | **Out of scope** (section 35.5); not decided |
 | OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); unchanged |
 | PV-6 | **PARTIAL**; unchanged |
 | OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
