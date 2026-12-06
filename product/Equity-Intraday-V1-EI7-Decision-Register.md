@@ -148,6 +148,16 @@
 > - **Closure.** The template blockers of section 31.8 are cleared. The owner's template review and PV acceptance remain, so **OD-7 stays OPEN**. PV-6 stays **PARTIAL**.
 > - **Unchanged.** **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; no operational Equity database may be created.
 
+> **Note, 2026-12-06 (OD-7 owner acceptance).** The bullets and notes above are not rewritten.
+>
+> - **Decisions.** The owner approved a limited OD-7 acceptance package ([section 33](#33-od-7-owner-acceptance-documentation-level-closure-with-limitations-2026-12-06)):
+>   - the P1 to S3 host command templates, accepted as **documentation-ready only**;
+>   - PV-1 to PV-5 and PV-7 to PV-10, accepted **only within** their focused disposable or host-only test scopes;
+>   - PV-6 kept **PARTIAL**, with a mandatory positive plain `verify` (drill 0) at the first authorized drill, and a STOP on failure;
+>   - no Docker or PARADOX runtime acceptance inferred.
+> - **OD-7: CLOSED WITH DOCUMENTED LIMITATIONS**, at documentation level only. It authorizes nothing. Runbook section 10.1 prerequisite 3, the runtime refusal of writes by E1, is carried as a mandatory, STOP-gated obligation of D05-X and D1.
+> - **Unchanged.** OD-4, OD-9, the volume naming policy, retention and the host-specific first-use decisions stay **OPEN**. **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**; no operational Equity database may be created.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -4209,6 +4219,128 @@ The [runbook section 19](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthe
 | PV-6 | **PARTIAL**; drill 0 written and mock-tested, not executed |
 | OD-7 | **OPEN**. Not closed; closure needs the owner's template review and PV acceptance |
 | OD-4, OD-6, OD-9 | **OPEN** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 33. OD-7 owner acceptance: documentation-level closure with limitations (2026-12-06)
+
+This section records the owner's approval of a limited OD-7 acceptance package and reconciles OD-7 against its exact closure criteria.
+- **It separates documentation acceptance from operational authorization:** nothing here authorizes, executes or host-verifies anything.
+- **Sections 24 to 32 are not rewritten.** Where their OD-7, item 1, item 2 or PV-6 status differs from this section, this section supersedes it.
+- **No governance identifier is added.** "CLOSED WITH DOCUMENTED LIMITATIONS" is a status of OD-7, not a new decision identifier.
+
+### 33.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-7 owner acceptance record, documentation only, 2026-12-06 |
+| Source | The owner's OD-7 owner acceptance instruction of 2026-12-06, which approves the limited OD-7 acceptance package |
+| Repository state read | northstar-docs `ac7622c` (`develop`, including section 32 as northstar-docs #91) |
+
+### 33.2 Owner decisions (2026-12-06)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | The merged P1 to S3 host command templates (runbook section 27, as merged in northstar-docs #91) are accepted as **documentation-ready only**. This includes their supporting run library, recovery script and Futures snapshot. It disposes of runbook section 27.11, item 1 (template review) at documentation level | **APPROVED — 2026-12-06** |
+| 2 | PV-1 to PV-5 and PV-7 to PV-10 are accepted **strictly within** their demonstrated scopes: PV-1 to PV-5, PV-7 and PV-8 at focused disposable host-test scope (section 30.2); PV-9 at host-only fixture scope and PV-10 at host-only access-control scope (section 30.3). It disposes of runbook section 27.11, item 2 (the PV validation method) for these items | **APPROVED — 2026-12-06** |
+| 3 | PV-6 stays **PARTIAL**. A positive plain T1 `verify` of the pristine, unaltered drill copy, through the read-only Windows bind mount, is **mandatory at the first authorized drill** (drill 0, runbook section 27.9), before any altered copy is tested. Any result other than exit 0 with `"mode":"verify","result":"VERIFIED"` is a **STOP**. This adopts the disposition proposed in section 31.7 | **APPROVED — 2026-12-06** |
+| 4 | No real Docker or PARADOX runtime acceptance is inferred from these decisions, from the mock tests of section 32.3, or from the focused PV runs beyond their recorded scope | **APPROVED — 2026-12-06** |
+
+**What these decisions are not:**
+- **Not operational authorization.** Nothing authorizes provisioning, sealing, backup, restore, a drill, D05-X, the D1 activation or V1.
+- **Not runtime validation.** The templates stay **TEMPLATE — NOT EXECUTED**; their first-use prerequisites (section 32.8) remain STOP-gated.
+- **Not the other owner choices.** OD-4, OD-9, volume naming, retention, the Futures snapshot scope and `.env` handling, `/tmp`, drill 4, the same-device backup and the A1 confirmations are **not decided** (section 33.6).
+
+### 33.3 OD-7 closure reconciliation
+
+The governing definition is the OD-7 row of [runbook section 26](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#26-open-decisions), read with runbook section 24, criterion 10 and section 31.2 (closure does not require operational execution).
+
+| Criterion | Evidence | Assessment |
+| --- | --- | --- |
+| Host-specific command sequences for P1 to S3 **written** | Runbook sections 27.3 to 27.9 (northstar-docs #91): P1, S1, manifest placement, sealing, backup, restore and drill scripts or fragments | **Met** |
+| Commands **reviewed** (also runbook section 24, criterion 10) | Owner review, decision 1, following the independent safety review and its remediation (section 32.4) | **Met at documentation level** |
+| Commands **validated** | PV-1 to PV-5 and PV-7 to PV-10 accepted within scope (decision 2). PV-6 PARTIAL, with a mandatory first-drill checkpoint (decision 3). Template logic mock-tested (section 32.3) | **Met at documentation level, with limitations.** No template has run on PARADOX (decision 4) |
+| Runbook section 10.1 prerequisite 1: UID 10001 ownership of a fresh volume without privilege | NV1 to NV8 templates; PV-3 at focused scope; H2-B v2 (accepted H2-X scope, section 25.2) | **Met at documentation level** |
+| Runbook section 10.1 prerequisite 2: the reviewed transition command sequence | SL1 to SL9 templates, accepted by decision 1 | **Met at documentation level** |
+| Runbook section 10.1 prerequisite 3: **verification on PARADOX** that the resulting modes and the read-only mount refuse every write by E1 | H2-B v3, v4, v6, v7 and v8 (read-only enforcement, `EROFS` refusals, mode enforcement, API reads with inventories unchanged), accepted within the H2-X evidence scope (section 25.2). Every helper's read-only flags are gate-checked (H-2). SL6 to SL8 check the sealed modes and the absence of writable mounts | **Carried, not met at runtime.** It is a runtime verification by definition, and cannot exist before a sealed volume and E1 exist. Under section 31.2 it is carried as a **mandatory, STOP-gated obligation**: SL6 to SL8 under D05-X, and E1 against the sealed volume under D1 and V1 (section 31.8, category D) |
+| Runbook section 11.1 prerequisites 1 to 5 | NV3 to NV5 and anchors; PV-2 tools; the UID access test, PV-6 `--full` and PV-10; PV-4 tmpfs; the H-2 gate and H-4 cleanup | **Met at documentation level** (prerequisite 3 for plain `verify`: the PV-6 checkpoint) |
+| Runbook section 12.1: explicit restore-volume creation | `Invoke-NsVolumeInit` with the restore role; R8 and R9 | **Met at documentation level** |
+
+### 33.4 Verdict
+
+**OD-7: CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06.**
+- **Closure scope.** OD-7 is **closed at documentation and preparation scope**, under the owner-approved acceptance in section 33.2. Every OD-7 criterion is met at that scope. This follows section 31.2: OD-7 closure does not require operational execution.
+- **Runtime criterion stays unmet.** Runbook section 10.1 prerequisite 3, runtime verification that E1 writes are refused, remains **UNMET** at operational runtime scope.
+- **Runtime verification is mandatory.** Verifying at runtime that writes to the sealed volume are refused stays **mandatory and non-waivable**. It is a STOP-gated obligation during authorized D05-X (SL6 to SL8) and during D1 and V1 acceptance (E1 against the sealed volume). This closure does not waive, defer or weaken it.
+- **Documentation acceptance only.** Closure at documentation level is **not** operational verification and **not** an operational or deployment authorization. It does not make D05-R executable.
+- **Consistency.** This disposition is consistent with section 31.2 and with the rest of section 33.
+
+### 33.5 Recorded limitations
+
+1. **No runtime acceptance.** No template has run on Docker or PARADOX. Mock tests prove template logic only (section 32.3).
+2. **PV scopes.** PV-1 to PV-5, PV-7 and PV-8 hold at focused disposable scope; PV-9 at host-only fixture scope; PV-10 at host-only access-control scope. None shows the T1 rejection outcomes of the drills, or any D05-09 to D05-11 execution.
+3. **PV-6 PARTIAL.** Plain `verify` through the read-only bind mount is shown by source analysis only. The first authorized drill must show it (drill 0), or STOP.
+4. **Runbook section 10.1 prerequisite 3** is carried to D05-X (SL6 to SL8) and D1 and V1 (E1 against the sealed volume).
+5. **First-use prerequisites** stay STOP-gated, each failing closed (section 32.8):
+   - Docker 29.8.0 field formats and pre-start inspection behaviour;
+   - access control of the PARADOX roots;
+   - T1 and G2 under a read-only root;
+   - writes through the capture bind mount;
+   - GID 999;
+   - console host only;
+   - **no helper timeout**.
+6. **Blocked by placeholders.** Executing any template stays blocked by its unresolved placeholders (section 32.8) until the owner decisions of section 33.6 and the A1, A4 and A6 records exist.
+
+### 33.6 What remains open
+
+**Owner decisions** (not decided here; the proposals of sections 31.3 to 31.5 and 32.8 stand):
+
+| Decision | Blocks |
+| --- | --- |
+| **OD-4**: approved manifest folder, protection and independent anchor | MP1 to MP8 and every later step |
+| **OD-9**: evidence root, off-host copy and retention, including backup and drill-folder retention | H-0, and therefore every procedure |
+| Volume naming policy (section 27.11, item 3) | NV1 |
+| Futures snapshot scope and `.env` handling | FS1, and therefore every run |
+| `/tmp` for T1 and G2 helpers | The first use; a failure is a STOP |
+| Drill 4 (item 6); same-device backup for D05-X (item 8) | D05-11; D05-09 |
+| A1 confirmations: Futures paths, source workspace, presence of the CME stack | H-0 |
+| OD-6 (D1 restart policy) | D1 |
+
+**Facts and records still owed** before D05-X:
+- the H2-P2 S2 image check, including the T1 source revision (item 10);
+- `<IMAGE_GID>` re-read at NV6;
+- the A1, A4 and A6 records.
+
+**D05-R and authorization:**
+- runbook section 24, criteria 2 and 4 to 9;
+- the EI7-CF7-2 amendment conditions (section 20.4);
+- D05-X's own explicit owner authorization.
+
+### 33.7 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook section 26, OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS** (dated note) |
+| Runbook section 24, criterion 10 | **Met at documentation level** (dated note). D05-R stays **DRAFT — NOT AUTHORIZED** |
+| Runbook section 27.11, items 1 and 2 | **APPROVED** at documentation level and within scope (dated notes); items 3 to 6, 8 and 10 open |
+| Runbook section 27.10, PV-6 | **PARTIAL**; the drill 0 checkpoint is **mandatory** (owner decision 3) |
+| Runbook sections 27.12 and the Status table | Dated notes |
+| Sections 31.10 and 32.10 | Their OD-7 and item 1 statuses are superseded by section 33.8 |
+| D05-09, D05-10, D05-11 | **PLANNED** |
+
+### 33.8 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (documentation level; section 33.5) |
+| OD-7 templates (runbook section 27) | **ACCEPTED AS DOCUMENTATION-READY — 2026-12-06**; **TEMPLATE — NOT EXECUTED**; not host-verified |
+| PV-1 to PV-5, PV-7 to PV-10 | **ACCEPTED within their demonstrated scopes — 2026-12-06** |
+| PV-6 | **PARTIAL**; the first-drill positive plain `verify` checkpoint is mandatory, with a STOP on failure |
+| Docker and PARADOX runtime acceptance | **NOT GIVEN** |
+| OD-4, OD-6, OD-9; volume naming; retention; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
