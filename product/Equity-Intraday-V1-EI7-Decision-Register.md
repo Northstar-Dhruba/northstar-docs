@@ -158,6 +158,14 @@
 > - **OD-7: CLOSED WITH DOCUMENTED LIMITATIONS**, at documentation level only. It authorizes nothing. Runbook section 10.1 prerequisite 3, the runtime refusal of writes by E1, is carried as a mandatory, STOP-gated obligation of D05-X and D1.
 > - **Unchanged.** OD-4, OD-9, the volume naming policy, retention and the host-specific first-use decisions stay **OPEN**. **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**; no operational Equity database may be created.
 
+> **Note, 2026-12-06 (OD-4 and OD-9 policy approval).** The bullets and notes above are not rewritten.
+>
+> - **Decisions.** The owner approved the OD-4 and OD-9 **policies** ([section 34](#34-od-4-and-od-9-policy-approval-2026-12-06)). Both are **POLICY APPROVED, HOST DETAILS PENDING**; neither is operationally closed.
+>   - **OD-4:** a dedicated, protected manifest directory; the independently approved A4 SHA-256 as the trust anchor, verified before every authorized use; no unapproved replacement; no signing service for V1.
+>   - **OD-9:** protected per-run A1 to A7 evidence directories with SHA-256 inventories; one verified, encrypted off-host copy; retention for the lifetime of the image, its backups and successors, plus 12 months; no automatic deletion of unresolved evidence.
+> - **Pending.** The manifest path, the anchor location and the actual A4 hashes, plus the evidence root, the off-host destination, the transfer method and the access controls.
+> - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -4341,6 +4349,125 @@ The governing definition is the OD-7 row of [runbook section 26](../operations/E
 | PV-6 | **PARTIAL**; the first-drill positive plain `verify` checkpoint is mandatory, with a STOP on failure |
 | Docker and PARADOX runtime acceptance | **NOT GIVEN** |
 | OD-4, OD-6, OD-9; volume naming; retention; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 34. OD-4 and OD-9 policy approval (2026-12-06)
+
+This section records the owner's approval of the OD-4 and OD-9 **policies**.
+- **Policy only.** It decides policy and nothing else. The exact host details stay pending, so neither decision is operationally closed. Nothing here authorizes, executes or host-verifies anything.
+- **Sections 31 to 33 are not rewritten.** Where their OD-4 or OD-9 status (**PROPOSED** in sections 31.4 and 31.5, **OPEN** in sections 33.2, 33.6 and 33.8) differs from this section, this section supersedes it.
+- **No governance identifier is added.** "POLICY APPROVED, HOST DETAILS PENDING" is a status, not a new decision identifier.
+
+### 34.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-4 and OD-9 policy approval record, documentation only, 2026-12-06 |
+| Source | The owner's OD-4 and OD-9 policy approval instruction of 2026-12-06 |
+| Repository state read | northstar-docs `02ebcdc` (`develop`, including section 33 as northstar-docs #92) |
+
+### 34.2 OD-4: approved manifest storage and authenticity
+
+**Status: POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING.** The approved policy is listed below.
+
+| # | Approved policy element |
+| --- | --- |
+| 1 | A **dedicated, protected manifest directory** on PARADOX |
+| 2 | The manifest is kept **independent of** the database, the backups, the evidence root, the source workspace and Futures resources |
+| 3 | **Restricted host ACLs**, and **read-only** container access only |
+| 4 | The **independently approved A4 SHA-256** is the trust anchor. A4 is not derived from a candidate (runbook section 9) |
+| 5 | Authenticity is **verified before every authorized use** |
+| 6 | **No unapproved overwrite or replacement** |
+| 7 | **No additional digital-signing service** for V1 |
+
+**This adopts in substance the recommendation of section 31.4**, with two limits:
+- **Pending owner choices.** Where section 31.4 left a choice to the owner, the choice stays pending (section 34.5).
+- **D1 work stays D1 work.** How the D1 pre-serve gate receives the expected hash stays D1 design (runbook section 9; OD-4 row of runbook section 26). This record does not design it.
+
+**Pending owner confirmation:**
+- the exact manifest directory path;
+- the location of the independent anchor;
+- the actual A4 manifest and database SHA-256 values. These exist only after an authorized S1 and an independent A4 approval.
+
+### 34.3 OD-9: evidence location and retention
+
+**Status: POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING.** The approved policy is listed below.
+
+| # | Approved policy element |
+| --- | --- |
+| 1 | **Protected per-run A1 to A7 evidence directories** |
+| 2 | **SHA-256 inventories** and **failure evidence** are kept for each run |
+| 3 | **One verified, encrypted off-host evidence copy** |
+| 4 | **Acceptance-critical evidence** is retained for the lifetime of the associated image, its backups and its successors, **plus 12 months after final retirement** |
+| 5 | Unresolved evidence is **never deleted automatically** |
+| 6 | Temporary and drill cleanup needs **explicit approval** |
+| 7 | **Same-device backups are not disaster recovery.** This is consistent with section 28.2: the selected backup root is accepted for local drills only |
+
+**This adopts in substance the recommendation of section 31.5**, with these choices made:
+- the off-host copy is **encrypted and verified**;
+- retention is section 31.5 alternative (a), with the period fixed at **12 months after final retirement**.
+
+**Cleanup.**
+- **Explicit approval needed.** Deleting temporary material, drill folders, FAILED backup folders or quarantined volumes needs explicit approval, by exact identity. This follows section 31.5's deletion-authority rule.
+- **No automatic deletion.** Nothing in this policy permits automatic, bulk or pattern-based deletion.
+
+**Pending owner confirmation and verification:**
+- the exact evidence root (`<EVIDENCE_DIR>`);
+- the off-host destination;
+- the transfer method, including the encryption method and how the copy is verified;
+- the access controls on both copies.
+
+### 34.4 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Runbook section 26, OD-4 and OD-9 rows | **POLICY APPROVED, HOST DETAILS PENDING** (dated notes) |
+| Runbook section 24, criterion 6 | **Not met**: the policy is approved, but the manifest path, the anchor location and the A4 record do not exist yet (dated note) |
+| Runbook section 27.11, items 4 and 5 | Policy **APPROVED**; host details pending (dated notes) |
+| Runbook section 27.12 | Dated row |
+| Placeholders `<APPROVED_MANIFEST_PATH>`, `<EVIDENCE_DIR>`, the A4 inputs `A4ManifestSha256` and `A4DatabaseSha256` | **Unchanged and unfilled.** H-0 (and so every procedure) stays blocked by `<EVIDENCE_DIR>`. MP1 to MP8, and every step that uses the approved manifest, stay blocked by the manifest path, the anchor location and the A4 values |
+| Section 33.6, owner decisions | OD-4 and OD-9 move from "not decided" to **policy approved**. Their host details stay open, and they still block the same steps |
+| Section 28.2 (backup root) | Unchanged. It is accepted for local drills, not disaster recovery |
+
+### 34.5 Outstanding host details
+
+| Decision | Pending detail | Blocks |
+| --- | --- | --- |
+| OD-4 | The manifest directory path on PARADOX, and its ACL verification | MP1 to MP8 |
+| OD-4 | The location of the independent anchor | MP7 |
+| OD-4 | The actual A4 manifest and database SHA-256 values, from an authorized S1 and an independent A4 approval | MP, SL1, drills 0 to 3, and every check before use |
+| OD-9 | The exact evidence root (`<EVIDENCE_DIR>`), and its ACL verification | H-0, and so every procedure |
+| OD-9 | The off-host destination, the transfer and encryption method, and how the copy is verified | Completion of each run's evidence record |
+| OD-9 | The access controls on the host and off-host copies | Each run's evidence record |
+
+**Other decisions this record does not touch.** It does not decide:
+- the volume naming policy;
+- the Futures snapshot scope and `.env` handling;
+- `/tmp` for T1 and G2 helpers;
+- drill 4;
+- the same-device backup for D05-X;
+- the A1 confirmations;
+- OD-6;
+- the H2-P2 S2 check;
+- runbook section 24 criteria 2 and 4 to 9;
+- the EI7-CF7-2 conditions;
+- D05-X authorization.
+
+All of these stay as recorded in section 33.6.
+
+### 34.6 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-4 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; not operationally closed |
+| OD-9 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; not operationally closed |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); unchanged |
+| PV-6 | **PARTIAL**; unchanged |
+| OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
