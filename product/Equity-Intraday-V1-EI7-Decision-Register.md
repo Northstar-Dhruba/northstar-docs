@@ -166,6 +166,21 @@
 > - **Pending.** The manifest path, the anchor location and the actual A4 hashes, plus the evidence root, the off-host destination, the transfer method and the access controls.
 > - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
 
+> **Note, 2026-12-06 (OD-9 off-host destination, conditional).** The bullets and notes above are not rewritten. This note supersedes "the off-host destination" in the "Pending" bullet of the note above, for the choice of service only.
+>
+> - **Decision.** The owner approved **personal Microsoft OneDrive** as the **conditional** off-host destination for **encrypted A1 to A7 evidence archives only** ([section 35](#35-od-9-off-host-destination-conditional-onedrive-selection-2026-12-06)).
+> - **Conditions.** Operational acceptance needs all seven conditions of [section 35.4](#354-conditions-for-operational-acceptance); **none is met**:
+>   - the exact archive destination;
+>   - an evidence-size and capacity assessment;
+>   - client-side encryption and recovery-key custody;
+>   - unique, versioned archives without routine overwrite;
+>   - retention meeting the approved OD-9 policy;
+>   - verified archive integrity and restoration;
+>   - restricted access controls.
+> - **Synchronization is not retention.** OneDrive synchronization or recycle-bin recovery alone does not prove long-term backup retention.
+> - **Out of scope.** Database backups.
+> - **Unchanged.** OD-4 stays **POLICY APPROVED, HOST DETAILS PENDING**. OD-9 stays **POLICY APPROVED, HOST DETAILS PENDING**, with its off-host destination now conditionally selected; it is **not operationally closed**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -4465,6 +4480,125 @@ All of these stay as recorded in section 33.6.
 | EI7E-D05 | **NOT SATISFIED** |
 | OD-4 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; not operationally closed |
 | OD-9 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; not operationally closed |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); unchanged |
+| PV-6 | **PARTIAL**; unchanged |
+| OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 35. OD-9 off-host destination: conditional OneDrive selection (2026-12-06)
+
+This section records the owner's conditional selection of the off-host destination for OD-9 evidence archives.
+- **Destination only, under conditions.** It selects a destination service. It does not fix the archive folder, the encryption or transfer method, or the access controls, and it does **not** close OD-9. Nothing here authorizes, executes or host-verifies anything.
+- **Section 34 is not rewritten.** Where sections 34.3, 34.5 and 34.6 list the off-host destination as pending, this section supersedes them for the choice of service only. Every other OD-9 host detail stays pending (section 35.7).
+- **No governance identifier is added.** "CONDITIONALLY SELECTED" is a status, not a new decision identifier.
+
+### 35.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | OD-9 off-host destination record, documentation only, 2026-12-06 |
+| Source | The owner's OD-9 OneDrive destination approval instruction of 2026-12-06 |
+| Repository state read | northstar-docs `491d933` (`develop`, including section 34 as northstar-docs #93) |
+
+### 35.2 Owner decision (2026-12-06)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | **Personal Microsoft OneDrive** is the off-host destination for **encrypted** Northstar Equity OD-9 **A1 to A7 evidence archives only**. It is the destination of the "one verified, encrypted off-host evidence copy" of section 34.3, policy element 3 | **APPROVED — 2026-12-06; CONDITIONAL.** Operational acceptance needs every condition of section 35.4 |
+
+**What this decision is not:**
+- **Not operational acceptance.** No condition of section 35.4 is met. No archive, upload, encryption set-up or copy exists or was made under this record.
+- **Not a destination for database backups.** Database backups are **out of scope** (section 35.5).
+- **Not OD-9 closure.** OD-9 stays **POLICY APPROVED, HOST DETAILS PENDING**.
+- **Not any other decision.** `<EVIDENCE_DIR>`, the OD-4 host details and the decisions listed at the end of section 34.5 are not decided.
+
+### 35.3 Host facts (OWNER-REPORTED, 2026-12-06)
+
+The owner reported these facts as verified on PARADOX. This record did not verify them. They are a snapshot of 2026-12-06, not a capacity guarantee.
+
+| Fact | Value |
+| --- | --- |
+| Account | Personal Microsoft OneDrive, configured on PARADOX |
+| Synchronization | Syncing successfully |
+| Total storage | 5 GB |
+| Used storage | About 0.8 GB |
+| Available storage | About 4.2 GB |
+| OneDrive local root | On drive **C:** |
+
+**Observations (not decisions):**
+- **The local folder is not the off-host copy.** The OneDrive local root is on C:, the same drive as the selected backup root (section 28.2). Only the cloud-side copy is off-host.
+- **Capacity is unassessed.** The 4.2 GB is the free space of the whole personal account. It has not been compared with the expected size of the A1 to A7 archives over the OD-9 retention period (condition 2).
+
+### 35.4 Conditions for operational acceptance
+
+All seven are required before the destination is operationally accepted. **None is met** on 2026-12-06.
+
+| # | Condition | Status |
+| --- | --- | --- |
+| 1 | **Exact archive destination**: the exact OneDrive folder for the archives is fixed and recorded | **PENDING** |
+| 2 | **Evidence-size and capacity assessment**: the expected archive size, per run and over the retention period of section 34.3, element 4, is assessed against the available capacity | **PENDING** |
+| 3 | **Client-side encryption and recovery-key custody**: archives are encrypted on the client before they reach OneDrive; the encryption method and the custody of the recovery key are recorded | **PENDING** |
+| 4 | **Unique, versioned archives without routine overwrite**: each archive has a unique, versioned identity, and no existing archive is routinely overwritten | **PENDING** |
+| 5 | **Retention meeting the approved OD-9 policy** (section 34.3, elements 4 to 6) | **PENDING** |
+| 6 | **Verified archive integrity and restoration**: the integrity of each archive is verified, and restoration from the off-host copy is demonstrated | **PENDING** |
+| 7 | **Restricted access controls** on the destination and the archives | **PENDING** |
+
+**Synchronization is not retention.** OneDrive synchronization, or recovery from the OneDrive recycle bin, does **not** by itself prove long-term backup retention. Neither satisfies condition 5 or condition 6.
+
+### 35.5 Scope
+
+| In scope | Out of scope |
+| --- | --- |
+| **Encrypted** OD-9 A1 to A7 evidence archives (section 34.3) | **Database backups** of any kind, including the D05-09 `<backup-id>` folders under the backup root (section 28.2) |
+| | Unencrypted evidence |
+| | Anything that is not an encrypted A1 to A7 evidence archive |
+
+**Database backups stay as recorded.** The backup root is a local drill destination, not disaster recovery (sections 28.2 and 34.3, element 7). Whether D05-X may proceed with a same-device backup stays open (runbook section 27.11, item 8; section 33.6). This decision changes neither.
+
+### 35.6 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Sections 34.3 and 34.5, "the off-host destination" | **Conditionally selected**: personal Microsoft OneDrive, for encrypted A1 to A7 evidence archives only. The transfer and encryption method, the verification of the copy and the access controls stay pending (section 35.7) |
+| Section 34.6, OD-9 row | Still **POLICY APPROVED, HOST DETAILS PENDING**, with the off-host destination conditionally selected (section 35.8) |
+| Runbook section 26, OD-9 row | Dated note |
+| Runbook section 27.11, item 5 | Dated note. Item 8 is unchanged |
+| Runbook section 27.12 | Dated row |
+| `<EVIDENCE_DIR>`, the settings block and every template | **Unchanged and unfilled.** No placeholder or template is added or changed. H-0, and so every procedure, stays blocked by `<EVIDENCE_DIR>` |
+| Sections 28.2 and 33.6 | Unchanged |
+
+### 35.7 Outstanding host details
+
+**OD-9.** `<EVIDENCE_DIR>` blocks H-0, and so every procedure. Each other item blocks operational acceptance of the destination, and so the completion of each run's evidence record (section 34.5).
+
+| Pending detail | Source |
+| --- | --- |
+| The exact evidence root `<EVIDENCE_DIR>`, and its ACL verification | Section 34.5 |
+| The exact OneDrive archive destination | Condition 1 |
+| The evidence-size and capacity assessment | Condition 2 |
+| The client-side encryption method and the recovery-key custody | Condition 3 |
+| The archive naming and versioning scheme, without routine overwrite | Condition 4 |
+| How retention meets the approved OD-9 policy | Condition 5 |
+| Archive integrity verification and a restoration test | Condition 6 |
+| The access controls on the host copy and on the OneDrive destination | Condition 7; section 34.5 |
+| The transfer method | Section 34.5 |
+
+**OD-4** (unchanged from section 34.5): the manifest directory path and its ACL verification; the location of the independent anchor; the actual A4 manifest and database SHA-256 values.
+
+**Other decisions** stay as recorded in sections 33.6 and 34.5.
+
+### 35.8 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| OD-4 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; not operationally closed; unchanged |
+| OD-9 | **POLICY APPROVED — 2026-12-06; HOST DETAILS PENDING**; off-host destination **CONDITIONALLY SELECTED — 2026-12-06** (personal Microsoft OneDrive, encrypted A1 to A7 evidence archives only); **not operationally closed** |
+| OD-9 off-host destination, operational acceptance | **NOT GIVEN**; conditions 1 to 7 of section 35.4 **PENDING** |
+| Off-host copy of database backups | **Out of scope** of this decision; not decided |
 | OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); unchanged |
 | PV-6 | **PARTIAL**; unchanged |
 | OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
