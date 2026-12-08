@@ -198,6 +198,18 @@
 > - **Status.** **OD-4:** POLICY APPROVED; CONDITIONAL PATH SELECTED; OPERATIONAL VERIFICATION PENDING. **OD-9:** POLICY APPROVED; CONDITIONAL LOCAL AND OFF-HOST PATHS SELECTED; OPERATIONAL VERIFICATION PENDING. Neither is operationally closed.
 > - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
 
+> **Note, 2026-12-07 (D05-R executable-review preparation, D05-R-P1).** The bullets and notes above are not rewritten.
+>
+> - **Prepared, not decided.** Section 37 prepares the owner's executable review of D05-R ([section 37](#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)):
+>   - a reparse-safe path gate and exact ACL checks;
+>   - the A1 and A4 record fields;
+>   - a host-directory preparation template and an OD-9 archive template;
+>   - an assessment of runbook section 24's ten criteria;
+>   - a consolidated decision package.
+> - **Templates.** All template changes are **TEMPLATE — NOT EXECUTED**, mock-tested only (90 of 90), **not owner-reviewed** and **not host-verified**. Failure routes 18 and 19 now have a documented mechanism (runbook section 27.5.4), not owner-accepted.
+> - **Not ready.** Criterion 6 is **NOT MET**, with a staged resolution **PROPOSED**; criteria 2, 5, 7, 8, 9 and 10 are **PARTIAL**. No owner decision is recorded, and nothing is authorized.
+> - **Unchanged.** OD-4 and OD-9 stay **POLICY APPROVED; CONDITIONAL PATH(S) SELECTED; OPERATIONAL VERIFICATION PENDING**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS** and is not reopened. PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -4757,6 +4769,263 @@ Before any procedure may use a selected path:
 | PV-6 | **PARTIAL**; unchanged |
 | OD-6; volume naming; Futures snapshot scope and `.env`; `/tmp`; first-use prerequisites | **OPEN** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 37. D05-R executable-review preparation (D05-R-P1, 2026-12-07)
+
+This section records a bounded preparation slice for the owner's executable review of D05-R (runbook section 24).
+- **Preparation only.** It changes documentation and PowerShell templates. Nothing is decided, authorized, executed or host-verified, and no criterion of runbook section 24 is owner-determined. D05-R stays **DRAFTED; NOT AUTHORIZED FOR EXECUTION**.
+- **A template delta, not a reopening.** The changes amend the templates the owner accepted as documentation-ready on 2026-12-06 (section 33.2, decision 1).
+  - **Status of the delta.** It is **TEMPLATE — NOT EXECUTED**, mock-tested only, and **not owner-reviewed**. Its review is a checkpoint 1 decision (section 37.7).
+  - **OD-7.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS** and is not reopened.
+- **Sections 33 to 36 are not rewritten.**
+- **No governance identifier is added.** "D05-R-P1" names this slice only, like D05-R or D05-T2.
+
+### 37.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-R-P1, documentation and template preparation, 2026-12-07 |
+| Source | The owner's D05-R-P1 instruction of 2026-12-07. The read-only D05-R gap review of 2026-12-06 served as a worklist; each finding was re-verified against the merged sources |
+| Repository state read | northstar-docs `26435ad` (`develop`, including section 36 as northstar-docs #95); northstar-api `develop` at `3399233`, whose `equity_db_verify` package is unchanged since the T1 merge |
+
+### 37.2 What changed in the runbook
+
+| Change | Where | Gap |
+| --- | --- | --- |
+| `Get-NsPathAttributes`, `Assert-NsLocalDrive` and `Assert-NsNoReparsePath`: every component of a protected local path must be a plain directory or file on a local fixed drive that is not a SUBST alias. A junction, symbolic link or other reparse point STOPs, and no reparse target is followed. Unreadable metadata STOPs. `~` is refused, because it may be an 8.3 short-name alias. A preparation form (`-AllowMissing`) verifies only the existing ancestors | Run library (section 27.3) | G2 |
+| The gate is applied: in `Initialize-NsRunRoot` (evidence, backup, Futures and source-workspace paths); in `Start-NsRun` (any reparse point in the evidence root); in `Open-NsRun`; in `New-NsOwnedFolder` (its root and the new folder); in `Assert-NsMountPolicy` (every bind source); in `Assert-NsApprovedManifest` (the manifest file); and in MP3 (the manifest directory and every ancestor). The string comparison of `Test-NsPathOverlap` is now made only between reparse-free paths | Run library; MP3 | G2 |
+| `Get-NsAclLines`, `Assert-NsApprovedAclSpec` and `Assert-NsApprovedAcl`: a security descriptor, owner included, must equal its owner-approved entry set exactly. An extra principal, a different right or flag, or a different owner or protection STOPs. `Assert-NsRestrictedRoot` is kept and still runs on every root | Run library; H-0 (evidence root); MP3 (manifest directory and the intermediate directory) | G3 |
+| `New-NsApprovedDirectory`, and host-directory preparation HP1 to HP8. It creates the three selected folders with their approved entry sets, adopts nothing, runs no Docker command, and needs its own host-operation authorization | Run library; runbook section 27.13 | G3 |
+| Settings: `$ApprovedManifestDir`; the three approved ACL entry sets; `$A4ApprovalIdentity`; `$A4ManifestFileName`. All are fail-closed placeholders. `Assert-NsA4Inputs` requires the new A4 inputs. `Assert-NsApprovedManifest` and MP3 require the A4-approved file name, directly in the OD-4 directory | Settings block (section 27.2); run library; MP3 | G1, G5 |
+| A1 fields: the source workspace; the authoritative Futures deployment and evidence paths; the Futures scheduled-task scope, including any confirmed CME task; the snapshot scope and `.env` handling; the Equity roots and their actual ACL output; the reparse and isolation evidence; the OD-9 archive references; BitLocker as observed. Unknown facts stay **UNKNOWN** | Appendix A1 | G3, G4, G6 |
+| A4 fields: the approved manifest directory; the file name approved for the S1 candidate; the full file path; the manifest and database SHA-256; the independent owner-controlled record location (authoritative); the reference and approval identity; an optional local anchor copy, **not authoritative** | Appendix A4 | G1, G5 |
+| The OD-9 encrypted archive, AR1 to AR11, with its functions. The encryption and decryption functions STOP until a reviewed amendment writes in the owner-approved method | Runbook section 27.14 | G6 |
+| Manifest recovery for failure routes 18 and 19 (MR1 to MR8). `Assert-NsManifestDirectory` holds the MP3 gates unchanged and is shared by MP3 and MR3. A dated note under the section 19 matrix, and a manifest-recovery field in A6. The existing recovery script of section 27.3 is unchanged | Runbook sections 19, 27.5.3 and 27.5.4; Appendix A6 | Criterion 7 |
+| Dated notes: runbook sections 24 and 27.12, the MP3 row and the H-0 description; the governing and related documents | Runbook | — |
+
+**Unchanged:**
+- 34 of the 41 baseline library functions are byte-identical;
+- every tagged procedure script except MP (section 27.5.3), and every untagged fragment;
+- T1, the G2 operator, every Futures resource and every placeholder value.
+
+### 37.3 Runbook section 24: criteria assessment
+
+Assessed against the merged sources on 2026-12-07. **The owner has determined none of these.**
+
+**Legend:**
+- **Assessment.** MET, PARTIAL, NOT MET or NOT ASSESSED.
+- **Gate.** Whether what remains is preparation, before executable approval, or a runtime check, at first use under D05-X or later.
+
+| # | Requirement | Evidence and source | Assessment | What remains before owner executable approval | Gate |
+| --- | --- | --- | --- | --- | --- |
+| 1 | T1 (PR #50) merged; runbook sections 2 and 8 re-confirmed; merged tree equal to `3b4b202` | Merge commit `3399233`, tree identical (section 22.2). On 2026-12-07 the `equity_db_verify` package on northstar-api `develop` is unchanged since `3399233` | **MET** | Nothing | — |
+| 2 | T1 Linux CI reconciled for the run that tested the merged content | Run IDs, success conclusions and step results established (section 22.4). The job-log details are not obtained (section 37.4) | **PARTIAL** | Section 37.4 | Preparation |
+| 3 | D05-T2 dispositioned, and any slice merged with independent CI | Authorized 2026-12-01; northstar-infrastructure #74 (`0998d42`); CI success (section 23) | **MET** | Nothing | — |
+| 4 | The verifier's actual capabilities match every procedure step | T1 at `3399233` (`cli.py`) offers exactly `candidate --database PATH` and `verify --database PATH --manifest PATH [--full]`. Its stderr result line has modes `candidate`, `verify` and `verify-full`, and its exit codes are 0 to 13 (only 0 succeeds). Every T1 call in the templates uses only these, with absolute in-container paths: CV4, CV6, SL4, SL7, B2, B4, B5, R7, R12, drill 0 and drills 1 to 3. Each expected result line matches the source. T1 writes a manifest only to stdout, and the capture (CV4) saves it. Approval stays outside T1 (A4, MP) | **MET at source level** | The owner's confirmation. At runtime, plain `verify` through the read-only bind is the mandatory drill 0 checkpoint (PV-6 stays **PARTIAL**) | Preparation (determination); runtime (drill 0) |
+| 5 | The new-target controls of section 7 are enforceable on the chosen host (E1 to E4) | E3 decided (Z5, Option B). E4 by NV3 to NV5: absence in the exact inventory, explicit creation, labelled identity. Also the NV7 emptiness check and the P1 pre-build guards. PV-1, PV-3, PV-4 and PV-5 accepted within their focused disposable scope (section 33.2). E2: Docker 29.8.0 (operator-reported). E1, the volume's filesystem, is not recorded | **PARTIAL** | The owner's determination whether the focused-scope evidence plus the first-use STOPs suffice. E1 is recorded at P0 | Preparation; P0 (runtime) |
+| 6 | Manifest approval independently controlled (section 9; OD-4 decided) | Section 37.5 | **NOT MET** | Section 37.5 | Preparation (interpretation); D05-X (A4, MP1 to MP8) |
+| 7 | Every failure and recovery route of runbook section 19 has an owner and an approved mechanism | Every row needs a new owner authorization, so the owner owns every route. Written mechanisms exist for: STOP with quarantine or a new target (sections 7, 14.1, 27.4.1), rows 3 to 7; journal handling (section 14), rows 10 and 11; restore Stage A or rebuild (sections 12, 13, 27.8), rows 2, 8, 9, 12 to 14, 16, 17, 20, 21, 23, 27 and 29; a new attempt, rows 24 to 26; a rerun of the stage or of P0, rows 1, 22 and 32; governance, rows 15 and 31. **Rows 18 and 19** (missing or invalid manifest): a documented mechanism since 2026-12-07, in runbook section 27.5.4 (MR1 to MR8). Their traceability is in the table below. **Rows 28 and 30** are D1 routes, through E1's read-only mount and the pre-serve gate | **PARTIAL**: every route now has a documented mechanism or an explicit owner escalation; none is owner-accepted | The owner's determination of criterion 7. Acceptance of MR1 to MR8 as documentation-ready (C1-3). The route 19 disposition approach (C1-2). Rows 28 and 30 confirmed as D1 routes | Preparation |
+| 8 | Storage, ownership and deployment prerequisites resolved, or defined as mandatory pre-execution gates | OD-1 resolved. OD-2, OD-3 and OD-5 approved as policy, with their mechanisms (runbook sections 10.1, 11.1, 12.1) templated and accepted as documentation-ready (section 33). The OD-4 and OD-9 paths are conditional only (section 36). Each runbook section 6 (P0) item is established at runtime and is a STOP | **PARTIAL** | The owner's determination. The OD-4 and OD-9 host evidence (section 37.8) | Preparation; host preparation |
+| 9 | No unapproved operational capability is assumed | Each capability the templates use is either operator-reported or gated. **Operator-reported:** the Docker CLI options (PV-1), the image tools (PV-2), the tmpfs cover (PV-4), inspection (PV-5), the single-file bind (PV-7), the alteration mechanics (PV-9). **Gated:** operator provisioning is the EI7-CF7-2 amendment, inoperative until section 20.4 is met; the Futures snapshot STOPs until its scope and `.env` handling are decided; host-directory creation needs its own authorization; encryption STOPs until a method is approved. **Unknown:** the `Export-ScheduledTask` rights, and Docker Desktop's bind of the new roots (section 37.8). Each is a first-use STOP | **PARTIAL** | The owner's determination; the decisions of section 37.7 | Preparation |
+| 10 | The host-specific command sequences (OD-7) are written and reviewed | Met at documentation level for the set accepted on 2026-12-06 (section 33.2). The delta of section 37.2 is written but **not owner-reviewed** | **PARTIAL** | The owner's review of the delta (checkpoint 1) | Preparation |
+
+**Criterion 7: traceability of routes 18 and 19** (added 2026-12-07).
+- **Documented mechanism.** Written in a governing document, as a template or as an explicit manual STOP.
+- **Owner accepted.** Accepted by the owner's decision.
+- **Runtime verified.** Shown on PARADOX.
+
+| Route | Mechanism and exact location | STOP | Recovery authority | Documented mechanism | Owner accepted | Runtime verified | Awaiting the owner |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 18: missing approved manifest | Runbook section 27.5.4, MR1 to MR8; a dated note under the section 19 matrix; a field in A6. An authorized MR run checks the independent A4 record (MR1) and the failure and original-placement evidence (MR2). It re-checks the MP3 directory gates (MR3), re-places the identical bytes from the accepted S1 capture only (MR4, MR5), verifies them against the A4 SHA-256 (MR6), re-checks the mount policy (MR7), and leaves the interrupted procedure to run again as a new run (MR8) | `Assert-NsApprovedManifest` before every use (MP8); T1 exit 11; `Write-NsFailure` records the step and error in the failing run | The owner's separate recovery authorization (A6; runbook section 3), with confirmation that the A4 inputs were re-read from the independent owner-controlled record. The A4 record is authoritative | **YES** (TEMPLATE — NOT EXECUTED; mock-tested) | **NO** | **NO** | Acceptance of MR1 to MR8 (C1-3); the determination of criterion 7 (C1-2) |
+| 19: invalid manifest present | Runbook section 27.5.4, MR3, and its "Manual STOP and owner escalation" list. The present object is recorded (attributes; SHA-256 and size if it is a plain file), and the run STOPs. No script overwrites, moves or deletes it. Its disposition is manual and owner-only: preserve it outside the manifest directory by exact identity, or decide a new acceptance (runbook section 13). Then a **new** MR run takes route 18 | As route 18 | As route 18, plus the owner's disposition of the present object | **YES**: detection, recording and STOP are templated; the disposition is an explicit manual STOP with owner escalation, with no template | **NO** | **NO** | The route 19 disposition approach, including where a present object is preserved. `<QUARANTINE_LOCATION>` (runbook section 4) is **not selected** |
+
+**Result:** D05-R is **not yet eligible** for executable approval. Three things are still needed:
+- the disposition of criterion 2;
+- a resolution of criterion 6;
+- the owner's determinations on criteria 4, 5, 7, 8, 9 and 10.
+
+### 37.4 Criterion 2: CI provenance still owed
+
+The runs are 46502587945 (`pull_request`, head `3b4b202`) and 46518108250 (`push` to `develop`, `3399233`). Their job logs are needed for:
+
+| Detail | Status on 2026-12-07 |
+| --- | --- |
+| The API commit actually tested | **NOT ESTABLISHED**. By `actions/checkout` default, `cb3c244` and `3399233`, both with the merged tree (inference, section 22.4) |
+| The dependency checkout SHAs | **NOT ESTABLISHED**. Inferred as `29bd34a`, `1d17499` and `e9b8f28` (section 22.4) |
+| The pytest summary of each run | **NOT ESTABLISHED**. The owner supplied Linux 1,506 passed, 140 skipped, without naming the run |
+| The skipped tests | **NOT ESTABLISHED**. A static analysis predicts 140; that is analysis, not CI evidence |
+| The outcomes of `f03`, `f05`, `r03` (and its branch) and `r06` | **NOT ESTABLISHED** |
+
+**Why not obtained.**
+- **Authentication needed.** The job-log endpoint needs repository-admin authentication. This slice had no authenticated GitHub access: no GitHub CLI is installed on the engineering machine, and stored git credentials were not used. Nothing is inferred into the table above as evidence.
+- **The logs can expire.** GitHub's default log retention is 90 days; the repository's own setting was not checked.
+
+**Status: PARTIAL.**
+- **No provenance exception.** None is proposed; EI7H-D02 is historical and does not apply (section 20.9).
+- **Action.** The owner, as repository admin, downloads both job logs and records the five details. Otherwise, the owner explicitly decides how criterion 2 is disposed.
+
+### 37.5 Criterion 6: the A4 and S1 sequencing issue
+
+**The requirement.** "Manifest approval is independently controlled (section 9; OD-4 decided)." Its 2026-12-06 status note reads "Not met: the manifest path, the anchor location and an A4 record do not exist yet".
+
+**The issue.** The governing order is:
+1. D05-R approved as executable;
+2. D05-X authorized (A1);
+3. P0, P1 and S1;
+4. the owner's A4;
+5. MP1 to MP8.
+
+An A4 record and its digests can exist only after an authorized S1. S1 needs D05-X, and D05-X needs D05-R approved. Read as "an A4 record exists", criterion 6 can therefore never be met before the approval it gates. This is a circular dependency of the same kind as the D05-10 and D1 conflict that section 27 resolved by staging.
+
+**What exists on 2026-12-07:**
+- the OD-4 policy (section 34.2);
+- the conditionally selected manifest directory and the A4 anchor model (section 36.2, decisions 1 and 4);
+- the gates of runbook section 27.5.3, as amended here:
+  - `Assert-NsA4Inputs` requires six owner-record inputs, including the record location, the approval identity and the file name;
+  - `Assert-NsApprovedManifest` checks every use;
+  - MP1 to MP8 are mandatory.
+
+**Assessment: NOT MET.** The directory is not operationally verified, the custody of the independent A4 record is not decided, and the owner has approved no interpretation.
+
+**PROPOSED staged resolution (PROPOSED — NOT APPROVED):**
+
+| Stage | When | Met when |
+| --- | --- | --- |
+| **6A: the control is defined** | Checkpoint 1 (D05-R executable approval) | All of these are owner-approved: the OD-4 policy (done); the manifest directory; the custody and reference form of the independent A4 record; and, as documentation-ready, the A4 inputs and the MP1 to MP8 checks |
+| **6B: the control is in effect** | D05-X, before SL1 | An authorized S1 has captured the candidate. The owner separately accepted its exact bytes and digests in the independent record (A4). MP1 to MP8 passed with those inputs |
+
+**What the staging preserves:**
+- the actual A4 exists only after an authorized S1;
+- the owner's acceptance of the exact candidate bytes and digests stays separate;
+- MP1 to MP8 stay mandatory;
+- a missing approval is a STOP;
+- nothing is sealed before 6B.
+
+**Proposed approval wording** (for the owner's use only):
+
+> "Runbook section 24, criterion 6, is met for D05-R executable approval when the manifest control is decided and its gates are approved. That means: the OD-4 policy; the approved manifest directory; the custody of the independent A4 record; and the A4-input and MP1 to MP8 checks of runbook section 27.5.3. The A4 record and its digests are created only during D05-X, after an authorized S1 and the owner's separate acceptance of the exact candidate bytes. MP1 to MP8 then remain mandatory, a missing approval is a STOP, and no sealing step may run before they pass."
+
+### 37.6 Gaps resolved at documentation level
+
+| Gap | Status after this slice | Remaining |
+| --- | --- | --- |
+| G1 Manifest file identity | **Resolved at documentation level.** The file name is an A4 input. MP3 and every use require the A4-named file directly in the OD-4 directory. No name or digest is invented | A naming convention (optional); the name itself, in A4 |
+| G2 Reparse-safe isolation | **Resolved at documentation level**, and mock-tested | Host verification of the final paths. Not covered: hard links to the manifest file (its SHA-256 is checked before every use), and reparse points deep inside Futures trees, which Equity never reads |
+| G3 Restricted ACLs | **Resolved at documentation level** (exact entry sets; the intermediate folder; the HP template) | The owner's entry sets; the HP run under authorization |
+| G4 Futures isolation | **Not resolved: a host fact.** A1 can record it, and every run now STOPs unless the Futures paths exist and are reparse-free | The authoritative confirmation (section 37.8) |
+| G5 Independent A4 anchor | **Resolved at documentation level** (inputs and fields) | The custody decision; the actual A4 |
+| G6 OD-9 archive | **Template written** (AR1 to AR11) | The owner's choices; host verification |
+| G7 Other governance | Unchanged | Consolidated in section 37.7 |
+| G8 Runtime gates | **Preserved:** drill 0; SL6 to SL8; the E1 write refusal under D1 and V1 | Runtime only |
+
+### 37.7 Consolidated owner decision package (PROPOSED — none made)
+
+**Checkpoint 1: the D05-R executable review.**
+
+| # | Decision | Notes |
+| --- | --- | --- |
+| C1-1 | Criterion 6 | Section 37.5, proposed wording |
+| C1-2 | The criteria determinations | Section 37.3: 4, 5, 7, 8, 9 and 10; criterion 2 per section 37.4. For criterion 7, the route 19 disposition approach, including where an invalid manifest object is preserved (`<QUARANTINE_LOCATION>` is not selected) |
+| C1-3 | The template delta of section 37.2 | Accept as documentation-ready, or with changes |
+| C1-4 | The approved ACL entry sets | For the evidence root, the manifest directory, the intermediate directory and the archive staging folder, each as `Get-NsAclLines` lines. The owner and the principals come from PARADOX; none is assumed. For reference only: the backup root's pattern (section 28.2) is the only one with Docker bind evidence (the UID access test) |
+| C1-5 | Custody of the independent A4 record | Where it is kept, and how it is protected from PARADOX's normal manifest placement; the reference form; the approval identity form; whether a local anchor copy is used, and its path and protection (never authoritative) |
+| C1-6 | The manifest file-name convention | Optional; otherwise fixed per A4 |
+| C1-7 | The Futures snapshot scope and `.env` handling | Section 32.8, items 6 and 7, including whether a confirmed CME scheduled task is in scope |
+| C1-8 | The volume naming policy | Section 32.8, item 3 (`run-id` proposed) |
+| C1-9 | The OD-9 archive approach | The client-side encryption method; recovery-key custody; the archive identity and versioning convention; the retention mechanism over the period of section 34.3; the transfer method; the restoration approach and frequency (default: every archive); the archive staging folder |
+| C1-10 | The scope of one bounded PARADOX host-preparation phase | Proposed contents: the read-only confirmation of the Futures deployment and evidence paths, the source workspace and the Futures scheduled tasks; the H2-P2 S2 image check; HP1 to HP8; disposable bind tests at the new roots; a read-only BitLocker status record; the OneDrive folder; and an archive round trip with synthetic, non-Equity content |
+
+**Checkpoint 2: the D05-X authorization.**
+
+| # | Decision |
+| --- | --- |
+| C2-1 | Acceptance of the verified host-preparation evidence (the HP8 run, the confirmations, the bind tests, BitLocker as observed, the archive readiness record) |
+| C2-2 | A1: the approval, the executor, the execution window, the served volume name and the image identity |
+| C2-3 | The H2-P2 S2 source-image evidence (runbook section 27.11, item 10) |
+| C2-4 | The same-device backup limitation (section 31.3, item 8) and the drill scope (drill 4, section 31.3, item 6) |
+| C2-5 | Any remaining mandatory D05-X decision: the EI7-CF7-2 conditions (section 20.4); `/tmp` (section 32.8, item 8), unless already confirmed; D05-X's own authorization |
+
+**During D05-X.**
+
+| # | Decision |
+| --- | --- |
+| D-1 | Acceptance of the S1 candidate's exact bytes (the CV5 SHA-256) |
+| D-2 | The independent A4 approval: the manifest and database digests, the file name, the record location and reference, the approval identity |
+| D-3 | The drill approvals (A6, per drill) and the acceptance of D05-09 to D05-11 and D05-10 Stage A |
+| D-4 | The final D05-X acceptance |
+
+**Later, D1 and V1.**
+
+| # | Decision |
+| --- | --- |
+| L-1 | OD-6 (restart policy) and the serving requirements, including the pre-serve gate |
+| L-2 | The runtime write-denial evidence for the sealed volume (runbook section 10.1, prerequisite 3: E1 against the sealed volume), D05-10 Stage B, and V1 |
+
+### 37.8 Remaining host and runtime verifications
+
+**Host preparation, under the checkpoint 1 authorization:**
+- **Futures and workspace locations.** The authoritative Futures deployment and evidence locations and the source workspace, including the status of any staging folder and any CME scheduled task.
+- **The three new folders.** HP1 to HP8, with the actual ACL output.
+- **Ancestors of the existing roots.** The reparse check on every ancestor of the existing roots. Whether any component of the backup root's path, `C:\Local Disk(E)\…`, is a reparse point is **UNKNOWN**. If one is, every run STOPs at H-0 until the owner decides.
+- **Docker Desktop bind behaviour** at the new roots, under their approved ACL: the writable capture bind under the evidence root (CV4) and the single-file read-only bind of the manifest. This is **UNKNOWN**. A CV4 failure would quarantine the served volume (CV9).
+- **`subst.exe` and the drive-type query** of `Assert-NsLocalDrive`, at first use.
+- **BitLocker:** **UNKNOWN**, to be recorded as observed.
+- **OneDrive:** the capacity estimate; encryption and key custody; versioning; retention; transfer; restoration from the cloud copy; the access state.
+
+**First-use prerequisites, unchanged (section 32.8):** the Docker 29.8.0 field formats; GID 999; T1 and G2 under a read-only root; `/tmp`; the `Export-ScheduledTask` rights; a console session; no helper timeout.
+
+**Runtime gates, unchanged:**
+- the positive plain `verify` of drill 0 (PV-6);
+- SL6 to SL8;
+- the E1 write refusal under D1 and V1.
+
+### 37.9 Validation of this slice
+
+**Method.** As in section 32.3:
+- **Composition.** Each scenario ran in a fresh `powershell.exe` (Windows PowerShell 5.1.26100.9711), composed of units **extracted from the runbook text**.
+- **Mocks.** `docker` and `Export-ScheduledTask` were mocked, and a dummy `docker.cmd` was placed on `PATH`. OneDrive was emulated by local folders and a junction. Encryption was emulated by a ZIP mock replacing the stubs.
+- **Fixtures.** All synthetic, in a scratch folder, and removed afterwards.
+- **Reparse fixtures.** Junctions were made with `mklink /J`. The engineering machine cannot create a symbolic link without administrator rights, so the symbolic-link cases use Windows' built-in `C:\Users\All Users` (a `<SYMLINKD>`), by metadata read only.
+- **Unreadable fixtures.** Unreadable metadata used a scratch folder with a deny entry. An unreadable security descriptor used `C:\System Volume Information`, by a read attempt only.
+
+**Result: 90 cases, 90 passed.** The first 75 were run before the route 18 and 19 correction and again after it; the last run passed all 90.
+
+| Area | Cases | Demonstrated |
+| --- | --- | --- |
+| Parsing | 1 | All 19 PowerShell blocks of the runbook parse |
+| Plain protected folders | 5 | The gates pass. `Start-NsRun` and post-run end COMPLETE. MP1 to MP8 place the manifest read-only. HP1 to HP8 create the three folders with exactly the approved entry sets. `Start-NsRun` accepts the closed host-preparation run |
+| Junction at a root or ancestor | 8 | STOP for the evidence root, an evidence-root ancestor, the intermediate manifest folder, a bind source, the Futures evidence path, a folder inside the evidence root, a `New-NsOwnedFolder` root and an HP ancestor. Nothing created; no Docker call where the gate precedes it |
+| Symbolic link at a root or ancestor | 3 | STOP, including in preparation form and for the source workspace |
+| Missing or unreadable metadata | 5 | STOP at operational gates. The preparation form returns the first missing component, but treats unreadable metadata as a STOP, never as missing |
+| Intermediate-folder mismatch | 2 | An extra principal STOPs MP3. An approved set giving Users write STOPs HP2 before any creation |
+| Unapproved principal | 5 | An extra principal (evidence root, manifest folder), a different owner and a broad principal STOP. The existing broad-principal refusal is kept |
+| Unfilled placeholders | 10 | STOP before any Docker call: H-0, MP, drill 0, HP (the real `C:\` targets untouched), both archive phases, the new A4 inputs, the OD-4 directory, a file name other than A4's |
+| OneDrive boundary | 3 | The archive destination check does not apply the local reparse gate, which refuses the same path. A OneDrive root containing an Equity root STOPs |
+| OD-9 archive | 14 | Phase A and phase B complete, with the closed run byte-unchanged and the record free of the OneDrive root path. STOP for: an open run; a reused identity; an existing destination archive (not overwritten); encryption that changes the run; the unreplaced stub; insufficient capacity; a reparse point in the run; a download differing from the ciphertext; a restoration losing a file; a second record |
+| Preserved behaviour | 19 | Session rules; evidence never overwritten; A4 refusals (lower-case, identical, changed during a run); mount-policy refusals and a passing bind; an open run refused; FS1 scope; a second MP refused; a manifest database-hash mismatch; folder reuse refused. **Code identity:** 34 of the 41 baseline library functions are byte-identical, the 7 changed and the 8 added are exactly the intended ones, every other tagged procedure script and all 4 untagged fragments are unchanged |
+| Manifest recovery, routes 18 and 19 | 15 | **Route 18:** a missing approved manifest STOPs drill 0 before any helper, and the failure is recorded in a closed run. An authorized MR run re-places the identical bytes, read-only and verified against A4. A later new run passes the manifest gate again. **Route 19:** a SHA-256 mismatch STOPs drill 0. MR records the present file and STOPs; the file is unchanged. **Refusals:** no recovery authorization, a missing independent A4 record, or no confirmation of it STOP before any run, file or Docker call. A4 inputs differing from the original placement STOP. An S1 capture differing from A4 STOPs, with nothing regenerated or placed. The script as written STOPs. (Includes 5 setup steps) |
+
+**Limits:**
+- **The 68-scenario baseline was not rerun.** Its harness (section 32.3) was removed after that slice. The code-identity checks and the preserved-behaviour cases above stand in for it. The 68 scenarios themselves are not re-demonstrated.
+- **Not tested:** real Docker; PARADOX; Docker Desktop bind behaviour; the OneDrive client and cloud; any real encryption method; PARADOX access control.
+
+### 37.10 Status
+
+| Item | Status |
+| --- | --- |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION**. Not yet eligible for executable approval (section 37.3) |
+| Runbook section 24 | Criteria 1 and 3 **MET**; 4 **MET at source level**; 2, 5, 7, 8, 9 and 10 **PARTIAL**; 6 **NOT MET** (staged resolution **PROPOSED**). None owner-determined |
+| D05-R-P1 template delta | **TEMPLATE — NOT EXECUTED**; mock-tested (90 of 90); **not owner-reviewed**; **not host-verified** |
+| Failure routes 18 and 19 | **DOCUMENTED MECHANISM** (runbook section 27.5.4); **not owner-accepted**; **not runtime-verified**. The route 19 disposition is a manual STOP with owner escalation |
+| OD-4 | **POLICY APPROVED; CONDITIONAL PATH SELECTED; OPERATIONAL VERIFICATION PENDING**; unchanged |
+| OD-9 | **POLICY APPROVED; CONDITIONAL LOCAL AND OFF-HOST PATHS SELECTED; OPERATIONAL VERIFICATION PENDING**; unchanged |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS — 2026-12-06** (section 33.4); not reopened |
+| PV-6 | **PARTIAL**; unchanged |
+| Host-preparation phase | **NOT AUTHORIZED** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; none may be created under this record |

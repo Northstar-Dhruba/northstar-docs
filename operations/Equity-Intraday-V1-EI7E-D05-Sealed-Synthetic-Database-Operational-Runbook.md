@@ -23,7 +23,7 @@
 - The EI7-CF7-2 amendment that would let the G2 operator provision this database stays **INOPERATIVE** ([register section 20.4](../product/Equity-Intraday-V1-EI7-Decision-Register.md#204-amendment-of-ei7-cf7-2-inoperative)). This runbook alone does not activate it.
 
 **Governing documents.** Where this runbook and these documents disagree, they win:
-- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence) and [section 29](../product/Equity-Intraday-V1-EI7-Decision-Register.md#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05) (OD-7 PV evidence reconciliation and the PV-6 result) and [section 30](../product/Equity-Intraday-V1-EI7-Decision-Register.md#30-od-7-focused-and-host-only-pv-validation-results-2026-12-05) (OD-7 focused and host-only PV results) and [section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05) (OD-7 owner decision and closure readiness, proposals only) and [section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05) (OD-7 host template completion) and [section 33](../product/Equity-Intraday-V1-EI7-Decision-Register.md#33-od-7-owner-acceptance-documentation-level-closure-with-limitations-2026-12-06) (OD-7 owner acceptance: documentation-level closure with limitations) and [section 34](../product/Equity-Intraday-V1-EI7-Decision-Register.md#34-od-4-and-od-9-policy-approval-2026-12-06) (OD-4 and OD-9 policy approval, host details pending) and [section 35](../product/Equity-Intraday-V1-EI7-Decision-Register.md#35-od-9-off-host-destination-conditional-onedrive-selection-2026-12-06) (OD-9 off-host destination: conditional OneDrive selection) and [section 36](../product/Equity-Intraday-V1-EI7-Decision-Register.md#36-od-4-and-od-9-conditional-host-path-selection-2026-12-06) (OD-4 and OD-9 conditional host-path selection, not operationally verified);
+- [EI-7 Decision Register, section 20](../product/Equity-Intraday-V1-EI7-Decision-Register.md#20-ei7e-d05-sealed-synthetic-database-decisions-d05a-to-d05f-2026-11-30) (EI7E-D05A to D05F) [section 21](../product/Equity-Intraday-V1-EI7-Decision-Register.md#21-ei7e-d05-progress-record-d05-v-z1-to-z5-d05-t1-and-d05-r-2026-12-01) (D05-V, Z1 to Z5, D05-T1, D05-R), [section 22](../product/Equity-Intraday-V1-EI7-Decision-Register.md#22-ei7e-d05-t1-c-merge-and-ci-evidence-closeout-2026-12-01) (D05-T1 merge and CI evidence), [section 23](../product/Equity-Intraday-V1-EI7-Decision-Register.md#23-ei7e-d05-t2-c-filesystem-reliability-evidence-closeout-2026-12-02) (D05-T2 merge and CI evidence), [section 24](../product/Equity-Intraday-V1-EI7-Decision-Register.md#24-ei7e-d05-h2-x-option-b-storage-evidence-and-z5-host-access-risk-acceptance-2026-12-04) (H2-X Option B storage evidence and the Z5 host-access risk acceptance), [section 25](../product/Equity-Intraday-V1-EI7-Decision-Register.md#25-z5-final-storage-decision-h2-x-evidence-scope-and-option-b-selection-2026-12-04) (Z5 final storage decision: Option B), [section 26](../product/Equity-Intraday-V1-EI7-Decision-Register.md#26-d05-x-named-volume-backup-and-restore-policies-od-2-od-3-od-5-and-backup-destination-2026-12-05) (named-volume backup and restore policies: OD-2, OD-3, OD-5 and the backup destination), [section 27](../product/Equity-Intraday-V1-EI7-Decision-Register.md#27-staged-d05-10-restore-acceptance-and-d1-sequencing-2026-12-05) (staged D05-10 restore acceptance) and [section 28](../product/Equity-Intraday-V1-EI7-Decision-Register.md#28-od-7-host-specific-procedure-preparation-backup-location-and-uid-access-evidence-2026-12-05) (OD-7 preparation: the selected backup location and the UID access evidence) and [section 29](../product/Equity-Intraday-V1-EI7-Decision-Register.md#29-od-7-pv-1-to-pv-10-evidence-reconciliation-and-pv-6-read-only-bind-result-2026-12-05) (OD-7 PV evidence reconciliation and the PV-6 result) and [section 30](../product/Equity-Intraday-V1-EI7-Decision-Register.md#30-od-7-focused-and-host-only-pv-validation-results-2026-12-05) (OD-7 focused and host-only PV results) and [section 31](../product/Equity-Intraday-V1-EI7-Decision-Register.md#31-od-7-owner-decision-and-closure-readiness-reconciliation-2026-12-05) (OD-7 owner decision and closure readiness, proposals only) and [section 32](../product/Equity-Intraday-V1-EI7-Decision-Register.md#32-od-7-host-template-completion-2026-12-05) (OD-7 host template completion) and [section 33](../product/Equity-Intraday-V1-EI7-Decision-Register.md#33-od-7-owner-acceptance-documentation-level-closure-with-limitations-2026-12-06) (OD-7 owner acceptance: documentation-level closure with limitations) and [section 34](../product/Equity-Intraday-V1-EI7-Decision-Register.md#34-od-4-and-od-9-policy-approval-2026-12-06) (OD-4 and OD-9 policy approval, host details pending) and [section 35](../product/Equity-Intraday-V1-EI7-Decision-Register.md#35-od-9-off-host-destination-conditional-onedrive-selection-2026-12-06) (OD-9 off-host destination: conditional OneDrive selection) and [section 36](../product/Equity-Intraday-V1-EI7-Decision-Register.md#36-od-4-and-od-9-conditional-host-path-selection-2026-12-06) (OD-4 and OD-9 conditional host-path selection, not operationally verified) and [section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07) (D05-R executable-review preparation: criteria assessment and proposed owner decisions);
 - [EI7E-D05 Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md): the twenty checks and D05-01 to D05-18, the only authoritative acceptance matrix;
 - [EI-7 design section 29](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md#29-ei7e-d05-sealed-synthetic-database-architecture-2026-11-30): mechanics and trust boundaries.
 
@@ -779,6 +779,12 @@ Legend: **New auth** = whether a new owner authorization is required to proceed;
 | 31 | Restore of older or different content | Restore | T1 12 against A4 | Stop; separate governance decision required | A6 | Yes (governance) | None without a decision | No |
 | 32 | Futures database selected accidentally | P1, S1, S4 | Operator 3 (a configured or foreign database); T1 9 SCHEMA_INVALID. E1's own collision guard acts only when `NORTHSTAR_DATABASE` is set, which the Equity container must not have (V-5), so the mount layout and the gate are the controls | Stop | Result line, mounts | Yes | Re-run P0 | No |
 
+*2026-12-07, rows 18 and 19 ([register section 37.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#373-runbook-section-24-criteria-assessment)):* the recovery route is written in [section 27.5.4](#2754-approved-manifest-recovery-failure-routes-18-and-19-mr1-to-mr8) (MR1 to MR8).
+- **Values and bytes.** The protected record is the independent, owner-controlled A4 record for the values, and the accepted S1 capture for the bytes.
+- **Route 18 (missing manifest).** A separately authorized MR run re-places the identical bytes, verified against A4.
+- **Route 19 (invalid manifest).** The present file is recorded and the run STOPs. Its disposition is the owner's, by manual escalation; no script touches it.
+- **Status.** Documented mechanism only: **TEMPLATE — NOT EXECUTED**, not owner-accepted, not runtime-verified.
+
 ## 20. Twenty sealing checks: operational traceability
 
 The checks themselves are defined in the [acceptance plan, section 3](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md#3-ei7e-d05d-required-checks), which stays authoritative. **No check is VERIFIED.** "T1" means the verifier mechanism (F12, F13), implemented and tested locally; operational evidence is pending for every row.
@@ -949,6 +955,10 @@ A directory without write permission is not a read-only mount ([design section 2
 9. No unapproved operational capability is assumed.
 10. The host-specific command sequences (OD-7) are written and reviewed. *Status 2026-12-05: **written as templates** (section 27); **not reviewed** and not validated on PARADOX. **Not met**. 2026-12-05, later: still **not met**. S1, P1 and Futures snapshot commands are not written, and the review found defects to correct ([register section 31.6](../product/Equity-Intraday-V1-EI7-Decision-Register.md#316-runbook-template-review-no-template-executed)). 2026-12-05, template completion: the missing templates are written and the defects corrected (register section 32). Still **not met**: the owner has not reviewed them. 2026-12-06: revised after an independent safety review (register section 32.4). Still **not met**. 2026-12-06, owner acceptance: **met at documentation level**. The templates are written and owner-reviewed, accepted as documentation-ready only (register section 33.2). This does not make D05-R executable: criteria 2 and 4 to 9 stay as recorded.*
 
+*2026-12-07 ([register section 37.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#373-runbook-section-24-criteria-assessment)):* the ten criteria are assessed against the merged sources, for the owner's executable review.
+- **Assessment.** Criteria 1 and 3 are MET, and criterion 4 is MET at source level. Criteria 2, 5, 7, 8, 9 and 10 are PARTIAL. For criterion 10, the set accepted on 2026-12-06 is met, but the template delta of 2026-12-07 is not owner-reviewed. Criterion 6 is NOT MET, with a staged resolution PROPOSED for the owner.
+- **Not decided.** No criterion is owner-determined by that assessment, and D05-R stays **DRAFTED**.
+
 **EXECUTED AND VERIFIED** additionally needs the D05-X records A1 to A7, reviewed against the acceptance plan.
 
 ## 25. Dependencies: D05-X, D1 and V1
@@ -1050,7 +1060,8 @@ Sections 10.1, 11.1, 12.1 and 12.3 stay in force. Where this section and those s
 ```powershell
 # [od7-settings] Settings block (section 27.2). TEMPLATE — NOT EXECUTED.
 # Values in <ANGLE_BRACKETS> are fixed only in the authorization or owner record named beside them.
-# An unset value STOPs the first function that needs it (Resolve-NsFullPath, Assert-NsA4Inputs, Get-NsFuturesSnapshot).
+# An unset value STOPs the first function that needs it (Resolve-NsFullPath, Assert-NsA4Inputs, Get-NsFuturesSnapshot,
+# Assert-NsApprovedAclSpec).
 $Image      = 'sha256:9328a76ac6396ed024e4897ee28ae5a3049cf39924d28343d80529cee7246a25'
 $BackupRoot = 'C:\Local Disk(E)\Codes\Northstar-Equity-Backups'
 $Served     = '<SERVED_EQUITY_VOLUME>'           # A1; naming policy below
@@ -1066,9 +1077,19 @@ $ServedAnchorPath = '<nv8-anchor.txt of the A2 provisioning run>'
 $T1SourceRevision = '<FROM THE H2-P2 S2 IMAGE CHECK>'      # section 27.11, item 10
 # A4 inputs: copied by the executor from the owner-signed A4 record, never computed by a script.
 $A4Reference      = '<A4_REFERENCE>'
-$A4Source         = '<WHERE THE OWNER-SIGNED A4 RECORD IS HELD>'
+$A4Source         = '<WHERE THE OWNER-SIGNED A4 RECORD IS HELD>'   # the independent, owner-controlled record: authoritative
+$A4ApprovalIdentity = '<A4_APPROVAL_IDENTITY>'  # added 2026-12-07: who approved, as recorded in A4
+$A4ManifestFileName = '<A4_MANIFEST_FILE_NAME>' # added 2026-12-07: the file name A4 approves for this S1 candidate
 $A4ManifestSha256 = '<A4_MANIFEST_SHA256>'      # upper-case hex
 $A4DatabaseSha256 = '<A4_DATABASE_SHA256>'      # upper-case hex
+# A local anchor copy, if the owner allows one, is never a source of these values (register section 36.2, decision 4).
+# OD-4 and OD-9 host paths and access control (added 2026-12-07; register section 37). Filled only after the
+# host-preparation evidence (section 27.13) is accepted and recorded in A1. Each entry set is the owner-approved
+# list of Get-NsAclLines lines; no script derives it.
+$ApprovedManifestDir     = '<OD-4 APPROVED MANIFEST DIRECTORY (A1, A4)>'   # a directory; $Manifest is a file directly in it
+$ApprovedAclEvidenceRoot   = @('<OWNER-APPROVED ACL ENTRY SET OF THE EVIDENCE ROOT (A1)>')
+$ApprovedAclManifestDir    = @('<OWNER-APPROVED ACL ENTRY SET OF THE APPROVED MANIFEST DIRECTORY (A1)>')
+$ApprovedAclManifestParent = @('<OWNER-APPROVED ACL ENTRY SET OF ITS PARENT, THE INTERMEDIATE DIRECTORY (A1)>')
 $ManifestMount = "type=bind,source=$Manifest,target=/manifest/approved-manifest.json,readonly"
 $DataCover     = 'type=tmpfs,target=/data,tmpfs-size=1048576,tmpfs-mode=0700'
 ```
@@ -1092,7 +1113,7 @@ Every container in this section is a **one-shot helper** created from the pinned
 - Read-only mounts carry `readonly`. A writable mount is used only in NV6, P1, SL5, B3 (the new backup folder only) and R10 (the new restore volume only). *2026-12-05: and CV4 (the new S1 capture folder only, section 27.5.2).*
 - No Futures volume, path, setting or credential, and no `NORTHSTAR_*` environment variable, is ever given to a helper (section 18; E12).
 
-**H-0: execution model and run library** (*revised 2026-12-06*). **Blocked while OD-9 is open:** `<EVIDENCE_DIR>` is not selected. *2026-12-06: conditionally selected but not created or verified (register section 36); H-0 stays **BLOCKED**. `Test-NsPathOverlap` compares path strings only and does not detect reparse points (register section 36.5).*
+**H-0: execution model and run library** (*revised 2026-12-06*). **Blocked while OD-9 is open:** `<EVIDENCE_DIR>` is not selected. *2026-12-06: conditionally selected but not created or verified (register section 36); H-0 stays **BLOCKED**. `Test-NsPathOverlap` compares path strings only and does not detect reparse points (register section 36.5). 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)): every gate that compares or uses a protected local path now first runs `Assert-NsNoReparsePath`. The paths are the evidence, backup, Futures and source-workspace paths, every bind source, every new folder and its root, the run folders, and the manifest and its directory. The string comparison is therefore made only between paths whose literal form is their physical location. The evidence root must also match its owner-approved entry set exactly (`Assert-NsApprovedAcl`). None of this is host-verified.*
 
 Every procedure is one saved script with the same shape (sections 27.5.1 to 27.5.3 and 27.9 give the complete scripts):
 1. the header: `$ErrorActionPreference = 'Stop'` and `Set-StrictMode -Version 2.0`;
@@ -1107,6 +1128,7 @@ Every procedure is one saved script with the same shape (sections 27.5.1 to 27.5
 - `<RUN_ID>` is malformed;
 - the Docker CLI is missing;
 - the evidence root is unresolved, missing or not a restricted root, or it overlaps the backup root, the source workspace or a Futures path;
+- *(2026-12-07)* the evidence root, the backup root, a Futures path or the source workspace is missing, unreadable or has a reparse component; or the evidence root's access control differs from its approved entry set; or a folder in the evidence root is a reparse point;
 - **any earlier run folder is not closed**;
 - **any run-labelled container exists**.
 
@@ -1234,6 +1256,172 @@ function Test-NsPathOverlap {
             $y.StartsWith($x, [System.StringComparison]::OrdinalIgnoreCase))
 }
 
+function Get-NsPathAttributes {
+    # Added 2026-12-07 (register section 37). The attributes of ONE path component. GetAttributes reports a
+    # junction or symbolic link itself and never follows it. $null if the component does not exist.
+    # STOP if the metadata cannot be read: such a path cannot be verified (fail closed).
+    param([string]$Path)
+    try { return [System.IO.File]::GetAttributes($Path) }
+    catch {
+        $e = $_.Exception
+        while ($e -is [System.Management.Automation.MethodInvocationException] -and $null -ne $e.InnerException) { $e = $e.InnerException }
+        if ($e -is [System.IO.FileNotFoundException] -or $e -is [System.IO.DirectoryNotFoundException]) { return $null }
+        throw "STOP: the metadata of '$Path' is unreadable ($($e.GetType().Name)); the path cannot be verified"
+    }
+}
+
+function Assert-NsLocalDrive {
+    # Added 2026-12-07. A protected path is on a local fixed drive that is not a SUBST alias of a folder.
+    param([string]$FullPath, [string]$What)
+    $drive = $FullPath.Substring(0, 2).ToUpperInvariant()
+    try { $type = (New-Object System.IO.DriveInfo($drive)).DriveType } catch { throw "STOP: drive $drive of $What is unreadable: $($_.Exception.Message)" }
+    if ($type -ne [System.IO.DriveType]::Fixed) { throw "STOP: $What is on drive $drive of type $type; only a local fixed drive is allowed" }
+    if ($null -eq (Get-Variable -Name NsSubstDrives -Scope Script -ErrorAction SilentlyContinue)) {
+        $global:LASTEXITCODE = -1
+        $out = & subst.exe
+        if ($LASTEXITCODE -ne 0) { throw 'STOP: subst.exe failed; a substituted drive cannot be ruled out' }
+        $script:NsSubstDrives = @(@($out) | Where-Object { $null -ne $_ -and $_ -match '^[A-Za-z]:\\: => ' } | ForEach-Object { $_.Substring(0, 2).ToUpperInvariant() })
+    }
+    if ($script:NsSubstDrives -contains $drive) { throw "STOP: drive $drive of $What is a SUBST alias of a folder" }
+}
+
+function Assert-NsNoReparsePath {
+    # Added 2026-12-07 (register section 37). The reparse-safe path gate. Every component of the resolved local
+    # path, from the drive root down, must exist and be a plain directory (the last one as -Leaf says).
+    # - A junction, symbolic link, mount point or other reparse point STOPs; its target is never followed.
+    # - Unreadable metadata STOPs. A component containing '~' STOPs (it may be an 8.3 short-name alias).
+    # - The drive must be local, fixed and not a SUBST alias (Assert-NsLocalDrive).
+    # After it passes, the literal path is the physical path, so Test-NsPathOverlap's string comparison holds.
+    # -AllowMissing is for preparation templates only (section 27.13): the existing ancestors are verified and
+    # the first missing component is returned; nothing is returned when the whole path exists.
+    # Never applied to the OneDrive Cloud Files root (section 27.14): that destination has its own boundary.
+    param([string]$Path, [string]$What, [ValidateSet('Directory', 'File', 'Any')][string]$Leaf = 'Directory', [switch]$AllowMissing)
+    $full = Resolve-NsFullPath $Path $What
+    if ($full.Length -le 3) { throw "STOP: $What '$full' is a drive root; a protected path is a folder or file below it" }
+    Assert-NsLocalDrive $full $What
+    $reparse = [int][System.IO.FileAttributes]::ReparsePoint
+    $dirBit = [int][System.IO.FileAttributes]::Directory
+    $current = $full.Substring(0, 3)
+    $a = Get-NsPathAttributes $current
+    if ($null -eq $a -or ([int]$a -band $reparse) -ne 0) { throw "STOP: the drive root of $What is missing or a reparse point" }
+    $names = $full.Substring(3).Split([char]'\')
+    for ($i = 0; $i -lt $names.Count; $i++) {
+        if ($names[$i] -eq '' -or $names[$i].Contains('~')) { throw "STOP: $What component '$($names[$i])' is empty or contains '~' (a possible short-name alias)" }
+        $current = [System.IO.Path]::Combine($current, $names[$i])
+        $a = Get-NsPathAttributes $current
+        if ($null -eq $a) {
+            if ($AllowMissing) { return $current }
+            throw "STOP: $What does not exist: '$current' is missing"
+        }
+        if (([int]$a -band $reparse) -ne 0) { throw "STOP: $What component '$current' is a junction, symbolic link or other reparse point; its target is not followed" }
+        $isDir = ([int]$a -band $dirBit) -ne 0
+        if ($i -lt $names.Count - 1) { if (-not $isDir) { throw "STOP: $What component '$current' is not a directory" } }
+        elseif (($Leaf -ceq 'Directory' -and -not $isDir) -or ($Leaf -ceq 'File' -and $isDir)) { throw "STOP: $What '$current' is not a $($Leaf.ToLowerInvariant())" }
+    }
+}
+
+function Get-NsAclLines {
+    # Added 2026-12-07. The canonical, ordinally sorted lines of a path's security descriptor. An approved ACL
+    # entry set (A1) is written in exactly this form:
+    #   owner|<SID>
+    #   protected|<True|False>
+    #   ace|<Allow|Deny>|<SID>|<rights as int>|<inheritance flags>|<propagation flags>|<explicit|inherited>
+    param([string]$Path)
+    try {
+        $acl = Get-Acl -LiteralPath $Path
+        $owner = $acl.GetOwner([System.Security.Principal.SecurityIdentifier]).Value
+        $rules = @($acl.GetAccessRules($true, $true, [System.Security.Principal.SecurityIdentifier]))
+    } catch { throw "STOP: the access control of $Path is unreadable: $($_.Exception.Message)" }
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $lines.Add("owner|$owner")
+    $lines.Add("protected|$($acl.AreAccessRulesProtected)")
+    foreach ($r in $rules) {
+        $how = 'explicit'; if ($r.IsInherited) { $how = 'inherited' }
+        $lines.Add("ace|$($r.AccessControlType)|$($r.IdentityReference.Value)|$([int]$r.FileSystemRights)|$($r.InheritanceFlags)|$($r.PropagationFlags)|$how")
+    }
+    $arr = $lines.ToArray(); [System.Array]::Sort($arr, [System.StringComparer]::Ordinal)
+    return ,$arr
+}
+
+function Assert-NsApprovedAclSpec {
+    # Added 2026-12-07. An owner-approved ACL entry set (A1), in Get-NsAclLines form. It must be present, not a
+    # placeholder and well formed, with exactly one owner line, one protected line and at least one entry.
+    # No script derives it.
+    # - No broad principal (Everyone, Authenticated Users, Users) may hold a write-capable right.
+    # - -Root adds the rules of Assert-NsRestrictedRoot: protected; explicit Allow entries only; no broad
+    #   principal; no generic rights; every entry inherited by child folders and files.
+    param([AllowNull()][object[]]$Approved, [string]$What, [switch]$Root)
+    $broad = @('S-1-1-0', 'S-1-5-11', 'S-1-5-32-545')
+    $writeMask = [int64]1343029590      # 0x500D0156: write data, append data, write EA, delete child, write attributes, delete, write DAC, write owner, generic all, generic write
+    $genericMask = [int64]4026531840    # 0xF0000000
+    if ($null -eq $Approved -or @($Approved).Count -eq 0) { throw "STOP: no approved ACL entry set for $What (A1)" }
+    $owners = 0; $protectedLines = 0; $entries = 0
+    foreach ($l in @($Approved)) {
+        if ($l -isnot [string] -or $l -match '[<>]') { throw "STOP: the approved ACL entry set for $What is unset or a placeholder (A1)" }
+        if ($l -cmatch '^owner\|S-1-[0-9]+(-[0-9]+)+$') { $owners++; continue }
+        if ($l -cmatch '^protected\|(True|False)$') {
+            $protectedLines++
+            if ($Root -and $l -cne 'protected|True') { throw "STOP: the approved entry set for $What must disable inheritance (protected|True)" }
+            continue
+        }
+        $m = [regex]::Match($l, '^ace\|(Allow|Deny)\|(S-1-[0-9]+(?:-[0-9]+)+)\|(-?[0-9]+)\|(None|ContainerInherit|ObjectInherit|ContainerInherit, ObjectInherit)\|(None|NoPropagateInherit|InheritOnly|NoPropagateInherit, InheritOnly)\|(explicit|inherited)$')
+        if (-not $m.Success) { throw "STOP: malformed approved ACL line for ${What}: '$l'" }
+        $entries++
+        $sid = $m.Groups[2].Value
+        $rights = [int64]$m.Groups[3].Value; if ($rights -lt 0) { $rights += 4294967296 }
+        if ($m.Groups[1].Value -ceq 'Allow' -and $broad -ccontains $sid -and ($rights -band $writeMask) -ne 0) { throw "STOP: the approved entry set for $What gives the broad principal $sid a write-capable right" }
+        if ($Root) {
+            if ($m.Groups[1].Value -cne 'Allow' -or $m.Groups[6].Value -cne 'explicit') { throw "STOP: the approved entries of the root $What must be explicit Allow entries" }
+            if ($broad -ccontains $sid) { throw "STOP: the approved entry set for the root $What names the broad principal $sid" }
+            if (($rights -band $genericMask) -ne 0) { throw "STOP: the approved entry set for $What uses generic rights" }
+            if ($m.Groups[4].Value -cne 'ContainerInherit, ObjectInherit' -or $m.Groups[5].Value -cne 'None') { throw "STOP: an approved entry for $What is not inherited by child folders and files" }
+        }
+    }
+    if ($owners -ne 1 -or $protectedLines -ne 1 -or $entries -lt 1) { throw "STOP: the approved ACL entry set for $What needs exactly one owner line, one protected line and at least one ace line" }
+}
+
+function Assert-NsApprovedAcl {
+    # Added 2026-12-07 (register section 37). The path's security descriptor equals its owner-approved entry set
+    # exactly. An extra or missing principal, or a different right, flag, owner or protection, STOPs.
+    # The refusals of Assert-NsRestrictedRoot are kept: -Root also runs it.
+    param([string]$Path, [AllowNull()][object[]]$Approved, [string]$What, [switch]$Root)
+    Assert-NsApprovedAclSpec -Approved $Approved -What $What -Root:$Root
+    $want = [string[]]@($Approved); [System.Array]::Sort($want, [System.StringComparer]::Ordinal)
+    $have = Get-NsAclLines $Path
+    if (($have -join "`n") -cne ($want -join "`n")) { throw "STOP: the access control of $What differs from its approved entry set (A1); found: $($have -join '; ')" }
+    if ($Root) { Assert-NsRestrictedRoot -Path $Path }
+}
+
+function New-NsApprovedDirectory {
+    # Added 2026-12-07; used only by host preparation (section 27.13). Creates ONE new directory, in a single
+    # call, with its owner-approved explicit entries and protection, then requires its descriptor to equal the
+    # approved set exactly. It never adopts an existing directory and never changes an existing descriptor.
+    # The owner line is not applied: the creator becomes the owner, and the check STOPs if that differs.
+    param([string]$Path, [AllowNull()][object[]]$Approved, [string]$What, [switch]$Root)
+    Assert-NsApprovedAclSpec -Approved $Approved -What $What -Root:$Root
+    $full = Resolve-NsFullPath $Path $What
+    $first = Assert-NsNoReparsePath $full $What -AllowMissing
+    if ($null -eq $first -or $first -ine $full) { throw "STOP: $What already exists, or its parent is missing; an existing directory is never adopted" }
+    $sec = New-Object System.Security.AccessControl.DirectorySecurity
+    $sec.SetAccessRuleProtection((@($Approved) -ccontains 'protected|True'), $false)
+    foreach ($l in @($Approved)) {
+        $p = ([string]$l).Split([char]'|')
+        if ($p[0] -cne 'ace' -or $p[6] -cne 'explicit') { continue }
+        $rule = New-Object System.Security.AccessControl.FileSystemAccessRule(
+            (New-Object System.Security.Principal.SecurityIdentifier($p[2])),
+            [System.Security.AccessControl.FileSystemRights][int]$p[3],
+            [System.Security.AccessControl.InheritanceFlags]$p[4],
+            [System.Security.AccessControl.PropagationFlags]$p[5],
+            [System.Security.AccessControl.AccessControlType]$p[1])
+        $sec.AddAccessRule($rule)
+    }
+    try { [void][System.IO.Directory]::CreateDirectory($full, $sec) } catch { throw "STOP: $What could not be created: $($_.Exception.Message)" }
+    Assert-NsNoReparsePath $full $What
+    if (@(Get-ChildItem -LiteralPath $full -Force).Count -ne 0) { throw "STOP: the new $What is not empty" }
+    Assert-NsApprovedAcl -Path $full -Approved $Approved -What $What -Root:$Root
+    return $full
+}
+
 function ConvertTo-NsNameSet {
     # Exact, ordinal, sorted set of Docker object names. STOP on a blank, malformed or duplicate line.
     param([AllowNull()][string[]]$Lines, [string]$What)
@@ -1316,9 +1504,11 @@ function New-NsOwnedFolder {
     # A NEW, empty folder directly under a root, inheriting exactly its entries. Never reused.
     param([string]$Root, [string]$Name)
     if ($Name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') { throw "STOP: folder name '$Name' is not allowed" }
+    Assert-NsNoReparsePath $Root 'folder root'                       # 2026-12-07: the root and its ancestors are plain directories
     $path = [System.IO.Path]::Combine($Root, $Name)
     try { [void](New-Item -ItemType Directory -Path $path -ErrorAction Stop) }
     catch { throw "STOP: folder '$path' could not be created new: $($_.Exception.Message)" }
+    Assert-NsNoReparsePath $path 'new folder'                        # 2026-12-07
     Assert-NsInheritedChildAcl -Path $path -Root $Root
     if (@(Get-ChildItem -LiteralPath $path -Force).Count -ne 0) { throw "STOP: new folder '$path' is not empty" }
     return $path
@@ -1390,15 +1580,18 @@ function Get-NsManifestDatabaseSha256 {
 function Assert-NsA4Inputs {
     # The owner-approved A4 inputs of the settings block: present, well formed, distinct,
     # and unchanged since this run started (never derived during a run).
-    foreach ($n in @('A4Reference', 'A4Source', 'A4ManifestSha256', 'A4DatabaseSha256')) {
+    # 2026-12-07: also the approval identity and the approved manifest file name (register section 37).
+    foreach ($n in @('A4Reference', 'A4Source', 'A4ApprovalIdentity', 'A4ManifestFileName', 'A4ManifestSha256', 'A4DatabaseSha256')) {
         try { $v = Get-Variable -Name $n -ValueOnly } catch { throw "STOP: A4 input `$$n is not defined in the settings block" }
         if ($v -isnot [string] -or [string]::IsNullOrWhiteSpace($v) -or $v -match '[<>|]') { throw "STOP: A4 input `$$n is unset or unsafe" }
     }
+    if ($A4ManifestFileName -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') { throw 'STOP: $A4ManifestFileName is not a plain file name' }
     if ($A4ManifestSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4ManifestSha256 is not an upper-case SHA-256' }
     if ($A4DatabaseSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4DatabaseSha256 is not an upper-case SHA-256' }
     if ($A4ManifestSha256 -ceq $A4DatabaseSha256) { throw 'STOP: the A4 manifest and database hashes are identical' }
     $recorded = [System.IO.Path]::Combine($Ev, 'a4-inputs.txt')
-    $now = @("reference $A4Reference", "source $A4Source", "manifest-sha256 $A4ManifestSha256", "database-sha256 $A4DatabaseSha256")
+    $now = @("reference $A4Reference", "source $A4Source", "approval-identity $A4ApprovalIdentity", "manifest-file-name $A4ManifestFileName",
+             "manifest-sha256 $A4ManifestSha256", "database-sha256 $A4DatabaseSha256")
     if ([System.IO.File]::Exists($recorded)) {
         if (((Read-NsLines $recorded 'A4 inputs record') -join "`n") -cne ($now -join "`n")) { throw 'STOP: the A4 inputs changed during this run' }
     } else {
@@ -1412,9 +1605,32 @@ function Assert-NsApprovedManifest {
     param([string]$Path)
     Assert-NsA4Inputs
     if (-not [System.IO.File]::Exists($Path)) { throw "STOP: approved manifest $Path is missing" }
+    # 2026-12-07: the A4 file, directly in the OD-4 approved directory, with no reparse component (register section 37)
+    $full = Resolve-NsFullPath $Path 'approved manifest'
+    if ([System.IO.Path]::GetDirectoryName($full) -ine (Resolve-NsFullPath $ApprovedManifestDir 'approved manifest directory (OD-4)') -or
+        [System.IO.Path]::GetFileName($full) -cne $A4ManifestFileName) { throw "STOP: approved manifest $Path is not the A4 file in the OD-4 approved manifest directory" }
+    Assert-NsNoReparsePath $full 'approved manifest' -Leaf File
     if (-not (Get-Item -LiteralPath $Path).IsReadOnly) { throw "STOP: approved manifest $Path is not read-only" }
     if ((Get-NsSha256 $Path 'approved manifest') -cne $A4ManifestSha256) { throw "STOP: approved manifest $Path does not match A4" }
     if ((Get-NsManifestDatabaseSha256 $Path) -cne $A4DatabaseSha256) { throw 'STOP: the approved manifest and A4 disagree on the database SHA-256' }
+}
+
+function Assert-NsManifestDirectory {
+    # Added 2026-12-07: the MP3 gates of section 27.5.3, unchanged, shared by MP3 and manifest recovery MR3
+    # (section 27.5.4). The A4 file name directly in the OD-4 directory; no reparse component in the directory
+    # or any ancestor; no overlap with the evidence, backup, Futures or source-workspace paths; the directory
+    # and its intermediate parent exactly as approved. It does not test whether the manifest file exists.
+    param([string]$ManifestFull)
+    $manifestDir = [System.IO.Path]::GetDirectoryName($ManifestFull)
+    if ($manifestDir -ine (Resolve-NsFullPath $ApprovedManifestDir 'approved manifest directory (OD-4)')) { throw 'STOP: the manifest path is not directly in the OD-4 approved manifest directory' }
+    if ([System.IO.Path]::GetFileName($ManifestFull) -cne $A4ManifestFileName) { throw 'STOP: the manifest file name differs from the name A4 approves' }
+    Assert-NsNoReparsePath $manifestDir 'approved manifest directory'
+    foreach ($o in @(@($EvidenceRoot, 'evidence root'), @($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))) {
+        if (Test-NsPathOverlap $manifestDir $o[0] 'manifest folder' $o[1]) { throw "STOP: the manifest folder overlaps the $($o[1])" }
+    }
+    Assert-NsRestrictedRoot -Path $manifestDir
+    Assert-NsApprovedAcl -Path $manifestDir -Approved $ApprovedAclManifestDir -What 'approved manifest directory' -Root
+    Assert-NsApprovedAcl -Path ([System.IO.Path]::GetDirectoryName($manifestDir)) -Approved $ApprovedAclManifestParent -What 'intermediate directory'
 }
 
 function Assert-NsImageIdentity {
@@ -1523,6 +1739,7 @@ function Assert-NsMountPolicy {
             if ($FuturesVolumes -ccontains $m.Source) { throw "STOP: $Step would mount Futures volume $($m.Source)" }
             if ($m.Target -ceq '/data') { if ($Step -cne 'nv6-init') { throw "STOP: only NV6 mounts a volume at /data" }; $dataCovered = $true }
         } elseif ($m.Type -ceq 'bind') {
+            Assert-NsNoReparsePath $m.Source "bind source of $Step" -Leaf Any   # 2026-12-07: exists; no reparse component
             foreach ($f in @($FuturesDeploy, $FuturesEvidenceRoot)) { if (Test-NsPathOverlap $m.Source $f 'bind source' 'Futures path') { throw "STOP: $Step would bind Futures path $($m.Source)" } }
             $ok = (Test-NsPathOverlap $m.Source $BackupRoot 'bind source' 'backup root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $BackupRoot 'backup root').Length)
             if (-not $ok) { $ok = (Test-NsPathOverlap $m.Source $EvidenceRoot 'bind source' 'evidence root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $EvidenceRoot 'evidence root').Length) }
@@ -1697,8 +1914,12 @@ function Initialize-NsRunRoot {
     $script:EvidenceRoot = Resolve-NsFullPath $EvidenceRoot 'evidence root'
     if (-not [System.IO.Directory]::Exists($script:EvidenceRoot)) { throw 'STOP: the evidence root does not exist' }
     $others = @(@($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))
+    # 2026-12-07: every compared path exists and has no reparse component, so the string comparison below is physical
+    Assert-NsNoReparsePath $script:EvidenceRoot 'evidence root'
+    foreach ($o in $others) { Assert-NsNoReparsePath $o[0] $o[1] }
     foreach ($o in $others) { if (Test-NsPathOverlap $script:EvidenceRoot $o[0] 'evidence root' $o[1]) { throw "STOP: the evidence root overlaps the $($o[1])" } }
     Assert-NsRestrictedRoot -Path $script:EvidenceRoot
+    Assert-NsApprovedAcl -Path $script:EvidenceRoot -Approved $ApprovedAclEvidenceRoot -What 'evidence root' -Root   # 2026-12-07
 }
 
 function Start-NsRun {
@@ -1708,6 +1929,7 @@ function Start-NsRun {
     if ($Procedure -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw 'STOP: procedure name not allowed' }
     foreach ($q in $QuarantineOnFailure) { if ($q -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: quarantine volume name '$q' is not allowed" } }
     foreach ($d in @(Get-ChildItem -LiteralPath $script:EvidenceRoot -Directory -Force)) {
+        if (([int]$d.Attributes -band [int][System.IO.FileAttributes]::ReparsePoint) -ne 0) { throw "STOP: $($d.Name) in the evidence root is a reparse point; it is never followed" }   # 2026-12-07
         if (-not (Test-NsRunClosed $d.FullName)) { throw "STOP: run $($d.Name) is not closed; run the recovery procedure (section 27.3) first" }
     }
     $left = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', 'label=northstar.od7.run', '--format', '{{.ID}} {{.Names}}')
@@ -1727,6 +1949,7 @@ function Open-NsRun {
     Initialize-NsRunRoot
     $path = [System.IO.Path]::Combine($script:EvidenceRoot, $RunId)
     if (-not [System.IO.Directory]::Exists($path)) { throw "STOP: run folder $path does not exist" }
+    Assert-NsNoReparsePath $path 'run folder'                        # 2026-12-07
     Assert-NsInheritedChildAcl -Path $path -Root $script:EvidenceRoot
     $script:Ev = $path
     $script:NsCurrentStep = 'recovery'
@@ -2281,11 +2504,17 @@ try {
 
 `Assert-NsApprovedManifest` also requires the database SHA-256 that the approved manifest records to equal `$A4DatabaseSha256`. The same inputs serve MP, SL, B, R and every drill.
 
+*Added 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)).*
+- **Two more A4 inputs.** `$A4ApprovalIdentity` and `$A4ManifestFileName` are required in the same way. The file name is the one A4 approves for this S1 candidate. It is never derived from the directory: `<APPROVED_MANIFEST_PATH>` is a **file** directly in the OD-4 directory, `$ApprovedManifestDir`.
+- **Every use.** `Assert-NsApprovedManifest` also requires that file, at that place, with no reparse component in its path.
+- **Authority.** `$A4Source` names the independent, owner-controlled A4 record, which is authoritative. A local anchor copy, if the owner allows one, is never a source of these values.
+- **Still blocked.** No value exists before an authorized S1 and the owner's separate A4 approval, so MP1 to MP8 stay **BLOCKED**.
+
 | # | Step | Requirement | STOP if |
 | --- | --- | --- | --- |
 | MP1 | Owner approval | A4 records the owner's acceptance (reference and time) of the **exact** candidate bytes: the CV5 SHA-256. The settings block carries it; `Start-NsRun -RequiresA4` records it | Any A4 input refused |
 | MP2 | OD-4 decided | `<APPROVED_MANIFEST_PATH>` and the anchor location are recorded in A4 | Unresolved: **BLOCKED** |
-| MP3 | Protected storage | The manifest folder is outside every Equity root, the backup root, the source workspace and the Futures paths; it passes `Assert-NsRestrictedRoot`; the target file does not exist | Overlap; wider access; the file exists (**never overwritten**) |
+| MP3 | Protected storage | The manifest folder is outside every Equity root, the backup root, the source workspace and the Futures paths; it passes `Assert-NsRestrictedRoot`; the target file does not exist. *2026-12-07:* the manifest file is named as A4 approves (`$A4ManifestFileName`), directly in `$ApprovedManifestDir`. `Assert-NsNoReparsePath` finds no reparse point in the folder or any ancestor, including the intermediate folder. The folder and the intermediate folder equal their approved entry sets exactly (`Assert-NsApprovedAcl`) | Overlap; wider access; the file exists (**never overwritten**). *2026-12-07:* a different folder or name; a reparse component; any ACL difference, including an extra principal on the intermediate folder |
 | MP4 | Source check | The accepted candidate is an S1 `candidate-manifest.json` under the evidence root, read-only, with the A4 SHA-256 and the A4 database SHA-256 | Any difference |
 | MP5 | Placement | `[System.IO.File]::Copy` with overwrite **false**: a byte copy. The new file inherits the folder's access entries, not the source's | The copy fails |
 | MP6 | Verify | Inherited access entries only; read-only attribute set; `Assert-NsApprovedManifest` | Any difference: remove nothing; post-run records the run FAILED |
@@ -2309,10 +2538,9 @@ try {
     $script:NsCurrentStep = 'mp3'
     $manifestFull = Resolve-NsFullPath $Manifest 'approved manifest path (OD-4)'
     $manifestDir = [System.IO.Path]::GetDirectoryName($manifestFull)
-    foreach ($o in @(@($EvidenceRoot, 'evidence root'), @($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))) {
-        if (Test-NsPathOverlap $manifestDir $o[0] 'manifest folder' $o[1]) { throw "STOP: the manifest folder overlaps the $($o[1])" }
-    }
-    Assert-NsRestrictedRoot -Path $manifestDir
+    # 2026-12-07 (register section 37): the A4 file name, directly in the OD-4 directory; no reparse component in
+    # the directory or any ancestor; the directory and its intermediate parent exactly as approved in A1
+    Assert-NsManifestDirectory -ManifestFull $manifestFull
     if ([System.IO.File]::Exists($manifestFull)) { throw 'STOP: an approved manifest already exists at this path; never overwritten' }
     # MP4
     $script:NsCurrentStep = 'mp4'
@@ -2331,6 +2559,129 @@ try {
     Assert-NsApprovedManifest -Path $manifestFull
     Write-NsEvidence -Name 'mp6-manifest-placed.txt' -Lines @("$A4ManifestSha256  $manifestFull  A4 $A4Reference")
     $Completed = $true                                                   # MP7: the owner's anchor record (OD-4)
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+} finally {
+    if ($null -ne $Ev) { Invoke-NsPostRun -Completed $Completed }
+}
+```
+
+#### 27.5.4 Approved manifest recovery: failure routes 18 and 19 (MR1 to MR8)
+
+*Added 2026-12-07 ([register section 37.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#373-runbook-section-24-criteria-assessment)).* **TEMPLATE — NOT EXECUTED.** It is not owner-reviewed and not host-verified. It gives section 19, routes 18 and 19, a written mechanism. "Recover the approved manifest from its protected record" means:
+- **Values.** The authoritative values are those of the **independent, owner-controlled A4 record** (`$A4Source`; register section 36.2, decision 4).
+- **Bytes.** The only defined source of the approved bytes is the **accepted S1 capture** (CV5): `candidate-manifest.json`, read-only, under the evidence root. Its SHA-256 must equal the A4 manifest SHA-256.
+- **No other source.** Nothing is regenerated: running T1 `candidate` again would produce a new candidate, and that is a new acceptance (section 13).
+
+**Detection and STOP** (existing; unchanged):
+- **Where it STOPs.** `Assert-NsApprovedManifest` runs before every use of the approved manifest (MP8: SL1, SL4, SL7, B2, B4, B5, R6, R7, R12, drill 0 and every drill). It STOPs before any helper is created or any manifest is used:
+  - **route 18:** the approved manifest is missing ("approved manifest … is missing");
+  - **route 19:** a file is present but is not the approved one: not read-only, a SHA-256 or database SHA-256 different from A4, the wrong place or name, or a reparse component.
+  - A T1 refusal with exit 11 inside a helper is also route 19.
+- **What is recorded.** The procedure's `catch` records the exact error and step in that run's `failure-<n>.txt` (`Write-NsFailure`). Post-run then closes the run as FAILED, and nothing is changed.
+- **S4.** At the D1 pre-serve gate (section 15), exit 11 keeps E1 stopped. The gate's handling stays D1 design (OD-6).
+
+**Recovery authority.** Recovery needs a **separate owner recovery authorization** (A6; section 3). No step below runs without it. This procedure never approves, regenerates, overwrites, moves or deletes a manifest.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| MR1 | Authority and record | The owner's recovery authorization (`$ManifestRecoveryAuthorization`, A6), and confirmation that the A4 inputs were re-read for this recovery from the independent owner-controlled record (`$A4RecordConfirmation`). Both are checked before any run folder, file or Docker call, together with `$A4Reference`, `$A4Source` and `$A4ApprovalIdentity` | Any is unset: the record cannot be verified |
+| MR2 | Failure and original placement | `Start-NsRun -RequiresA4` runs the H-0 gates (reparse, ACL, isolation) and records the A4 inputs. The failure run is closed and holds its failure records, which are copied into this run. The original MP run is COMPLETE, holding `mp6-manifest-placed.txt` and `a4-inputs.txt`. Its A4 inputs must equal this run's: recovery never changes the approved record | An open or unrecorded failure run; missing placement evidence; any A4 difference |
+| MR3 | Directory gates and route | The MP3 gates (`Assert-NsManifestDirectory`). **Nothing at the approved path:** route 18, which continues. **Something present** (file, folder or reparse point): route 19. Its identity (attributes; SHA-256 and size if it is a plain file) is recorded, and the run **STOPs**; nothing present is touched | A directory gate fails; route 19 |
+| MR4 | Source | The MP4 checks on the accepted S1 capture, plus no reparse component: under the evidence root, named `candidate-manifest.json`, read-only, with the A4 manifest SHA-256 and database SHA-256 | Missing or different: **no verified source** |
+| MR5 | Placement | MP5: a no-overwrite byte copy to `$Manifest` | The copy fails |
+| MR6 | Verification of the recovered bytes | MP6: inherited access entries only; read-only; `Assert-NsApprovedManifest`, so the SHA-256 equals A4's, the recorded database SHA-256 equals A4's, and the place, name and reparse checks pass | Any difference: nothing is removed, and post-run records FAILED |
+| MR7 | Gate for resumed use | `Assert-NsMountPolicy` accepts the manifest bind (`$ManifestMount`, `$DataCover`). No container is created. Recorded in `mr7-recovered.txt` with the authorization, the A4 reference, both runs and the source | Refused |
+| MR8 | Resumption | The interrupted procedure is run again as a **new** run, never resumed in place. Its own `Assert-NsApprovedManifest` and T1 checks apply again | — |
+
+**Manual STOP and owner escalation.** In each case below the procedure STOPs. Nothing is created, changed or retried, and no workaround is improvised. There is no template, by design:
+- **Route 19 (MR3): an object is present at the approved path.** Templates never overwrite, move or delete an approved manifest (the Replacement rule above). The present object stays as evidence.
+  - **Resuming** needs an owner disposition under the recovery authorization: preserve the object outside the manifest directory, by exact identity, with the move recorded. Its destination, `<QUARANTINE_LOCATION>` (section 4), is **not selected**.
+  - **Alternatively,** the owner may decide a new acceptance (a new A4 and a new file name, section 13).
+  - Only after the path is empty does a **new** MR run take route 18.
+- **No verified source (MR4).** The S1 capture is missing or differs from A4. The OD-9 archive cannot supply it today: its decryption STOPs until a method is approved (section 27.14), and MP4 and MR4 accept only the S1 capture under the evidence root. A different manifest means a rebuild or a new acceptance (section 13).
+- **The record or evidence cannot be verified (MR1, MR2).** The independent A4 record is unavailable, or disagrees with the original placement, or the placement evidence is missing.
+- **A directory gate fails (MR3).** That is host preparation (section 27.13) and its owner decisions, not manifest recovery.
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-mr] Approved manifest recovery, routes 18 and 19, MR1 to MR8 (section 27.5.4). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), its A4 inputs re-read from the independent owner-controlled A4 record,
+# the Futures block (27.3.1) and the run library (27.3).
+$ManifestRecoveryAuthorization = '<OWNER RECOVERY AUTHORIZATION (A6) REFERENCE FOR THIS MANIFEST RECOVERY>'
+$A4RecordConfirmation   = '<REFERENCE: THE A4 INPUTS WERE RE-READ FROM THE INDEPENDENT OWNER-CONTROLLED A4 RECORD FOR THIS RECOVERY>'
+$ManifestFailureRunId   = '<RUN_ID of the closed run whose manifest check failed>'
+$OriginalPlacementRunId = '<RUN_ID of the MP run that placed the approved manifest>'
+$AcceptedCandidatePath  = '<candidate-manifest.json of the S1 run that A4 accepts>'
+$Ev = $null; $Completed = $false; $script:NsCurrentStep = 'mr1'
+try {
+    # MR1: recovery authority and the independent record, before any run folder, file or Docker call
+    foreach ($n in @('ManifestRecoveryAuthorization', 'A4RecordConfirmation', 'A4Reference', 'A4Source', 'A4ApprovalIdentity')) {
+        $v = Get-Variable -Name $n -ValueOnly
+        if ($v -isnot [string] -or [string]::IsNullOrWhiteSpace($v) -or $v -match '[<>]') { throw "STOP: `$$n is unset; manifest recovery needs the owner's recovery authorization and the independent A4 record" }
+    }
+    foreach ($r in @($ManifestFailureRunId, $OriginalPlacementRunId)) {
+        if ($r -cnotmatch '^northstar-od7-[a-z0-9]+-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$') { throw 'STOP: the failure run or the original placement run is not a run identity' }
+    }
+    Start-NsRun -Procedure 'mr' -RequiresA4                                  # H-0 gates; the A4 inputs recorded in a4-inputs.txt
+    # MR2: the failure being recovered, and the original placement
+    $script:NsCurrentStep = 'mr2'
+    $failRun = [System.IO.Path]::Combine($EvidenceRoot, $ManifestFailureRunId)
+    Assert-NsNoReparsePath $failRun 'failure run'
+    if (-not (Test-NsRunClosed $failRun)) { throw 'STOP: the failure run is not closed; run the recovery script of section 27.3 first' }
+    $failures = @(Get-ChildItem -LiteralPath $failRun -Filter 'failure-*.txt' -File)
+    if ($failures.Count -eq 0) { throw 'STOP: the failure run records no failure' }
+    foreach ($f in $failures) { Write-NsEvidence -Name "mr2-$($f.Name)" -Lines (Read-NsLines $f.FullName 'failure record') }
+    $placeRun = [System.IO.Path]::Combine($EvidenceRoot, $OriginalPlacementRunId)
+    Assert-NsNoReparsePath $placeRun 'original placement run'
+    foreach ($req in @('run-complete.txt', 'mp6-manifest-placed.txt', 'a4-inputs.txt')) {
+        if (-not [System.IO.File]::Exists([System.IO.Path]::Combine($placeRun, $req))) { throw "STOP: the original placement run lacks $req; its evidence cannot be verified" }
+    }
+    $orig = (Read-NsLines ([System.IO.Path]::Combine($placeRun, 'a4-inputs.txt')) 'original A4 inputs') -join "`n"
+    $now = (Read-NsLines ([System.IO.Path]::Combine($Ev, 'a4-inputs.txt')) 'A4 inputs of this run') -join "`n"
+    if ($orig -cne $now) { throw 'STOP: the A4 inputs differ from those of the original placement; recovery never changes the approved record' }
+    # MR3: the MP3 directory gates, then the route
+    $script:NsCurrentStep = 'mr3'
+    $manifestFull = Resolve-NsFullPath $Manifest 'approved manifest path (OD-4)'
+    $manifestDir = [System.IO.Path]::GetDirectoryName($manifestFull)
+    Assert-NsManifestDirectory -ManifestFull $manifestFull
+    $present = Get-NsPathAttributes $manifestFull
+    if ($null -ne $present) {
+        $lines = @("route 19: an object is present at $manifestFull", "attributes $present", "a4-manifest-sha256 $A4ManifestSha256")
+        if (([int]$present -band ([int][System.IO.FileAttributes]::ReparsePoint -bor [int][System.IO.FileAttributes]::Directory)) -eq 0) {
+            $lines += "sha256 $(Get-NsSha256 $manifestFull 'present manifest file')"
+            $lines += "bytes $((New-Object System.IO.FileInfo($manifestFull)).Length)"
+        } else { $lines += 'a folder or reparse point: not opened and not followed' }
+        Write-NsEvidence -Name 'mr3-route-19-present.txt' -Lines $lines
+        throw 'STOP: route 19: an object is present at the approved manifest path. No script overwrites, moves or deletes it; its disposition is the owner''s (section 27.5.4)'
+    }
+    Write-NsEvidence -Name 'mr3-route-18-absent.txt' -Lines @("route 18: nothing is present at $manifestFull")
+    # MR4: the only source: the accepted S1 capture, verified against the independent A4 values (MP4)
+    $script:NsCurrentStep = 'mr4'
+    $candidate = Resolve-NsFullPath $AcceptedCandidatePath 'accepted candidate'
+    if ([System.IO.Path]::GetFileName($candidate) -cne 'candidate-manifest.json' -or -not (Test-NsPathOverlap $candidate $EvidenceRoot 'accepted candidate' 'evidence root')) { throw 'STOP: no verified source: the accepted candidate is not an S1 capture under the evidence root' }
+    Assert-NsNoReparsePath $candidate 'accepted candidate' -Leaf File
+    if (-not (Get-Item -LiteralPath $candidate).IsReadOnly) { throw 'STOP: no verified source: the accepted candidate is not read-only' }
+    if ((Get-NsSha256 $candidate 'accepted candidate') -cne $A4ManifestSha256) { throw 'STOP: no verified source: the accepted candidate does not match the A4 manifest SHA-256' }
+    if ((Get-NsManifestDatabaseSha256 $candidate) -cne $A4DatabaseSha256) { throw 'STOP: no verified source: the accepted candidate and A4 disagree on the database SHA-256' }
+    # MR5: a byte copy that never overwrites (MP5)
+    $script:NsCurrentStep = 'mr5'
+    try { [System.IO.File]::Copy($candidate, $manifestFull, $false) } catch { throw "STOP: the manifest could not be placed: $($_.Exception.Message)" }
+    # MR6: the recovered bytes against the independent A4 values (MP6)
+    $script:NsCurrentStep = 'mr6'
+    Assert-NsInheritedChildAcl -Path $manifestFull -Root $manifestDir
+    Set-ItemProperty -LiteralPath $manifestFull -Name IsReadOnly -Value $true
+    Assert-NsApprovedManifest -Path $manifestFull
+    # MR7: the mount-policy gate for resumed use; no container is created
+    $script:NsCurrentStep = 'mr7'
+    Assert-NsMountPolicy -Step 'mr7-check' -Map (ConvertFrom-NsMountArgs @('--mount', $ManifestMount, '--mount', $DataCover))
+    Write-NsEvidence -Name 'mr7-recovered.txt' -Lines @("recovered $A4ManifestSha256  $manifestFull  A4 $A4Reference", "recovery-authorization $ManifestRecoveryAuthorization",
+        "a4-record-confirmation $A4RecordConfirmation", "failure-run $ManifestFailureRunId", "original-placement-run $OriginalPlacementRunId", "source $candidate")
+    $Completed = $true                                                       # MR8: the interrupted procedure runs again as a new run
 } catch {
     if ($null -ne $Ev) { Write-NsFailure $_ }
     throw
@@ -2774,6 +3125,360 @@ These are existing obligations, or details that the existing ones leave open; no
 | D05-R | **DRAFTED; NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
+| D05-R-P1 executable-review preparation (2026-12-07) | Reparse-safe path gate, exact ACL checks and the A1 and A4 fields added. Host-directory preparation (section 27.13) and the OD-9 archive (section 27.14) written. All are **TEMPLATE — NOT EXECUTED**, mock-tested only, **not owner-reviewed** and **not host-verified**. This is a delta to the templates accepted on 2026-12-06; OD-7 is not reopened ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)) |
+
+### 27.13 Host-directory preparation (HP1 to HP8)
+
+*Added 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)).* **TEMPLATE — NOT EXECUTED.** It creates the three conditionally selected OD-4 and OD-9 folders (register section 36):
+- `C:\ProgramData\Northstar-Equity`, the intermediate folder;
+- `C:\ProgramData\Northstar-Equity\approved-manifest` (OD-4);
+- `C:\Northstar-Equity-Evidence` (OD-9).
+
+**Authority.** It needs a **separate owner host-operation authorization**, and an **owner-approved ACL entry set** for each folder, recorded in A1. Neither exists.
+- **Nothing assumed.** No account, SID or right is assumed here. Each entry set is the owner's list of `Get-NsAclLines` lines, and a placeholder STOPs.
+- **Bind mounts not assumed.** Whether Docker Desktop can bind these folders under the approved access control is a separate runtime verification (register section 37.8). This procedure does not show it.
+
+**What it never does:**
+- run a Docker command;
+- read or change a Futures, volume, database, backup or OneDrive resource;
+- adopt, change or delete an existing folder;
+- widen any access control.
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| HP1 | Authorization | `$HostPrepAuthorization` set; a console session (`Assert-NsSession`); `<RUN_ID>` of the form `northstar-od7-hostprep-…` | Unset; malformed |
+| HP2 | Approved entry sets | Each passes `Assert-NsApprovedAclSpec`. The manifest folder and the evidence root are roots: protected, explicit Allow entries, inherited by children, no broad principal, no generic right. The intermediate folder gives no broad principal a write-capable right | A placeholder; malformed; refused |
+| HP3 | Compared paths | The backup root, the Futures deployment and evidence paths and the source workspace, as confirmed in A1, exist and pass `Assert-NsNoReparsePath`. No target overlaps any of them, and the evidence root does not overlap the manifest folders | A placeholder; missing; a reparse component; overlap |
+| HP4 | Absence and ancestors | `Assert-NsNoReparsePath -AllowMissing`. Every existing ancestor is a plain directory on a local fixed drive. The intermediate folder and the evidence root are each their own first missing component, and the manifest folder's first missing component is the intermediate folder | A target exists (never adopted); a missing parent; a reparse ancestor; unreadable metadata |
+| HP5 | Intermediate folder | `New-NsApprovedDirectory`: created in one call with its approved explicit entries and protection. Then: no reparse point, empty, and its descriptor, owner included, equal to the approved set | Any difference |
+| HP6 | Manifest folder | As HP5, as a root (`Assert-NsRestrictedRoot` also runs) | Any difference |
+| HP7 | Evidence root | As HP6 | Any difference |
+| HP8 | Record | A run folder `<RUN_ID>` in the new evidence root (`New-NsOwnedFolder`), holding the authorization, each folder's `Get-NsAclLines` and the path checks, then `run-complete.txt`. The run is closed, so later `Start-NsRun` calls accept it | Missing evidence |
+
+**On failure:**
+- **Keep what exists.** Nothing created is removed, and nothing is retried in place. HP4 refuses the existing folders on a later run, and their disposition is the owner's.
+- **Where it is recorded.** If the run folder exists, the failure is recorded there, and the run stays open until the recovery script of section 27.3 closes it. Otherwise the owner records the console message in A1.
+
+**Race.** `CreateDirectory` returns an existing folder without error. A folder created by someone else between HP4 and HP5 is therefore caught by the exact descriptor and emptiness checks of HP5 to HP7, not by creation.
+
+TEMPLATE — NOT EXECUTED (a complete saved script):
+
+```powershell
+# [od7-hostprep] Host-directory preparation, HP1 to HP8 (section 27.13). TEMPLATE — NOT EXECUTED.
+# Needs its own owner host-operation authorization. Runs no Docker command; changes no Futures, volume, database,
+# backup or OneDrive resource; creates exactly three new folders and adopts none.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), holding the A1-confirmed backup, Futures and source-workspace paths and
+# the three approved entry sets, and the run library (27.3). The Futures block is not needed: no FS1 is taken.
+$HostPrepAuthorization = '<OWNER HOST-OPERATION AUTHORIZATION REFERENCE>'
+$HpEvidenceRoot = 'C:\Northstar-Equity-Evidence'                          # OD-9; conditionally selected (register section 36)
+$HpManifestDir  = 'C:\ProgramData\Northstar-Equity\approved-manifest'     # OD-4; conditionally selected (register section 36)
+$Ev = $null; $Completed = $false; $script:NsCurrentStep = 'hp1'
+try {
+    # HP1: session, authorization and run identity
+    Assert-NsSession
+    if ([string]::IsNullOrWhiteSpace($HostPrepAuthorization) -or $HostPrepAuthorization -match '[<>]') { throw 'STOP: no owner host-operation authorization for host preparation' }
+    if ($RunId -cnotmatch '^northstar-od7-hostprep-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$') { throw 'STOP: <RUN_ID> is not a hostprep run identity' }
+    # HP2: the approved entry sets, before anything is created
+    $script:NsCurrentStep = 'hp2'
+    Assert-NsApprovedAclSpec -Approved $ApprovedAclManifestParent -What 'intermediate directory'
+    Assert-NsApprovedAclSpec -Approved $ApprovedAclManifestDir -What 'approved manifest directory' -Root
+    Assert-NsApprovedAclSpec -Approved $ApprovedAclEvidenceRoot -What 'evidence root' -Root
+    # HP3: the paths compared against (A1): existing, no reparse component, no overlap
+    $script:NsCurrentStep = 'hp3'
+    $evidence = Resolve-NsFullPath $HpEvidenceRoot 'evidence root'
+    $manifestDir = Resolve-NsFullPath $HpManifestDir 'approved manifest directory'
+    $parent = [System.IO.Path]::GetDirectoryName($manifestDir)
+    $others = @(@($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'), @($SourceWorkspace, 'source workspace'))
+    foreach ($o in $others) {
+        Assert-NsNoReparsePath $o[0] $o[1]
+        foreach ($t in @(@($evidence, 'evidence root'), @($parent, 'intermediate directory'))) {
+            if (Test-NsPathOverlap $t[0] $o[0] $t[1] $o[1]) { throw "STOP: the $($t[1]) overlaps the $($o[1])" }
+        }
+    }
+    if (Test-NsPathOverlap $evidence $parent 'evidence root' 'intermediate directory') { throw 'STOP: the evidence root and the manifest folders overlap' }
+    # HP4: absence; every existing ancestor is a plain directory on a local fixed drive
+    $script:NsCurrentStep = 'hp4'
+    foreach ($t in @(@($parent, $parent, 'intermediate directory'), @($manifestDir, $parent, 'approved manifest directory'), @($evidence, $evidence, 'evidence root'))) {
+        $first = Assert-NsNoReparsePath $t[0] $t[2] -AllowMissing
+        if ($null -eq $first -or $first -ine $t[1]) { throw "STOP: the $($t[2]) already exists, or a parent is missing; nothing is adopted or created" }
+    }
+    # HP5 to HP7: one folder at a time, each verified before the next
+    $script:NsCurrentStep = 'hp5'
+    [void](New-NsApprovedDirectory -Path $parent -Approved $ApprovedAclManifestParent -What 'intermediate directory')
+    $script:NsCurrentStep = 'hp6'
+    [void](New-NsApprovedDirectory -Path $manifestDir -Approved $ApprovedAclManifestDir -What 'approved manifest directory' -Root)
+    $script:NsCurrentStep = 'hp7'
+    [void](New-NsApprovedDirectory -Path $evidence -Approved $ApprovedAclEvidenceRoot -What 'evidence root' -Root)
+    # HP8: the record, in a closed run folder of the new evidence root
+    $script:NsCurrentStep = 'hp8'
+    $script:Ev = New-NsOwnedFolder -Root $evidence -Name $RunId
+    Write-NsEvidence -Name 'run-state.txt' -Lines @("run $RunId", 'procedure hostprep', 'quarantine-on-failure ', "authorization $HostPrepAuthorization",
+        "started-utc $([DateTime]::UtcNow.ToString('o'))", "powershell $($PSVersionTable.PSVersion)")
+    Write-NsEvidence -Name 'hp8-acl-intermediate.txt' -Lines (Get-NsAclLines $parent)
+    Write-NsEvidence -Name 'hp8-acl-manifest-dir.txt' -Lines (Get-NsAclLines $manifestDir)
+    Write-NsEvidence -Name 'hp8-acl-evidence-root.txt' -Lines (Get-NsAclLines $evidence)
+    Write-NsEvidence -Name 'hp8-paths.txt' -Lines @("intermediate $parent", "manifest-dir $manifestDir", "evidence-root $evidence",
+        'each: created new; no reparse component; local fixed drive, not SUBST; empty; descriptor equal to its approved entry set',
+        "compared-without-overlap $(@($others | ForEach-Object { $_[0] }) -join '; ')")
+    Write-NsEvidence -Name 'run-complete.txt' -Lines @("run $RunId complete")
+    $Completed = $true
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    Write-Host "HOST PREPARATION STOPPED at step $($script:NsCurrentStep): $($_.Exception.Message)"
+    throw
+}
+```
+
+### 27.14 OD-9 encrypted evidence archive (AR1 to AR11)
+
+*Added 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)).* **TEMPLATE — NOT EXECUTED.** It makes one encrypted archive of **one closed run folder** of the evidence root, `C:\Northstar-Equity-Evidence`. The destination is the conditionally selected off-host folder, `Northstar-Equity-OD9-Archives` under the personal OneDrive root (register sections 35 and 36). **Database backups are out of scope** (register section 35.5): nothing under the backup root is archived here.
+
+**Blocked until the owner decides** (register section 37.7, checkpoint 1). Every one of these is a placeholder or a STOP until then:
+- **the client-side encryption method.** `Invoke-NsApprovedEncryption` and `Invoke-NsApprovedDecryption` STOP until a reviewed amendment writes the approved method into them;
+- **recovery-key custody,** independent of PARADOX, the evidence root and OneDrive;
+- **the archive identity convention;**
+- **the retention mechanism;**
+- **the transfer method;**
+- **the restoration approach;**
+- **the archive staging folder** and its approved entry set.
+
+**What sync does not prove:**
+- **Sync is not backup.** A file in the local OneDrive folder, or a sync status icon, is not the off-host copy. AR9 needs an observation of the cloud copy from outside this computer's sync client.
+- **The recycle bin is not retention.** OneDrive's recycle bin and version history do not meet the approved retention policy (register section 35.4).
+- **Deletion propagates.** Deleting the local copy also removes the cloud copy, so this procedure deletes nothing. Retention rests on the owner-approved mechanism (`$RetentionMechanism`).
+
+**Boundaries:**
+- **The evidence root is read, never written.** The archived run folder is not modified; AR6 re-inventories it, and any difference STOPs.
+- **No new folder in the evidence root.** `Start-NsRun` refuses an unclosed folder there, so staging is in a separate, owner-selected, access-controlled folder.
+- **OneDrive has its own boundary.** The OneDrive root is a Cloud Files location, and `Assert-NsNoReparsePath` is **not** applied to it. The local checks stop at the destination folder's existence and its separation from every Equity, backup and Futures path. Acceptance of the destination rests on AR9 and AR10.
+- **No overwrite, no reuse.** A staging folder or destination file with the same archive identity STOPs; a retry uses a new identity.
+- **No key on disk.** No key, passphrase or recovery key is written to the evidence root, the staging folder, OneDrive or any record. Only the custody reference in the approval is recorded.
+- **No unencrypted content reaches OneDrive.**
+
+| # | Step | Requirement | STOP if |
+| --- | --- | --- | --- |
+| AR1 | Authorization and inputs | Archive approval, host-operation authorization, retention mechanism and OneDrive root set. The run identity, archive identity and ciphertext name are well formed, and the name begins with the identity | Any unset or malformed |
+| AR2 | Local roots | The evidence root and the staging folder pass `Assert-NsNoReparsePath` and equal their approved entry sets, as roots. The staging folder overlaps no Equity, backup, manifest, source-workspace or Futures path | Any failure |
+| AR3 | Destination and run | The OneDrive root overlaps none of those paths, nor the staging folder, and `Northstar-Equity-OD9-Archives` exists in it. The run folder has no reparse component, inherits the evidence root's entries, and is **closed** (`run-complete.txt` or `RECOVERED`) | Missing; overlap; an open run |
+| AR4 | New identity | No staging folder and no destination file of this identity exists. A new staging folder is made (`New-NsOwnedFolder`) | Either exists |
+| AR5 | Integrity inventory | The SHA-256, size and relative path of every file in the run folder. A reparse point inside STOPs | Any failure |
+| AR6 | Client-side encryption | The approved method reads the run folder only and writes one ciphertext file. Afterwards the staging folder holds only the expected files, the ciphertext is not empty, and the run folder's inventory is unchanged | The stub is not replaced; extra files; empty; the run folder changed |
+| AR7 | Capacity | The ciphertext is smaller than the observed free OneDrive space, recorded with where and when it was observed | Unset; not smaller |
+| AR8 | Local transfer | A no-overwrite byte copy into the destination folder, whose SHA-256 equals the ciphertext's. A `restore-download` folder is made for AR10. Recorded as **cloud completion NOT YET VERIFIED** | The copy fails; a mismatch |
+| AR9 | Cloud completion (phase B) | The cloud copy was observed outside this computer's sync client, at its exact size. The local copy is unchanged. The destination's sharing and account access state is recorded | Unset; the size differs |
+| AR10 | Off-host restoration | The archive is downloaded from the cloud, not copied from the local folder, into `restore-download`, where it must be the only file, with the ciphertext's SHA-256. The approved method decrypts it into a new `restore-content` folder, whose inventory must equal AR5's | Any difference |
+| AR11 | Record | `archive-record.txt`, written once: COMPLETE; the identities and hashes; the destination by folder and file name only, never the profile path; the retention class (register section 34.3, element 4) and mechanism; the cloud observation; the restoration result | It already exists |
+
+**Restoration frequency.** Every archive is restored in AR10 until the owner approves otherwise (register section 37.7).
+
+**Failure:**
+- **Recorded, nothing removed.** The failure is recorded in the archive's staging folder (`failure-<n>.txt`). Nothing is deleted or overwritten: not the staging folder, the local destination file or the cloud copy.
+- **Not verified.** An archive without `archive-record.txt` is not a verified off-host copy. A retry uses a new identity.
+
+TEMPLATE — NOT EXECUTED (the archive functions, pasted verbatim into both archive scripts):
+
+```powershell
+# [od9-lib] OD-9 archive functions (section 27.14). TEMPLATE — NOT EXECUTED.
+# Pasted verbatim into the two archive scripts, after the settings block (27.2) and the run library (27.3).
+# They run no Docker command.
+
+function Invoke-NsApprovedEncryption {
+    # The owner-approved client-side encryption method, written in here only by a reviewed amendment
+    # (register section 37.7). Contract: read $RunPath only; write exactly one new file, $OutputPath;
+    # write no key, passphrase or recovery key to disk.
+    param([string]$RunPath, [string]$OutputPath)
+    throw 'STOP: no client-side encryption method is approved for OD-9 archives; this step is not written'
+}
+
+function Invoke-NsApprovedDecryption {
+    # The matching decryption, written in by the same amendment. Contract: read $CiphertextPath only; recreate
+    # the archived run folder's files directly in the new, empty $OutputFolder.
+    param([string]$CiphertextPath, [string]$OutputFolder)
+    throw 'STOP: no client-side encryption method is approved for OD-9 archives; restoration is not written'
+}
+
+function Get-NsTreeInventory {
+    # 'dir - <relative path>' for each folder and '<SHA-256> <bytes> <relative path>' for each file, ordinally
+    # sorted. It walks the folders itself and STOPs on any reparse point, so no link is followed.
+    param([string]$Root)
+    $reparse = [int][System.IO.FileAttributes]::ReparsePoint
+    $lines = New-Object 'System.Collections.Generic.List[string]'
+    $pending = New-Object 'System.Collections.Generic.Stack[string]'
+    $pending.Push($Root)
+    while ($pending.Count -gt 0) {
+        $dir = $pending.Pop()
+        $rel = $dir.Substring($Root.Length).TrimStart([char]'\'); if ($rel -eq '') { $rel = '.' }
+        $lines.Add("dir - $rel")
+        foreach ($item in @(Get-ChildItem -LiteralPath $dir -Force)) {
+            if (([int]$item.Attributes -band $reparse) -ne 0) { throw "STOP: $($item.FullName) is a reparse point; an archive inventory follows no link" }
+            if ($item.PSIsContainer) { $pending.Push($item.FullName); continue }
+            $lines.Add("$(Get-NsSha256 $item.FullName 'archived file') $($item.Length) $($item.FullName.Substring($Root.Length).TrimStart([char]'\'))")
+        }
+    }
+    $arr = $lines.ToArray(); [System.Array]::Sort($arr, [System.StringComparer]::Ordinal)
+    return ,$arr
+}
+
+function Initialize-NsArchive {
+    # AR1 to AR3: authorization, the local roots, the destination boundary and the run. Creates nothing.
+    Assert-NsSession
+    $script:NsCurrentStep = 'ar1'
+    foreach ($n in @('ArchiveApproval', 'ArchiveHostAuthorization', 'RetentionMechanism', 'OneDriveRoot')) {
+        $v = Get-Variable -Name $n -ValueOnly
+        if ($v -isnot [string] -or [string]::IsNullOrWhiteSpace($v) -or $v -match '[<>]') { throw "STOP: archive input `$$n is unset" }
+    }
+    if ($ArchiveRunId -cnotmatch '^northstar-od7-[a-z0-9]+-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$') { throw 'STOP: the run to archive is not a run identity' }
+    if ($ArchiveId -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') { throw 'STOP: the archive identity is unset or not allowed' }
+    if ($ArchiveCiphertextName -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$' -or -not $ArchiveCiphertextName.StartsWith("$ArchiveId.", [System.StringComparison]::Ordinal)) {
+        throw 'STOP: the ciphertext name must be a plain name beginning with the archive identity'
+    }
+    # AR2: the local roots
+    $script:NsCurrentStep = 'ar2'
+    $script:ArEvidenceRoot = Resolve-NsFullPath $EvidenceRoot 'evidence root'
+    Assert-NsNoReparsePath $script:ArEvidenceRoot 'evidence root'
+    Assert-NsApprovedAcl -Path $script:ArEvidenceRoot -Approved $ApprovedAclEvidenceRoot -What 'evidence root' -Root
+    $script:ArStaging = Resolve-NsFullPath $ArchiveStagingRoot 'archive staging folder'
+    Assert-NsNoReparsePath $script:ArStaging 'archive staging folder'
+    Assert-NsApprovedAcl -Path $script:ArStaging -Approved $ApprovedAclArchiveStaging -What 'archive staging folder' -Root
+    $local = @(@($script:ArEvidenceRoot, 'evidence root'), @($BackupRoot, 'backup root'), @($ApprovedManifestDir, 'approved manifest directory'),
+               @($SourceWorkspace, 'source workspace'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'))
+    foreach ($o in $local) { if (Test-NsPathOverlap $script:ArStaging $o[0] 'archive staging folder' $o[1]) { throw "STOP: the archive staging folder overlaps the $($o[1])" } }
+    # AR3: the destination (Cloud Files: separation only, no reparse gate) and the closed run
+    $script:NsCurrentStep = 'ar3'
+    $oneDrive = Resolve-NsFullPath $OneDriveRoot 'OneDrive root'
+    if (Test-NsPathOverlap $oneDrive $script:ArStaging 'OneDrive root' 'archive staging folder') { throw 'STOP: the OneDrive root overlaps the archive staging folder' }
+    foreach ($o in $local) { if (Test-NsPathOverlap $oneDrive $o[0] 'OneDrive root' $o[1]) { throw "STOP: the OneDrive root overlaps the $($o[1])" } }
+    $script:ArDestination = [System.IO.Path]::Combine($oneDrive, 'Northstar-Equity-OD9-Archives')
+    if (-not [System.IO.Directory]::Exists($script:ArDestination)) { throw 'STOP: the OneDrive folder Northstar-Equity-OD9-Archives does not exist' }
+    $script:ArRun = [System.IO.Path]::Combine($script:ArEvidenceRoot, $ArchiveRunId)
+    Assert-NsNoReparsePath $script:ArRun 'archived run folder'
+    Assert-NsInheritedChildAcl -Path $script:ArRun -Root $script:ArEvidenceRoot
+    if (-not (Test-NsRunClosed $script:ArRun)) { throw "STOP: run $ArchiveRunId is not closed; only a closed run is archived" }
+    $script:ArFolder = [System.IO.Path]::Combine($script:ArStaging, $ArchiveId)
+    $script:ArCipher = [System.IO.Path]::Combine($script:ArFolder, $ArchiveCiphertextName)
+    $script:ArDestFile = [System.IO.Path]::Combine($script:ArDestination, $ArchiveCiphertextName)
+}
+```
+
+TEMPLATE — NOT EXECUTED (phase A, a complete saved script):
+
+```powershell
+# [od9-archive] OD-9 archive, phase A: AR1 to AR8 (section 27.14). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the run library (27.3) and the archive functions (27.14).
+$ArchiveApproval           = '<OWNER OD-9 ARCHIVE APPROVAL REFERENCE: method, key custody, identity, retention, transfer, restoration>'
+$ArchiveHostAuthorization  = '<OWNER HOST-OPERATION AUTHORIZATION REFERENCE>'
+$RetentionMechanism        = '<OWNER-APPROVED RETENTION MECHANISM REFERENCE>'
+$ArchiveStagingRoot        = '<ARCHIVE STAGING FOLDER (owner decision)>'
+$ApprovedAclArchiveStaging = @('<OWNER-APPROVED ACL ENTRY SET OF THE ARCHIVE STAGING FOLDER>')
+$OneDriveRoot              = '<PERSONAL ONEDRIVE ROOT AS OBSERVED ON PARADOX; kept in the local archive record, never in governance>'
+$ArchiveRunId              = '<RUN_ID of the closed run to archive>'
+$ArchiveId                 = '<ARCHIVE_ID under the approved convention>'
+$ArchiveCiphertextName     = '<ARCHIVE_ID>.<extension of the approved method>'
+$ObservedFreeBytes         = '<FREE ONEDRIVE BYTES, observed for this archive>'
+$ObservedFreeSource        = '<WHERE AND WHEN THE FREE SPACE WAS OBSERVED>'
+$Ev = $null
+try {
+    Initialize-NsArchive                                                             # AR1 to AR3
+    # AR4: a new identity; nothing existing is reused or overwritten
+    $script:NsCurrentStep = 'ar4'
+    if ([System.IO.Directory]::Exists($script:ArFolder) -or [System.IO.File]::Exists($script:ArFolder)) { throw "STOP: archive $ArchiveId already exists in staging; an identity is never reused" }
+    if (@(Get-ChildItem -LiteralPath $script:ArDestination -Force -Filter "$ArchiveId*").Count -ne 0) { throw "STOP: the destination already holds an archive named $ArchiveId*; never overwritten or reused" }
+    $script:Ev = New-NsOwnedFolder -Root $script:ArStaging -Name $ArchiveId
+    Write-NsEvidence -Name 'archive-state.txt' -Lines @("archive $ArchiveId", "run $ArchiveRunId", "approval $ArchiveApproval",
+        "authorization $ArchiveHostAuthorization", "started-utc $([DateTime]::UtcNow.ToString('o'))")
+    # AR5: the integrity inventory of the closed run
+    $script:NsCurrentStep = 'ar5'
+    $before = Get-NsTreeInventory $script:ArRun
+    Write-NsEvidence -Name 'ar5-inventory.txt' -Lines $before
+    # AR6: client-side encryption, by the approved method only
+    $script:NsCurrentStep = 'ar6'
+    Invoke-NsApprovedEncryption -RunPath $script:ArRun -OutputPath $script:ArCipher
+    $names = @(Get-ChildItem -LiteralPath $Ev -Force | ForEach-Object { $_.Name } | Sort-Object)
+    $expected = @(@('ar5-inventory.txt', 'archive-state.txt', $ArchiveCiphertextName) | Sort-Object)
+    if (($names -join '|') -cne ($expected -join '|')) { throw "STOP: the staging folder holds other than the expected files: $($names -join ', ')" }
+    if (((Get-NsTreeInventory $script:ArRun) -join "`n") -cne ($before -join "`n")) { throw 'STOP: the archived run folder changed during encryption' }
+    $cipherSha = Get-NsSha256 $script:ArCipher 'ciphertext'
+    $cipherLen = (New-Object System.IO.FileInfo($script:ArCipher)).Length
+    if ($cipherLen -le 0) { throw 'STOP: the ciphertext is empty' }
+    Write-NsEvidence -Name 'ar6-ciphertext.txt' -Lines @("$cipherSha $cipherLen $ArchiveCiphertextName")
+    # AR7: capacity, against the observed free space
+    $script:NsCurrentStep = 'ar7'
+    if ($ObservedFreeBytes -cnotmatch '^[0-9]{1,18}$' -or [string]::IsNullOrWhiteSpace($ObservedFreeSource) -or $ObservedFreeSource -match '[<>]') { throw 'STOP: the observed free OneDrive space is not recorded' }
+    if ($cipherLen -ge [int64]$ObservedFreeBytes) { throw 'STOP: the archive does not fit the observed free OneDrive space' }
+    Write-NsEvidence -Name 'ar7-capacity.txt' -Lines @("ciphertext-bytes $cipherLen", "observed-free-bytes $ObservedFreeBytes", "observed $ObservedFreeSource")
+    # AR8: a byte copy into the destination that never overwrites; the local copy is NOT the off-host copy
+    $script:NsCurrentStep = 'ar8'
+    try { [System.IO.File]::Copy($script:ArCipher, $script:ArDestFile, $false) } catch { throw "STOP: the archive could not be copied to the destination: $($_.Exception.Message)" }
+    if ((Get-NsSha256 $script:ArDestFile 'local destination copy') -cne $cipherSha) { throw 'STOP: the local destination copy differs from the ciphertext' }
+    [void](New-NsOwnedFolder -Root $Ev -Name 'restore-download')
+    Write-NsEvidence -Name 'ar8-transfer.txt' -Lines @("destination Northstar-Equity-OD9-Archives\$ArchiveCiphertextName", "local-copy-sha256 $cipherSha",
+        'cloud completion NOT YET VERIFIED (AR9); restoration NOT YET TESTED (AR10)')
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+}
+```
+
+TEMPLATE — NOT EXECUTED (phase B, a complete saved script, run after the cloud copy has been observed and downloaded):
+
+```powershell
+# [od9-verify] OD-9 archive, phase B: AR9 to AR11 (section 27.14). TEMPLATE — NOT EXECUTED.
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version 2.0
+# Paste here, verbatim: the settings block (27.2), the run library (27.3), the archive functions (27.14) and the
+# phase A inputs of this archive, unchanged.
+$CloudObservation   = '<WHERE AND WHEN THE CLOUD COPY WAS SEEN, OUTSIDE THIS COMPUTER''S SYNC CLIENT>'
+$CloudObservedBytes = '<BYTE SIZE OF THE CLOUD COPY AS SEEN>'
+$AccessObservation  = '<SHARING AND ACCOUNT ACCESS STATE OF THE DESTINATION, AS RECORDED BY THE OWNER>'
+$DownloadedFileName = '<NAME OF THE FILE DOWNLOADED FROM THE CLOUD INTO restore-download>'
+$Ev = $null
+try {
+    Initialize-NsArchive                                                             # AR1 to AR3 again
+    # AR9: cloud completion, observed outside the sync client
+    $script:NsCurrentStep = 'ar9'
+    Assert-NsNoReparsePath $script:ArFolder 'archive staging folder of this archive'
+    Assert-NsInheritedChildAcl -Path $script:ArFolder -Root $script:ArStaging
+    $script:Ev = $script:ArFolder
+    if (-not [System.IO.File]::Exists([System.IO.Path]::Combine($Ev, 'ar8-transfer.txt'))) { throw 'STOP: phase A did not complete for this archive' }
+    if ([System.IO.File]::Exists([System.IO.Path]::Combine($Ev, 'archive-record.txt'))) { throw 'STOP: this archive is already recorded; a record is never rewritten' }
+    foreach ($n in @('CloudObservation', 'AccessObservation')) {
+        $v = Get-Variable -Name $n -ValueOnly
+        if ([string]::IsNullOrWhiteSpace($v) -or $v -match '[<>]') { throw "STOP: `$$n is not recorded" }
+    }
+    $c = (Read-NsLines ([System.IO.Path]::Combine($Ev, 'ar6-ciphertext.txt')) 'ciphertext record')[0].Split([char]' ')
+    $cipherSha = $c[0]; $cipherLen = [int64]$c[1]
+    if ($CloudObservedBytes -cnotmatch '^[0-9]{1,18}$' -or [int64]$CloudObservedBytes -ne $cipherLen) { throw 'STOP: the cloud copy was not observed at the exact ciphertext size' }
+    if ((Get-NsSha256 $script:ArDestFile 'local destination copy') -cne $cipherSha) { throw 'STOP: the local destination copy changed' }
+    Write-NsEvidence -Name 'ar9-cloud.txt' -Lines @("observed $CloudObservation", "bytes $CloudObservedBytes", "access $AccessObservation")
+    # AR10: restoration from the cloud copy
+    $script:NsCurrentStep = 'ar10'
+    if ($DownloadedFileName -cnotmatch '^[^\\/:*?"<>|]+$') { throw 'STOP: the downloaded file name is unset or not a plain name' }
+    $dlDir = [System.IO.Path]::Combine($Ev, 'restore-download')
+    $items = @(Get-ChildItem -LiteralPath $dlDir -Force)
+    if ($items.Count -ne 1 -or $items[0].Name -cne $DownloadedFileName) { throw 'STOP: restore-download must hold exactly the downloaded archive' }
+    $dl = [System.IO.Path]::Combine($dlDir, $DownloadedFileName)
+    Assert-NsNoReparsePath $dl 'downloaded archive' -Leaf File
+    if ((Get-NsSha256 $dl 'downloaded archive') -cne $cipherSha) { throw 'STOP: the archive downloaded from the cloud differs from the ciphertext' }
+    $out = New-NsOwnedFolder -Root $Ev -Name 'restore-content'
+    Invoke-NsApprovedDecryption -CiphertextPath $dl -OutputFolder $out
+    $orig = @((Read-NsLines ([System.IO.Path]::Combine($Ev, 'ar5-inventory.txt')) 'AR5 inventory') | Where-Object { $_ -ne '' })
+    if (((Get-NsTreeInventory $out) -join "`n") -cne ($orig -join "`n")) { throw 'STOP: the restored content differs from the AR5 inventory' }
+    Write-NsEvidence -Name 'ar10-restoration.txt' -Lines @('restored from the cloud copy; inventory equals ar5-inventory.txt', "ciphertext-sha256 $cipherSha")
+    # AR11: the record, written once
+    $script:NsCurrentStep = 'ar11'
+    Write-NsEvidence -Name 'archive-record.txt' -Lines @('outcome COMPLETE', "archive $ArchiveId", "run $ArchiveRunId", "ciphertext-sha256 $cipherSha", "bytes $cipherLen",
+        "destination Northstar-Equity-OD9-Archives\$ArchiveCiphertextName", "approval $ArchiveApproval",
+        "retention OD-9 policy (register section 34.3, element 4); mechanism $RetentionMechanism; no automatic deletion",
+        "cloud $CloudObservation", 'restoration VERIFIED (AR10)', "utc $([DateTime]::UtcNow.ToString('o'))")
+} catch {
+    if ($null -ne $Ev) { Write-NsFailure $_ }
+    throw
+}
+```
 
 ## Appendix A: record templates
 
@@ -2792,6 +3497,23 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Authorized executor | |
 | Time window and scope | One build only; no retry |
 | Preflight record E1 to E19 attached | |
+
+*Fields added 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)).*
+- **Observed facts only.** Each value is an observation on PARADOX, with its source and time. A fact not established is written **UNKNOWN**, never assumed.
+- **Fills the settings block.** These fields fill the matching settings (section 27.2). An unfilled field leaves its placeholder, and the first function that needs it STOPs.
+
+| Field | Value |
+| --- | --- |
+| Source workspace path (`<NORTHSTAR_SOURCE_WORKSPACE>`): the actual path, and how it was established | |
+| Active Futures deployment path (`<FUTURES_DEPLOY_DIR>`): the path, and the authoritative source that confirms it (for example the Compose project labels of the running Futures containers) | |
+| Futures evidence path or paths (`<FUTURES_EVIDENCE_ROOT>`): each active location, and the authoritative source that confirms it. Any other Futures location seen, such as a staging folder, with its status | |
+| Futures scheduled-task scope: `Northstar India Operations`, and any additional CME task confirmed on the host by its exact name, or ABSENT, or UNKNOWN | |
+| Futures snapshot scope approval (`$FuturesScopeApproval`) and `.env` handling (`$FuturesEnvMode`), each by owner reference (section 27.3.1) | |
+| Equity roots: the evidence root, the approved manifest directory and its intermediate parent, the backup root, and the OD-9 archive staging folder, as applicable | |
+| For each Equity root: the approved ACL entry set (owner reference) and the actual `Get-NsAclLines` output, with the host-preparation run (section 27.13, HP8) | |
+| Filesystem and reparse isolation evidence: `Assert-NsNoReparsePath` results for every Equity root and every compared path; drive type and SUBST check; overlap results | |
+| OD-9 archive: destination folder name (`Northstar-Equity-OD9-Archives`, never the profile path); archive approval and readiness references; the first verified archive (section 27.14, AR11) | |
+| BitLocker protection of the drive holding each root: **as observed**, with the command, time and result, or **UNKNOWN** | |
 
 ### A2. Provisioning execution record
 
@@ -2831,6 +3553,14 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Approved content scope | SYNTHETIC; profile `northstar.equity-sealed-journey-profile/1` |
 | Source and build identity | |
 | Approved manifest storage location | |
+| *Added 2026-12-07 ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)):* approved manifest directory (OD-4; `$ApprovedManifestDir`). A directory, never the manifest's path | |
+| Manifest file name approved for this S1 candidate (`$A4ManifestFileName`) | |
+| Full approved manifest **file** path: the directory plus that file name (`$Manifest`) | |
+| Approved manifest SHA-256: the exact candidate bytes accepted (`$A4ManifestSha256`) | |
+| Approved database SHA-256 (`$A4DatabaseSha256`) | |
+| Independent owner-controlled record location (`$A4Source`). **Authoritative** | |
+| Record reference (`$A4Reference`) and approval identity (`$A4ApprovalIdentity`) | |
+| Local anchor copy (optional): reference and protection. **NOT AUTHORITATIVE**: never a source of the A4 inputs | |
 | Approved directory inventories (original; restored) | |
 | Read-only transition evidence | |
 | Sealing helpers (section 27.6): IDs, SL3 and SL6 owner and mode output, SL4 and SL7 result lines, removal | |
@@ -2868,6 +3598,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Invalid-backup drill results (section 12.3), if a drill | |
 | Drill copies (section 27.9): folder, alteration, hashes before and after, plain and `--full` result lines and exit codes | |
 | Helper IDs, mount maps and removal (section 27.3) | |
+| *Added 2026-12-07:* manifest recovery (section 27.5.4), if any: the route (18 or 19), the failure run, the recovery authorization, the A4 record confirmation, the MR run and its outcome; for route 19, the owner's disposition of the object present | |
 | Final acceptance by the owner | |
 
 ### A7. Pre-serve record
@@ -2906,7 +3637,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation), 29 (OD-7 PV evidence reconciliation), 30 (OD-7 focused and host-only PV results), 31 (OD-7 owner decision and closure readiness), 32 (OD-7 host template completion), 33 (OD-7 owner acceptance), 34 (OD-4 and OD-9 policy approval), 35 (OD-9 off-host destination) and 36 (OD-4 and OD-9 conditional host-path selection)
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation), 29 (OD-7 PV evidence reconciliation), 30 (OD-7 focused and host-only PV results), 31 (OD-7 owner decision and closure readiness), 32 (OD-7 host template completion), 33 (OD-7 owner acceptance), 34 (OD-4 and OD-9 policy approval), 35 (OD-9 off-host destination), 36 (OD-4 and OD-9 conditional host-path selection) and 37 (D05-R executable-review preparation)
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
