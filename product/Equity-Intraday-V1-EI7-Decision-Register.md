@@ -210,6 +210,14 @@
 > - **Not ready.** Criterion 6 is **NOT MET**, with a staged resolution **PROPOSED**; criteria 2, 5, 7, 8, 9 and 10 are **PARTIAL**. No owner decision is recorded, and nothing is authorized.
 > - **Unchanged.** OD-4 and OD-9 stay **POLICY APPROVED; CONDITIONAL PATH(S) SELECTED; OPERATIONAL VERIFICATION PENDING**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS** and is not reopened. PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; D05-01 to D05-18 stay **PLANNED**.
 
+> **Note, 2026-12-09 (criterion 2: historical CI logs recovered).** The bullets and notes above are not rewritten.
+>
+> - **Recovered.** The owner downloaded the historical job logs of T1's two CI runs, 46502587945 and 46518108250. Their reconciliation is recorded in [section 37.4](#374-criterion-2-recovered-historical-ci-evidence-2026-12-09).
+> - **Directly verified:** the tested API commits; the three dependency checkout SHAs; the Linux runner; the Ruff and format results; both pytest summaries (1,506 passed, 140 skipped); the verifier module's progress; a file-level skip inventory.
+> - **Corroborated:** `f03`, `f05`, `r03` and `r06` pass, through module-level progress.
+> - **Not established:** the identity and reason of each of the 140 skips; the internal branch `r03` took.
+> - **Status.** Criterion 2 stays **PARTIAL**: whether the file-level skip inventory satisfies "the skip list" is the **owner's determination**. No owner decision is recorded; every other status is unchanged.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -2937,6 +2945,11 @@ This matches the D05-R runbook (its section 2, F9 to F15). No runbook procedure 
 
 A static and collection-only analysis predicts exactly 140 Linux skips, consistent with those POSIX tests having run. That is analysis, not CI evidence ([runbook section 22](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md#22-d05-t1-linux-ci-evidence-reconciliation)). EI7H-D02 does not apply.
 
+> **Update, 2026-12-09.** The text above is not rewritten. Both runs' job logs have since been recovered, and their reconciliation is in [section 37.4](#374-criterion-2-recovered-historical-ci-evidence-2026-12-09).
+>
+> - **Superseded.** The "not established" list above is superseded for: the tested API commits (`cb3c244`, `3399233`), the three dependency checkout SHAs, both pytest summaries (1,506 passed and 140 skipped in each run), and a file-level skip inventory. The owner-supplied Linux figures (131.57 s) belong to run 46502587945.
+> - **Still not established:** the identity and reason of each skipped test, and the internal branch `r03` took.
+
 ### 22.5 Effect on D05-R
 
 - Runbook criterion 1 (T1 merged and re-confirmed) is **met**.
@@ -4822,7 +4835,7 @@ Assessed against the merged sources on 2026-12-07. **The owner has determined no
 | # | Requirement | Evidence and source | Assessment | What remains before owner executable approval | Gate |
 | --- | --- | --- | --- | --- | --- |
 | 1 | T1 (PR #50) merged; runbook sections 2 and 8 re-confirmed; merged tree equal to `3b4b202` | Merge commit `3399233`, tree identical (section 22.2). On 2026-12-07 the `equity_db_verify` package on northstar-api `develop` is unchanged since `3399233` | **MET** | Nothing | — |
-| 2 | T1 Linux CI reconciled for the run that tested the merged content | Run IDs, success conclusions and step results established (section 22.4). The job-log details are not obtained (section 37.4) | **PARTIAL** | Section 37.4 | Preparation |
+| 2 | T1 Linux CI reconciled for the run that tested the merged content | *Updated 2026-12-09.* The historical job logs are **recovered** (section 37.4). Directly verified: the run IDs; the tested API commits (`cb3c244`, and `3399233` for the merged content); the three dependency checkout SHAs; the Ruff and format results; both pytest summaries (1,506 passed, 140 skipped). `f03`, `f05`, `r03` and `r06` are PASS by module-level corroboration. A file-level skip inventory of 140. Not established: each skip's identity and reason, and the `r03` branch | **PARTIAL** | The owner's determination whether the file-level skip inventory satisfies "the skip list", or whether further evidence is needed (section 37.4) | Preparation |
 | 3 | D05-T2 dispositioned, and any slice merged with independent CI | Authorized 2026-12-01; northstar-infrastructure #74 (`0998d42`); CI success (section 23) | **MET** | Nothing | — |
 | 4 | The verifier's actual capabilities match every procedure step | T1 at `3399233` (`cli.py`) offers exactly `candidate --database PATH` and `verify --database PATH --manifest PATH [--full]`. Its stderr result line has modes `candidate`, `verify` and `verify-full`, and its exit codes are 0 to 13 (only 0 succeeds). Every T1 call in the templates uses only these, with absolute in-container paths: CV4, CV6, SL4, SL7, B2, B4, B5, R7, R12, drill 0 and drills 1 to 3. Each expected result line matches the source. T1 writes a manifest only to stdout, and the capture (CV4) saves it. Approval stays outside T1 (A4, MP) | **MET at source level** | The owner's confirmation. At runtime, plain `verify` through the read-only bind is the mandatory drill 0 checkpoint (PV-6 stays **PARTIAL**) | Preparation (determination); runtime (drill 0) |
 | 5 | The new-target controls of section 7 are enforceable on the chosen host (E1 to E4) | E3 decided (Z5, Option B). E4 by NV3 to NV5: absence in the exact inventory, explicit creation, labelled identity. Also the NV7 emptiness check and the P1 pre-build guards. PV-1, PV-3, PV-4 and PV-5 accepted within their focused disposable scope (section 33.2). E2: Docker 29.8.0 (operator-reported). E1, the volume's filesystem, is not recorded | **PARTIAL** | The owner's determination whether the focused-scope evidence plus the first-use STOPs suffice. E1 is recorded at P0 | Preparation; P0 (runtime) |
@@ -4847,25 +4860,85 @@ Assessed against the merged sources on 2026-12-07. **The owner has determined no
 - a resolution of criterion 6;
 - the owner's determinations on criteria 4, 5, 7, 8, 9 and 10.
 
-### 37.4 Criterion 2: CI provenance still owed
+### 37.4 Criterion 2: recovered historical CI evidence (2026-12-09)
 
-The runs are 46502587945 (`pull_request`, head `3b4b202`) and 46518108250 (`push` to `develop`, `3399233`). Their job logs are needed for:
+*Rewritten 2026-12-09.* The version of 2026-12-07 recorded the job logs as not obtained. The owner has since downloaded both historical job-log archives, and this subsection reconciles them.
+- **What it supersedes.** The "not established" items of section 22.4, to the extent stated below.
+- **What it does not do.** It makes no owner determination.
 
-| Detail | Status on 2026-12-07 |
+**Criterion 2 requires** (runbook section 24) reconciliation, for the run that tested the merged content, of:
+- the run ID;
+- the tested API commit;
+- all three dependency checkout SHAs;
+- the Ruff and format results;
+- the outcomes of `f03`, `f05`, `r03` and `r06`;
+- the skip list.
+
+**Sources and custody:**
+
+| Item | Value |
 | --- | --- |
-| The API commit actually tested | **NOT ESTABLISHED**. By `actions/checkout` default, `cb3c244` and `3399233`, both with the merged tree (inference, section 22.4) |
-| The dependency checkout SHAs | **NOT ESTABLISHED**. Inferred as `29bd34a`, `1d17499` and `e9b8f28` (section 22.4) |
-| The pytest summary of each run | **NOT ESTABLISHED**. The owner supplied Linux 1,506 passed, 140 skipped, without naming the run |
-| The skipped tests | **NOT ESTABLISHED**. A static analysis predicts 140; that is analysis, not CI evidence |
-| The outcomes of `f03`, `f05`, `r03` (and its branch) and `r06` | **NOT ESTABLISHED** |
+| Reconciliation | `Northstar_D05R_Criterion2_CI_Evidence_Reconciliation.md`, prepared on 2026-12-09 from the two downloaded archives. This record states its findings; **this record did not itself open the archives** |
+| Archive, run 46502587945 | `logs_125779599178.zip`; SHA-256 `52e28592e87174f7bca0a44728813d899296ba516b810932d93be2e2af1439d4` |
+| Archive, run 46518108250 | `logs_125821104763.zip`; SHA-256 `4cc115378d3ced4888bce298c26c345d5101f16a8191cebf37bb8b0980146905` |
+| Storage | Held by the owner outside the repositories. No permanent location is recorded, and no archive or raw log is committed |
+| Run-to-archive mapping | **Source.** The read-only GitHub REST investigation of 2026-12-09: unauthenticated requests for the runs, jobs, check runs and branch activity. **Consistency.** It agrees with each archive's `test/system.txt` ref: `refs/pull/50/merge` for 46502587945, and `refs/heads/develop` for 46518108250. **Limit.** The archives do not themselves embed the run IDs |
+| Runs | Both: `Northstar-Dhruba/northstar-api`, workflow `.github/workflows/python-ci.yml`, job `test`, attempt 1, 2026-11-30 UTC, conclusion **success**. **Run 46502587945 / job 142144263126:** PR #50 validation, workflow head `3b4b202`. **Run 46518108250 / job 142199132080:** post-merge `push` to `develop`, head `3399233`. Run 46518108250 tested the merged content |
 
-**Why not obtained.**
-- **Authentication needed.** The job-log endpoint needs repository-admin authentication. This slice had no authenticated GitHub access: no GitHub CLI is installed on the engineering machine, and stored git credentials were not used. Nothing is inferred into the table above as evidence.
-- **The logs can expire.** GitHub's default log retention is 90 days; the repository's own setting was not checked.
+**Directly verified** (from the job logs, per the reconciliation; line numbers are those of each archive's `0_test.txt`):
 
-**Status: PARTIAL.**
-- **No provenance exception.** None is proposed; EI7H-D02 is historical and does not apply (section 20.9).
-- **Action.** The owner, as repository admin, downloads both job logs and records the five details. Otherwise, the owner explicitly decides how criterion 2 is disposed.
+| Item | Run 46502587945 | Run 46518108250 | Log lines (46502587945 / 46518108250) |
+| --- | --- | --- | --- |
+| API commit actually checked out | `cb3c244e9387aa6503892d193604e43b28abd4b3` (the PR test merge) | `3399233ec467c6064a000aaf13621bc171b4d0b6` (merged `develop`) | 129–130 / 116–117 |
+| northstar-core checkout | `29bd34ac97810e6b471ed6c2ba4618ebaa57d9c6` | Same | 205–206 / 192–193 |
+| northstar-application checkout | `1d17499d0fdf7b70207a7786bc71f6dbac452858` | Same | 281–282 / 268–269 |
+| northstar-infrastructure checkout | `e9b8f2863659f8583d7b539d22f7188ff77662b2` | Same | 357–358 / 344–345 |
+| Runner | Ubuntu 26.04.1 LTS; image `ubuntu-26.04`, version 20261122.9.1 | Same | 11–20 / 11–20 |
+| Python; pytest | 3.13.18; 9.1.1 | Same | Not given by the reconciliation |
+| Ruff check; Ruff format | PASS ("All checks passed!"); PASS ("97 files already formatted") | Same | 554–567 / 541–554 |
+| Pytest summary (`uv run pytest`) | 1,506 passed, 140 skipped, 131.57 s; no failure or error reported | 1,506 passed, 140 skipped, 134.32 s; no failure or error reported | 651 / 638 |
+| Verifier module, `tests/test_ei7e_d05_t1_sealed_db_verifier.py` | 93 passed, 0 skipped | Same | 586–587 / 573–574 |
+
+**Notes on the checkout SHAs:**
+- **Source of each SHA.** Each is the output of `git log -1 --format=%H` immediately after its checkout. None is a workflow head SHA.
+- **Tree equality.** The logs prove the two different API SHAs, not tree equality. That `cb3c244` and `3399233` share tree `dfe5613` comes from the source review of section 22.2.
+
+**Reconciliation checks by this record (2026-12-09):**
+- **The full SHAs resolve.** All four SHAs exist as commits: in the local repositories, and for `cb3c244` through the GitHub API.
+- **Dependencies match the branch state.** The three dependency SHAs equal the `develop` heads during both runs, according to the repositories' branch activity. Nothing was pushed to those branches between 2026-11-30 20:07 and 21:37 UTC.
+- **The totals reconcile.** Each run's 1,506 + 140 = 1,646 equals the collected total of runbook section 22. The six file-level skip counts below sum to 140. The owner-supplied figures of section 22.4 (131.57 s) belong to run 46502587945.
+- **The module count matches.** A collection-only listing of the verifier module at `3399233` (unchanged on `develop`) gives 93 items. This is a source fact, not CI evidence.
+
+**Corroborated: the named verifier cases:**
+
+| Case | Conclusion | Basis | Limitation |
+| --- | --- | --- | --- |
+| `f03`, `f05`, `r06` | **PASS — MODULE-LEVEL CORROBORATION** | Each is collected once, unparametrized, in the verifier module at `3399233`. In both runs that module shows 93 passed and **0 skipped**, so none of their runtime skip conditions applied | The historical default output prints no test names, so no individually named result exists |
+| `r03` | **PASS — MODULE-LEVEL CORROBORATION** | As above | As above. **The internal accepted branch (replacement detected, or prevented) is not established** |
+
+**File-level skip inventory** (directly verified; identical in both runs):
+
+| Test file | Skips per run |
+| --- | --- |
+| `tests/test_ei7g_operator_target_safety.py` | 1 |
+| `tests/test_fg93_reviewed_candle_acceptance.py` | 3 |
+| `tests/test_india8e_indian_deployment.py` | 1 |
+| `tests/test_india_windows_docker_acceptance.py` | 14 |
+| `tests/test_india_windows_operations_scheduler.py` | 120 |
+| `tests/test_operations_lock.py` | 1 |
+| **Total** | **140** |
+
+This file-level distribution is consistent with the static skip analysis of runbook section 22. That consistency is not an identification of the skipped tests.
+
+**Not established:**
+- **The skipped tests.** The identity and reason of each of the 140 skipped tests. Default `uv run pytest` output gives only per-file `s` progress, with no `-rs` reasons or verbose names.
+- **The `r03` branch.** Which internal accepted branch `r03` took.
+- **No substitute.** A later execution of those tests would be new evidence, with its own provenance, and not historical CI evidence. None is used here.
+
+**Status: PARTIAL — owner determination pending.**
+- **The logs are recovered.** The historical logs are no longer the obstacle. Directly verified: the run ID, the tested API commit, the three dependency checkout SHAs, the Ruff and format results, and the pytest summaries. `f03`, `f05`, `r03` and `r06` are PASS by module-level corroboration.
+- **The owner decides.** Criterion 2 names "the skip list". Whether the recovered file-level inventory satisfies it is the owner's determination (section 37.7, C1-2). So is the alternative: whether further evidence is needed, and with what provenance.
+- **Nothing weakened.** This record neither weakens the criterion nor marks it MET. No provenance exception is proposed, and EI7H-D02 does not apply (section 20.9).
 
 ### 37.5 Criterion 6: the A4 and S1 sequencing issue
 
@@ -4928,7 +5001,7 @@ An A4 record and its digests can exist only after an authorized S1. S1 needs D05
 | # | Decision | Notes |
 | --- | --- | --- |
 | C1-1 | Criterion 6 | Section 37.5, proposed wording |
-| C1-2 | The criteria determinations | Section 37.3: 4, 5, 7, 8, 9 and 10; criterion 2 per section 37.4. For criterion 7, the route 19 disposition approach, including where an invalid manifest object is preserved (`<QUARANTINE_LOCATION>` is not selected) |
+| C1-2 | The criteria determinations | Section 37.3: 4, 5, 7, 8, 9 and 10. For criterion 2, whether the recovered file-level skip inventory satisfies "the skip list", or whether further evidence is needed, and with what provenance (section 37.4). For criterion 7, the route 19 disposition approach, including where an invalid manifest object is preserved (`<QUARANTINE_LOCATION>` is not selected) |
 | C1-3 | The template delta of section 37.2 | Accept as documentation-ready, or with changes |
 | C1-4 | The approved ACL entry sets | For the evidence root, the manifest directory, the intermediate directory and the archive staging folder, each as `Get-NsAclLines` lines. The owner and the principals come from PARADOX; none is assumed. For reference only: the backup root's pattern (section 28.2) is the only one with Docker bind evidence (the UID access test) |
 | C1-5 | Custody of the independent A4 record | Where it is kept, and how it is protected from PARADOX's normal manifest placement; the reference form; the approval identity form; whether a local anchor copy is used, and its path and protection (never authoritative) |
@@ -5019,6 +5092,7 @@ An A4 record and its digests can exist only after an authorized S1. S1 needs D05
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION**. Not yet eligible for executable approval (section 37.3) |
 | Runbook section 24 | Criteria 1 and 3 **MET**; 4 **MET at source level**; 2, 5, 7, 8, 9 and 10 **PARTIAL**; 6 **NOT MET** (staged resolution **PROPOSED**). None owner-determined |
+| Criterion 2 evidence (2026-12-09) | Historical CI logs **recovered** and reconciled (section 37.4). **PARTIAL**: the owner's determination of skip-list sufficiency is pending. Not MET |
 | D05-R-P1 template delta | **TEMPLATE — NOT EXECUTED**; mock-tested (90 of 90); **not owner-reviewed**; **not host-verified** |
 | Failure routes 18 and 19 | **DOCUMENTED MECHANISM** (runbook section 27.5.4); **not owner-accepted**; **not runtime-verified**. The route 19 disposition is a manual STOP with owner escalation |
 | OD-4 | **POLICY APPROVED; CONDITIONAL PATH SELECTED; OPERATIONAL VERIFICATION PENDING**; unchanged |
