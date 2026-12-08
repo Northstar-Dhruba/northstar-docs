@@ -218,6 +218,19 @@
 > - **Not established:** the identity and reason of each of the 140 skips; the internal branch `r03` took.
 > - **Status.** Criterion 2 stays **PARTIAL**: whether the file-level skip inventory satisfies "the skip list" is the **owner's determination**. No owner decision is recorded; every other status is unchanged.
 
+> **Note, 2026-12-09 (D05-R owner criteria determinations).** The bullets and notes above are not rewritten.
+>
+> - **Decisions.** The owner made determinations on runbook section 24, criteria 2 and 4 to 10 ([section 38](#38-d05-r-owner-criteria-determinations-2026-12-09)):
+>   - **criterion 2:** approved, with a documented limitation;
+>   - **criterion 4:** approved;
+>   - **criteria 5 and 6:** staged interpretations approved;
+>   - **criterion 7:** approved at documentation level;
+>   - **criterion 8:** a staged mandatory-gate approach approved, with an explicit P0 mapping for E9, E16 and E17;
+>   - **criterion 9:** approved at design level;
+>   - **criterion 10:** documentation readiness approved.
+> - **Still pending.** Criterion 6's preparation controls are pending verification, and **D05-R executable approval is PENDING**.
+> - **Unchanged.** No host preparation, D05-X, D1 or V1 is authorized. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**. OD-4 and OD-9 keep their conditional paths, with operational verification pending. PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5103,3 +5116,114 @@ An A4 record and its digests can exist only after an authorized S1. S1 needs D05
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; none may be created under this record |
+
+## 38. D05-R owner criteria determinations (2026-12-09)
+
+This section records the owner's determinations of 2026-12-09 on runbook section 24, criteria 2 and 4 to 10.
+- **What they are.** Criterion-level determinations only. They are **not** D05-R's executable approval, which stays **PENDING**.
+- **What they do not authorize:** PARADOX host preparation, any recovery execution, D05-X, the D1 activation or V1.
+- **Earlier sections are not rewritten.** Sections 22 and 33 to 37 stand. Where the criterion statuses of sections 37.3 and 37.10, or the "not owner-accepted" status of routes 18 and 19 (section 37.3; runbook section 19), differ from this section, this section supersedes them.
+- **Section 37.7, checkpoint 1.** These determinations decide items C1-1 (criterion 6), C1-2 (the criteria determinations) and C1-3 (the template delta). Items C1-4 to C1-10 stay **open**.
+- **No governance identifier is added.**
+
+### 38.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | D05-R owner criteria determinations, documentation only, 2026-12-09 |
+| Source | The owner's consolidated determination instruction of 2026-12-09 |
+| Inputs considered | Section 37, including the criterion 2 evidence of section 37.4. The read-only engineering reviews of 2026-12-09 on criteria 4 and 5, and on criteria 7 to 10 (engineering session; not stored in a repository) |
+| Repository state read | northstar-docs `caeef17` (`develop`, including section 37.4 as northstar-docs #97) |
+
+### 38.2 Determinations
+
+**Columns:**
+- **Owner determination:** the owner's decision.
+- **Documentation or design acceptance:** what is accepted, and at what level.
+- **Remaining preparation:** what is still needed before executable approval or execution.
+- **Mandatory runtime evidence:** what only authorized execution on PARADOX can show.
+
+| Criterion | Owner determination | Documentation or design acceptance | Remaining preparation | Mandatory runtime evidence |
+| --- | --- | --- | --- | --- |
+| 1. T1 merged and re-confirmed | **No new determination.** The existing assessment stands: MET (sections 22.5 and 37.3) | — | — | — |
+| 2. T1 Linux CI reconciled | **OWNER APPROVED WITH DOCUMENTED LIMITATION** | The recovered historical Linux CI evidence of section 37.4, **including the file-level inventory of 140 skips**, is accepted as sufficient **for this criterion 2 review** | None for criterion 2 | None. The limitation stays recorded |
+| 3. D05-T2 dispositioned | **No new determination.** The existing assessment stands: MET (sections 23 and 37.3) | — | — | — |
+| 4. Verifier capabilities match every step | **OWNER APPROVED** | The T1 capability-to-implementation mapping is accepted for D05-R documentation review | The H2-P2 S2 image and source check: the T1 revision in image `sha256:9328a76a…7246a25` (runbook section 27.11, item 10; P0 E13 to E15; CV3 STOPs without it) | T1 and G2 under the hardened helper profile (read-only root, no `/tmp`; section 32.8). **Drill 0:** a positive plain `verify` of a pristine copy through the read-only bind, mandatory (PV-6 stays **PARTIAL**). **No host-runtime verification has passed** |
+| 5. New-target controls enforceable (E1 to E4) | **OWNER APPROVED STAGED INTERPRETATION** | The documented enforcement design is accepted: E1 and E10 recorded at P0; E2 by the H-1 and H-2 gate; E3 decided (Z5 Option B); E4 by NV1 to NV8 and PB5 to PB8 | — | Actual E1 to E4 verification at the P0 and P1 checkpoints. **Any unresolved or failed mandatory prerequisite is a STOP.** Runbook section 10.1's sealed-volume write refusal stays a separate requirement |
+| 6. Manifest approval independently controlled | **OWNER APPROVED STAGED INTERPRETATION** (section 37.5's staging) | **At D05-R:** the independent A4 custody arrangement, the manifest location, the approval-record controls (A4 inputs and fields) and the MP1 to MP8 gates must be **defined and reviewed** | **Pending verification.** The independent A4 custody arrangement is **not yet decided** (C1-5). The manifest location is **conditionally selected, not operationally verified** (section 36). **Criterion 6 is therefore not met yet** | **During authorized D05-X:** S1 generates the candidate. The owner separately approves the exact candidate bytes and the manifest and database SHA-256 values. A4 exists before any manifest placement or use. No approval may be self-generated or bypassed |
+| 7. Failure and recovery routes have an owner and mechanism | **OWNER APPROVED AT DOCUMENTATION LEVEL** | Runbook section 19's mechanisms are accepted, including MR1 to MR8 for routes 18 and 19 (runbook section 27.5.4). **The serving-time portions of routes 11, 28, 29 (S5) and 30 remain D1 obligations** | Disposing of an invalid manifest (route 19) needs a separate, case-specific owner authorization | Every D05-X sealing, mount and failure gate stays mandatory. **No recovery execution is authorized** |
+| 8. Storage, ownership and deployment prerequisites | **OWNER APPROVED STAGED MANDATORY-GATE APPROACH** | Unresolved host prerequisites are mandatory pre-execution STOP gates. Section 38.3 maps P0 items E9, E16 and E17 | The P0 record of E1 to E19 (A1), with section 38.3 applied | Each gate in its own stage; see section 38.3 |
+| 9. No unapproved capability assumed | **OWNER APPROVED AT DESIGN LEVEL** | The documented fail-closed treatment of unapproved capabilities is accepted | Pending capabilities stay blocked until authorized and verified: encryption, ACL entry sets, the Futures snapshot, the A4 inputs, Docker first-use formats, the archive and the others in section 37.3 | **Documentation and mock tests are not operational evidence** |
+| 10. Host-specific command sequences written and reviewed | **OWNER APPROVED DOCUMENTATION READINESS**, subject to the wording correction of section 38.4 | Accepted as **documentation-ready only**, in addition to the set accepted on 2026-12-06 (section 33.2): the reparse and exact-ACL checks; HP1 to HP8; AR1 to AR11; the A1 and A4 template updates; the `Assert-NsManifestDirectory` extraction; MR1 to MR8 | — | **None executed on PARADOX** |
+
+**Recorded limitations:**
+- **Criterion 2.** These stay **UNKNOWN**: the identity and reason of each of the 140 skips, and `r03`'s internal branch. Both runs succeeded and tested the checkout SHAs of section 37.4, with 1,506 passed and 140 skipped each. All 93 T1 verifier-module tests passed. `f03`, `f05`, `r03` and `r06` pass by module-level corroboration only.
+- **Criterion 10.** 90 of 90 focused mock cases passed, and all 19 PowerShell blocks parsed. **The historical 68-case harness was not fully rerun.**
+
+### 38.3 Criterion 8: stage applicability of P0 items E9, E16 and E17
+
+**The conflict.** Runbook section 6 requires every P0 item to be "established and recorded on the actual deployment host". It also says that "any unresolved item is a STOP". E9, E16 and E17, however, concern the **serving** E1 process, which D05-X never starts (runbook sections 3 and 25). Read literally, a D05-X P0 could therefore never pass them.
+
+**The reconciliation.** It rests on existing governance and adds no authorization:
+- **The carry-over.** Section 33.4 already carries the runtime write refusal, runbook section 10.1 prerequisite 3 (the substance of E9), to SL6 to SL8 and to D1 and V1, as a mandatory, STOP-gated obligation.
+- **OD-6.** It already assigns E1's restart policy to D1 (runbook section 15).
+- **D05-X without D1.** Section 20.4 and runbook section 25 let D05-X proceed without D1.
+
+The owner's determination applies these, item by item, to D05-X's P0. It is recorded as a dated clarification in runbook section 6.
+
+| Item | What a D05-X P0 records | Not satisfied by that record | STOP |
+| --- | --- | --- | --- |
+| E9 | That E1's serving write refusal is **not established**, carried to SL6 to SL8 (D05-X) and to the D1 and V1 runtime write-refusal evidence | E9 itself: it stays **unresolved for serving** | A missing record STOPs P0. A failed SL6 to SL8 is a STOP. No serving until the D1 and V1 evidence exists |
+| E16 | The **expected** serving-process identity (command and user), from the approved configuration (F21) | The actual identity, validated before serving (runbook section 16; D1) | A missing record STOPs P0. A mismatch before serving is a STOP |
+| E17 | That E1's **actual** restart behaviour is **not established**, and is verified under D1 through OD-6. D05-X's own helpers run with `--restart no`, which H-2 checks | E17 itself: it stays **unresolved for serving** | A missing record STOPs P0. No serving until D1 has verified it |
+
+**Limits:**
+- **No general bypass.** Every other P0 item must still be established on the host, and any unresolved item stays a STOP.
+- **Not satisfied.** E9 and E17 are **not** marked satisfied.
+- **Unchanged:** runbook section 10.1 prerequisite 3, SL6 to SL8 and OD-6.
+
+### 38.4 Runbook corrections made with this record
+
+| Correction | Where | Change |
+| --- | --- | --- |
+| A: the run-state wording | Runbook section 27.5.4 ("What is recorded"); the MR6 and MP6 STOP cells | **Before:** "Post-run then closes the run as FAILED"; "post-run records FAILED"; "post-run records the run FAILED". **After:** failure evidence and the FAILED procedure outcome are kept apart from the run's state. Post-run writes `completed False`, then `outcome RECOVERED` (the run is **closed**) or `outcome INCOMPLETE` (the run stays **open**, and every new run is refused until recovery ends `RECOVERED`). MR2 still accepts only a closed failure run. **Wording only:** no PowerShell changed, and behaviour is unchanged |
+| B: the P0 clarification | Runbook section 6, after the P0 table | The stage applicability of E9, E16 and E17, as in section 38.3. The table and its STOP rule are unchanged |
+
+### 38.5 Remaining runbook section 24 blockers to executable approval
+
+- **Criterion 6 (preparation controls).** Its Stage 6A needs the **independent A4 custody arrangement decided** (C1-5) and the preparation controls **verified**. Until then, criterion 6 is **not met**.
+- **D05-R's executable approval itself.** This is a separate owner decision. It is **PENDING**.
+
+**Checkpoint 1 decisions still open (section 37.7):**
+- C1-4: the ACL entry sets;
+- C1-5: A4 custody, which also gates criterion 6;
+- C1-6: the manifest file-name convention (optional);
+- C1-7: the Futures snapshot scope and `.env` handling;
+- C1-8: the volume naming policy;
+- C1-9: the OD-9 archive approach;
+- C1-10: the host-preparation scope.
+
+All other criteria now have owner determinations. Their runtime evidence stays mandatory at the stages shown in section 38.2.
+
+### 38.6 Status
+
+| Item | Status |
+| --- | --- |
+| Criteria 1 and 3 | **MET**; no new determination |
+| Criterion 2 | **OWNER APPROVED WITH DOCUMENTED LIMITATION — 2026-12-09** |
+| Criterion 4 | **OWNER APPROVED — 2026-12-09**; runtime items mandatory |
+| Criterion 5 | **OWNER APPROVED STAGED INTERPRETATION — 2026-12-09**; E1 to E4 verified at P0 and P1, STOP-gated |
+| Criterion 6 | **STAGED INTERPRETATION OWNER APPROVED — 2026-12-09**; preparation controls **PENDING VERIFICATION**; **not met** |
+| Criterion 7 | **OWNER APPROVED AT DOCUMENTATION LEVEL — 2026-12-09**; serving-time routes are D1 obligations |
+| Criterion 8 | **OWNER APPROVED STAGED MANDATORY-GATE APPROACH — 2026-12-09**; E9, E16 and E17 as in section 38.3 |
+| Criterion 9 | **OWNER APPROVED AT DESIGN LEVEL — 2026-12-09** |
+| Criterion 10 | **OWNER APPROVED DOCUMENTATION READINESS — 2026-12-09** |
+| D05-R | **DRAFTED**; **NOT AUTHORIZED FOR EXECUTION**; executable approval **PENDING** |
+| PARADOX host preparation | **NOT AUTHORIZED** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
+| OD-4; OD-9 | Conditional paths approved; **operational verification pending**; unchanged |
+| PV-6 | **PARTIAL**; unchanged |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
