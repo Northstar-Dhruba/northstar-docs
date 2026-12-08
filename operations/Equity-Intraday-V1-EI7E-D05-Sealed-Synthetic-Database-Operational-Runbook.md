@@ -216,6 +216,22 @@ Every item below must be **established and recorded** on the actual deployment h
 
 **Expected result:** a completed preflight record (A1 attachment) with every item established. **Next:** Stage P1. **Owner approval:** the owner accepts the preflight record before P1.
 
+*Clarification, 2026-12-09: stage applicability of E9, E16 and E17* ([register section 38.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#383-criterion-8-stage-applicability-of-p0-items-e9-e16-and-e17)). The table and the STOP rule above are unchanged.
+- **Why these three.** They concern the **serving** E1 process (section 3), which D05-X never starts (section 25).
+- **What the clarification does.** The owner's criterion 8 determination fixes what "established and recorded" requires of them at a **D05-X** P0, as below.
+
+| Item | Required at a D05-X P0 | Still required, and where | STOP |
+| --- | --- | --- | --- |
+| E9 | A recorded statement that E1's serving write refusal is **not established**, and is carried to two places: SL6 to SL8 under D05-X (section 27.6), and runtime write-refusal evidence under D1 and V1 (section 10.1, prerequisite 3; register section 33.4). **This record does not satisfy E9** | SL6 to SL8, mandatory; D1 and V1 | A missing record STOPs P0. A failed SL6 to SL8 is a STOP. E1 may not serve until the D1 and V1 evidence exists |
+| E16 | The **expected** serving-process identity (command and user) from the approved configuration (F21), recorded in A1 | Validated against the actual process before serving (section 16; D1) | A missing record STOPs P0. A mismatch before serving is a STOP |
+| E17 | A recorded statement that E1's **actual** restart behaviour is **not established**, and is verified under D1 through OD-6 (section 15). D05-X's own helpers run with `--restart no`, which H-2 checks before every start (section 27.3) | D1 (OD-6) | A missing record STOPs P0. E1 may not serve until D1 has verified it |
+
+**What this does not change:**
+- **Every other P0 item** (E1 to E8, E10 to E15, E18, E19) must still be established on the host, and any unresolved item is a STOP.
+- **E9 and E17 are not satisfied.** They stay **unresolved for serving**, and nothing here authorizes serving.
+- **No general bypass.** This applies to these three items only, and only to D05-X's P0.
+- **Unchanged:** section 10.1 prerequisite 3, SL6 to SL8, and OD-6.
+
 ## 7. Stage P1: new-target provisioning (one build)
 
 This is the procedure that enforces V-1 Option A (owner decision Z2). **The operator is not changed.** Because the operator itself adopts an empty file and continues an interrupted build (F5), the "new empty target" rule is enforced by this procedure, not by the tool.
@@ -2517,7 +2533,7 @@ try {
 | MP3 | Protected storage | The manifest folder is outside every Equity root, the backup root, the source workspace and the Futures paths; it passes `Assert-NsRestrictedRoot`; the target file does not exist. *2026-12-07:* the manifest file is named as A4 approves (`$A4ManifestFileName`), directly in `$ApprovedManifestDir`. `Assert-NsNoReparsePath` finds no reparse point in the folder or any ancestor, including the intermediate folder. The folder and the intermediate folder equal their approved entry sets exactly (`Assert-NsApprovedAcl`) | Overlap; wider access; the file exists (**never overwritten**). *2026-12-07:* a different folder or name; a reparse component; any ACL difference, including an extra principal on the intermediate folder |
 | MP4 | Source check | The accepted candidate is an S1 `candidate-manifest.json` under the evidence root, read-only, with the A4 SHA-256 and the A4 database SHA-256 | Any difference |
 | MP5 | Placement | `[System.IO.File]::Copy` with overwrite **false**: a byte copy. The new file inherits the folder's access entries, not the source's | The copy fails |
-| MP6 | Verify | Inherited access entries only; read-only attribute set; `Assert-NsApprovedManifest` | Any difference: remove nothing; post-run records the run FAILED |
+| MP6 | Verify | Inherited access entries only; read-only attribute set; `Assert-NsApprovedManifest` | Any difference: remove nothing. The procedure is FAILED, and post-run records `completed False`: the run is closed `RECOVERED`, or stays open `INCOMPLETE` (*wording corrected 2026-12-09*) |
 | MP7 | Anchor | A4's SHA-256 is also recorded at the OD-4 anchor location, off the host's writable paths | Not recorded |
 | MP8 | Use | Containers see the manifest only through `$ManifestMount` (single file, `readonly`; PV-7). `Assert-NsApprovedManifest` runs before SL1, SL4, SL7, B2, B4, B5, R6, R7, R12, drill 0 and every drill | Any check fails: STOP; do not seal, back up, restore or serve; never regenerate the manifest (section 19, rows 18 and 19) |
 
@@ -2579,7 +2595,10 @@ try {
   - **route 18:** the approved manifest is missing ("approved manifest … is missing");
   - **route 19:** a file is present but is not the approved one: not read-only, a SHA-256 or database SHA-256 different from A4, the wrong place or name, or a reparse component.
   - A T1 refusal with exit 11 inside a helper is also route 19.
-- **What is recorded.** The procedure's `catch` records the exact error and step in that run's `failure-<n>.txt` (`Write-NsFailure`). Post-run then closes the run as FAILED, and nothing is changed.
+- **What is recorded** (*wording corrected 2026-12-09* to match the run-state contract of section 27.3, H-0):
+  - **Failure evidence.** The procedure's `catch` records the exact error and step in that run's `failure-<n>.txt` (`Write-NsFailure`). The procedure's outcome is **FAILED**. Nothing is changed.
+  - **Run state.** Post-run (`Invoke-NsPostRun -Completed $false`) then writes `completed False` and one outcome. If reconciliation is clean, it writes `outcome RECOVERED` and the run is **closed**. If something cannot be reconciled, it writes `outcome INCOMPLETE` and the run stays **open**. Every new run, MR included, is then refused until the recovery script of section 27.3 ends `RECOVERED`.
+  - **MR2** accepts only a failure run that is closed.
 - **S4.** At the D1 pre-serve gate (section 15), exit 11 keeps E1 stopped. The gate's handling stays D1 design (OD-6).
 
 **Recovery authority.** Recovery needs a **separate owner recovery authorization** (A6; section 3). No step below runs without it. This procedure never approves, regenerates, overwrites, moves or deletes a manifest.
@@ -2591,7 +2610,7 @@ try {
 | MR3 | Directory gates and route | The MP3 gates (`Assert-NsManifestDirectory`). **Nothing at the approved path:** route 18, which continues. **Something present** (file, folder or reparse point): route 19. Its identity (attributes; SHA-256 and size if it is a plain file) is recorded, and the run **STOPs**; nothing present is touched | A directory gate fails; route 19 |
 | MR4 | Source | The MP4 checks on the accepted S1 capture, plus no reparse component: under the evidence root, named `candidate-manifest.json`, read-only, with the A4 manifest SHA-256 and database SHA-256 | Missing or different: **no verified source** |
 | MR5 | Placement | MP5: a no-overwrite byte copy to `$Manifest` | The copy fails |
-| MR6 | Verification of the recovered bytes | MP6: inherited access entries only; read-only; `Assert-NsApprovedManifest`, so the SHA-256 equals A4's, the recorded database SHA-256 equals A4's, and the place, name and reparse checks pass | Any difference: nothing is removed, and post-run records FAILED |
+| MR6 | Verification of the recovered bytes | MP6: inherited access entries only; read-only; `Assert-NsApprovedManifest`, so the SHA-256 equals A4's, the recorded database SHA-256 equals A4's, and the place, name and reparse checks pass | Any difference: nothing is removed. The procedure is FAILED, and post-run records `completed False`: the run is closed `RECOVERED`, or stays open `INCOMPLETE` (*wording corrected 2026-12-09*) |
 | MR7 | Gate for resumed use | `Assert-NsMountPolicy` accepts the manifest bind (`$ManifestMount`, `$DataCover`). No container is created. Recorded in `mr7-recovered.txt` with the authorization, the A4 reference, both runs and the source | Refused |
 | MR8 | Resumption | The interrupted procedure is run again as a **new** run, never resumed in place. Its own `Assert-NsApprovedManifest` and T1 checks apply again | — |
 
