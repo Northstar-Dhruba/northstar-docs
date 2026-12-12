@@ -243,6 +243,8 @@ These are proposed; none is made here.
 
 ## 9. P4-1 approved: changes required in the next slice
 
+*Implemented 2026-12-13 in A4-V2B-1* ([A4-V1 verifier record, section 13](Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery); [register section 44](../product/Equity-Intraday-V1-EI7-Decision-Register.md#44-a4-v2b-1-synthetic-implementation-of-p4-1-epoch-aware-revocation-and-recovery-2026-12-13)). The table rows below are now implemented in the verifier and the preflight. The preflight authority also carries `TrustEpoch`, `EpochTransitionEvidence` and an epoch-aware high-water (`HighWaterTrustEpoch`, `HighWaterAuthorityRevision`, `HighWaterKeyStatesSha256`), all mandatory and never taken from the request. The "Not implemented on this branch" text below is historical. The version-1 key-state form was kept, not changed, so the existing tests listed for "new vocabulary" were reviewed and left unchanged (verifier record, section 13.7).
+
 *Added 2026-12-13* ([register section 43](../product/Equity-Intraday-V1-EI7-Decision-Register.md#43-p4-1-approved-epoch-aware-a4-key-revocation-and-recovery-2026-12-13)).
 
 **Not implemented on this branch.**

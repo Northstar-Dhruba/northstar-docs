@@ -9,6 +9,10 @@
     Connects an explicit authority resolution to the merged A4-V1 verifier
     (NorthstarA4Verifier.psm1), without changing that verifier or its trust semantics.
 
+    A4-V2B-1 (2026-12-13): the authority also carries the trust epoch, the epoch-transition evidence and
+    an epoch-aware high-water (register section 43, P4-1 rules 4, 6 and 7). They are mandatory, and
+    never taken from the request or the candidate.
+
     Authority classes:
       INDEPENDENTLY-AUTHENTICATED  produced only by the production resolver. In A4-V2A that
                                    resolver is UNAVAILABLE: A4-P11 is not approved and host
@@ -39,6 +43,7 @@ $script:PxSeq   = '^[1-9][0-9]{0,8}$'
 $script:PxAid   = '^a4-[0-9]{8}-[0-9]{3}$'
 $script:PxRunId = '^northstar-od7-[a-z0-9]+-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}$'
 $script:PxRev   = '^[1-9][0-9]{0,8}$'
+$script:PxRev0  = '^(0|[1-9][0-9]{0,8})$'
 
 # The fields an authority resolution carries (C1-5 package section 5.6; register section 41.2,
 # decision 6). Every one is mandatory for a RESOLVED authority; none is ever derived from the request.
@@ -47,7 +52,8 @@ $script:AuthorityFields = @(
     'ReferenceSequence', 'ReferenceSha256', 'CurrentApprovalId', 'CurrentRecordSha256',
     'HighWaterNoPriorRun', 'HighWaterSequence', 'HighWaterSha256',
     'ExpectedRunId', 'ExpectedA1Reference', 'ExpectedManifestSha256', 'ExpectedDatabaseSha256',
-    'DecisionReference', 'AuthorityRevision', 'ResolvedBy'
+    'DecisionReference', 'AuthorityRevision', 'ResolvedBy',
+    'TrustEpoch', 'EpochTransitionEvidence', 'HighWaterTrustEpoch', 'HighWaterAuthorityRevision', 'HighWaterKeyStatesSha256'
 )
 
 # --- Results ------------------------------------------------------------------------------------------
@@ -182,6 +188,12 @@ function Assert-NsA4Authority {
     if ($null -eq $a.KeyStateLines -or @($a.KeyStateLines).Count -eq 0) { $bad += 'KeyStateLines' }
     if ($a.HighWaterNoPriorRun -isnot [bool]) { $bad += 'HighWaterNoPriorRun' }
     elseif (-not $a.HighWaterNoPriorRun -and ([string]$a.HighWaterSequence -cnotmatch $script:PxSeq -or [string]$a.HighWaterSha256 -cnotmatch $script:PxHex)) { $bad += 'HighWater' }
+    elseif (-not $a.HighWaterNoPriorRun -and ([string]$a.HighWaterTrustEpoch -cnotmatch $script:PxSeq -or [string]$a.HighWaterAuthorityRevision -cnotmatch $script:PxRev0 -or
+            ([string]$a.HighWaterKeyStatesSha256 -cne 'none' -and [string]$a.HighWaterKeyStatesSha256 -cnotmatch $script:PxHex))) { $bad += 'HighWaterEpoch' }
+    # P4-1 rules 4 and 6: an epoch after the first needs independently authenticated transition evidence.
+    if ([string]$a.TrustEpoch -cnotmatch $script:PxSeq) { $bad += 'TrustEpoch' }
+    elseif ($a.TrustEpoch -ceq '1') { if ([string]$a.EpochTransitionEvidence -cne 'none') { $bad += 'EpochTransitionEvidence' } }
+    elseif ([string]::IsNullOrWhiteSpace([string]$a.EpochTransitionEvidence) -or $a.EpochTransitionEvidence -ceq 'none') { $bad += 'EpochTransitionEvidence' }
     if ([string]::IsNullOrWhiteSpace([string]$a.DecisionReference)) { $bad += 'DecisionReference' }
     if ([string]$a.AuthorityRevision -cnotmatch $script:PxRev) { $bad += 'AuthorityRevision' }
     if ([string]::IsNullOrWhiteSpace([string]$a.ResolvedBy)) { $bad += 'ResolvedBy' }
@@ -207,11 +219,17 @@ function Invoke-NsA4PreflightCore {
         $anchor = New-NsA4TrustAnchor -AllowedSignersPath $Request.AllowedSignersPath -KeyStatesPath $Request.KeyStatesPath `
             -ExpectedAllowedSignersSha256 $Authority.AllowedSignersSha256 -ExpectedKeyStatesSha256 $Authority.KeyStatesSha256 `
             -ExpectedSignerLines ([string[]]@($Authority.SignerLines)) -ExpectedKeyStateLines ([string[]]@($Authority.KeyStateLines)) `
-            -AuthorityKind $kind -AuthorityEvidence ("{0} revision {1} by {2}" -f $Authority.DecisionReference, $Authority.AuthorityRevision, $Authority.ResolvedBy)
+            -AuthorityKind $kind -AuthorityEvidence ("{0} revision {1} by {2}" -f $Authority.DecisionReference, $Authority.AuthorityRevision, $Authority.ResolvedBy) `
+            -ExpectedTrustEpoch $Authority.TrustEpoch -ExpectedAuthorityRevision $Authority.AuthorityRevision
         $trusted = New-NsA4TrustedReference -ReferenceSequence $Authority.ReferenceSequence -ReferenceSha256 $Authority.ReferenceSha256 `
             -CurrentApprovalId $Authority.CurrentApprovalId -CurrentRecordSha256 $Authority.CurrentRecordSha256 `
             -AuthorityKind $kind -AuthorityEvidence $Authority.DecisionReference
-        $hw = if ($Authority.HighWaterNoPriorRun) { New-NsA4HighWater -NoPriorRun } else { New-NsA4HighWater -ReferenceSequence $Authority.HighWaterSequence -ReferenceSha256 $Authority.HighWaterSha256 }
+        if ($Authority.HighWaterNoPriorRun) { $hw = New-NsA4HighWater -NoPriorRun }
+        else {
+            $hwStates = if ($Authority.HighWaterKeyStatesSha256 -ceq 'none') { '' } else { [string]$Authority.HighWaterKeyStatesSha256 }
+            $hw = New-NsA4HighWater -ReferenceSequence $Authority.HighWaterSequence -ReferenceSha256 $Authority.HighWaterSha256 `
+                -TrustEpoch $Authority.HighWaterTrustEpoch -AuthorityRevision $Authority.HighWaterAuthorityRevision -KeyStatesSha256 $hwStates
+        }
         $cand = New-NsA4Candidate -RunId $Request.RunId -ServedVolume $Request.ServedVolume -A1Reference $Request.A1Reference `
             -ServedVolumeAnchorPath $Request.ServedVolumeAnchorPath -ManifestPath $Request.ManifestPath -ManifestDirectory $Request.ManifestDirectory `
             -ManifestFileName $Request.ManifestFileName -SettingsManifestSha256 $Authority.ExpectedManifestSha256.ToUpperInvariant() `
