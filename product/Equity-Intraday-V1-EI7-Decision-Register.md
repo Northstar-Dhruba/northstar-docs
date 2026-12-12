@@ -231,6 +231,14 @@
 > - **Still pending.** Criterion 6's preparation controls are pending verification, and **D05-R executable approval is PENDING**.
 > - **Unchanged.** No host preparation, D05-X, D1 or V1 is authorized. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**. OD-4 and OD-9 keep their conditional paths, with operational verification pending. PV-6 stays **PARTIAL**; **EI7E-D05 is not satisfied**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
 
+> **Note, 2026-12-12 (C1-5 A4 custody model revision).** The bullets and notes above are not rewritten.
+>
+> - **Superseded.** The earlier custody **location** of the authoritative A4 record, the development machine, is superseded. PARADOX is the operational machine ([section 39](#39-c1-5-a4-custody-model-revision-for-paradox-operations-2026-12-12)).
+> - **Preserved.** The independent-approval **security requirement** stands. The authoritative A4 record must be owner-controlled and independently protected **off-host**. A PARADOX runtime copy is never authoritative, and deployment scripts must not be able to write the record.
+> - **Not authorized.** OneDrive is **not** authorized for A4 custody; the OD-9 approval stays limited to encrypted A1 to A7 archives.
+> - **Still pending.** C1-5 stays **OPEN**: every location, access model and procedure is **PENDING** ([section 39.7](#397-remaining-c1-5-requirements)). Criterion 6's staged interpretation stays approved, but its preparation controls are **not yet satisfied**; it is **not met**.
+> - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**. OD-4 and OD-9 keep their conditional paths, with operational verification pending. D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5224,6 +5232,137 @@ All other criteria now have owner determinations. Their runtime evidence stays m
 | OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
 | OD-4; OD-9 | Conditional paths approved; **operational verification pending**; unchanged |
 | PV-6 | **PARTIAL**; unchanged |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
+
+## 39. C1-5 A4 custody model revision for PARADOX operations (2026-12-12)
+
+This section records the owner's revision, on 2026-12-12, of the custody model for the independent A4 approval record (section 37.7, item C1-5).
+- **What is superseded.** Only the earlier custody **location**: the proposal, and the owner's approval of it, that the authoritative A4 record would reside on the development machine (section 39.2).
+- **What is preserved.** The independent-approval **security requirement**: section 34.2, elements 4 to 6; section 36.2, decision 4; and the staged criterion 6 interpretation of section 38.2.
+- **Provenance of the superseded decision.** That proposal and approval were made in the owner's engineering session. **No merged document records them**: section 38.5 still lists C1-5 as open. This section supersedes them as the owner's instruction of 2026-12-12 describes them, and records them here for the first time only so that they can be superseded.
+- **C1-5 is not closed.** The owner has decided the model's principles (section 39.3). Every concrete location, access model and procedure stays **PENDING** (section 39.7).
+- **Nothing else is decided, authorized or done.** No PARADOX operation, directory, ACL, OneDrive configuration or transfer, hash or approval record is made or implied. No template is changed.
+- **Earlier sections are not rewritten.** Sections 34 to 38 stand.
+- **No governance identifier is added.**
+
+### 39.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | C1-5 A4 custody model revision, documentation only, 2026-12-12 |
+| Source | The owner's C1-5 A4 custody model revision instruction of 2026-12-12 |
+| Repository state read | northstar-docs `7abeb8d` (`develop`, including section 38 as northstar-docs #98) |
+
+### 39.2 Owner decision (2026-12-12): what is superseded and what is preserved
+
+| # | Item | Before | From 2026-12-12 | Status |
+| --- | --- | --- | --- | --- |
+| 1 | **Custody location** of the authoritative A4 record | Proposed, and approved by the owner, as the development machine (not recorded in a merged document; see above) | **No longer required to reside on the development machine.** Northstar operational preparation and deployment are managed on **PARADOX**, the operational machine. The authoritative record is **owner-controlled and independently protected off-host** (section 39.3, principle 3). Its exact location is **PENDING** (section 39.7) | **SUPERSEDED — 2026-12-12** |
+| 2 | **Independent-approval security requirement** (section 34.2, elements 4 to 6; section 36.2, decision 4) | The authoritative A4 values originate from a separately owner-controlled approval record, protected independently of PARADOX's normal manifest-placement process. A local `a4-anchor` copy is never the source of truth | **Unchanged and preserved**, and made explicit by the principles of section 39.3 | **PRESERVED** |
+| 3 | **Criterion 6 staged interpretation** (section 38.2) | Owner approved 2026-12-09 | Unchanged | **APPROVED**; preparation controls **NOT YET SATISFIED** (section 39.8) |
+
+### 39.3 Approved principles (2026-12-12)
+
+All eight are **APPROVED — 2026-12-12** as principles. None is host-implemented or verified.
+
+| # | Principle |
+| --- | --- |
+| 1 | **PARADOX is the operational machine.** |
+| 2 | **Runtime copy only.** PARADOX may hold a protected local A4 runtime copy. That copy is **not** the independent authoritative approval record (as section 36.2, decision 4) |
+| 3 | **Off-host authority.** The authoritative A4 approval is **owner-controlled** and **independently protected off-host** |
+| 4 | **Scripts cannot write the authority.** Deployment scripts must not be able to create, approve, overwrite or replace the authoritative A4 record |
+| 5 | **Separate owner approval.** The owner separately approves the exact S1 candidate and its manifest and database SHA-256 values (section 37.7, items D-1 and D-2) |
+| 6 | **Verified on every use.** Every authorized manifest use verifies the approved values against the independent A4 authority, through a **defined and reviewed** retrieval and verification mechanism |
+| 7 | **Fail closed.** If independent approval cannot be verified, the operation **STOPs** |
+| 8 | **No development-machine dependency.** Operational workflows must not depend on the development machine being available |
+
+### 39.4 Owner management versus independent custody
+
+- **Managing is permitted.** The owner may manage the approval workflow from PARADOX.
+- **Reaching off-host storage from PARADOX is not, by itself, independent custody.**
+- **No uncontrolled write authority on PARADOX.** The ordinary PARADOX deployment account, the deployment scripts and any automatic synchronization process must not have uncontrolled modification authority over the authoritative A4 record.
+- **To be selected and verified.** An independent off-host access and protection model must be **selected and verified before C1-5 closes**. None is selected by this record.
+
+### 39.5 OneDrive and the existing development-machine folder
+
+**OneDrive: no implicit A4 authorization.**
+- **Scope of the existing approval.** The OD-9 OneDrive approval covers **encrypted A1 to A7 evidence archives only** (sections 35.2 and 35.5), with its conditions of section 35.4 unmet. It does **not** extend to custody of the authoritative A4 record.
+- **Not assumed.** The existing personal OneDrive sync folder on PARADOX is **not** assumed to satisfy section 39.3, principles 3 and 4, or section 39.4. It is synchronized automatically on PARADOX (section 35.3), which section 39.4 says does not by itself establish independence.
+- **A separate decision.** Any use of OneDrive, or any other service, for the authoritative A4 record needs its own owner decision and verification.
+
+**The development-machine folder.**
+
+| Item | Value |
+| --- | --- |
+| Folder | `Northstar-Owner-Records\A4-Approvals`, under the owner's user profile on the development machine. As in section 36.2, decision 3, the profile path is not recorded |
+| Local ACL checks | Satisfactory (**OWNER-REPORTED**; this record did not verify them) |
+| Role under this decision | **Not** the authoritative operational A4 location |
+| Migration or deletion | **None authorized.** The folder is left as it is |
+| Further development-machine setup | **Not** a Northstar operational prerequisite (section 39.3, principle 8) |
+
+### 39.6 Observations against the current templates (not decisions)
+
+No template is changed by this record.
+1. **Values are copied, not retrieved.** The executor copies the A4 inputs into the settings block from the owner-signed record (runbook sections 27.2 and 27.5.3). `Assert-NsA4Inputs` checks their form and that they do not change during a run. `Assert-NsApprovedManifest` compares the manifest with those settings values. **No template retrieves or verifies the values against the independent authority itself.** MR1's `$A4RecordConfirmation` is a recorded confirmation, not a verification mechanism. Principle 6's mechanism is therefore **PENDING** (section 39.7, item 7). Whether it is a recorded owner or executor step in each run, or a template, is **not decided**. A template change would need its own review.
+2. **No template writes the record.** The templates only read `$A4Source` and the other A4 inputs as settings values. That is a fact about documentation. It is not the access-control enforcement principle 4 requires, which is host evidence and **PENDING** (section 39.7, items 3, 4 and 8).
+3. **Consistent fields.** The A4 fields "Independent owner-controlled record location (`$A4Source`). **Authoritative**" and "Local anchor copy (optional) … **NOT AUTHORITATIVE**" (runbook Appendix A4), and MP7's anchor "off the host's writable paths", agree with principles 2 and 3. Their values stay unfilled.
+4. **No development-machine step.** No runbook procedure names the development machine. The development-machine work in D05 governance is engineering mock testing only (section 37.9). Principle 8 therefore needs no runbook change.
+
+### 39.7 Remaining C1-5 requirements
+
+All are **PENDING**. C1-5 closes only when items 1 to 8 are decided and verified. Item 9 belongs to D05-X.
+
+| # | Requirement | Status |
+| --- | --- | --- |
+| 1 | The exact PARADOX location of the local A4 runtime copy, **if** one is used, and its protection | **PENDING** |
+| 2 | The exact independently protected **off-host** location of the authoritative record | **PENDING** |
+| 3 | The owner-only approval and write access model | **PENDING** |
+| 4 | Prevention of modification by deployment scripts, the ordinary PARADOX deployment account and any automatic synchronization (section 39.4) | **PENDING** |
+| 5 | Encryption and recovery-key custody, where applicable | **PENDING** |
+| 6 | Independent backup and retention of the authoritative record | **PENDING** |
+| 7 | The record retrieval and verification procedure for every authorized manifest use (principle 6; section 39.6, observation 1) | **PENDING** |
+| 8 | Verification of access control and of restoration | **PENDING** |
+| 9 | The actual A4 record, after an authorized S1 and the owner's separate approval (section 37.7, items D-1 and D-2) | **PENDING**; D05-X only |
+
+### 39.8 Criterion 6
+
+- **Interpretation.** The staged A4 and S1 interpretation of section 38.2 stays **APPROVED**.
+- **Stage 6A (D05-R).** It needs the independent A4 custody arrangement decided and verified: section 39.7, items 1 to 8. They are **PENDING**, so criterion 6's preparation controls are **NOT YET SATISFIED**.
+- **Stage 6B (D05-X).** Item 9, and MP1 to MP8 with the verified A4 inputs. Unchanged.
+- **Criterion 6 is not met.**
+
+### 39.9 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| The earlier development-machine custody location proposal and approval (not recorded in a merged document) | **SUPERSEDED** (section 39.2, item 1) |
+| Section 34.2, elements 4 to 6; section 36.2, decision 4 | **Preserved**; unchanged |
+| Section 36.7, item 5 (anchor) | Still pending. The record's location must now be off-host and independently protected (principle 3) |
+| Section 37.7, item C1-5 | Principles decided (section 39.3); every concrete item pending (section 39.7). C1-5 stays **OPEN** |
+| Section 38.2, criterion 6; sections 38.5 and 38.6 | Unchanged. Criterion 6 is **not met** |
+| Sections 35.2, 35.4 and 35.5 (OneDrive) | Unchanged and **not extended** to A4 custody |
+| Runbook section 24, criterion 6 | Dated cross-reference to this section |
+| Runbook settings block, templates, MP1 to MP8, MR1 to MR8 and Appendix A4 | **Unchanged**; placeholders unfilled |
+
+### 39.10 Status
+
+| Item | Status |
+| --- | --- |
+| Development-machine custody location of the authoritative A4 record | **SUPERSEDED — 2026-12-12** |
+| Independent-approval security requirement | **PRESERVED**; independent off-host custody **mandatory** |
+| A4 custody principles (section 39.3) | **APPROVED — 2026-12-12**; not host-implemented; not verified |
+| C1-5 | **OPEN**; items 1 to 9 of section 39.7 **PENDING** |
+| OneDrive for A4 custody | **NOT AUTHORIZED**; OD-9 approval unchanged and limited to encrypted A1 to A7 archives |
+| Development-machine `A4-Approvals` folder | Not the authoritative operational location; no migration or deletion authorized |
+| Criterion 6 | Staged interpretation **APPROVED**; preparation controls **NOT YET SATISFIED**; **not met** |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION**; executable approval **PENDING** |
+| PARADOX host preparation | **NOT AUTHORIZED** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
+| OD-4; OD-9 | Conditional paths approved; **operational verification pending**; unchanged |
+| Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
