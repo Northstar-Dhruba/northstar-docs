@@ -239,6 +239,13 @@
 > - **Still pending.** C1-5 stays **OPEN**: every location, access model and procedure is **PENDING** ([section 39.7](#397-remaining-c1-5-requirements)). Criterion 6's staged interpretation stays approved, but its preparation controls are **not yet satisfied**; it is **not met**.
 > - **Unchanged.** OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**. OD-4 and OD-9 keep their conditional paths, with operational verification pending. D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
 
+> **Note, 2026-12-12, later (C1-5 custody destination and signed approval).** The bullets and notes above are not rewritten.
+>
+> - **Approved, conditionally.** The owner's personal OneDrive **Personal Vault** on PARADOX is the conditionally selected off-host destination for the authoritative A4 record ([section 40](#40-c1-5-a4-custody-destination-conditional-personal-vault-selection-and-signed-approval-requirement-2026-12-12)). A4 approvals must be **signed** and owner-controlled, and independently protected recovery is mandatory.
+> - **Not approved.** The signing algorithm and tooling, key custody and recovery, the verifier architecture, the record format and retention procedure, the local runtime location, and any execution. They are recommended in the [C1-5 Signed A4 Custody Implementation and Acceptance Package](Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md), which is **PROPOSED**.
+> - **Not sufficient.** The Personal Vault alone does not satisfy C1-5. The OD-9 archive scope is unchanged.
+> - **Unchanged.** C1-5 stays **OPEN**. Criterion 6 is **not met**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; OD-4 and OD-9 stay conditional; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5362,6 +5369,103 @@ All are **PENDING**. C1-5 closes only when items 1 to 8 are decided and verified
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
 | OD-4; OD-9 | Conditional paths approved; **operational verification pending**; unchanged |
+| Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
+
+## 40. C1-5 A4 custody destination: conditional Personal Vault selection and signed approval requirement (2026-12-12)
+
+This section records the owner's decisions of 2026-12-12, made after section 39 was merged.
+- **What it records.** The **conditional** selection of an off-host custody destination for the authoritative A4 record, and the requirement that A4 approvals be signed.
+- **What it does not record.** Any choice of mechanism. The mechanisms are recommended in the [C1-5 Signed A4 Custody Implementation and Acceptance Package](Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md), which is **PROPOSED — FOR OWNER REVIEW**. Nothing in it is approved by this section.
+- **Sections 34 to 39 are not rewritten.** Section 39 stands. This section decides part of section 39.7, item 2, conditionally, and adds the signed-approval requirement to the principles of section 39.3.
+- **No governance identifier is added.**
+
+### 40.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | C1-5 custody destination and signed-approval record, with the implementation and acceptance package; documentation only, 2026-12-12 |
+| Source | The owner's C1-5 signed A4 custody implementation and acceptance instruction of 2026-12-12 |
+| Repository state read | northstar-docs `bf3f89c` (`develop`, including section 39 as northstar-docs #99); northstar-api `3399233`; northstar-core `29bd34a`; northstar-application `1d17499`; northstar-infrastructure `0998d42`; northstar-web `1800537` |
+
+### 40.2 Owner decisions (2026-12-12)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | **PARADOX operational model.** Section 39 is merged. It permits PARADOX-based A4 operations and removes the development-machine operational dependency. Development-machine configuration is not an operational prerequisite | **APPROVED** (section 39); restated |
+| 2 | **Host fact.** The existing personal OneDrive **Personal Vault** on PARADOX is available and can be unlocked | **OWNER-REPORTED**; not verified by this record |
+| 3 | **Destination.** That Personal Vault is the off-host **authoritative A4 custody destination** | **APPROVED — 2026-12-12; CONDITIONAL** (section 40.3) |
+| 4 | **Signed approval.** Every authoritative A4 approval is **digitally signed** and **owner-controlled**. An unsigned, or script-generated, A4 is not an approval | **APPROVED — 2026-12-12** (requirement only; no mechanism) |
+| 5 | **Independent recovery.** The authoritative A4 records have an independently protected recovery copy, separate from PARADOX automation and from the OneDrive account | **APPROVED — 2026-12-12** (requirement only; no mechanism) |
+| 6 | **Host fact, later on 2026-12-12.** PARADOX has `OpenSSH_for_Windows_9.5p2`, with `ssh.exe`, `ssh-keygen.exe` and `ssh-sk-helper.exe` installed, and advertises the `sk-ssh-ed25519` and `sk-ecdsa-sha2-nistp256` key types ([package, section 6.2](Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md#62-recommendation-a4-p1-openssh-sshsig-with-a-fido2-key)) | **OWNER-REPORTED: SOFTWARE PREREQUISITES VERIFIED.** Physical hardware signing is **NOT VERIFIED**. No key is bought, enrolled or used |
+
+**Not approved:**
+- the exact signing algorithm and tooling;
+- private-key custody and the recovery arrangement;
+- the final verifier architecture;
+- the exact off-host record format and retention procedure;
+- the final location of the local A4 runtime copy;
+- any operational execution.
+
+**What decision 3 does not authorize:**
+- storing any actual A4 approval;
+- creating or using any signing key;
+- deploying any verification change;
+- D05-R execution;
+- D05-X, the D1 activation or V1.
+
+### 40.3 Conditions of the destination selection
+
+All are **PENDING** on 2026-12-12.
+
+| # | Condition |
+| --- | --- |
+| 1 | **Not sufficient alone.** The Personal Vault is custody, not authority. A4 authenticity rests on the owner's signature, verified against an independently anchored public key (decision 4) |
+| 2 | **Unlocked exposure.** Unlocking the vault on PARADOX does not isolate it from other local software during the unlocked interval (section 39.4). The placement method must keep deployment scripts, the ordinary deployment account and automatic sync from uncontrolled modification of the authoritative record |
+| 3 | **No credentials in automation.** No deployment script holds owner cloud credentials, tokens or vault write authority, and there is no unattended upload with an owner credential |
+| 4 | **File limit.** The vault's three-file limit on this account (no qualifying subscription assumed; section 35.3) is accommodated without overwriting or losing history |
+| 5 | **Retention.** OneDrive's 30-day version history and its recycle bin are **not** retention. Retention rests on the independent recovery copy (decision 5) |
+| 6 | **Verification.** Placement, receipt, lock state, restoration and access control are verified on PARADOX under a separate authorization |
+
+### 40.4 Scope
+
+| In scope | Out of scope |
+| --- | --- |
+| Signed A4 approval records, their custody receipts and their trust-anchor history | **OD-9 evidence archives.** They stay in `Northstar-Equity-OD9-Archives` under the OneDrive root, for encrypted A1 to A7 archives only (sections 35.2, 35.5 and 36.2, decision 3). Neither scope extends the other |
+| | Database backups (section 35.5) |
+| | Any manifest, database or evidence file other than the A4 records |
+
+### 40.5 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Section 39.7, item 2 (off-host location) | **Conditionally selected:** the Personal Vault. Not verified |
+| Section 39.7, items 1 and 3 to 9 | Unchanged: **PENDING**. The package recommends answers; none is approved |
+| Section 39.3 | Unchanged; decision 4 adds the signed-approval requirement |
+| Section 39.5 (OneDrive) | Unchanged. The selection is a **separate, explicit** decision, limited to signed A4 records in the Personal Vault. It is not an extension of the OD-9 approval |
+| Sections 34.2, 36.2 (decision 4) and 38.2 (criterion 6) | Unchanged |
+| Runbook section 24, criterion 6; runbook section 27.5.3 | Dated cross-references to this section |
+| Runbook templates, settings and appendices | **Unchanged**; placeholders unfilled |
+
+### 40.6 Status
+
+| Item | Status |
+| --- | --- |
+| Personal Vault as the A4 custody destination | **APPROVED — 2026-12-12; CONDITIONAL**; not verified; no record stored |
+| Signed, owner-controlled A4 approval | **APPROVED — 2026-12-12** (requirement); mechanism **PROPOSED** |
+| Independent recovery of A4 records | **APPROVED — 2026-12-12** (requirement); mechanism **PROPOSED** |
+| C1-5 Signed A4 Custody Implementation and Acceptance Package | **PROPOSED — FOR OWNER REVIEW**; revised later on 2026-12-12 with four design corrections; 58 acceptance scenarios (the original 49 kept), all **PLANNED** |
+| PARADOX signing software | **SOFTWARE PREREQUISITES VERIFIED** (owner-reported, section 40.2, item 6); physical hardware signing **NOT VERIFIED** |
+| C1-5 | **OPEN** |
+| Criterion 6 | Staged interpretation **APPROVED**; preparation controls **NOT SATISFIED**; **not met** |
+| Actual A4 approval hashes | Exist only after an authorized S1; none exists |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION**; executable approval **PENDING** |
+| PARADOX host preparation | **NOT AUTHORIZED** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
+| OD-4; OD-9 | Conditional approvals; **host checks pending**; unchanged |
 | Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-01 to D05-18 | **PLANNED** |
