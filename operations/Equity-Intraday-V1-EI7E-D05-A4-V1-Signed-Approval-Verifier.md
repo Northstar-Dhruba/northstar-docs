@@ -11,6 +11,7 @@
 | Result on the engineering machine | 90 of 90 tests PASS (section 8). **Synthetic records and test-only keys only.** No physical security key, no PARADOX, no custody and no runbook integration was tested |
 | Production outcome | In A4-V1 the production policy can end at most **NOT_AUTHORIZED**, never VERIFIED: no production authority for the trust anchor or the current-approval reference is established (section 4) |
 | D05-R; D05-X; D1; V1 | D05-R **DRAFT — NOT AUTHORIZED**. D05-X, D1 and V1 **NOT AUTHORIZED** |
+| *Update, 2026-12-13* | The suite now also holds 30 A4-V2A cases (120 in all); this module is unchanged. The authority boundary, the test-only preflight and the A4-P4 and A4-P11 proposals are in the [A4-V2A note](Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md) |
 
 **Read this first.**
 - **Not wired in.** This is a separately callable library. It is **not** wired into MP1 to MP8, MR1 to MR8 or any runbook template, and no runbook template is changed.
