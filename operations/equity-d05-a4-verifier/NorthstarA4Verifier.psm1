@@ -25,6 +25,12 @@
 
     Importing this module defines functions and constants only. It starts no
     process and reads or writes no file.
+
+    A4-V2B-1 (2026-12-13): epoch-aware key revocation and recovery (register section 43, P4-1,
+    rules 1 to 8), through two versioned, PROPOSED contract extensions: the key-states format 2
+    ('northstar-a4-key-states 2') and the record format 2, which carries only EPOCH-TRANSITION.
+    Version-1 key states and records keep their exact meaning; a version-1 REVOKED key has no
+    authenticated boundary and so still refuses every record it signed (rule 6).
 #>
 
 Set-StrictMode -Version 2.0
@@ -70,6 +76,9 @@ $script:RxDir      = '^[A-Za-z]:\\[^"*?]*[^\\ ]$'
 $script:RxFile     = '^[A-Za-z0-9][A-Za-z0-9._-]*$'
 $script:RxSize     = '^(0|[1-9][0-9]{0,17})$'
 $script:RxAny      = '^.+$'
+$script:RxEid      = '^a4e-[0-9]{8}-[0-9]{3}$'
+$script:RxEpoch    = '^[1-9][0-9]{0,8}$'
+$script:RxRevision = '^(0|[1-9][0-9]{0,8})$'
 
 # Field schemas, in the exact order of the package (sections 5.3 and 5.6). A value of the form
 # '=<text>' is a fixed literal; otherwise it is a regular expression, matched case-sensitively.
@@ -91,6 +100,14 @@ $script:SchemaRevocation = @(
     @('previous-record-sha256', $script:RxHexNone), @('status', '=REVOKED'), @('revokes', $script:RxAid),
     @('approver-principal', '=northstar-owner'), @('approved-utc', $script:RxUtc), @('signing-key-fingerprint', $script:RxFp),
     @('reason-reference', $script:RxAny)
+)
+# A4-V2B-1 (PROPOSED, not owner-approved): record format version 2 carries only EPOCH-TRANSITION.
+$script:SchemaEpochTransition = @(
+    @('record-type', '=EPOCH-TRANSITION'), @('transition-id', $script:RxEid), @('sequence', $script:RxSeq),
+    @('previous-record-sha256', $script:RxHexNone), @('status', '=OPENED'), @('trust-epoch', $script:RxEpoch),
+    @('previous-epoch', $script:RxEpoch), @('transition-cause', '^(ROTATION|REVOCATION|COMPROMISE|LOSS)$'),
+    @('authority-revision', $script:RxSeq), @('approver-principal', '=northstar-owner'), @('approved-utc', $script:RxUtc),
+    @('signing-key-fingerprint', $script:RxFp)
 )
 $script:SchemaCurrent = @(
     @('reference-id', $script:RxRid), @('reference-sequence', $script:RxSeq), @('previous-reference-sha256', $script:RxHexNone),
@@ -200,14 +217,22 @@ function ConvertFrom-NsA4Object {
     $pairs = @(foreach ($l in $lines) { ,(Split-NsA4Line -Line $l -What $What -Step $Step) })
     $formatKey = if ($Kind -eq 'RECORD') { 'northstar-a4-record' } else { 'northstar-a4-current' }
     if ($pairs[0][0] -cne $formatKey) { Stop-NsA4 'SCHEMA_INVALID' $Step "$What does not begin with the '$formatKey' format line" }
-    if ($pairs[0][1] -cne '1') { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has an unsupported format version" }
-    if ($Kind -eq 'CURRENT') { $schema = $script:SchemaCurrent }
-    else {
+    $version = $pairs[0][1]
+    if ($Kind -eq 'CURRENT') {
+        if ($version -cne '1') { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has an unsupported format version" }
+        $schema = $script:SchemaCurrent
+    } else {
+        if ($version -cne '1' -and $version -cne '2') { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has an unsupported format version" }
         if ($pairs.Count -lt 2 -or $pairs[1][0] -cne 'record-type') { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has no record-type after the format line" }
-        switch -CaseSensitive ($pairs[1][1]) {
-            'APPROVAL'   { $schema = $script:SchemaApproval }
-            'REVOCATION' { $schema = $script:SchemaRevocation }
-            default      { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has an unknown record-type" }
+        $schema = $null
+        if ($version -ceq '1') {
+            if ($pairs[1][1] -ceq 'APPROVAL') { $schema = $script:SchemaApproval }
+            elseif ($pairs[1][1] -ceq 'REVOCATION') { $schema = $script:SchemaRevocation }
+            else { Stop-NsA4 'SCHEMA_INVALID' $Step "$What has a record-type that format version 1 does not carry" }
+        } else {
+            # Format version 2 carries only EPOCH-TRANSITION; a version-1 record is never reinterpreted.
+            if ($pairs[1][1] -ceq 'EPOCH-TRANSITION') { $schema = $script:SchemaEpochTransition }
+            else { Stop-NsA4 'SCHEMA_INVALID' $Step "$What uses format version 2, which carries only EPOCH-TRANSITION" }
         }
     }
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
@@ -233,7 +258,13 @@ function ConvertFrom-NsA4Object {
         if ($fields['record-type'] -ceq 'APPROVAL') {
             if ($fields['supersedes'] -ceq $fields['approval-id']) { Stop-NsA4 'SCHEMA_INVALID' $Step "$What supersedes itself" }
             if ($fields['s1-capture-path'] -cne ($fields['s1-run-id'] + '/s1-capture/candidate-manifest.json')) { Stop-NsA4 'SCHEMA_INVALID' $Step "$What field 's1-capture-path' does not match its s1-run-id" }
-        } elseif ($fields['revokes'] -ceq $fields['approval-id']) { Stop-NsA4 'SCHEMA_INVALID' $Step "$What revokes itself" }
+        } elseif ($fields['record-type'] -ceq 'REVOCATION') {
+            if ($fields['revokes'] -ceq $fields['approval-id']) { Stop-NsA4 'SCHEMA_INVALID' $Step "$What revokes itself" }
+        } else {
+            if ([int]$fields['trust-epoch'] -lt 2 -or [int]$fields['previous-epoch'] -ne ([int]$fields['trust-epoch'] - 1)) {
+                Stop-NsA4 'SCHEMA_INVALID' $Step "$What does not open the epoch that follows its previous epoch"
+            }
+        }
     } else {
         if (($fields['reference-sequence'] -ceq '1') -ne ($fields['previous-reference-sha256'] -ceq 'none')) { Stop-NsA4 'SCHEMA_INVALID' $Step "${What}: previous-reference-sha256 must be 'none' exactly when reference-sequence is 1" }
         if (($fields['current-approval-id'] -ceq 'none') -ne ($fields['current-record-sha256'] -ceq 'none')) { Stop-NsA4 'SCHEMA_INVALID' $Step "${What}: current-approval-id and current-record-sha256 must both be 'none' or both be set" }
@@ -268,8 +299,102 @@ function Get-NsA4KeyBlobFingerprint {
     return @{ Type = $embedded; Fingerprint = ('SHA256:' + [System.Convert]::ToBase64String($h).TrimEnd('=')) }
 }
 
+function Read-NsA4TrustStateV2 {
+    # A4-V2B-1 (PROPOSED contract): key-states format 2. Line 1 'northstar-a4-key-states 2'; then
+    # 'authority-revision <r>'; 'current-epoch <E>'; one 'epoch' line per epoch, ascending from 1; then one
+    # 'key' line per trusted key. Every boundary is an authenticated record sequence (P4-1 rule 6).
+    param([string[]]$Lines, $Keys, [string]$Step)
+    $what = 'key-states (format 2)'
+    if ($Lines.Count -lt 5) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has too few lines" }
+    if ($Lines[1] -cnotmatch '^authority-revision ([1-9][0-9]{0,8})$') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has no valid authority-revision line" }
+    $revision = [int]$Matches[1]
+    if ($Lines[2] -cnotmatch '^current-epoch ([1-9][0-9]{0,8})$') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has no valid current-epoch line" }
+    $current = [int]$Matches[1]
+    $rxE = '^epoch ([1-9][0-9]{0,8}) first-sequence ([1-9][0-9]{0,8}) previous (none|[1-9][0-9]{0,8}) opened-by (none|[0-9a-f]{64}) cause (GENESIS|ROTATION|REVOCATION|COMPROMISE|LOSS) revision ([1-9][0-9]{0,8})$'
+    $epochs = New-Object System.Collections.ArrayList
+    $i = 3
+    while ($i -lt $Lines.Count -and $Lines[$i].StartsWith('epoch ')) {
+        if ($Lines[$i] -cnotmatch $rxE) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has a malformed epoch line" }
+        [void]$epochs.Add(@{ Epoch = [int]$Matches[1]; First = [int]$Matches[2]; Previous = $Matches[3]; OpenedBy = $Matches[4]; Cause = $Matches[5]; Revision = [int]$Matches[6] })
+        $i++
+    }
+    if ($epochs.Count -eq 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what names no epoch" }
+    for ($e = 0; $e -lt $epochs.Count; $e++) {
+        $ep = $epochs[$e]
+        if ($ep.Epoch -ne ($e + 1)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has epoch identities that are not unique, consecutive and ascending from 1" }
+        if ($ep.Revision -gt $revision) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has an epoch revision above the authority revision" }
+        if ($e -eq 0) {
+            if ($ep.First -ne 1 -or $ep.Previous -cne 'none' -or $ep.OpenedBy -cne 'none' -or $ep.Cause -cne 'GENESIS') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what does not start with the GENESIS epoch at sequence 1" }
+        } else {
+            $pv = $epochs[$e - 1]
+            if ($ep.Previous -cne [string]$pv.Epoch -or $ep.OpenedBy -ceq 'none' -or $ep.Cause -ceq 'GENESIS') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) does not link to its previous epoch" }
+            if ($ep.First -le $pv.First) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) does not advance the record sequence (reset or rollback)" }
+            if ($ep.Revision -le $pv.Revision) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) does not advance the authority revision" }
+        }
+    }
+    if ($current -ne $epochs.Count) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what current-epoch is not its last epoch" }
+    $rxK = '^key (SHA256:[A-Za-z0-9+/]{43}) epoch ([1-9][0-9]{0,8}) (ACTIVE|RETIRED (0|[1-9][0-9]{0,8})|REVOKED ([1-9][0-9]{0,8})|COMPROMISED (none|[1-9][0-9]{0,8}))$'
+    $stated = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
+    for (; $i -lt $Lines.Count; $i++) {
+        if ($Lines[$i] -cnotmatch $rxK) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has a malformed key line, an unknown key state, or a state with no boundary" }
+        $fp = $Matches[1]; $ke = [int]$Matches[2]; $parts = $Matches[3].Split(' ')
+        if (-not $Keys.ContainsKey($fp)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what names a fingerprint that no trusted key has (TA5)" }
+        if (-not $stated.Add($fp)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what gives a key two states" }
+        if ($ke -gt $epochs.Count) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what places a key in an unknown epoch" }
+        $first = $epochs[$ke - 1].First
+        $k = $Keys[$fp]; $k.Epoch = $ke; $k.State = $parts[0]; $k.Boundary = -1
+        if ($parts.Count -gt 1 -and $parts[1] -cne 'none') { $k.Boundary = [int]$parts[1] }
+        if ($k.State -ceq 'RETIRED' -and $k.Boundary -lt ($first - 1)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has a retirement boundary before its epoch" }
+        if ($k.State -ceq 'REVOKED' -and $k.Boundary -lt $first) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has a revocation boundary before its epoch" }
+        if ($k.State -ceq 'COMPROMISED' -and $k.Boundary -ne -1 -and $k.Boundary -lt $first) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what has a compromise boundary before its epoch" }
+    }
+    if ($stated.Count -ne $Keys.Count) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what gives a trusted key no state" }
+    foreach ($ep in $epochs) {
+        $inEpoch = @($Keys.Values | Where-Object { $_.Epoch -eq $ep.Epoch })
+        if ($inEpoch.Count -eq 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) has no key" }
+        if ($ep.Epoch -lt 2) { continue }
+        $prev = @($Keys.Values | Where-Object { $_.Epoch -eq ($ep.Epoch - 1) })
+        if ($ep.Cause -ceq 'COMPROMISE' -and @($prev | Where-Object { $_.State -ceq 'COMPROMISED' }).Count -eq 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) cites COMPROMISE, but no key of its previous epoch is compromised" }
+        if ($ep.Cause -ceq 'REVOCATION' -and @($prev | Where-Object { $_.State -ceq 'REVOKED' -or $_.State -ceq 'COMPROMISED' }).Count -eq 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) cites REVOCATION, but no key of its previous epoch is revoked" }
+        if ($ep.Cause -ceq 'LOSS' -and @($prev | Where-Object { $_.State -ceq 'ACTIVE' }).Count -ne 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $Step "$what epoch $($ep.Epoch) cites LOSS, but its previous epoch still has an ACTIVE key" }
+    }
+    return @{ Version = 2; AuthorityRevision = $revision; CurrentEpoch = $current; Epochs = $epochs }
+}
+
+function Get-NsA4SequenceEpoch {
+    # The trust epoch whose authenticated sequence range holds this record sequence.
+    param($Trust, [int]$Sequence)
+    $e = 1
+    foreach ($ep in $Trust.Epochs) { if ($Sequence -ge $ep.First) { $e = $ep.Epoch } }
+    return $e
+}
+
+function Get-NsA4RecordAudit {
+    # P4-1 rules 1, 2, 3 and 6: the historical audit status of one cryptographically valid record, from
+    # its sequence and its signer's authenticated epoch and lifecycle only. No timestamp is ever used.
+    # Returns AUDITABLE or QUARANTINED; a record its signer could not legitimately sign STOPs.
+    param($Key, [int]$Sequence, [int]$RecordEpoch, [string]$What)
+    if ($Key.Epoch -ne $RecordEpoch) { Stop-NsA4 'KEY_EPOCH_MISMATCH' 'V6' "$What lies in trust epoch $RecordEpoch but is signed by a key of epoch $($Key.Epoch)" }
+    $st = $Key.State
+    if ($st -ceq 'ACTIVE') { return 'AUDITABLE' }
+    if ($st -ceq 'RETIRED') {
+        if ($Sequence -le $Key.Boundary) { return 'AUDITABLE' }
+        Stop-NsA4 'KEY_STATE_REFUSED' 'V6' "$What is signed by a key RETIRED before its sequence"
+    }
+    if ($st -ceq 'REVOKED') {
+        if ($Sequence -lt $Key.Boundary) { return 'AUDITABLE' }
+        Stop-NsA4 'KEY_STATE_REFUSED' 'V6' "$What is signed by a key REVOKED at or before its sequence"
+    }
+    if ($st -ceq 'REVOKED-UNBOUNDED') { Stop-NsA4 'KEY_STATE_REFUSED' 'V6' "$What is signed by a REVOKED key; version-1 key states give no authenticated boundary, so no record of that key is valid history" }
+    if ($st -ceq 'COMPROMISED') {
+        if ($Key.Boundary -ne -1 -and $Sequence -lt $Key.Boundary) { return 'AUDITABLE' }
+        return 'QUARANTINED'
+    }
+    Stop-NsA4 'TRUST_ANCHOR_INVALID' 'V6' "$What is signed by a key in an unknown state"
+}
+
 function Read-NsA4TrustAnchor {
-    # V2 with TA2 to TA7. Returns a dictionary fingerprint -> @{ Type; Label; State; RetiredAfter }.
+    # V2 with TA2 to TA7. Returns @{ Keys = fingerprint -> @{ Type; Label; State; Boundary; Epoch }; Trust = epochs }.
     param($Anchor, [byte[]]$SignersBytes, [byte[]]$StatesBytes, [string]$KeyPolicy)
     $step = 'V2'
     if ((Get-NsA4Sha256Hex $SignersBytes) -cne $Anchor.ExpectedAllowedSignersSha256) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'allowed_signers SHA-256 differs from the trusted value' }
@@ -292,20 +417,34 @@ function Read-NsA4TrustAnchor {
         $fp = Get-NsA4KeyBlobFingerprint -Blob $blob -Step $step
         if ($fp.Type -cne $type) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a trusted key blob does not carry its stated key type' }
         if ($keys.ContainsKey($fp.Fingerprint)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a trusted key is listed twice' }
-        $keys.Add($fp.Fingerprint, @{ Type = $type; Label = $script:LabelOfType[$type]; State = $null; RetiredAfter = 0 })
+        $keys.Add($fp.Fingerprint, @{ Type = $type; Label = $script:LabelOfType[$type]; State = $null; Boundary = -1; Epoch = 1 })
     }
     if ($keys.Count -eq 0) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'no trusted key' }
+    $expEpoch = [string]$Anchor.ExpectedTrustEpoch; $expRevision = [string]$Anchor.ExpectedAuthorityRevision
+    if ($stateLines[0] -ceq 'northstar-a4-key-states 2') {
+        $trust = Read-NsA4TrustStateV2 -Lines $stateLines -Keys $keys -Step $step
+        if ($expEpoch -cnotmatch $script:RxEpoch -or $expRevision -cnotmatch $script:RxSeq) { Stop-NsA4 'TRUST_ANCHOR_MISSING' $step 'epoch-aware key states need the trusted epoch and authority revision' }
+        if ([int]$expEpoch -ne $trust.CurrentEpoch -or [int]$expRevision -ne $trust.AuthorityRevision) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'the key states disagree with the trusted epoch or authority revision' }
+        return @{ Keys = $keys; Trust = $trust }
+    }
+    if ($stateLines[0].StartsWith('northstar-a4-key-states')) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'the key-states format version is not supported' }
+    # Version-1 key states, unchanged in meaning: one implicit epoch from sequence 1. A version-1 REVOKED has
+    # no authenticated boundary (P4-1 rule 6), so it is kept as a refusal of every record of that key.
+    if ($expEpoch -and $expEpoch -cne '1') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'version-1 key states describe trust epoch 1 only' }
     $stated = New-Object 'System.Collections.Generic.HashSet[string]' ([System.StringComparer]::Ordinal)
     foreach ($line in $stateLines) {
         if ($line -cnotmatch '^(SHA256:[A-Za-z0-9+/]{43}) (ACTIVE|REVOKED|RETIRED ([1-9][0-9]{0,8}))$') { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a key-states line is malformed' }
         $fp = $Matches[1]; $state = $Matches[2]
         if (-not $keys.ContainsKey($fp)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a key state names a fingerprint that no trusted key has (TA5)' }
         if (-not $stated.Add($fp)) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a key has two states' }
-        if ($state.StartsWith('RETIRED ')) { $keys[$fp].State = 'RETIRED'; $keys[$fp].RetiredAfter = [int]$state.Substring(8) }
+        if ($state.StartsWith('RETIRED ')) { $keys[$fp].State = 'RETIRED'; $keys[$fp].Boundary = [int]$state.Substring(8) }
+        elseif ($state -ceq 'REVOKED') { $keys[$fp].State = 'REVOKED-UNBOUNDED' }
         else { $keys[$fp].State = $state }
     }
     if ($stated.Count -ne $keys.Count) { Stop-NsA4 'TRUST_ANCHOR_INVALID' $step 'a trusted key has no state' }
-    return $keys
+    $epoch1 = New-Object System.Collections.ArrayList
+    [void]$epoch1.Add(@{ Epoch = 1; First = 1; Previous = 'none'; OpenedBy = 'none'; Cause = 'GENESIS'; Revision = 0 })
+    return @{ Keys = $keys; Trust = @{ Version = 1; AuthorityRevision = 0; CurrentEpoch = 1; Epochs = $epoch1 } }
 }
 
 # --- Per-run held copies (EB4, TA6) ----------------------------------------------------------------
@@ -473,13 +612,16 @@ function New-NsA4TrustAnchor {
         production kind is established in A4-V1.
     #>
     param([string]$AllowedSignersPath, [string]$KeyStatesPath, [string]$ExpectedAllowedSignersSha256, [string]$ExpectedKeyStatesSha256,
-          [string[]]$ExpectedSignerLines, [string[]]$ExpectedKeyStateLines, [string]$AuthorityKind, [string]$AuthorityEvidence)
+          [string[]]$ExpectedSignerLines, [string[]]$ExpectedKeyStateLines, [string]$AuthorityKind, [string]$AuthorityEvidence,
+          [string]$ExpectedTrustEpoch, [string]$ExpectedAuthorityRevision)
+    # A4-V2B-1: ExpectedTrustEpoch and ExpectedAuthorityRevision are required for key-states format 2.
     return [pscustomobject]@{
         PSTypeName = 'Northstar.A4.TrustAnchor'
         AllowedSignersPath = $AllowedSignersPath; KeyStatesPath = $KeyStatesPath
         ExpectedAllowedSignersSha256 = $ExpectedAllowedSignersSha256; ExpectedKeyStatesSha256 = $ExpectedKeyStatesSha256
         ExpectedSignerLines = $ExpectedSignerLines; ExpectedKeyStateLines = $ExpectedKeyStateLines
         AuthorityKind = $AuthorityKind; AuthorityEvidence = $AuthorityEvidence
+        ExpectedTrustEpoch = $ExpectedTrustEpoch; ExpectedAuthorityRevision = $ExpectedAuthorityRevision
     }
 }
 
@@ -520,11 +662,15 @@ function New-NsA4HighWater {
     <#
     .SYNOPSIS
         The highest reference recorded by any closed run (V13). -NoPriorRun must be stated explicitly.
+        A4-V2B-1: TrustEpoch and AuthorityRevision (with optional KeyStatesSha256) carry the high-water
+        across epochs (P4-1 rule 7); they are required with key-states format 2.
     #>
-    param([switch]$NoPriorRun, [string]$ReferenceSequence, [string]$ReferenceSha256)
+    param([switch]$NoPriorRun, [string]$ReferenceSequence, [string]$ReferenceSha256,
+          [string]$TrustEpoch, [string]$AuthorityRevision, [string]$KeyStatesSha256)
     return [pscustomobject]@{
         PSTypeName = 'Northstar.A4.HighWater'
         NoPriorRun = [bool]$NoPriorRun; ReferenceSequence = $ReferenceSequence; ReferenceSha256 = $ReferenceSha256
+        TrustEpoch = $TrustEpoch; AuthorityRevision = $AuthorityRevision; KeyStatesSha256 = $KeyStatesSha256
     }
 }
 
@@ -592,6 +738,7 @@ function Invoke-NsA4Verification {
         Outcome = 'REFUSED'; Code = 'INTERNAL_ERROR'; Step = 'V1'; Detail = 'not started'; Authorized = $false
         KeyPolicy = $KeyPolicy; ApprovalId = $null; ApprovalRecordSha256 = $null; ReferenceSequence = $null
         ReferenceSha256 = $null; ManifestSha256 = $null; DatabaseSha256 = $null; Inventory = @(); CleanupComplete = $true
+        TrustStateVersion = $null; TrustEpoch = $null; AuthorityRevision = $null; RecordAudit = @()
     }
     $mockRunner = ($null -ne $ProcessRunner)
     $runner = if ($mockRunner) { $ProcessRunner } else { ${function:Invoke-NsA4ExternalProcess} }
@@ -619,6 +766,12 @@ function Invoke-NsA4Verification {
         }
         if (-not $HighWater.NoPriorRun -and ($HighWater.ReferenceSequence -cnotmatch $script:RxSeq -or $HighWater.ReferenceSha256 -cnotmatch $script:RxHex)) {
             Stop-NsA4 'INPUT_INVALID' 'V1' 'the rollback high-water is malformed'
+        }
+        $hwEpoch = [string]$HighWater.TrustEpoch; $hwRevision = [string]$HighWater.AuthorityRevision; $hwStates = [string]$HighWater.KeyStatesSha256
+        if (-not $HighWater.NoPriorRun -and ($hwEpoch -or $hwRevision -or $hwStates)) {
+            if ($hwEpoch -cnotmatch $script:RxEpoch -or $hwRevision -cnotmatch $script:RxRevision -or ($hwStates -and $hwStates -cnotmatch $script:RxHex)) {
+                Stop-NsA4 'INPUT_INVALID' 'V1' 'the epoch part of the rollback high-water is malformed'
+            }
         }
         if (-not $mockRunner) {
             if ([string]::IsNullOrWhiteSpace($SshKeygenPath) -or -not [System.IO.Path]::IsPathRooted($SshKeygenPath) -or -not [System.IO.File]::Exists($SshKeygenPath)) {
@@ -651,7 +804,9 @@ function Invoke-NsA4Verification {
         }
 
         # V2: the trust anchor.
-        $keys = Read-NsA4TrustAnchor -Anchor $TrustAnchor -SignersBytes $bSigners -StatesBytes $bStates -KeyPolicy $KeyPolicy
+        $anchorRead = Read-NsA4TrustAnchor -Anchor $TrustAnchor -SignersBytes $bSigners -StatesBytes $bStates -KeyPolicy $KeyPolicy
+        $keys = $anchorRead.Keys; $trust = $anchorRead.Trust
+        $result.TrustStateVersion = $trust.Version; $result.TrustEpoch = $trust.CurrentEpoch; $result.AuthorityRevision = $trust.AuthorityRevision
 
         # V3 and V4: canonical form and schema of every signed object, before any signature check.
         $ref = ConvertFrom-NsA4Object -Bytes $bRef -Kind 'CURRENT' -What 'the current-approval reference' -Step 'V3'
@@ -673,7 +828,9 @@ function Invoke-NsA4Verification {
         $refSigCopy = New-NsA4HeldCopy -Directory $workDir -Name 'reference.sig' -Bytes $bRefS -Held $held
         Assert-NsA4Signature -Tool $SshKeygenPath -Runner $runner -SignersCopy $signersCopy -SignatureCopy $refSigCopy -MessageBytes $bRef `
             -Namespace $script:NsCurrent -ClaimedFingerprint $ref['signing-key-fingerprint'] -Keys $keys -Held $held -What 'the current-approval reference' -Step 'V3'
-        if ($keys[$ref['signing-key-fingerprint']].State -cne 'ACTIVE') { Stop-NsA4 'KEY_STATE_REFUSED' 'V6' 'the current-approval reference is not signed by an ACTIVE key' }
+        $refKey = $keys[$ref['signing-key-fingerprint']]
+        if ($refKey.State -cne 'ACTIVE') { Stop-NsA4 'KEY_STATE_REFUSED' 'V6' 'the current-approval reference is not signed by an ACTIVE key' }
+        if ($refKey.Epoch -ne $trust.CurrentEpoch) { Stop-NsA4 'KEY_EPOCH_MISMATCH' 'V6' 'the current-approval reference is not signed by a key of the current trust epoch' }
 
         # V5 and V6: every chain record's signature, then its key state.
         for ($i = 0; $i -lt $chain.Count; $i++) {
@@ -682,8 +839,10 @@ function Invoke-NsA4Verification {
             Assert-NsA4Signature -Tool $SshKeygenPath -Runner $runner -SignersCopy $signersCopy -SignatureCopy $sigCopy -MessageBytes $chain[$i].Bytes `
                 -Namespace $script:NsRecord -ClaimedFingerprint $f['signing-key-fingerprint'] -Keys $keys -Held $held -What "chain record $($i + 1)" -Step 'V5'
             $k = $keys[$f['signing-key-fingerprint']]
-            if ($k.State -ceq 'REVOKED') { Stop-NsA4 'KEY_STATE_REFUSED' 'V6' "chain record $($i + 1) is signed by a REVOKED key" }
-            if ($k.State -ceq 'RETIRED' -and [int]$f['sequence'] -gt $k.RetiredAfter) { Stop-NsA4 'KEY_STATE_REFUSED' 'V6' "chain record $($i + 1) is signed by a key RETIRED before its sequence" }
+            # Cryptographic validity (V5) and historical audit status (V6) are separate determinations.
+            $chain[$i].Epoch = Get-NsA4SequenceEpoch -Trust $trust -Sequence ([int]$f['sequence'])
+            $chain[$i].KeyState = $k.State
+            $chain[$i].Audit = Get-NsA4RecordAudit -Key $k -Sequence ([int]$f['sequence']) -RecordEpoch $chain[$i].Epoch -What "chain record $($i + 1)"
         }
 
         # V7: one complete chain from sequence 1.
@@ -695,7 +854,9 @@ function Invoke-NsA4Verification {
             if ([int]$f['sequence'] -ne ($i + 1)) { Stop-NsA4 'CHAIN_INVALID' 'V7' 'the record chain has a gap or a fork' }
             $expectedPrev = if ($i -eq 0) { 'none' } else { $ordered[$i - 1].Sha256 }
             if ($f['previous-record-sha256'] -cne $expectedPrev) { Stop-NsA4 'CHAIN_INVALID' 'V7' "record $($i + 1) does not link to its predecessor" }
-            if (-not $ids.Add($f['approval-id'])) { Stop-NsA4 'CHAIN_INVALID' 'V7' 'an approval-id is used twice in the chain' }
+            $rid = if ($f['record-type'] -ceq 'EPOCH-TRANSITION') { $f['transition-id'] } else { $f['approval-id'] }
+            if (-not $ids.Add($rid)) { Stop-NsA4 'CHAIN_INVALID' 'V7' 'an approval-id is used twice in the chain' }
+            if ($f['record-type'] -ceq 'EPOCH-TRANSITION') { continue }
             if ($f['record-type'] -ceq 'APPROVAL') {
                 if ($f['supersedes'] -cne 'none' -and -not $approvals.ContainsKey($f['supersedes'])) { Stop-NsA4 'CHAIN_INVALID' 'V7' "record $($i + 1) supersedes an approval not earlier in the chain" }
                 $approvals[$f['approval-id']] = @{ Entry = $ordered[$i]; Superseded = $false; Revoked = $false }
@@ -709,6 +870,30 @@ function Invoke-NsA4Verification {
         if ($ref['chain-head-sequence'] -cne $last.Fields['sequence'] -or $ref['chain-head-record-sha256'] -cne $last.Sha256) {
             Stop-NsA4 'CHAIN_INVALID' 'V7' 'the reference chain head differs from the supplied chain'
         }
+        # P4-1 rules 4, 5, 7 and 8: an epoch opens only where the authenticated key states say so, at its
+        # EPOCH-TRANSITION record, linked to the previous epoch's last record, with no sequence reset.
+        $starts = @{}
+        foreach ($ep in $trust.Epochs) { if ($ep.Epoch -gt 1) { $starts[[string]$ep.First] = $ep } }
+        foreach ($o in $ordered) {
+            $f = $o.Fields; $isTransition = ($f['record-type'] -ceq 'EPOCH-TRANSITION'); $ep = $starts[[string]$f['sequence']]
+            if ($isTransition -and $null -eq $ep) { Stop-NsA4 'EPOCH_TRANSITION_UNAUTHORIZED' 'V7' 'an EPOCH-TRANSITION record is not opened by the authenticated key states' }
+            if ($null -eq $ep) { continue }
+            if (-not $isTransition) { Stop-NsA4 'EPOCH_TRANSITION_INVALID' 'V7' "the first record of trust epoch $($ep.Epoch) is not an EPOCH-TRANSITION record" }
+            if ($o.Sha256 -cne $ep.OpenedBy) { Stop-NsA4 'EPOCH_TRANSITION_UNAUTHORIZED' 'V7' "the EPOCH-TRANSITION record of epoch $($ep.Epoch) is not the one the authenticated key states name" }
+            if ($f['trust-epoch'] -cne [string]$ep.Epoch -or $f['previous-epoch'] -cne [string]$ep.Previous -or $f['transition-cause'] -cne $ep.Cause -or $f['authority-revision'] -cne [string]$ep.Revision) {
+                Stop-NsA4 'EPOCH_TRANSITION_INVALID' 'V7' "the EPOCH-TRANSITION record of epoch $($ep.Epoch) disagrees with the authenticated epoch"
+            }
+            if ($o.Audit -cne 'AUDITABLE') { Stop-NsA4 'EPOCH_TRANSITION_INVALID' 'V7' "the EPOCH-TRANSITION record of epoch $($ep.Epoch) is signed by quarantined authority" }
+        }
+        foreach ($ep in $trust.Epochs) {
+            if ($ep.Epoch -gt 1 -and $ep.First -gt [int]$last.Fields['sequence']) { Stop-NsA4 'EPOCH_TRANSITION_INVALID' 'V7' "the EPOCH-TRANSITION record of epoch $($ep.Epoch) is not in the chain" }
+        }
+        $audit = New-Object System.Collections.Generic.List[string]
+        foreach ($o in $ordered) {
+            $f = $o.Fields; $rid = if ($f['record-type'] -ceq 'EPOCH-TRANSITION') { $f['transition-id'] } else { $f['approval-id'] }
+            $audit.Add(('record-{0} {1} {2} epoch-{3} key-{4} crypto-VALID audit-{5}' -f $f['sequence'], $rid, $f['record-type'], $o.Epoch, $o.KeyState, $o.Audit))
+        }
+        $result.RecordAudit = $audit.ToArray()
 
         # V8: the current-approval reference against the independently authenticated values.
         $refSha = Get-NsA4Sha256Hex $bRef
@@ -728,6 +913,15 @@ function Invoke-NsA4Verification {
         $entry = $approvals[$approval['approval-id']].Entry
         if ($entry.Sha256 -cne $approvalSha) { Stop-NsA4 'CHAIN_INVALID' 'V8' 'the presented approval differs from its chain record' }
         if ((Get-NsA4Sha256Hex $entry.SigBytes) -cne (Get-NsA4Sha256Hex $bApprovalS)) { Stop-NsA4 'CHAIN_INVALID' 'V8' 'the presented approval signature differs from its chain signature' }
+        # P4-1 rules 3 and 5: historical validity is not current authorization.
+        foreach ($kv in $keys.Values) {
+            if ($kv.Epoch -eq $trust.CurrentEpoch -and $kv.State -ceq 'COMPROMISED') { Stop-NsA4 'AUTHORITY_QUARANTINED' 'V8' 'the current trust epoch holds compromised authority; recovery needs an independently authenticated new epoch' }
+        }
+        if ($entry.Audit -cne 'AUDITABLE') { Stop-NsA4 'AUTHORITY_QUARANTINED' 'V8' 'the presented approval is quarantined authority' }
+        if ($entry.Epoch -ne $trust.CurrentEpoch) { Stop-NsA4 'APPROVAL_NOT_CURRENT' 'V8' 'the presented approval predates the current trust epoch' }
+        if ($trust.Version -eq 2 -and @('ACTIVE', 'RETIRED') -cnotcontains $keys[$approval['signing-key-fingerprint']].State) {
+            Stop-NsA4 'APPROVAL_NOT_CURRENT' 'V8' 'the presented approval is signed by a key whose authority is revoked'
+        }
 
         # V9: the current approval is neither superseded nor revoked.
         if ($approvals[$approval['approval-id']].Superseded) { Stop-NsA4 'APPROVAL_NOT_CURRENT' 'V9' 'the approval is superseded in the chain' }
@@ -763,6 +957,16 @@ function Invoke-NsA4Verification {
             $hw = [int]$HighWater.ReferenceSequence; $now = [int]$ref['reference-sequence']
             if ($now -lt $hw) { Stop-NsA4 'ROLLBACK_DETECTED' 'V13' 'the reference sequence is below the high-water of an earlier closed run' }
             if ($now -eq $hw -and $refSha -cne $HighWater.ReferenceSha256) { Stop-NsA4 'ROLLBACK_DETECTED' 'V13' 'the reference differs from the one an earlier closed run recorded at the same sequence' }
+            # P4-1 rule 7: the high-water survives key rotation and every epoch change.
+            if ($hwEpoch) {
+                if ($trust.CurrentEpoch -lt [int]$hwEpoch) { Stop-NsA4 'ROLLBACK_DETECTED' 'V13' 'the trust epoch is below the high-water epoch' }
+                if ($trust.AuthorityRevision -lt [int]$hwRevision) { Stop-NsA4 'ROLLBACK_DETECTED' 'V13' 'the authority revision is below the high-water revision' }
+                if ($trust.AuthorityRevision -eq [int]$hwRevision -and $hwStates -and (Get-NsA4Sha256Hex $bStates) -cne $hwStates) {
+                    Stop-NsA4 'ROLLBACK_DETECTED' 'V13' 'the key states differ from those recorded at the same authority revision'
+                }
+            } elseif ($trust.Version -eq 2) {
+                Stop-NsA4 'INPUT_INVALID' 'V13' 'epoch-aware key states need an epoch-aware high-water (P4-1 rule 7)'
+            }
         }
 
         # V14: the input inventory, and its equality with an earlier use in the same run.
@@ -787,6 +991,8 @@ function Invoke-NsA4Verification {
         $result.ApprovalId = $approval['approval-id']; $result.ApprovalRecordSha256 = $approvalSha
         $result.ReferenceSequence = $ref['reference-sequence']; $result.ReferenceSha256 = $refSha
         $result.ManifestSha256 = $manifestSha; $result.DatabaseSha256 = $approval['database-sha256']; $result.Inventory = $inventory
+        $currentPrefix = 'record-' + $approval['sequence'] + ' ' + $approval['approval-id'] + ' '
+        $result.RecordAudit = @($result.RecordAudit | ForEach-Object { if ($_.StartsWith($currentPrefix)) { $_ + ' current-YES' } else { $_ + ' current-NO' } })
 
         # Authority gate: never VERIFIED without an established production authority and the real process.
         $kinds = @([string]$TrustAnchor.AuthorityKind, [string]$TrustedReference.AuthorityKind)

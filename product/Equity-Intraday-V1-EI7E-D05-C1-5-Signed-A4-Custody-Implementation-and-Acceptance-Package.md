@@ -11,7 +11,7 @@
 | Revised | 2026-12-12, later: the owner-reported PARADOX software evidence (section 6.2), and four design corrections: independent key enrollment (section 6.7); a separate current-approval reference (sections 5.6 and 9.5); vault read-back verification (section 7.5); exact-byte handling and protected trust anchors (sections 5.5 and 6.8) |
 | PARADOX signing software (2026-12-12) | **SOFTWARE PREREQUISITES VERIFIED** (owner-reported; section 6.2). **Physical hardware signing is NOT VERIFIED**: no security key has been used, enrolled or bought |
 | Executed | **Nothing.** No PARADOX operation, key, signature, approval record, hash, directory, ACL, OneDrive action or deployment artifact was made |
-| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified |
+| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified *A4-V2B-1 (2026-12-13):* 64 scenarios: 38 VERIFIED, 7 PARTIAL and 19 PLANNED, all synthetic verifier scope where verified |
 | D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
@@ -407,6 +407,8 @@ northstar-owner namespaces="northstar-a4-record@1,northstar-a4-receipt@1,northst
 
 ### 6.5 Rotation and revocation
 
+*Note, 2026-12-13.* Revocation and recovery semantics are governed by [register section 43](Equity-Intraday-V1-EI7-Decision-Register.md#43-p4-1-approved-epoch-aware-a4-key-revocation-and-recovery-2026-12-13) (P4-1). They are implemented synthetically in A4-V2B-1, with epochs, prospective revocation boundaries and compromise quarantine ([verifier record, section 13](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery)). The table below is not rewritten.
+
 | Event | Procedure | Verifier effect |
 | --- | --- | --- |
 | **Planned rotation** | Enroll a new key (`ACTIVE`). Mark the old one `RETIRED after sequence <n>`, where `<n>` is the last sequence it signed. Publish both in a Decision Register section; update A1 | Records signed by the retired key with sequence ≤ `<n>` stay valid. A retired-key record with a higher sequence STOPs. No timestamp is trusted for this |
@@ -792,7 +794,7 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T23 | Revoked key | V6 | M | The signing fingerprint is `REVOKED` | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
 | A4-T24 | Retired key beyond its sequence | V6 | M | `RETIRED after sequence n`; record n + 1 | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
 | A4-T25 | Key rotation, valid | V2, V6 | M, H | New key `ACTIVE`, old `RETIRED` at its last sequence | Old approvals pass; new ones by the new key pass | Harness log; host log | PARTIAL — A4-V1 |
-| A4-T26 | Key revocation end to end | Section 6.5 | H | A TEST key revoked; its approval re-approved by another | Old STOP; new pass | Host log | PLANNED |
+| A4-T26 | Key revocation end to end | Section 6.5 | H, M | A TEST key revoked; its approval re-approved by another | Old STOP; new pass | Host log | PARTIAL — A4-V2B-1 |
 | A4-T27 | Custody evidence missing or inconsistent in the receipt | V12 | M | *Refined 2026-12-12:* `readback-1-sha256`, `readback-2-sha256` or `recovery-medium-sha256` ≠ `bundle-sha256`; `readback-source` other than `CLOUD-WEB`; the bundle summary ≠ the chain head or reference; a field absent | STOP | Failure record | PLANNED |
 | A4-T28 | `ssh-keygen` absent, or unexpected output | V1; section 9.3 | M | Mock missing; mock output differs | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
 | A4-T29 | Message passed byte-exact | Section 9.3 | M | A record whose bytes a pipeline would change | Passes only through the base-stream path | Harness log | VERIFIED — A4-V1 verifier scope |
@@ -807,7 +809,7 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T38 | Cloud record replaced | Section 7.5 | H | A TEST bundle replaced in the vault by an altered or older one | Receipt check fails (hash, superset or signature) | Host log | PLANNED |
 | A4-T39 | Lost approval recovery | Section 8.4 | H | TEST runtime copy deleted | Restored from the cloud and from the medium; V1 to V14 pass | Host log | PLANNED |
 | A4-T40 | Encrypted recovery-copy restoration | Section 8 | H | TEST bundle on an encrypted medium | Unlocks; read-back SHA-256 equal; verifies | Host log | PLANNED |
-| A4-T41 | Lost primary key | Sections 6.6 and 6.7 | H | TEST primary unavailable; TEST backup already enrolled and published independently | *Refined 2026-12-12:* the backup signs at once with no new anchor; revocation as T26; a replacement backup's enrollment is signed by it and by the surviving key | Host log | PLANNED |
+| A4-T41 | Lost primary key | Sections 6.6 and 6.7 | H, M | TEST primary unavailable; TEST backup already enrolled and published independently | *Refined 2026-12-12:* the backup signs at once with no new anchor; revocation as T26; a replacement backup's enrollment is signed by it and by the surviving key | Host log | PARTIAL — A4-V2B-1 |
 | A4-T42 | Three-file limit and bundle transition | Section 7.4; HE-7 | H | TEST bundles 1 to 3 | At most three files at any time; superset verified; no history lost | Host observation | PLANNED |
 | A4-T43 | Web placement leaves the local vault locked | HE-9 | H | Method W | No local exposure of the placed file | Host observation | PLANNED |
 | A4-T44 | Independent presentation of the candidate | Section 10, B | X | Authorized S1 | The owner's hand-computed values equal CV5 and A3 | A4 review evidence | PLANNED |
@@ -825,22 +827,29 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T56 | Anchor or signature swapped between check and use | Sections 5.5 (EB4) and 6.8 (TA6) | M | The runtime `allowed_signers` or `.sig` replaced after V2 and before `ssh-keygen` runs | No effect on that verification (per-run copies); the next use STOPs at V14 | Harness log | VERIFIED — A4-V1 verifier scope |
 | A4-T57 | Trust-anchor form and fingerprint mismatch | Section 6.8 (TA1 to TA5) | M | A computed fingerprint ≠ the published one; an extra option (`cert-authority`, `valid-before`); an anchor SHA-256 ≠ A1's | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
 | A4-T58 | Single exact-byte read | Section 5.5 (EB1 to EB3) | S, M | Static: no `Get-Content`, `ConvertFrom-Json` or pipeline use on signed content. Harness: a signed file containing 0x0D, or a non-ASCII byte | Scan clean; the file is refused at EB2, never normalized | Scan output; harness log | VERIFIED — A4-V1 verifier scope |
+| A4-T59 | Historical validity is not current authorization | Register section 43, rules 1, 2 and 5 | M | A retired or prospectively revoked key's earlier approval, superseded by an approval of an ACTIVE key | The earlier record is AUDITABLE history and not current; an approval signed by a revoked key cannot remain current | RecordAudit lines; harness log | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T60 | Compromise quarantine | Register section 43, rule 3 | M | A COMPROMISED key, with or without an authenticated boundary | Records at or after the boundary are QUARANTINED. While the compromised key's epoch is current nothing is authorized (`AUTHORITY_QUARANTINED`), and a quarantined approval is never current | Failure records; RecordAudit | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T61 | Recovery through an independently authenticated new epoch | Register section 43, rules 3 to 5 | M | Format-2 key states, authenticated by the (TEST-MOCK) authority, open epoch 2 at an EPOCH-TRANSITION signed by a new-epoch key; the candidate is re-approved in epoch 2 | `VERIFIED_TEST_ONLY` for COMPROMISE, LOSS, REVOCATION and ROTATION; cause preconditions enforced | Harness log | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T62 | A self-authorized or unauthenticated epoch is refused | Register section 43, rules 4, 6 and 8 | M | An epoch declared without the authority; a wrong or self-made transition; a transition signed by an earlier-epoch, unlisted or tampered key; version-1 states with a transition; untrusted recovery evidence | `TRUST_ANCHOR_INVALID`, `EPOCH_TRANSITION_UNAUTHORIZED`, `EPOCH_TRANSITION_INVALID`, `KEY_EPOCH_MISMATCH`, `SIGNATURE_INVALID` or `AUTHORITY_INVALID` | Failure records | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T63 | Epoch rollback refused; high-water continuity across epochs | Register section 43, rules 7 and 8 | M | A sequence reset; a non-advancing revision; malformed epochs; a lower epoch; a lower revision; replaced key states at the same revision; a reference-sequence reset; a missing epoch-aware high-water | `ROLLBACK_DETECTED`, `TRUST_ANCHOR_INVALID` or `INPUT_INVALID`; continuity across recovery passes | Failure records; harness log | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T64 | An old approval is never current after supersession or an epoch change | Register section 43, rule 5 | M | An epoch-1 approval named current after recovery or rotation; a superseded approval | `APPROVAL_NOT_CURRENT` | Failure records | VERIFIED — A4-V2B-1 verifier scope |
 
-**Counts:** 58 scenarios. Before A4-V1 all were **PLANNED**. *Since 2026-12-13:* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED.
+**Counts:** 64 scenarios. Before A4-V1 all were **PLANNED**. *Since A4-V1 (2026-12-13):* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED, of 58. *Since A4-V2B-1 (2026-12-13):* 38 VERIFIED (32 A4-V1 plus 6 A4-V2B-1 verifier scope), 7 PARTIAL (5 A4-V1 plus 2 A4-V2B-1) and 19 PLANNED, of 64.
+- **A4-V2B-1 changes.** Added T59 to T64 (P4-1). A4-T26 and A4-T41 move from PLANNED to PARTIAL: their revocation and recovery logic is now demonstrated synthetically, while the host and hardware parts stay PLANNED. The scope of A4-T15, T16, T23, T24 and T25 is extended by the epoch-aware tests, with their statuses unchanged ([verifier record, section 13.8](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery)).
 - **Preserved.** The original 49 (T01 to T49) are all kept.
 - **Refined 2026-12-12.** T14, T15, T22, T27 and T41.
 - **Added 2026-12-12.** T50 to T58, for the four corrections.
 
 | Layer | Scenarios |
 | --- | --- |
-| M | 42 (T01–T25, T27–T34, T47, T51–T58) |
+| M | 50 (T01–T34, T41, T47, T51–T64) |
 | S | 6 (T34, T35, T37, T48, T49, T58) |
 | H | 15 (T25, T26, T35–T43, T50, T51, T54, T55) |
 | X | 2 (T44, T45) |
 | P | 1 (T47) |
 | D | 2 (T30, T46) |
 
-Some scenarios have several layers, so the layer counts (68) sum to more than 58.
+Some scenarios have several layers, so the layer counts (76) sum to more than 64.
 
 **Requirement index:**
 
@@ -864,6 +873,7 @@ Some scenarios have several layers, so the layer counts (68) sum to more than 58
 | A4-R16 Separate authoritative current-approval reference | 5.6, 9.3 (V8, V13), 9.5 | T14, T15, T22, T53, T54 |
 | A4-R17 Custody read-back, separate from authenticity | 7.5, 9.3 (V12) | T27, T38, T55 |
 | A4-R18 Exact-byte handling and protected trust anchors | 5.5, 6.8, 9.3 (V2) | T29, T52, T56, T57, T58 |
+| A4-R19 Epoch-aware key revocation and recovery (P4-1; register section 43) | 6.5, 6.6 | T15, T16, T23, T24, T26, T41, T59–T64 |
 
 ## 12. D05-R criterion 6 mapping
 

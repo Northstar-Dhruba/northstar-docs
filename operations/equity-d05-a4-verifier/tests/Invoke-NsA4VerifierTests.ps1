@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    A4-V1 and A4-V2A synthetic acceptance tests for NorthstarA4Verifier.psm1 and
+    A4-V1, A4-V2A and A4-V2B-1 synthetic acceptance tests for NorthstarA4Verifier.psm1 and
     NorthstarA4Preflight.psm1. TEST-ONLY.
 
 .DESCRIPTION
@@ -202,10 +202,20 @@ function Get-RevocationPairs {
     }
 }
 
+function Get-EpochPairs {
+    # A4-V2B-1 (proposed contract): an EPOCH-TRANSITION record, format version 2.
+    param([string]$Id, [int]$Seq, [string]$Prev, [int]$TrustEpoch, [int]$PreviousEpoch, [string]$Cause, [int]$Revision, [string]$Fp)
+    return [ordered]@{
+        'record-type' = 'EPOCH-TRANSITION'; 'transition-id' = $Id; 'sequence' = "$Seq"; 'previous-record-sha256' = $Prev; 'status' = 'OPENED'
+        'trust-epoch' = "$TrustEpoch"; 'previous-epoch' = "$PreviousEpoch"; 'transition-cause' = $Cause; 'authority-revision' = "$Revision"
+        'approver-principal' = 'northstar-owner'; 'approved-utc' = '2026-12-13T00:00:00Z'; 'signing-key-fingerprint' = $Fp
+    }
+}
+
 function ConvertTo-ObjectBytes {
-    param([string]$FormatKey, $Pairs, [scriptblock]$LineMutate)
+    param([string]$FormatKey, $Pairs, [scriptblock]$LineMutate, [string]$Version = '1')
     $lines = New-Object System.Collections.Generic.List[string]
-    $lines.Add("$FormatKey 1")
+    $lines.Add("$FormatKey $Version")
     foreach ($k in $Pairs.Keys) { $lines.Add("$k $($Pairs[$k])") }
     if ($LineMutate) { & $LineMutate $lines }
     return ,$script:Ascii.GetBytes((($lines.ToArray()) -join "`n") + "`n")
@@ -233,6 +243,10 @@ function New-World {
         Trusted   : hashtable overriding trusted reference values; AnchorKind / ReferenceKind
         HighWater : object from New-NsA4HighWater (default -NoPriorRun)
         Candidate : hashtable overriding New-NsA4Candidate arguments; ManifestBytes; Nv8Bytes
+        TrustState: A4-V2B-1 key-states format 2: @{ Revision; Current; Epochs = list of @{ E; First; Cause; Rev;
+                    OpenedBy; Previous }; Keys = list of @{ Key; E; State } }. AnchorEpoch / AnchorRevision override
+                    the trusted values. Records may then include @{ Type = 'EPOCH'; Id; Key; TrustEpoch;
+                    PreviousEpoch; Cause; Revision }.
     #>
     param([hashtable]$Spec = @{})
     $script:WorldN++
@@ -246,20 +260,19 @@ function New-World {
     $nv8Path = Join-Path $dir 'nv8-anchor.txt'
     [System.IO.File]::WriteAllBytes($nv8Path, (Get-Opt $Spec 'Nv8Bytes' $script:Nv8Bytes))
 
-    # Trust anchor (TEST-MOCK authority).
-    $anchorSpec = @(Get-Opt $Spec 'Anchor' @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'ACTIVE' }))
+    # Trust anchor (TEST-MOCK authority). Version-1 key states, or (A4-V2B-1) format 2 when TrustState is given.
+    $ts = Get-Opt $Spec 'TrustState' $null
+    if ($ts) { $anchorSpec = @($ts.Keys | ForEach-Object { @{ Key = $_.Key; State = $_.State } }) }
+    else { $anchorSpec = @(Get-Opt $Spec 'Anchor' @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'ACTIVE' })) }
     $signerLines = New-Object System.Collections.Generic.List[string]
     $stateLines = New-Object System.Collections.Generic.List[string]
     foreach ($a in $anchorSpec) {
         $signerLines.Add(('northstar-owner namespaces="{0}" {1} {2}' -f $script:Ns, $a.Key.Type, $a.Key.Blob))
-        $stateLines.Add(('{0} {1}' -f $a.Key.Fingerprint, $a.State))
+        if (-not $ts) { $stateLines.Add(('{0} {1}' -f $a.Key.Fingerprint, $a.State)) }
     }
     $slm = Get-Opt $Spec 'SignerLineMutate' $null; if ($slm) { & $slm $signerLines }
-    $sgm = Get-Opt $Spec 'StateLineMutate' $null; if ($sgm) { & $sgm $stateLines }
     $signersBytes = $script:Ascii.GetBytes((($signerLines.ToArray()) -join "`n") + "`n")
-    $statesBytes = $script:Ascii.GetBytes((($stateLines.ToArray()) -join "`n") + "`n")
     $w.SignersPath = Join-Path $dir 'allowed_signers'; [System.IO.File]::WriteAllBytes($w.SignersPath, $signersBytes)
-    $w.StatesPath = Join-Path $dir 'key-states.txt'; [System.IO.File]::WriteAllBytes($w.StatesPath, $statesBytes)
 
     # Record chain.
     $recSpecs = @(Get-Opt $Spec 'Records' @(@{ Type = 'APPROVAL'; Id = 'a4-20261213-001' }))
@@ -271,9 +284,11 @@ function New-World {
         $claim = Get-Opt $rs 'ClaimKey' $key
         $seq = Get-Opt $rs 'Seq' ($i + 1)
         $prev = Get-Opt $rs 'Prev' $prevSha
-        if ((Get-Opt $rs 'Type' 'APPROVAL') -eq 'APPROVAL') { $pairs = Get-ApprovalPairs $rs.Id $seq $prev (Get-Opt $rs 'Supersedes' 'none') $claim.Fingerprint }
+        $rtype = Get-Opt $rs 'Type' 'APPROVAL'; $fmt = '1'
+        if ($rtype -eq 'APPROVAL') { $pairs = Get-ApprovalPairs $rs.Id $seq $prev (Get-Opt $rs 'Supersedes' 'none') $claim.Fingerprint }
+        elseif ($rtype -eq 'EPOCH') { $pairs = Get-EpochPairs $rs.Id $seq $prev $rs.TrustEpoch $rs.PreviousEpoch $rs.Cause $rs.Revision $claim.Fingerprint; $fmt = '2' }
         else { $pairs = Get-RevocationPairs $rs.Id $seq $prev $rs.Revokes $claim.Fingerprint }
-        $bytes = ConvertTo-ObjectBytes 'northstar-a4-record' $pairs (Get-Opt $rs 'LineMutate' $null)
+        $bytes = ConvertTo-ObjectBytes 'northstar-a4-record' $pairs (Get-Opt $rs 'LineMutate' $null) (Get-Opt $rs 'FormatVersion' $fmt)
         $mb = Get-Opt $rs 'MutateBytes' $null; if ($mb) { $bytes = & $mb $bytes }
         $path = Join-Path $dir ('{0}-{1}.a4.txt' -f ($i + 1), $rs.Id)
         Write-Signed $path $bytes (Get-Opt $rs 'SignKey' $key) (Get-Opt $rs 'Namespace' 'northstar-a4-record@1')
@@ -283,6 +298,28 @@ function New-World {
         [void]$w.Records.Add(@{ Id = $rs.Id; Path = $path; Sig = "$path.sig"; Sha = $sha; Seq = $seq; Bytes = $bytes })
         $prevSha = $sha
     }
+
+    # Key states, written after the records so that format 2 can name each epoch's transition record.
+    $w.TrustEpoch = '1'; $w.AuthorityRevision = '1'
+    if ($ts) {
+        $epochs = @($ts.Epochs)
+        $stateLines.Add('northstar-a4-key-states 2')
+        $stateLines.Add("authority-revision $($ts.Revision)")
+        $stateLines.Add("current-epoch $(Get-Opt $ts 'Current' $epochs.Count)")
+        foreach ($ep in $epochs) {
+            $opened = 'none'
+            if ($ep.E -gt 1) { $opened = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY no transition record')); foreach ($r in $w.Records) { if ($r.Seq -eq $ep.First) { $opened = $r.Sha } } }
+            $opened = Get-Opt $ep 'OpenedBy' $opened
+            $previous = Get-Opt $ep 'Previous' $(if ($ep.E -gt 1) { "$($ep.E - 1)" } else { 'none' })
+            $stateLines.Add(('epoch {0} first-sequence {1} previous {2} opened-by {3} cause {4} revision {5}' -f $ep.E, $ep.First, $previous, $opened, $ep.Cause, $ep.Rev))
+        }
+        foreach ($k in @($ts.Keys)) { $stateLines.Add(('key {0} epoch {1} {2}' -f $k.Key.Fingerprint, $k.E, $k.State)) }
+        $w.TrustEpoch = [string](Get-Opt $ts 'Current' $epochs.Count); $w.AuthorityRevision = [string]$ts.Revision
+    }
+    $sgm = Get-Opt $Spec 'StateLineMutate' $null; if ($sgm) { & $sgm $stateLines }
+    $statesBytes = $script:Ascii.GetBytes((($stateLines.ToArray()) -join "`n") + "`n")
+    $w.StatesPath = Join-Path $dir 'key-states.txt'; [System.IO.File]::WriteAllBytes($w.StatesPath, $statesBytes)
+    $w.StatesSha = Get-Sha $statesBytes
 
     # Current-approval reference.
     $refSpec = Get-Opt $Spec 'Reference' @{}
@@ -320,7 +357,9 @@ function New-World {
     $expStates = Get-Opt $Spec 'ExpectedKeyStateLines' ([string[]](@($stateLines.ToArray())))
     $w.TrustAnchor = New-NsA4TrustAnchor -AllowedSignersPath $w.SignersPath -KeyStatesPath $w.StatesPath `
         -ExpectedAllowedSignersSha256 (Get-Opt $Spec 'ExpectedSignersSha' (Get-Sha $signersBytes)) -ExpectedKeyStatesSha256 (Get-Opt $Spec 'ExpectedStatesSha' (Get-Sha $statesBytes)) `
-        -ExpectedSignerLines $expSigners -ExpectedKeyStateLines $expStates -AuthorityKind (Get-Opt $Spec 'AnchorKind' 'TEST-MOCK') -AuthorityEvidence 'TEST-ONLY mock trust-anchor publication'
+        -ExpectedSignerLines $expSigners -ExpectedKeyStateLines $expStates -AuthorityKind (Get-Opt $Spec 'AnchorKind' 'TEST-MOCK') -AuthorityEvidence 'TEST-ONLY mock trust-anchor publication' `
+        -ExpectedTrustEpoch (Get-Opt $Spec 'AnchorEpoch' $(if ($ts) { $w.TrustEpoch } else { $null })) `
+        -ExpectedAuthorityRevision (Get-Opt $Spec 'AnchorRevision' $(if ($ts) { $w.AuthorityRevision } else { $null }))
     $cs = Get-Opt $Spec 'Candidate' @{}
     $w.Candidate = New-NsA4Candidate -RunId (Get-Opt $cs 'RunId' $script:C.RunId) -ServedVolume (Get-Opt $cs 'ServedVolume' $script:C.Volume) `
         -A1Reference (Get-Opt $cs 'A1Reference' $script:C.A1) -ServedVolumeAnchorPath $nv8Path -ManifestPath $manifestPath `
@@ -389,7 +428,9 @@ function Get-PreflightPair {
         HighWaterNoPriorRun = $true; HighWaterSequence = $null; HighWaterSha256 = $null
         ExpectedRunId = $script:C.RunId; ExpectedA1Reference = $script:C.A1
         ExpectedManifestSha256 = $script:C.ManifestSha; ExpectedDatabaseSha256 = $script:C.DbSha
-        DecisionReference = 'TEST-ONLY-AUTHORITY-DECISION-0001'; AuthorityRevision = '1'; ResolvedBy = 'TEST-ONLY simulated resolver'
+        DecisionReference = 'TEST-ONLY-AUTHORITY-DECISION-0001'; AuthorityRevision = $W.AuthorityRevision; ResolvedBy = 'TEST-ONLY simulated resolver'
+        TrustEpoch = $W.TrustEpoch; EpochTransitionEvidence = $(if ($W.TrustEpoch -ceq '1') { 'none' } else { 'TEST-ONLY simulated owner recovery evidence 0001' })
+        HighWaterTrustEpoch = $null; HighWaterAuthorityRevision = $null; HighWaterKeyStatesSha256 = $null
     }
     foreach ($k in $Auth.Keys) { $values[$k] = $Auth[$k] }
     $r = @{
@@ -434,6 +475,57 @@ function Get-Snapshot {
     return ($items -join "`n")
 }
 
+# --- A4-V2B-1 epoch helpers ------------------------------------------------------------------------------
+
+function Get-V2Spec {
+    # One trust epoch, key-states format 2.
+    param([string]$OwnerState = 'ACTIVE', [string]$BackupState = 'ACTIVE')
+    return @{ TrustState = @{ Revision = 1; Epochs = @(@{ E = 1; First = 1; Cause = 'GENESIS'; Rev = 1 })
+              Keys = @(@{ Key = $script:K['Owner']; E = 1; State = $OwnerState }, @{ Key = $script:K['Backup']; E = 1; State = $BackupState }) } }
+}
+
+function Get-RecoverySpec {
+    # Epoch 1 (Owner, Backup) -> epoch 2 (R1, R2), opened at sequence 3 by an EPOCH-TRANSITION signed by R1.
+    # Records: 1 approval by Owner; 2 approval by Owner (after a compromise boundary, quarantined);
+    # 3 EPOCH-TRANSITION by R1; 4 re-approval by R1. Reference sequence 2, signed by R1.
+    param([ValidateSet('COMPROMISE', 'LOSS', 'REVOCATION', 'ROTATION')][string]$Cause = 'COMPROMISE')
+    $states = switch ($Cause) {
+        'COMPROMISE' { @('COMPROMISED 2', 'COMPROMISED none') }
+        'LOSS'       { @('REVOKED 3', 'REVOKED 3') }
+        'REVOCATION' { @('REVOKED 3', 'RETIRED 2') }
+        'ROTATION'   { @('RETIRED 2', 'RETIRED 2') }
+    }
+    return @{
+        TrustState = @{ Revision = 2; Epochs = @(@{ E = 1; First = 1; Cause = 'GENESIS'; Rev = 1 }, @{ E = 2; First = 3; Cause = $Cause; Rev = 2 })
+            Keys = @(@{ Key = $script:K['Owner']; E = 1; State = $states[0] }, @{ Key = $script:K['Backup']; E = 1; State = $states[1] },
+                     @{ Key = $script:K['R1']; E = 2; State = 'ACTIVE' }, @{ Key = $script:K['R2']; E = 2; State = 'ACTIVE' }) }
+        Records = @(
+            @{ Id = 'a4-20261213-001'; Key = $script:K['Owner'] },
+            @{ Id = 'a4-20261213-002'; Key = $script:K['Owner']; Supersedes = 'a4-20261213-001' },
+            @{ Type = 'EPOCH'; Id = 'a4e-20261213-003'; Key = $script:K['R1']; TrustEpoch = 2; PreviousEpoch = 1; Cause = $Cause; Revision = 2 },
+            @{ Id = 'a4-20261213-004'; Key = $script:K['R1']; Supersedes = 'a4-20261213-002' })
+        Reference = @{ Key = $script:K['R1']; Seq = 2 }
+    }
+}
+
+function Get-RotationSpec {
+    # Epoch 1 (Owner, Backup) -> epoch 2 (R1) by ROTATION at sequence 2; records 1 (Owner) and 2 (transition).
+    param([string]$OwnerState = 'RETIRED 1')
+    return @{
+        TrustState = @{ Revision = 2; Epochs = @(@{ E = 1; First = 1; Cause = 'GENESIS'; Rev = 1 }, @{ E = 2; First = 2; Cause = 'ROTATION'; Rev = 2 })
+            Keys = @(@{ Key = $script:K['Owner']; E = 1; State = $OwnerState }, @{ Key = $script:K['Backup']; E = 1; State = 'RETIRED 1' }, @{ Key = $script:K['R1']; E = 2; State = 'ACTIVE' }) }
+        Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Owner'] },
+                    @{ Type = 'EPOCH'; Id = 'a4e-20261213-002'; Key = $script:K['R1']; TrustEpoch = 2; PreviousEpoch = 1; Cause = 'ROTATION'; Revision = 2 })
+        Reference = @{ Key = $script:K['R1']; CurrentId = 'a4-20261213-001' }
+    }
+}
+
+function Assert-Audit {
+    param($R, [string]$Prefix, [string]$Contains)
+    $line = @($R.RecordAudit | Where-Object { $_.StartsWith($Prefix) })
+    if ($line.Count -ne 1 -or -not $line[0].Contains($Contains)) { throw "audit '$Prefix' should contain '$Contains'; got: $($R.RecordAudit -join ' | ')" }
+}
+
 # --- Keys for the whole run ------------------------------------------------------------------------------
 
 $script:K = @{}
@@ -443,9 +535,12 @@ try {
         $script:K['Backup'] = New-TestKey 'backup-test-only' 'ecdsa'
         $script:K['Untrusted'] = New-TestKey 'untrusted-test-only' 'ed25519'
         $script:K['Rsa'] = New-TestKey 'rsa-test-only' 'rsa'
+        $script:K['R1'] = New-TestKey 'recovery1-test-only' 'ed25519'
+        $script:K['R2'] = New-TestKey 'recovery2-test-only' 'ed25519'
     }
     $script:K['SkA'] = New-SyntheticKey 'sk-primary-synthetic' 'ed25519-sk' 7
     $script:K['SkB'] = New-SyntheticKey 'sk-backup-synthetic' 'ecdsa-sk' 9
+    $script:K['SkC'] = New-SyntheticKey 'sk-recovery-synthetic' 'ed25519-sk' 11
     $script:K['Syn'] = New-SyntheticKey 'software-synthetic' 'ed25519' 5
     $skAnchor = @(@{ Key = $script:K['SkA']; State = 'ACTIVE' }, @{ Key = $script:K['SkB']; State = 'ACTIVE' })
 
@@ -553,10 +648,11 @@ try {
     }
 
     # ============ Key states ============
-    Invoke-Case 'A4V1-22' 'A4-T23' 'record signed by a REVOKED key' -NeedsOpenSsh {
+    Invoke-Case 'A4V1-22' 'A4-T23' 'record signed by a version-1 REVOKED key: no authenticated boundary, so refused (revised A4-V2B-1; P4-1 rule 6)' -NeedsOpenSsh {
         $w = New-World @{ Anchor = @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'REVOKED' })
             Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup'] }) }
-        Assert-Result (Invoke-World $w) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+        $r = Invoke-World $w; Assert-Result $r 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+        Assert-True ($r.Detail.Contains('no authenticated boundary')) "the refusal does not state the missing boundary: $($r.Detail)"
     }
     Invoke-Case 'A4V1-23' 'A4-T24' 'record signed by a RETIRED key beyond its sequence' -NeedsOpenSsh {
         $w = New-World @{ Anchor = @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'RETIRED 1' })
@@ -974,16 +1070,16 @@ try {
         Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{} @{ CandidateDatabaseSha256 = $other })) 'STOP' 'DATABASE_IDENTITY_MISMATCH' 'P3'
         Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ ExpectedDatabaseSha256 = $other } @{ CandidateDatabaseSha256 = $other })) 'STOP' 'HASH_MISMATCH' 'P4/V11'
     }
-    Invoke-Case 'A4V2A-18' 'A4-T15' 'high-water rollback from the protected (simulated) high-water' -NeedsOpenSsh {
+    Invoke-Case 'A4V2A-18' 'A4-T15' 'high-water rollback from the protected (simulated) high-water (revised A4-V2B-1: epoch-aware high-water)' -NeedsOpenSsh {
         $w = New-World
-        $p = Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '2'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('TEST-ONLY r2'))) }
+        $p = Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '2'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('TEST-ONLY r2'))); HighWaterTrustEpoch = '1'; HighWaterAuthorityRevision = '0'; HighWaterKeyStatesSha256 = 'none' }
         Assert-Pre (Invoke-Pre $w $p) 'STOP' 'ROLLBACK_DETECTED' 'P4/V13'
     }
     Invoke-Case 'A4V2A-19' 'A4-T13' 'valid but superseded approval' -NeedsOpenSsh {
         $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001' }, @{ Id = 'a4-20261213-002'; Supersedes = 'a4-20261213-001' }); Reference = @{ CurrentId = 'a4-20261213-001' } }
         Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'APPROVAL_NOT_CURRENT' 'P4/V9'
     }
-    Invoke-Case 'A4V2A-20' 'A4-T23' 'revoked signing key' -NeedsOpenSsh {
+    Invoke-Case 'A4V2A-20' 'A4-T23' 'version-1 revoked signing key: no authenticated boundary, so refused (revised A4-V2B-1)' -NeedsOpenSsh {
         $w = New-World @{ Anchor = @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'REVOKED' }); Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup'] }) }
         Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'KEY_STATE_REFUSED' 'P4/V6'
     }
@@ -1038,9 +1134,9 @@ try {
         Assert-True ($src.Contains("MayProceed = (`$Outcome -ceq 'VERIFIED')") -and -not $src.Contains('MayProceed = $true') -and ([regex]::Matches($src, 'MayProceed = \(')).Count -eq 1) 'MayProceed is set other than from a production VERIFIED outcome'
         Assert-True (-not $src.Contains("'VERIFIED' '")) 'a path constructs a VERIFIED preflight result'
     }
-    Invoke-Case 'A4V2A-28' 'A4-T48 (side effects)' 'no operational side effect after a failed or a passed preflight' -NeedsOpenSsh {
+    Invoke-Case 'A4V2A-28' 'A4-T48 (side effects)' 'no operational side effect after a failed or a passed preflight (revised A4-V2B-1: epoch-aware high-water)' -NeedsOpenSsh {
         $w = New-World; $before = Get-Snapshot $w.Dir
-        $fail = Invoke-Pre $w (Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '9'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))) })
+        $fail = Invoke-Pre $w (Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '9'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))); HighWaterTrustEpoch = '1'; HighWaterAuthorityRevision = '0'; HighWaterKeyStatesSha256 = 'none' })
         Assert-Pre $fail 'STOP' 'ROLLBACK_DETECTED' 'P4/V13'
         Assert-True ((Get-Snapshot $w.Dir) -ceq $before) 'a failed preflight changed a file or created state'
         Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
@@ -1076,6 +1172,231 @@ try {
         $r = Invoke-NsA4Preflight -Request $req
         Assert-True ($r.Outcome -ceq 'NOT_AUTHORIZED' -and -not $r.MayProceed) 'production preflight did not refuse'
     }
+
+    # ============ A4-V2B-1: epoch-aware key revocation and recovery (P4-1) ============
+    $o1 = 'a4-20261213-001'; $o2 = 'a4-20261213-002'; $oT = 'a4e-20261213-003'; $o4 = 'a4-20261213-004'
+    Invoke-Case 'A4V2B-ER-01' 'A4-T01 (format 2)' 'active key signs a valid current approval (key-states format 2)' -NeedsOpenSsh {
+        $w = New-World (Get-V2Spec); $r = Invoke-World $w
+        Assert-Result $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.TrustStateVersion -eq 2 -and $r.TrustEpoch -eq 1 -and $r.AuthorityRevision -eq 1) 'format-2 epoch and revision are not reported'
+        Assert-Audit $r 'record-1 ' 'key-ACTIVE crypto-VALID audit-AUDITABLE current-YES'
+    }
+    Invoke-Case 'A4V2B-ER-02' 'A4-T24, A4-T59' 'a retired key''s earlier approval stays auditable history' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'RETIRED 1'; $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Backup']; Supersedes = $o1 }); $spec.Reference = @{ Key = $script:K['Backup'] }
+        $r = Invoke-World (New-World $spec); Assert-Result $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        Assert-Audit $r 'record-1 ' 'key-RETIRED crypto-VALID audit-AUDITABLE current-NO'; Assert-Audit $r 'record-2 ' 'current-YES'
+    }
+    Invoke-Case 'A4V2B-ER-03' 'A4-T24' 'a retired key cannot sign a new approval' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'RETIRED 1'; $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Owner']; Supersedes = $o1 }); $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+    }
+    Invoke-Case 'A4V2B-ER-04' 'A4-T23, A4-T59' 'a prospectively revoked key''s earlier history stays auditable' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'REVOKED 2'; $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Backup']; Supersedes = $o1 }); $spec.Reference = @{ Key = $script:K['Backup'] }
+        $r = Invoke-World (New-World $spec); Assert-Result $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        Assert-Audit $r 'record-1 ' 'key-REVOKED crypto-VALID audit-AUDITABLE current-NO'
+    }
+    Invoke-Case 'A4V2B-ER-05' 'A4-T23' 'a revoked key cannot authorize at or after its boundary, nor keep an earlier approval current' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'REVOKED 2'; $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Owner']; Supersedes = $o1 }); $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+        $spec = Get-V2Spec 'REVOKED 1'; $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+        $spec = Get-V2Spec 'REVOKED 2'; $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'APPROVAL_NOT_CURRENT' 'V8'
+    }
+    Invoke-Case 'A4V2B-ER-06' 'A4-T60' 'compromised authority in the current epoch is quarantined' -NeedsOpenSsh {
+        foreach ($state in @('COMPROMISED 2', 'COMPROMISED none')) {
+            $spec = Get-V2Spec $state; $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Backup']; Supersedes = $o1 }); $spec.Reference = @{ Key = $script:K['Backup'] }
+            $r = Invoke-World (New-World $spec); Assert-Result $r 'REFUSED' 'AUTHORITY_QUARANTINED' 'V8'
+        }
+        Assert-Audit $r 'record-1 ' 'key-COMPROMISED crypto-VALID audit-QUARANTINED'
+    }
+    Invoke-Case 'A4V2B-ER-07' 'A4-T26, A4-T41, A4-T61' 'recovery through an independently authenticated new epoch (TEST-ONLY), for every cause' -NeedsOpenSsh {
+        $w = New-World (Get-RecoverySpec); $r = Invoke-World $w
+        Assert-Result $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.TrustEpoch -eq 2 -and $r.AuthorityRevision -eq 2) 'the recovery epoch is not reported'
+        Assert-Audit $r 'record-1 ' 'audit-AUDITABLE current-NO'; Assert-Audit $r 'record-2 ' 'audit-QUARANTINED current-NO'
+        Assert-Audit $r 'record-3 ' 'EPOCH-TRANSITION epoch-2 key-ACTIVE crypto-VALID audit-AUDITABLE'; Assert-Audit $r 'record-4 ' 'current-YES'
+        foreach ($cause in @('LOSS', 'REVOCATION', 'ROTATION')) { Assert-Result (Invoke-World (New-World (Get-RecoverySpec $cause))) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE' }
+        $pre = Invoke-Pre $w (Get-PreflightPair $w)
+        Assert-Pre $pre 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+    }
+    Invoke-Case 'A4V2B-ER-08' 'A4-T62' 'a self-authorized new epoch is rejected' -NeedsOpenSsh {
+        # (a) A deployment process declares epoch 2; the authority still attests epoch 1.
+        $before = New-World (Get-V2Spec); $w = New-World (Get-RecoverySpec)
+        foreach ($f in @('ExpectedAllowedSignersSha256', 'ExpectedKeyStatesSha256', 'ExpectedSignerLines', 'ExpectedKeyStateLines', 'ExpectedTrustEpoch', 'ExpectedAuthorityRevision')) { $w.TrustAnchor.$f = $before.TrustAnchor.$f }
+        Assert-Result (Invoke-World $w) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        # (b) The authenticated key states open epoch 2 with another record than the one presented.
+        $spec = Get-RecoverySpec; $spec.TrustState.Epochs[1].OpenedBy = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY self-declared transition'))
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'EPOCH_TRANSITION_UNAUTHORIZED' 'V7'
+        # (c) Version-1 key states, but the chain carries an EPOCH-TRANSITION signed by a listed key.
+        $w = New-World @{ Records = @(@{ Id = $o1 }, @{ Type = 'EPOCH'; Id = 'a4e-20261213-002'; Key = $script:K['Owner']; TrustEpoch = 2; PreviousEpoch = 1; Cause = 'ROTATION'; Revision = 2 }); Reference = @{ CurrentId = $o1 } }
+        Assert-Result (Invoke-World $w) 'REFUSED' 'EPOCH_TRANSITION_UNAUTHORIZED' 'V7'
+        # (d) The trusted epoch claimed by the authority differs from the key states.
+        $spec = Get-RecoverySpec; $spec.AnchorEpoch = '3'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        # (e) The compromised epoch-1 key signs the transition (unsupported transition without independent recovery).
+        $spec = Get-RecoverySpec; $spec.Records[2].Key = $script:K['Owner']
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_EPOCH_MISMATCH' 'V6'
+        # (f) Unauthorized signer replacement: the transition is signed by a key outside the anchor.
+        $spec = Get-RecoverySpec; $spec.Records[2].Key = $script:K['Untrusted']
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'SIGNATURE_INVALID' 'V5'
+        # (g) An invalid transition signature.
+        $spec = Get-RecoverySpec; $spec.Records[2].PostSignSig = { param($x) $c = [byte[]]$x.Clone(); $i = 60; while ($c[$i] -eq 10) { $i++ }; $c[$i] = $(if ($c[$i] -eq [byte][char]'A') { [byte][char]'B' } else { [byte][char]'A' }); ,$c }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'SIGNATURE_INVALID' 'V5'
+    }
+    Invoke-Case 'A4V2B-ER-09' 'A4-T15, A4-T16, A4-T63' 'an epoch sequence reset or rollback is rejected' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.TrustState.Epochs[1].First = 1
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $spec = Get-RecoverySpec; $spec.TrustState.Epochs[1].Rev = 1
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $old = New-World (Get-V2Spec)
+        $old.HighWater = New-NsA4HighWater -ReferenceSequence '1' -ReferenceSha256 $old.RefSha -TrustEpoch '2' -AuthorityRevision '2'
+        Assert-Result (Invoke-World $old) 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        $spec = Get-RecoverySpec; $spec.Reference.Seq = 1; $w = New-World $spec
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '2' -ReferenceSha256 (Get-Sha ($script:Ascii.GetBytes('TEST-ONLY r2'))) -TrustEpoch '1' -AuthorityRevision '1'
+        Assert-Result (Invoke-World $w) 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        # Isolated: a lower epoch with a higher authority revision (only the epoch comparison catches it).
+        $spec = Get-V2Spec; $spec.TrustState.Revision = 5; $hi = New-World $spec
+        $hi.HighWater = New-NsA4HighWater -ReferenceSequence '1' -ReferenceSha256 $hi.RefSha -TrustEpoch '2' -AuthorityRevision '3'
+        $r = Invoke-World $hi; Assert-Result $r 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        Assert-True ($r.Detail.Contains('epoch')) "the rollback was not detected by the epoch comparison: $($r.Detail)"
+        # Isolated: the same epoch with a lower authority revision.
+        $same = New-World (Get-V2Spec)
+        $same.HighWater = New-NsA4HighWater -ReferenceSequence '1' -ReferenceSha256 $same.RefSha -TrustEpoch '1' -AuthorityRevision '2'
+        $r = Invoke-World $same; Assert-Result $r 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        Assert-True ($r.Detail.Contains('revision')) "the rollback was not detected by the revision comparison: $($r.Detail)"
+    }
+    Invoke-Case 'A4V2B-ER-10' 'A4-T15, A4-T63' 'high-water continuity survives recovery' -NeedsOpenSsh {
+        $w = New-World (Get-RecoverySpec); $other = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY r1'))
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '1' -ReferenceSha256 $other -TrustEpoch '1' -AuthorityRevision '1'
+        Assert-Result (Invoke-World $w) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '2' -ReferenceSha256 $w.RefSha -TrustEpoch '2' -AuthorityRevision '2' -KeyStatesSha256 $w.StatesSha
+        Assert-Result (Invoke-World $w) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '2' -ReferenceSha256 $w.RefSha -TrustEpoch '2' -AuthorityRevision '2' -KeyStatesSha256 $other
+        Assert-Result (Invoke-World $w) 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '2' -ReferenceSha256 $w.RefSha -TrustEpoch '2' -AuthorityRevision '3'
+        Assert-Result (Invoke-World $w) 'REFUSED' 'ROLLBACK_DETECTED' 'V13'
+        $w.HighWater = New-NsA4HighWater -ReferenceSequence '1' -ReferenceSha256 $other
+        Assert-Result (Invoke-World $w) 'REFUSED' 'INPUT_INVALID' 'V13'
+        $p = Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '2'; HighWaterSha256 = $w.RefSha; HighWaterTrustEpoch = '2'; HighWaterAuthorityRevision = '2'; HighWaterKeyStatesSha256 = $w.StatesSha }
+        Assert-Pre (Invoke-Pre $w $p) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+        $p = Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '2'; HighWaterSha256 = $w.RefSha; HighWaterTrustEpoch = '3'; HighWaterAuthorityRevision = '3'; HighWaterKeyStatesSha256 = 'none' }
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'ROLLBACK_DETECTED' 'P4/V13'
+    }
+    Invoke-Case 'A4V2B-ER-11' 'A4-T13, A4-T64' 'an old valid signed approval cannot become current after supersession or an epoch change' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.Reference.CurrentId = $o1
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'APPROVAL_NOT_CURRENT' 'V8'
+        Assert-Result (Invoke-World (New-World (Get-RotationSpec))) 'REFUSED' 'APPROVAL_NOT_CURRENT' 'V8'
+        $spec = Get-RotationSpec; $spec.Records += @{ Id = 'a4-20261213-003'; Key = $script:K['R1']; Supersedes = $o1 }; $spec.Reference = @{ Key = $script:K['R1'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        $spec = Get-V2Spec; $spec.Records = @(@{ Id = $o1 }, @{ Id = $o2; Supersedes = $o1 }); $spec.Reference = @{ CurrentId = $o1 }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'APPROVAL_NOT_CURRENT' 'V9'
+    }
+    Invoke-Case 'A4V2B-N01' 'A4-T57' 'an unknown key state is refused' -NeedsOpenSsh {
+        $spec = Get-V2Spec; $spec.StateLineMutate = { param($l) $l[5] = $l[5].Replace(' ACTIVE', ' SUSPENDED') }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N02' 'A4-T57' 'an ambiguous boundary is refused (missing, leading zero, before its epoch)' -NeedsOpenSsh {
+        Assert-Result (Invoke-World (New-World (Get-V2Spec 'REVOKED'))) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        Assert-Result (Invoke-World (New-World (Get-V2Spec 'RETIRED 01'))) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $spec = Get-RecoverySpec; $spec.TrustState.Keys[3].State = 'REVOKED 2'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N03' 'A4-T57, A4-T63' 'malformed epoch identities are refused (gap, duplicate, current mismatch, unknown version)' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.TrustState.Epochs[1].E = 3
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $spec = Get-RecoverySpec; $spec.StateLineMutate = { param($l) $l.Insert(4, $l[4]) }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $spec = Get-RecoverySpec; $spec.TrustState.Current = 1; $spec.AnchorEpoch = '1'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+        $spec = Get-V2Spec; $spec.StateLineMutate = { param($l) $l[0] = 'northstar-a4-key-states 3' }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N04' 'A4-R16, A4-T62' 'untrusted recovery evidence is refused at the preflight' -NeedsOpenSsh {
+        $w = New-World (Get-RecoverySpec)
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ EpochTransitionEvidence = 'none' })) 'STOP' 'AUTHORITY_INVALID' 'P2'
+        $p = Get-PreflightPair $w; $p.Authority = New-NsA4UnauthenticatedAuthority -Values $p.Values
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_UNAUTHENTICATED' 'P2'
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ TrustEpoch = '1'; EpochTransitionEvidence = 'none' })) 'STOP' 'TRUST_ANCHOR_INVALID' 'P4/V2'
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '1'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))) })) 'STOP' 'AUTHORITY_INVALID' 'P2'
+    }
+    Invoke-Case 'A4V2B-N05' 'A4-T62' 'a record in a new epoch signed by an earlier epoch''s key is refused' -NeedsOpenSsh {
+        $spec = Get-RotationSpec 'ACTIVE'; $spec.Records += @{ Id = 'a4-20261213-003'; Key = $script:K['Owner']; Supersedes = $o1 }; $spec.Reference = @{ Key = $script:K['R1'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_EPOCH_MISMATCH' 'V6'
+    }
+    Invoke-Case 'A4V2B-N06' 'A4-T23 (rule 6)' 'a timestamp cannot move a revocation boundary' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'REVOKED 2'
+        $spec.Records = @(@{ Id = $o1; Key = $script:K['Owner'] }, @{ Id = $o2; Key = $script:K['Owner']; Supersedes = $o1; LineMutate = { param($l) Set-Line $l 'approved-utc' '2025-01-01T00:00:00Z' } })
+        $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+    }
+    Invoke-Case 'A4V2B-N07' 'A4-T62' 'an EPOCH-TRANSITION disagreeing with the authenticated epoch is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.Records[2].Cause = 'ROTATION'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'EPOCH_TRANSITION_INVALID' 'V7'
+        $spec = Get-RecoverySpec; $spec.Records[2].Revision = 3
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'EPOCH_TRANSITION_INVALID' 'V7'
+    }
+    Invoke-Case 'A4V2B-N08' 'A4-T62' 'a new epoch without its EPOCH-TRANSITION record is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.Records[2] = @{ Id = 'a4-20261213-003'; Key = $script:K['R1']; Supersedes = $o2 }; $spec.Records[3].Supersedes = 'a4-20261213-003'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'EPOCH_TRANSITION_INVALID' 'V7'
+        $spec = Get-RecoverySpec; $spec.Records = @($spec.Records[0], $spec.Records[1]); $spec.Reference = @{ Key = $script:K['R1']; CurrentId = $o1 }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'EPOCH_TRANSITION_INVALID' 'V7'
+    }
+    Invoke-Case 'A4V2B-N09' 'A4-T24' 'a reference signed outside the current epoch, or by a retired key, is refused' -NeedsOpenSsh {
+        $spec = Get-RotationSpec 'ACTIVE'; $spec.Records += @{ Id = 'a4-20261213-003'; Key = $script:K['R1']; Supersedes = $o1 }; $spec.Reference = @{ Key = $script:K['Owner'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_EPOCH_MISMATCH' 'V6'
+        $spec = Get-V2Spec 'RETIRED 1'; $spec.Reference = @{ Key = $script:K['Owner'] }
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'KEY_STATE_REFUSED' 'V6'
+    }
+    Invoke-Case 'A4V2B-N10' 'A4-T19' 'record format versions are never reinterpreted' -NeedsOpenSsh {
+        $spec = Get-V2Spec; $spec.Records = @(@{ Id = $o1; FormatVersion = '2' })
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'SCHEMA_INVALID' 'V4'
+        $spec = Get-RecoverySpec; $spec.Records[2].FormatVersion = '1'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'SCHEMA_INVALID' 'V4'
+    }
+    Invoke-Case 'A4V2B-N11' 'A4-T20' 'an EPOCH-TRANSITION presented as the approval is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.Present = $oT
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'APPROVAL_NOT_CURRENT' 'V8'
+    }
+    Invoke-Case 'A4V2B-N12' 'A4-T60' 'a quarantined approval cannot be named current, even after recovery' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.Reference.CurrentId = $o2
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'AUTHORITY_QUARANTINED' 'V8'
+    }
+    Invoke-Case 'A4V2B-N13' 'A4-T61' 'LOSS with a key still ACTIVE in the previous epoch is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec 'LOSS'; $spec.TrustState.Keys[0].State = 'ACTIVE'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N14' 'A4-T52' 'production policy: an epoch-aware security-key world stays NOT_AUTHORIZED (mock verifier)' {
+        $sk1 = $script:K['SkA']; $sk2 = $script:K['SkC']
+        $spec = @{ Policy = 'Production'
+            TrustState = @{ Revision = 2; Epochs = @(@{ E = 1; First = 1; Cause = 'GENESIS'; Rev = 1 }, @{ E = 2; First = 2; Cause = 'COMPROMISE'; Rev = 2 })
+                Keys = @(@{ Key = $sk1; E = 1; State = 'COMPROMISED none' }, @{ Key = $sk2; E = 2; State = 'ACTIVE' }) }
+            Records = @(@{ Id = $o1; Key = $sk1 }, @{ Type = 'EPOCH'; Id = 'a4e-20261213-002'; Key = $sk2; TrustEpoch = 2; PreviousEpoch = 1; Cause = 'COMPROMISE'; Revision = 2 },
+                        @{ Id = 'a4-20261213-003'; Key = $sk2; Supersedes = $o1 })
+            Reference = @{ Key = $sk2 } }
+        Assert-Result (Invoke-World (New-World $spec) @{ ProcessRunner = $script:MockGood }) 'NOT_AUTHORIZED' 'AUTHORITY_NOT_ESTABLISHED' 'GATE'
+    }
+    Invoke-Case 'A4V2B-N15' 'A4-T52' 'production preflight of a recovered epoch stays NOT_AUTHORIZED' -NeedsOpenSsh {
+        $w = New-World (Get-RecoverySpec); $r = Invoke-NsA4Preflight -Request (Get-PreflightPair $w).Request
+        Assert-True ($r.Outcome -ceq 'NOT_AUTHORIZED' -and $r.Code -ceq 'PRODUCTION_AUTHORITY_UNAVAILABLE' -and -not $r.MayProceed) "production preflight: $($r.Outcome)/$($r.Code)"
+    }
+    Invoke-Case 'A4V2B-N16' 'A4-T60' 'COMPROMISE cited without a compromised key in the previous epoch is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.TrustState.Keys[0].State = 'RETIRED 2'; $spec.TrustState.Keys[1].State = 'RETIRED 2'
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N17' 'A4-T62' 'version-1 key states cannot claim a later epoch' -NeedsOpenSsh {
+        Assert-Result (Invoke-World (New-World @{ AnchorEpoch = '2' })) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N18' 'A4-T57' 'a key placed in an unknown epoch is refused' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.TrustState.Keys[3].E = 5
+        Assert-Result (Invoke-World (New-World $spec)) 'REFUSED' 'TRUST_ANCHOR_INVALID' 'V2'
+    }
+    Invoke-Case 'A4V2B-N19' 'A4-T30' 'repeated verification of a recovered epoch is consistent' -NeedsOpenSsh {
+        $w = New-World (Get-RecoverySpec); $r1 = Invoke-World $w; $r2 = Invoke-World $w
+        Assert-Result $r1 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'; Assert-Result $r2 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ((@($r1.Inventory) -join "`n") -ceq (@($r2.Inventory) -join "`n") -and (@($r1.RecordAudit) -join "`n") -ceq (@($r2.RecordAudit) -join "`n")) 'repeated results differ'
+        Assert-Result (Invoke-World $w @{ PriorInventory = [string[]]$r1.Inventory }) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
+    }
 } finally {
     # Remove every test key and synthetic world; nothing is retained.
     $removed = $false
@@ -1093,7 +1414,7 @@ $pass = @($script:Results | Where-Object { $_.Status -eq 'PASS' }).Count
 $fail = @($script:Results | Where-Object { $_.Status -eq 'FAIL' }).Count
 $notRun = @($script:Results | Where-Object { $_.Status -eq 'NOT RUN' }).Count
 $kgInfo = if ($script:Kg) { $script:Kg } else { 'not available' }
-Write-Output ("A4-V1 and A4-V2A tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
+Write-Output ("A4-V1, A4-V2A and A4-V2B-1 tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
 if ($Only) { Write-Output 'FILTERED RUN (-Only): not a full acceptance run.' }
 if ($fail -gt 0) { exit 1 }
 if ($notRun -gt 0 -or $Only) { exit 2 }

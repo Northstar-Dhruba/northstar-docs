@@ -274,6 +274,12 @@
 > - **Not yet implemented.** The verifier keeps its strict fail-closed behaviour until replacement code is tested.
 > - **Unchanged.** Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
 
+> **Note, 2026-12-13, later still (A4-V2B-1: P4-1 implemented synthetically).** The bullets and notes above are not rewritten.
+>
+> - **Implemented, synthetically.** P4-1's eight rules are implemented and tested synthetically in the A4 verifier and preflight ([section 44](#44-a4-v2b-1-synthetic-implementation-of-p4-1-epoch-aware-revocation-and-recovery-2026-12-13)): 150 of 150 synthetic tests pass.
+> - **Still pending.** The contract extensions are **PROPOSED**, part of A4-P4's remaining decisions; A4-P11 is **PENDING**.
+> - **Unchanged.** Production trust is not established; physical hardware is not verified; criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5685,3 +5691,29 @@ This section records the owner's approval of the A4-P4 sub-decision **P4-1** ([A
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
 | Runtime gates | **Preserved and mandatory:** drill 0; SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
+
+## 44. A4-V2B-1: synthetic implementation of P4-1 epoch-aware revocation and recovery (2026-12-13)
+
+This section records implementation evidence for section 43. **No owner decision is made or implied.**
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's A4-V2B-1 instruction (2026-12-13) |
+| Repository state read | northstar-docs `1089d44` (`develop`, including A4-V2A and section 43 as northstar-docs #102) |
+| Record | [A4-V1 verifier record, section 13](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery) |
+| Changed | `NorthstarA4Verifier.psm1` and `NorthstarA4Preflight.psm1`; the suite (4 cases revised, 30 added, 120 preserved by identifier) |
+| Contract | Key-states format 2 and record format 2 (`EPOCH-TRANSITION` only); version-1 formats keep their meaning. **PROPOSED**, as part of A4-P4's remaining decisions, with IC-12 to IC-22 |
+| Results (engineering machine; not PARADOX) | **150 of 150 PASS** with and without a BOM console input encoding. Without `ssh-keygen`: 17 PASS and 133 NOT RUN, exit 2. Six control mutations were each caught |
+| Coverage | Package matrix: 64 scenarios. A4-T59 to A4-T64 added; A4-T26 and A4-T41 PLANNED → PARTIAL; now 38 VERIFIED, 7 PARTIAL and 19 PLANNED. Synthetic verifier scope only, which is **not** operational recovery evidence |
+
+**Status:**
+- P4-1: **APPROVED** (section 43); **SYNTHETICALLY IMPLEMENTED**, within the test evidence above.
+- A4-P4 (remaining decisions, including the contract extensions): **PENDING**.
+- A4-P11 (production authority): **PENDING**.
+- Physical hardware: **NOT VERIFIED**.
+- Production trust: **NOT ESTABLISHED**; production verification and preflight stay **NOT_AUTHORIZED**.
+- Criterion 6: **NOT MET**.
+- D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+- D05-X, the D1 activation and V1: **NOT AUTHORIZED**.
+- EI7E-D05: **NOT SATISFIED**.
+- Drill 0, SL6 to SL8 and the D1 and V1 write-refusal evidence stay mandatory.
