@@ -4,14 +4,14 @@
 
 | Item | Status |
 | --- | --- |
-| **Status** | **PROPOSED — FOR OWNER REVIEW.** Nothing in this package is approved unless [register section 40](Equity-Intraday-V1-EI7-Decision-Register.md#40-c1-5-a4-custody-destination-conditional-personal-vault-selection-and-signed-approval-requirement-2026-12-12) records it as approved |
+| **Status** | **PROPOSED — FOR OWNER REVIEW.** Nothing in this package is approved unless [register section 40](Equity-Intraday-V1-EI7-Decision-Register.md#40-c1-5-a4-custody-destination-conditional-personal-vault-selection-and-signed-approval-requirement-2026-12-12) or [section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12) records it as approved. *2026-12-12:* the design direction is approved, and A4-P6 is decided as RT-1; the other detailed decisions stay open (section 41.3) |
 | Purpose | One bounded, implementation-ready package for C1-5 ([register section 37.7](Equity-Intraday-V1-EI7-Decision-Register.md#377-consolidated-owner-decision-package-proposed--none-made)): authoritative A4 custody, signed approval, independent verification, recovery and acceptance |
 | Prepared | 2026-12-12, documentation only |
 | Repository state read | northstar-docs `bf3f89c` (`develop`, including register section 39 as northstar-docs #99); northstar-api `3399233`; northstar-core `29bd34a`; northstar-application `1d17499`; northstar-infrastructure `0998d42`; northstar-web `1800537` (each `origin/develop`) |
 | Revised | 2026-12-12, later: the owner-reported PARADOX software evidence (section 6.2), and four design corrections: independent key enrollment (section 6.7); a separate current-approval reference (sections 5.6 and 9.5); vault read-back verification (section 7.5); exact-byte handling and protected trust anchors (sections 5.5 and 6.8) |
 | PARADOX signing software (2026-12-12) | **SOFTWARE PREREQUISITES VERIFIED** (owner-reported; section 6.2). **Physical hardware signing is NOT VERIFIED**: no security key has been used, enrolled or bought |
 | Executed | **Nothing.** No PARADOX operation, key, signature, approval record, hash, directory, ACL, OneDrive action or deployment artifact was made |
-| Tests | Every scenario in section 11 is **PLANNED**. None is executed or verified |
+| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified |
 | D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
@@ -87,7 +87,7 @@
 | A4-P3 | The final verifier architecture, for D05-X and for D1 | Section 9 |
 | A4-P4 | The record format, and the off-host bundle and retention procedure | Sections 5, 7 and 8 |
 | A4-P5 | The final location of the local A4 runtime copy | Section 7.6 |
-| A4-P6 | The runtime freshness interpretation: authenticated local copy versus mandatory off-host retrieval | Section 9.5 |
+| A4-P6 | The runtime freshness interpretation: authenticated local copy versus mandatory off-host retrieval. *Decided 2026-12-12: RT-1, with delayed revocation accepted (register section 41)* | Section 9.5 |
 | A4-P7 | The Personal Vault placement method (web or local unlock) | Section 7.3 |
 | A4-P8 | The independent recovery medium and its encryption | Section 8 |
 | A4-P9 | The home of the PowerShell mock test harness | Section 11 |
@@ -757,45 +757,51 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 - **X:** D05-X runtime.
 - **D:** D1 runtime.
 
-**Owning repository:** northstar-docs (runbook) for M, S, H and X; northstar-api for P and D. **Every scenario's status is PLANNED.**
+**Owning repository:** northstar-docs (runbook) for M, S, H and X; northstar-api for P and D. **Every scenario's status was PLANNED.**
+
+*Status update, 2026-12-13 ([A4-V1 verifier](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#9-coverage-of-a4-t01-to-a4-t58); register section 41).* The status column now reflects the A4-V1 slice:
+- **VERIFIED — A4-V1 verifier scope:** the scenario's verifier behaviour is demonstrated by the A4-V1 tests, with synthetic records and test-only keys. Its runbook integration, host and runtime parts are **not** verified.
+- **PARTIAL — A4-V1:** part of the scenario is demonstrated; the rest stays PLANNED.
+- **Mapping.** The test-to-scenario mapping is in the verifier record, section 9.
+- **Counts.** 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED. No scenario is added or removed.
 
 | ID | Scenario | Requirement | Layer | Preconditions | Expected result | Required evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A4-T01 | Valid signed approval | V1–V14 | M | TEST key; canonical record, receipt and chain; matching capture | Passes; `a4-verified.txt` written once | Harness log; evidence files | PLANNED |
-| A4-T02 | One byte of the signed payload changed | V5 | M | As T01, one byte changed after signing | STOP: invalid signature | Failure record, V5 | PLANNED |
-| A4-T03 | Signature by an unlisted key (wrong signer) | V2, V5 | M | Signed by a second TEST key not in `allowed_signers` | STOP | Failure record | PLANNED |
-| A4-T04 | Wrong principal or namespace (record signed as a receipt) | V5 | M | Signed in `northstar-a4-receipt@1` | STOP | Failure record | PLANNED |
-| A4-T05 | Trust anchor missing | V1, V2 | M | `allowed_signers` absent, or `$A4TrustedSignerLines` unset | STOP before any Docker call | Failure record | PLANNED |
-| A4-T06 | Unauthorized key added to `allowed_signers` | V2 | M | An extra line not in A1 | STOP | Failure record | PLANNED |
-| A4-T07 | Incorrect manifest hash | V11 | M | Record `manifest-sha256` ≠ the capture | STOP | Failure record | PLANNED |
-| A4-T08 | Incorrect database hash | V11 | M | Record `database-sha256` ≠ the manifest's | STOP | Failure record | PLANNED |
-| A4-T09 | Settings values differ from the verified record | V11 | M | `$A4ManifestSha256` typed differently | STOP | Failure record | PLANNED |
-| A4-T10 | Wrong candidate or `RUN_ID` | V10 | M | `s1-run-id` or `served-volume` ≠ the run | STOP | Failure record | PLANNED |
-| A4-T11 | Wrong manifest directory or file name | V10; MP3 | M | Record names another directory or name | STOP | Failure record | PLANNED |
-| A4-T12 | Missing approval record or signature | V1 | M | Either file absent | STOP | Failure record | PLANNED |
-| A4-T13 | Superseded approval presented | V9 | M | A later `APPROVAL` supersedes the presented approval | STOP | Failure record | PLANNED |
-| A4-T14 | Revoked approval | V8, V9 | M | A later `REVOCATION` names it. *Refined 2026-12-12:* both with the old reference still typed, and with the new reference typed | STOP in both cases | Failure record | PLANNED |
-| A4-T15 | Rollback: an older valid record, reference and receipt | V8, V13 | M | *Refined 2026-12-12:* (a) the runtime copy rolled back while the run's typed reference values are the published ones; (b) a closed run recorded a higher `reference-sequence` | STOP: (a) at V8; (b) at V13 | Failure record | PLANNED |
-| A4-T16 | Chain gap, fork or broken `previous-record-sha256` | V7 | M | Each variant | STOP | Failure record | PLANNED |
-| A4-T17 | Non-canonical encoding: CRLF; BOM; trailing space; tab | V4 | M | Each variant, correctly signed over the deviant bytes | STOP (refused, not normalized) | Failure record | PLANNED |
-| A4-T18 | Upper-case hex in the record | V4 | M | As T17 | STOP | Failure record | PLANNED |
-| A4-T19 | Missing, extra, repeated or reordered field; unknown version | V4 | M | Each variant, signed | STOP | Failure record | PLANNED |
-| A4-T20 | Status other than `APPROVED`, or a `REVOCATION` named as the current approval | V9 | M | Signed | STOP | Failure record | PLANNED |
-| A4-T21 | Local copy substituted mid-run | V14 | M | A runtime file changed after `a4-verified.txt` | STOP at the next use | Failure record | PLANNED |
-| A4-T22 | Local copy substituted with another valid record that is not the current approval | V8 | M | *Refined 2026-12-12:* a validly signed record ≠ `$A4CurrentRecordSha256` | STOP | Failure record | PLANNED |
-| A4-T23 | Revoked key | V6 | M | The signing fingerprint is `REVOKED` | STOP | Failure record | PLANNED |
-| A4-T24 | Retired key beyond its sequence | V6 | M | `RETIRED after sequence n`; record n + 1 | STOP | Failure record | PLANNED |
-| A4-T25 | Key rotation, valid | V2, V6 | M, H | New key `ACTIVE`, old `RETIRED` at its last sequence | Old approvals pass; new ones by the new key pass | Harness log; host log | PLANNED |
+| A4-T01 | Valid signed approval | V1–V14 | M | TEST key; canonical record, receipt and chain; matching capture | Passes; `a4-verified.txt` written once | Harness log; evidence files | VERIFIED — A4-V1 verifier scope |
+| A4-T02 | One byte of the signed payload changed | V5 | M | As T01, one byte changed after signing | STOP: invalid signature | Failure record, V5 | VERIFIED — A4-V1 verifier scope |
+| A4-T03 | Signature by an unlisted key (wrong signer) | V2, V5 | M | Signed by a second TEST key not in `allowed_signers` | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T04 | Wrong principal or namespace (record signed as a receipt) | V5 | M | Signed in `northstar-a4-receipt@1` | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T05 | Trust anchor missing | V1, V2 | M | `allowed_signers` absent, or `$A4TrustedSignerLines` unset | STOP before any Docker call | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T06 | Unauthorized key added to `allowed_signers` | V2 | M | An extra line not in A1 | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T07 | Incorrect manifest hash | V11 | M | Record `manifest-sha256` ≠ the capture | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T08 | Incorrect database hash | V11 | M | Record `database-sha256` ≠ the manifest's | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T09 | Settings values differ from the verified record | V11 | M | `$A4ManifestSha256` typed differently | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T10 | Wrong candidate or `RUN_ID` | V10 | M | `s1-run-id` or `served-volume` ≠ the run | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T11 | Wrong manifest directory or file name | V10; MP3 | M | Record names another directory or name | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T12 | Missing approval record or signature | V1 | M | Either file absent | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T13 | Superseded approval presented | V9 | M | A later `APPROVAL` supersedes the presented approval | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T14 | Revoked approval | V8, V9 | M | A later `REVOCATION` names it. *Refined 2026-12-12:* both with the old reference still typed, and with the new reference typed | STOP in both cases | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T15 | Rollback: an older valid record, reference and receipt | V8, V13 | M | *Refined 2026-12-12:* (a) the runtime copy rolled back while the run's typed reference values are the published ones; (b) a closed run recorded a higher `reference-sequence` | STOP: (a) at V8; (b) at V13 | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T16 | Chain gap, fork or broken `previous-record-sha256` | V7 | M | Each variant | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T17 | Non-canonical encoding: CRLF; BOM; trailing space; tab | V4 | M | Each variant, correctly signed over the deviant bytes | STOP (refused, not normalized) | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T18 | Upper-case hex in the record | V4 | M | As T17 | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T19 | Missing, extra, repeated or reordered field; unknown version | V4 | M | Each variant, signed | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T20 | Status other than `APPROVED`, or a `REVOCATION` named as the current approval | V9 | M | Signed | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T21 | Local copy substituted mid-run | V14 | M | A runtime file changed after `a4-verified.txt` | STOP at the next use | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T22 | Local copy substituted with another valid record that is not the current approval | V8 | M | *Refined 2026-12-12:* a validly signed record ≠ `$A4CurrentRecordSha256` | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T23 | Revoked key | V6 | M | The signing fingerprint is `REVOKED` | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T24 | Retired key beyond its sequence | V6 | M | `RETIRED after sequence n`; record n + 1 | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T25 | Key rotation, valid | V2, V6 | M, H | New key `ACTIVE`, old `RETIRED` at its last sequence | Old approvals pass; new ones by the new key pass | Harness log; host log | PARTIAL — A4-V1 |
 | A4-T26 | Key revocation end to end | Section 6.5 | H | A TEST key revoked; its approval re-approved by another | Old STOP; new pass | Host log | PLANNED |
 | A4-T27 | Custody evidence missing or inconsistent in the receipt | V12 | M | *Refined 2026-12-12:* `readback-1-sha256`, `readback-2-sha256` or `recovery-medium-sha256` ≠ `bundle-sha256`; `readback-source` other than `CLOUD-WEB`; the bundle summary ≠ the chain head or reference; a field absent | STOP | Failure record | PLANNED |
-| A4-T28 | `ssh-keygen` absent, or unexpected output | V1; section 9.3 | M | Mock missing; mock output differs | STOP | Failure record | PLANNED |
-| A4-T29 | Message passed byte-exact | Section 9.3 | M | A record whose bytes a pipeline would change | Passes only through the base-stream path | Harness log | PLANNED |
-| A4-T30 | Restart and repeated verification | V14; Z4 | M, D | Two runs; every MP8 call site; D1 restart | Same result each time; nothing written after the first record | Harness log; D1 log | PLANNED |
+| A4-T28 | `ssh-keygen` absent, or unexpected output | V1; section 9.3 | M | Mock missing; mock output differs | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T29 | Message passed byte-exact | Section 9.3 | M | A record whose bytes a pipeline would change | Passes only through the base-stream path | Harness log | VERIFIED — A4-V1 verifier scope |
+| A4-T30 | Restart and repeated verification | V14; Z4 | M, D | Two runs; every MP8 call site; D1 restart | Same result each time; nothing written after the first record | Harness log; D1 log | PARTIAL — A4-V1 |
 | A4-T31 | MP1 to MP8 integration | Section 9.4 | M | Verified head; empty OD-4 directory | Manifest placed read-only; MP6 passes | Harness log | PLANNED |
 | A4-T32 | MR1 to MR8 integration: route 18 with a verified record; MR with an invalid record | Section 9.4 | M | As MR fixtures (register section 37.9) | Route 18 re-places identical bytes; an invalid record STOPs before any run folder or Docker call | Harness log | PLANNED |
 | A4-T33 | Existing D05-R STOP behaviour preserved | Runbook sections 5 and 27 | M | The 90 existing cases (register section 37.9) | All pass; code identity of unchanged functions | Harness log | PLANNED |
 | A4-T34 | Drill 0, SL6 to SL8 unchanged | Register section 38.2 | S, M | Amended templates | Byte-identical, apart from `Assert-NsApprovedManifest`'s added verification | Code-identity check | PLANNED |
-| A4-T35 | Deployment script attempts self-approval | Section 6.4 | S, H | Static: no template contains `-Y sign`. Host: a script invokes `-Y sign` with a TEST sk key and nobody touches it | No signature produced; the static scan is clean | Scan output; host log | PLANNED |
+| A4-T35 | Deployment script attempts self-approval | Section 6.4 | S, H | Static: no template contains `-Y sign`. Host: a script invokes `-Y sign` with a TEST sk key and nobody touches it | No signature produced; the static scan is clean | Scan output; host log | PARTIAL — A4-V1 |
 | A4-T36 | Unauthorized signing-key access | HE-3 | H | The key handle copied, device absent; and device present without the PIN | No signature | Host log | PLANNED |
 | A4-T37 | Vault locked or unavailable | Sections 7.3 and 9.5 | H, S | Vault locked | The owner cannot make a receipt, so G cannot complete. The verifier never accesses the vault (static) | Host observation; scan | PLANNED |
 | A4-T38 | Cloud record replaced | Section 7.5 | H | A TEST bundle replaced in the vault by an altered or older one | Receipt check fails (hash, superset or signature) | Host log | PLANNED |
@@ -808,19 +814,19 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T45 | Actual A4 and placement | Section 10, C to J | X | D05-X authorized | MP1 to MP8 pass with the signed current approval | A4; MP run | PLANNED |
 | A4-T46 | D1 gate refuses an invalid A4 before T1 and E1 | Section 9.1 | D | D1 authorized | E1 does not start; result line kept | D1 evidence | PLANNED |
 | A4-T47 | Python and PowerShell verifiers agree on the shared vectors | Section 9.1 | P, M | Vectors from a TEST-only key | Identical accept and refuse results for every vector | Both test logs | PLANNED |
-| A4-T48 | No private key, credential or vault path in any verifier | A4-R12 | S | Amended templates and package | Scan clean | Scan output | PLANNED |
+| A4-T48 | No private key, credential or vault path in any verifier | A4-R12 | S | Amended templates and package | Scan clean | Scan output | VERIFIED — A4-V1 verifier scope |
 | A4-T49 | No development-machine dependency | Register section 39.3, principle 8 | S | Amended runbook | No step names the development machine | Scan output | PLANNED |
 | A4-T50 | Independent enrollment and proof of possession | Section 6.7 | H | Two TEST devices, each with its own PIN | Each statement verifies only with its own key; the fingerprints differ; a duplicate fingerprint stops enrollment | Host log; statements | PLANNED |
-| A4-T51 | ECDSA fallback per device, and type pinning | Sections 6.7 and 6.8 (TA4) | H, M | A TEST `ecdsa-sk` key published as `ecdsa-sk` | Verifies. The same key listed with another type STOPs | Host log; harness log | PLANNED |
-| A4-T52 | Software key type in the anchor | Section 6.8 (TA4) | M | An `ssh-ed25519` line present in both A1 and `allowed_signers` | STOP: never accepted, even if listed | Failure record | PLANNED |
-| A4-T53 | Stale or premature current-approval reference | Sections 5.6 and 9.3 (V8) | M | (a) An older valid reference in the runtime copy, the newer one typed; (b) the newer one in the runtime copy, an older one typed | STOP in both cases | Failure record | PLANNED |
-| A4-T54 | Revocation through the reference, end to end | Section 5.6 | M, H | `REVOCATION` plus a reference with `current-approval-id none`, published | STOP at V8 for every new run; the revocation procedure stops an open run | Harness log; host log | PLANNED |
+| A4-T51 | ECDSA fallback per device, and type pinning | Sections 6.7 and 6.8 (TA4) | H, M | A TEST `ecdsa-sk` key published as `ecdsa-sk` | Verifies. The same key listed with another type STOPs | Host log; harness log | PARTIAL — A4-V1 |
+| A4-T52 | Software key type in the anchor | Section 6.8 (TA4) | M | An `ssh-ed25519` line present in both A1 and `allowed_signers` | STOP: never accepted, even if listed | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T53 | Stale or premature current-approval reference | Sections 5.6 and 9.3 (V8) | M | (a) An older valid reference in the runtime copy, the newer one typed; (b) the newer one in the runtime copy, an older one typed | STOP in both cases | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T54 | Revocation through the reference, end to end | Section 5.6 | M, H | `REVOCATION` plus a reference with `current-approval-id none`, published | STOP at V8 for every new run; the revocation procedure stops an open run | Harness log; host log | PARTIAL — A4-V1 |
 | A4-T55 | Read-back failures, and custody kept separate from authenticity | Section 7.5 | H, M | (a) RB3 or RB5 differs; (b) a read-back from the sync cache; (c) a perfect read-back of a wrongly signed bundle | (a) and (b) no receipt, and V12 STOPs; (c) V3 to V5 STOP whatever V12 shows | Host log; failure records | PLANNED |
-| A4-T56 | Anchor or signature swapped between check and use | Sections 5.5 (EB4) and 6.8 (TA6) | M | The runtime `allowed_signers` or `.sig` replaced after V2 and before `ssh-keygen` runs | No effect on that verification (per-run copies); the next use STOPs at V14 | Harness log | PLANNED |
-| A4-T57 | Trust-anchor form and fingerprint mismatch | Section 6.8 (TA1 to TA5) | M | A computed fingerprint ≠ the published one; an extra option (`cert-authority`, `valid-before`); an anchor SHA-256 ≠ A1's | STOP | Failure record | PLANNED |
-| A4-T58 | Single exact-byte read | Section 5.5 (EB1 to EB3) | S, M | Static: no `Get-Content`, `ConvertFrom-Json` or pipeline use on signed content. Harness: a signed file containing 0x0D, or a non-ASCII byte | Scan clean; the file is refused at EB2, never normalized | Scan output; harness log | PLANNED |
+| A4-T56 | Anchor or signature swapped between check and use | Sections 5.5 (EB4) and 6.8 (TA6) | M | The runtime `allowed_signers` or `.sig` replaced after V2 and before `ssh-keygen` runs | No effect on that verification (per-run copies); the next use STOPs at V14 | Harness log | VERIFIED — A4-V1 verifier scope |
+| A4-T57 | Trust-anchor form and fingerprint mismatch | Section 6.8 (TA1 to TA5) | M | A computed fingerprint ≠ the published one; an extra option (`cert-authority`, `valid-before`); an anchor SHA-256 ≠ A1's | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
+| A4-T58 | Single exact-byte read | Section 5.5 (EB1 to EB3) | S, M | Static: no `Get-Content`, `ConvertFrom-Json` or pipeline use on signed content. Harness: a signed file containing 0x0D, or a non-ASCII byte | Scan clean; the file is refused at EB2, never normalized | Scan output; harness log | VERIFIED — A4-V1 verifier scope |
 
-**Counts:** 58 scenarios, all **PLANNED**, none executed or verified.
+**Counts:** 58 scenarios. Before A4-V1 all were **PLANNED**. *Since 2026-12-13:* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED.
 - **Preserved.** The original 49 (T01 to T49) are all kept.
 - **Refined 2026-12-12.** T14, T15, T22, T27 and T41.
 - **Added 2026-12-12.** T50 to T58, for the four corrections.
@@ -925,7 +931,7 @@ Each step needs its own owner decision or authorization. Nothing here starts any
 | A4-G4 | The recommended signing needs new hardware | **Blocking** until the owner decides A4-P2. Without hardware, only K4 remains, with a documented limitation | A4-P2 |
 | A4-G5 | *Narrowed 2026-12-12.* The Windows OpenSSH software is **VERIFIED (owner-reported)**: `OpenSSH_for_Windows_9.5p2`, `ssh-sk-helper.exe`, both security-key types advertised. Still unverified: physical hardware signing, the `-Y` functions, the output form and the user-presence behaviour (HE-1 functional part, HE-2 device part, HE-3 to HE-6) | **Blocking** for K5 until those pass | Host preparation, with a TEST device |
 | A4-G6 | The PARADOX account model is unknown | Not for signing (K5 does not depend on it). It does affect C1-4 | C1-4 |
-| A4-G7 | Runtime freshness (RT-1) is weaker than per-use retrieval in revocation latency | Owner decision; RT-2 is unsuitable | A4-P6 |
+| A4-G7 | Runtime freshness (RT-1) is weaker than per-use retrieval in revocation latency | Owner decision; RT-2 is unsuitable. *2026-12-12: **accepted** by the owner (register section 41.2, decision 7)* | A4-P6 |
 | A4-G8 | No repository home for the PowerShell mock harness | Not blocking design; needed for step 3 | A4-P9 |
 | A4-G9 | The D1 verifier primitive (OpenSSH in the image, or `cryptography`) | Not for D05-R | D1 |
 | A4-G10 | Publishing each current-approval reference in the Decision Register adds one reviewed merge per approval or revocation | Not blocking; a process cost. The alternative channel is weaker (section 9.5) | A4-P11 |

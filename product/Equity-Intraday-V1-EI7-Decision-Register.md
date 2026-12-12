@@ -246,6 +246,21 @@
 > - **Not sufficient.** The Personal Vault alone does not satisfy C1-5. The OD-9 archive scope is unchanged.
 > - **Unchanged.** C1-5 stays **OPEN**. Criterion 6 is **not met**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; OD-4 and OD-9 stay conditional; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
 
+> **Note, 2026-12-12, later still (C1-5 design direction; A4-V1 mock verifier).** The bullets and notes above are not rewritten.
+>
+> - **Design direction approved** ([section 41](#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):
+>   - hardware-backed SSHSIG, `ed25519-sk` preferred, with a validated `ecdsa-sk` fallback;
+>   - two independently enrolled hardware keys;
+>   - owner-controlled Personal Vault custody (still conditional);
+>   - RT-1 verification before every authorized manifest use, with an independently authenticated current-approval reference;
+>   - separate encrypted offline recovery;
+>   - mock verification before host acceptance.
+>
+>   RT-1's delayed revocation is **explicitly accepted**.
+> - **Still open.** The detailed A4-P decisions other than A4-P6 stay open. Procurement, enrollment, real signing and every PARADOX operation are **not authorized**.
+> - **A4-V1.** An isolated, synthetic-only verifier and its mock tests were built in northstar-docs ([A4-V1 verifier](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md)): 90 of 90 tests pass on the engineering machine. In production mode it ends at most **NOT_AUTHORIZED**. It is not integrated into any runbook template.
+> - **Unchanged.** C1-5: design direction **APPROVED**, implementation acceptance **PENDING**. Criterion 6 is **NOT MET**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; OD-4 and OD-9 stay conditional; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5462,6 +5477,105 @@ All are **PENDING** on 2026-12-12.
 | Criterion 6 | Staged interpretation **APPROVED**; preparation controls **NOT SATISFIED**; **not met** |
 | Actual A4 approval hashes | Exist only after an authorized S1; none exists |
 | D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION**; executable approval **PENDING** |
+| PARADOX host preparation | **NOT AUTHORIZED** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
+| OD-4; OD-9 | Conditional approvals; **host checks pending**; unchanged |
+| Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
+| EI7E-D05 | **NOT SATISFIED** |
+| D05-01 to D05-18 | **PLANNED** |
+| Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
+
+## 41. C1-5 design-direction approval and A4-V1 mock verifier slice (2026-12-12)
+
+This section records the owner's approval, on 2026-12-12, of the C1-5 design direction, and the first bounded engineering slice it allows, A4-V1.
+- **What it records:**
+  - a **design direction**, not a full approval of the [C1-5 package](Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md): of its pending decisions A4-P1 to A4-P12, only A4-P6 is decided (section 41.3);
+  - the explicit acceptance of RT-1's delayed revocation;
+  - an isolated, synthetic-only verifier and its mock tests.
+- **What it does not authorize:** procurement; physical key enrollment; real signing; any PARADOX operation; production approval generation; D05-R, D05-X, D1 or V1 execution.
+- **Earlier sections are not rewritten.** Sections 34 to 40 stand. This section decides A4-P6 and narrows A4-P1, A4-P2, A4-P8 and A4-P11 to an approved direction.
+- **No governance identifier is added.** "A4-V1" names the engineering slice only.
+
+### 41.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | C1-5 design-direction record and the A4-V1 signed-approval verifier with mock acceptance; northstar-docs only; prepared 2026-12-13 |
+| Source | The owner's A4-V1 instruction of 2026-12-12, which states the design-direction approval |
+| Repository state read | northstar-docs `b07dcbc` (`develop`, including the C1-5 package as northstar-docs #100); every other repository read-only and unchanged |
+
+### 41.2 Owner decisions (2026-12-12)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | **Hardware-backed SSHSIG** for the authoritative A4 approval | **APPROVED — DESIGN DIRECTION.** No device is selected |
+| 2 | **`ed25519-sk` preferred**, with a **validated `ecdsa-sk` fallback** | **APPROVED — DESIGN DIRECTION** |
+| 3 | **Two independently enrolled hardware keys** | **APPROVED — DESIGN DIRECTION.** Purchase and enrollment are **NOT AUTHORIZED** |
+| 4 | **Owner-controlled OneDrive Personal Vault custody** | **APPROVED — DESIGN DIRECTION.** The destination selection stays **CONDITIONAL** (section 40.3) |
+| 5 | **RT-1:** signed local verification before every authorized manifest use | **APPROVED** (decides A4-P6) |
+| 6 | An **independently authenticated current-approval reference** for anti-rollback | **APPROVED — DESIGN DIRECTION.** The publication channel is not decided (A4-P11) |
+| 7 | **RT-1 delayed revocation** | **EXPLICITLY ACCEPTED** (the package's gap A4-G7) |
+| 8 | **Separate encrypted offline recovery** | **APPROVED — DESIGN DIRECTION.** The precise method is not decided (A4-P8) |
+| 9 | **Mock verification before host acceptance** | **APPROVED**: the A4-V1 slice of section 41.4 |
+
+### 41.3 The package's pending decisions after this record
+
+| Decision | Status |
+| --- | --- |
+| A4-P1 Signing algorithm and tooling | Direction approved (decisions 1 and 2). The device, and the HE-1 to HE-6 evidence, are pending |
+| A4-P2 Key custody and lost-key recovery | Direction approved (decision 3). The custody and recovery arrangements of package sections 6.3 and 6.6 are **not approved**; purchase **not authorized** |
+| A4-P3 Verifier architecture | **OPEN.** A4-V1 is an isolated engineering verifier, not the final architecture; the D1 part is untouched |
+| A4-P4 Record format and bundle retention | **OPEN.** A4-V1 implements the package's proposed record contract as written; implementing it does not approve it |
+| A4-P5 Runtime copy location | **OPEN** |
+| A4-P6 Runtime freshness | **DECIDED: RT-1**, with delayed revocation accepted (decisions 5 and 7) |
+| A4-P7 Vault placement method | **OPEN** |
+| A4-P8 Recovery medium and encryption | Direction approved (decision 8); the method is **OPEN** |
+| A4-P9 Mock harness home | For A4-V1: northstar-docs, as instructed. For the runbook integration: **OPEN** |
+| A4-P10 Operational execution | **NOT AUTHORIZED** |
+| A4-P11 Current-approval reference channel | Direction approved (decision 6); the channel is **OPEN** |
+| A4-P12 Purchase and enrollment | **NOT AUTHORIZED** |
+
+### 41.4 A4-V1: mock engineering authorization and result
+
+**Authorized.** One isolated PowerShell 5.1 verification library, and deterministic synthetic tests, in northstar-docs, using test-only keys in a temporary directory.
+
+**Not authorized:**
+- runbook template changes, and wiring into MP1 to MP8 or MR1 to MR8;
+- northstar-api, Dockerfile or D1 changes;
+- PARADOX, OneDrive and Docker;
+- production keys and real A4 approvals.
+
+| Item | Value |
+| --- | --- |
+| Record | [EI7E-D05 A4-V1 Signed Approval Verifier](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md) |
+| Code | `operations/equity-d05-a4-verifier/NorthstarA4Verifier.psm1`; tests in `operations/equity-d05-a4-verifier/tests/Invoke-NsA4VerifierTests.ps1` |
+| Implements | The package's record contract; EB1 to EB7 (EB6 as a checker); TA2 to TA7; V1 to V11, V13 and V14. **Not** V12 (custody receipt) |
+| Production outcome | At most **NOT_AUTHORIZED**: no production authority for the trust anchor or the current-approval reference is established. Test keys are refused in production mode |
+| Results (engineering machine, 2026-12-13; not PARADOX) | Windows PowerShell 5.1.26100.10229; OpenSSH_for_Windows_9.5p2. **90 of 90 PASS** under two console input encodings. Without `ssh-keygen`: 14 PASS and 76 NOT RUN, exit 2 |
+| Coverage of A4-T01 to A4-T58 | **32 VERIFIED — A4-V1 verifier scope; 5 PARTIAL; 21 PLANNED** (verifier record, section 9). Verifier scope means synthetic records and test-only keys only. No physical device, custody, host ACL, PARADOX, runbook integration or D1 start was tested |
+| Finding | .NET Framework writes the console input encoding's preamble to a child's stdin. On a console whose input encoding is UTF-8 with a BOM, that alters the signed bytes. The verifier now prevents and checks for it (verifier record, section 6). Any future stdin-fed integration must keep this guard |
+
+### 41.5 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| C1-5 package, section 2 (A4-P1 to A4-P12) | As section 41.3 |
+| C1-5 package, section 11 (A4-T01 to A4-T58) | Statuses updated to the A4-V1 coverage, with a dated note; no scenario added or removed |
+| C1-5 package, section 15 (A4-G7) | Accepted (decision 7) |
+| Section 40.3 | Unchanged: the Personal Vault selection stays conditional |
+| Runbook templates, settings and appendices | **Unchanged**; the verifier is not wired in |
+
+### 41.6 Status
+
+| Item | Status |
+| --- | --- |
+| C1-5 | Design direction **APPROVED — 2026-12-12**; implementation acceptance **PENDING**; C1-5 is not closed |
+| A4-V1 verifier | **ENGINEERING SLICE — SYNTHETIC MOCK ACCEPTANCE ONLY**; 90 of 90 tests pass on the engineering machine; **NOT INTEGRATED**; **NOT AUTHORIZED FOR OPERATIONAL USE** |
+| Procurement; physical enrollment; real signing; production approval generation | **NOT AUTHORIZED** |
+| Criterion 6 | Staged interpretation **APPROVED**; preparation controls **NOT SATISFIED**; **NOT MET** |
+| Actual A4 approval hashes | Only after an authorized S1; none exists |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
 | PARADOX host preparation | **NOT AUTHORIZED** |
 | D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
 | OD-7 | **CLOSED WITH DOCUMENTED LIMITATIONS**; unchanged |
