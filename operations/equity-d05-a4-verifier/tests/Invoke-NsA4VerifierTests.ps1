@@ -1,7 +1,8 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    A4-V1 synthetic acceptance tests for NorthstarA4Verifier.psm1. TEST-ONLY.
+    A4-V1 and A4-V2A synthetic acceptance tests for NorthstarA4Verifier.psm1 and
+    NorthstarA4Preflight.psm1. TEST-ONLY.
 
 .DESCRIPTION
     Every key, record, reference, manifest and signature used here is synthetic and TEST-ONLY.
@@ -36,6 +37,8 @@ $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $modulePath = Join-Path (Split-Path -Parent $here) 'NorthstarA4Verifier.psm1'
 Import-Module $modulePath -Force
 $script:Mod = Get-Module NorthstarA4Verifier
+$preflightPath = Join-Path (Split-Path -Parent $here) 'NorthstarA4Preflight.psm1'
+Import-Module $preflightPath -Force
 
 if (-not $SshKeygenPath) { $c = Get-Command ssh-keygen.exe -ErrorAction SilentlyContinue; if ($c) { $SshKeygenPath = $c.Source } }
 $script:Kg = if ($SshKeygenPath -and [System.IO.File]::Exists($SshKeygenPath)) { $SshKeygenPath } else { $null }
@@ -64,7 +67,9 @@ function Invoke-Case {
         & $Body
         [void]$script:Results.Add([pscustomobject]@{ Id = $Id; Scenarios = $Scenarios; Name = $Name; Status = 'PASS'; Note = '' })
     } catch {
-        [void]$script:Results.Add([pscustomobject]@{ Id = $Id; Scenarios = $Scenarios; Name = $Name; Status = 'FAIL'; Note = $_.Exception.Message })
+        $msg = $_.Exception.Message
+        if ($msg.StartsWith('NOTRUN:')) { [void]$script:Results.Add([pscustomobject]@{ Id = $Id; Scenarios = $Scenarios; Name = $Name; Status = 'NOT RUN'; Note = $msg.Substring(7).Trim() }); return }
+        [void]$script:Results.Add([pscustomobject]@{ Id = $Id; Scenarios = $Scenarios; Name = $Name; Status = 'FAIL'; Note = $msg })
     }
 }
 
@@ -368,6 +373,65 @@ function Get-SynSpec {
     # A world needing no OpenSSH: synthetic keys and synthetic signatures, for mock-runner tests only.
     param([string]$Policy = 'TestOnly', $Key = $script:K['Syn'], $Anchor = @(@{ Key = $script:K['Syn']; State = 'ACTIVE' }))
     return @{ Policy = $Policy; Anchor = $Anchor; Records = @(@{ Id = 'a4-20261213-001'; Key = $Key }); Reference = @{ Key = $Key } }
+}
+
+# --- A4-V2A preflight helpers ------------------------------------------------------------------------------
+
+function Get-PreflightPair {
+    # A request (executor-supplied, untrusted) and a TEST-ONLY simulated authority for one world.
+    param($W, [hashtable]$Auth = @{}, [hashtable]$Req = @{})
+    $values = @{
+        Target = 'equity-d05-sealed-synthetic'
+        AllowedSignersSha256 = (Get-Sha ([System.IO.File]::ReadAllBytes($W.SignersPath))); KeyStatesSha256 = (Get-Sha ([System.IO.File]::ReadAllBytes($W.StatesPath)))
+        SignerLines = [string[]]@($W.TrustAnchor.ExpectedSignerLines); KeyStateLines = [string[]]@($W.TrustAnchor.ExpectedKeyStateLines)
+        ReferenceSequence = $W.TrustedReference.ReferenceSequence; ReferenceSha256 = $W.TrustedReference.ReferenceSha256
+        CurrentApprovalId = $W.TrustedReference.CurrentApprovalId; CurrentRecordSha256 = $W.TrustedReference.CurrentRecordSha256
+        HighWaterNoPriorRun = $true; HighWaterSequence = $null; HighWaterSha256 = $null
+        ExpectedRunId = $script:C.RunId; ExpectedA1Reference = $script:C.A1
+        ExpectedManifestSha256 = $script:C.ManifestSha; ExpectedDatabaseSha256 = $script:C.DbSha
+        DecisionReference = 'TEST-ONLY-AUTHORITY-DECISION-0001'; AuthorityRevision = '1'; ResolvedBy = 'TEST-ONLY simulated resolver'
+    }
+    foreach ($k in $Auth.Keys) { $values[$k] = $Auth[$k] }
+    $r = @{
+        RunId = $script:C.RunId; ServedVolume = $script:C.Volume; A1Reference = $script:C.A1
+        ServedVolumeAnchorPath = $W.Candidate.ServedVolumeAnchorPath; ManifestPath = $W.Candidate.ManifestPath
+        ManifestDirectory = $script:C.Dir; ManifestFileName = $script:C.File; CandidateDatabaseSha256 = $script:C.DbSha
+        ApprovalRecordPath = $W.Present.Path; ApprovalSignaturePath = $W.Present.Sig
+        ChainRecordPaths = [string[]]@($W.Records | ForEach-Object { $_.Path }); ChainSignaturePaths = [string[]]@($W.Records | ForEach-Object { $_.Sig })
+        CurrentReferencePath = $W.RefPath; CurrentReferenceSignaturePath = "$($W.RefPath).sig"
+        AllowedSignersPath = $W.SignersPath; KeyStatesPath = $W.StatesPath; SshKeygenPath = $script:Kg; WorkRoot = $W.Work
+    }
+    foreach ($k in $Req.Keys) { $r[$k] = $Req[$k] }
+    return @{ Request = (New-NsA4PreflightRequest @r); Authority = (New-NsA4TestOnlySimulatedAuthority -Values $values); Values = $values; RequestValues = $r }
+}
+
+function Invoke-Pre {
+    param($W, $Pair, [scriptblock]$ProcessRunner)
+    $a = @{ Request = $Pair.Request; Authority = $Pair.Authority }
+    if ($ProcessRunner) { $a.ProcessRunner = $ProcessRunner }
+    $r = Invoke-NsA4TestOnlyPreflight @a
+    $left = @(Get-ChildItem -LiteralPath $W.Work -Force)
+    if ($left.Count -ne 0) { throw "the work root is not empty after preflight ($($left.Count) entries)" }
+    return $r
+}
+
+function Assert-Pre {
+    param($R, [string]$Outcome, [string]$Code, [string]$Step)
+    if ($R.MayProceed) { throw 'a preflight in this slice must never allow an operation to proceed' }
+    if ($R.Outcome -ceq 'VERIFIED') { throw 'a production VERIFIED preflight must be impossible' }
+    if ($R.Outcome -cne $Outcome -or $R.Code -cne $Code -or ($Step -and $R.Step -cne $Step)) {
+        throw "expected $Outcome/$Code/$Step; got $($R.Outcome)/$($R.Code)/$($R.Step): $($R.Reason)"
+    }
+    if (-not $R.CleanupComplete) { throw 'the preflight did not remove its work directory' }
+}
+
+function Get-Snapshot {
+    param([string]$Dir)
+    $items = @(Get-ChildItem -LiteralPath $Dir -Recurse -Force | Sort-Object FullName | ForEach-Object {
+        if ($_.PSIsContainer) { 'D ' + $_.FullName.Substring($Dir.Length) }
+        else { 'F ' + $_.FullName.Substring($Dir.Length) + ' ' + (Get-Sha ([System.IO.File]::ReadAllBytes($_.FullName))) }
+    })
+    return ($items -join "`n")
 }
 
 # --- Keys for the whole run ------------------------------------------------------------------------------
@@ -831,6 +895,187 @@ try {
         $hits = @($hits | Where-Object { $_.Name -notlike '*.ps1' -and $_.Name -notlike '*.psm1' })
         Assert-True ($hits.Count -eq 0) "key or signature material found in $($hits.Count) file(s)"
     }
+    # ============ A4-V2A: trust authority and test-only preflight ============
+    $runId2 = 'northstar-od7-s1-20261213t000000z-ffff0001'
+    Invoke-Case 'A4V2A-01' 'A4-T01 (preflight)' 'valid synthetic preflight is VERIFIED_TEST_ONLY and may not proceed' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $r = Invoke-Pre $w $p
+        Assert-Pre $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+        Assert-True ($r.TestOnly -and $r.AuthorityClass -ceq 'TEST-ONLY-SIMULATED' -and $r.Verification.Outcome -ceq 'VERIFIED_TEST_ONLY') 'the test-only result is not marked as such'
+    }
+    Invoke-Case 'A4V2A-02' 'A4-R16 (authority)' 'missing authority' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $p.Authority = $null; Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_MISSING' 'P2'
+    }
+    Invoke-Case 'A4V2A-03' 'A4-R16 (authority)' 'unauthenticated authority: an untyped object with the same values' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $p.Authority = New-Object psobject -Property $p.Values
+        $p.Authority | Add-Member -NotePropertyName Class -NotePropertyValue 'TEST-ONLY-SIMULATED'; $p.Authority | Add-Member -NotePropertyName Status -NotePropertyValue 'RESOLVED'
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_INVALID' 'P2'
+    }
+    Invoke-Case 'A4V2A-04' 'A4-R16 (authority)' 'executor-typed authority (class UNAUTHENTICATED)' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $p.Authority = New-NsA4UnauthenticatedAuthority -Values $p.Values
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_UNAUTHENTICATED' 'P2'
+    }
+    Invoke-Case 'A4V2A-05' 'A4-T52 (authority)' 'a forged INDEPENDENTLY-AUTHENTICATED authority is refused by the test-only entrypoint' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $p.Authority.Class = 'INDEPENDENTLY-AUTHENTICATED'
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_CLASS_INVALID' 'P2'
+    }
+    Invoke-Case 'A4V2A-06' 'A4-R16 (authority)' 'an unresolved authority' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w; $p.Authority.Status = 'UNAVAILABLE'; Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_UNAVAILABLE' 'P2'
+    }
+    Invoke-Case 'A4V2A-07' 'A4-R16 (no derivation)' 'a missing expected value is refused, never derived from the candidate' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w @{ ExpectedDatabaseSha256 = $null }; Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_INVALID' 'P2'
+    }
+    Invoke-Case 'A4V2A-08' 'A4-R16 (provenance)' 'missing authority provenance' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w @{ DecisionReference = ''; AuthorityRevision = '0' }; Assert-Pre (Invoke-Pre $w $p) 'STOP' 'AUTHORITY_INVALID' 'P2'
+    }
+    Invoke-Case 'A4V2A-09' 'A4-T02' 'invalid signed reference (altered after signing)' -NeedsOpenSsh {
+        $w = New-World
+        $t = [System.IO.File]::ReadAllText($w.RefPath).Replace('issued-utc 2026-12-13T00:00:00Z', 'issued-utc 2026-12-13T00:00:01Z')
+        [System.IO.File]::WriteAllBytes($w.RefPath, $script:Ascii.GetBytes($t))
+        $p = Get-PreflightPair $w @{ ReferenceSha256 = (Get-Sha ([System.IO.File]::ReadAllBytes($w.RefPath))) }
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'SIGNATURE_INVALID' 'P4/V3'
+    }
+    Invoke-Case 'A4V2A-10' 'A4-T03' 'incorrect signer' -NeedsOpenSsh {
+        $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup']; ClaimKey = $script:K['Owner'] }) }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'SIGNER_MISMATCH' 'P4/V5'
+    }
+    Invoke-Case 'A4V2A-11' 'A4-T57' 'wrong trust-anchor identity in the authority (SHA-256; fingerprint)' -NeedsOpenSsh {
+        $w = New-World
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ AllowedSignersSha256 = (Get-Sha ($script:Ascii.GetBytes('TEST-ONLY other anchor'))) })) 'STOP' 'TRUST_ANCHOR_INVALID' 'P4/V2'
+        $states = [string[]]@($script:K['Untrusted'].Fingerprint + ' ACTIVE', $script:K['Backup'].Fingerprint + ' ACTIVE')
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ KeyStateLines = $states })) 'STOP' 'TRUST_ANCHOR_INVALID' 'P4/V2'
+    }
+    Invoke-Case 'A4V2A-12' 'A4-T57, A4-T16' 'key-state fork (two states for one key)' -NeedsOpenSsh {
+        $w = New-World @{ StateLineMutate = { param($l) $l.Add($script:K['Owner'].Fingerprint + ' REVOKED') } }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'TRUST_ANCHOR_INVALID' 'P4/V2'
+    }
+    Invoke-Case 'A4V2A-13' 'A4-T53, A4-T22' 'current-reference substitution by another validly signed reference' -NeedsOpenSsh {
+        $w = New-World; $other = New-World @{ Reference = @{ Seq = 2 } }
+        $p = Get-PreflightPair $w
+        Copy-Item -LiteralPath $other.RefPath -Destination $w.RefPath -Force; Copy-Item -LiteralPath "$($other.RefPath).sig" -Destination "$($w.RefPath).sig" -Force
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'REFERENCE_MISMATCH' 'P4/V8'
+    }
+    Invoke-Case 'A4V2A-14' 'A4-T10' 'incorrect candidate: the authority does not name this RUN_ID or A1' -NeedsOpenSsh {
+        $w = New-World
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{} @{ RunId = $runId2 })) 'STOP' 'CANDIDATE_NOT_AUTHORIZED' 'P3'
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{} @{ A1Reference = 'TEST-ONLY-A1-9999' })) 'STOP' 'CANDIDATE_NOT_AUTHORIZED' 'P3'
+    }
+    Invoke-Case 'A4V2A-15' 'A4-T10' 'incorrect candidate: authority and request agree, the signed approval is for another run' -NeedsOpenSsh {
+        $w = New-World
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ ExpectedRunId = $runId2 } @{ RunId = $runId2 })) 'STOP' 'CANDIDATE_MISMATCH' 'P4/V10'
+    }
+    Invoke-Case 'A4V2A-16' 'A4-T07' 'manifest hash mismatch (authority value; candidate bytes)' -NeedsOpenSsh {
+        $w = New-World
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ ExpectedManifestSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))) })) 'STOP' 'HASH_MISMATCH' 'P4/V11'
+        $w2 = New-World @{ ManifestBytes = (Get-ManifestBytes -Extra '-other') }
+        Assert-Pre (Invoke-Pre $w2 (Get-PreflightPair $w2)) 'STOP' 'HASH_MISMATCH' 'P4/V11'
+    }
+    Invoke-Case 'A4V2A-17' 'A4-T08, A4-T09' 'database hash mismatch (proposed identity; authority and approval)' -NeedsOpenSsh {
+        $w = New-World; $other = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY other database'))
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{} @{ CandidateDatabaseSha256 = $other })) 'STOP' 'DATABASE_IDENTITY_MISMATCH' 'P3'
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{ ExpectedDatabaseSha256 = $other } @{ CandidateDatabaseSha256 = $other })) 'STOP' 'HASH_MISMATCH' 'P4/V11'
+    }
+    Invoke-Case 'A4V2A-18' 'A4-T15' 'high-water rollback from the protected (simulated) high-water' -NeedsOpenSsh {
+        $w = New-World
+        $p = Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '2'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('TEST-ONLY r2'))) }
+        Assert-Pre (Invoke-Pre $w $p) 'STOP' 'ROLLBACK_DETECTED' 'P4/V13'
+    }
+    Invoke-Case 'A4V2A-19' 'A4-T13' 'valid but superseded approval' -NeedsOpenSsh {
+        $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001' }, @{ Id = 'a4-20261213-002'; Supersedes = 'a4-20261213-001' }); Reference = @{ CurrentId = 'a4-20261213-001' } }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'APPROVAL_NOT_CURRENT' 'P4/V9'
+    }
+    Invoke-Case 'A4V2A-20' 'A4-T23' 'revoked signing key' -NeedsOpenSsh {
+        $w = New-World @{ Anchor = @(@{ Key = $script:K['Owner']; State = 'ACTIVE' }, @{ Key = $script:K['Backup']; State = 'REVOKED' }); Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup'] }) }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'KEY_STATE_REFUSED' 'P4/V6'
+    }
+    Invoke-Case 'A4V2A-21' 'A4-T16' 'record chain gap' -NeedsOpenSsh {
+        $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001' }, @{ Id = 'a4-20261213-003'; Seq = 3; Supersedes = 'a4-20261213-001' }) }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'CHAIN_INVALID' 'P4/V7'
+    }
+    Invoke-Case 'A4V2A-22' 'A4-T17' 'invalid canonical bytes (CRLF, signed over the deviant bytes)' -NeedsOpenSsh {
+        $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001'; MutateBytes = $crlf }) }
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'STOP' 'ENCODING_INVALID' 'P4/V4'
+    }
+    Invoke-Case 'A4V2A-23' 'A4-T28' 'missing ssh-keygen' -NeedsOpenSsh {
+        $w = New-World; Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w @{} @{ SshKeygenPath = (Join-Path $w.Dir 'absent\ssh-keygen.exe') })) 'STOP' 'TOOL_UNAVAILABLE' 'P4/V1'
+    }
+    Invoke-Case 'A4V2A-24' 'A4-T29 (BOM regression)' 'preflight passes with a UTF-8 BOM console input encoding, which is restored' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w
+        $orig = [Console]::InputEncoding
+        try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($true) } catch { throw 'NOTRUN: the console input encoding cannot be set in this host' }
+        try {
+            if ([Console]::InputEncoding.GetPreamble().Length -ne 3) { throw 'NOTRUN: this host did not keep a BOM-bearing console input encoding' }
+            Assert-Pre (Invoke-Pre $w $p) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+            Assert-True ([Console]::InputEncoding.GetPreamble().Length -eq 3) 'the verifier did not restore the console input encoding'
+        } finally { [Console]::InputEncoding = $orig }
+    }
+    Invoke-Case 'A4V2A-25' 'A4-T30, A4-T21' 'repeated preflight is consistent; a re-signed approval is caught' -NeedsOpenSsh {
+        $w = New-World @{ Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup'] }) }
+        $p = Get-PreflightPair $w
+        $r1 = Invoke-Pre $w $p; $r2 = Invoke-Pre $w $p
+        Assert-Pre $r1 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'; Assert-Pre $r2 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+        Assert-True ((@($r1.Verification.Inventory) -join "`n") -ceq (@($r2.Verification.Inventory) -join "`n")) 'inventories differ'
+        $p3 = Get-PreflightPair $w @{} @{ PriorInventory = [string[]]@($r1.Verification.Inventory) }
+        Assert-Pre (Invoke-Pre $w $p3) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+        Write-Signed $w.Present.Path $w.Present.Bytes $script:K['Backup'] 'northstar-a4-record@1'
+        Assert-Pre (Invoke-Pre $w $p3) 'STOP' 'SUBSTITUTION_DETECTED' 'P4/V14'
+    }
+    Invoke-Case 'A4V2A-26' 'A4-T52, A4-T48' 'production preflight: NOT_AUTHORIZED, no bypass parameter, Assert always STOPs' -NeedsOpenSsh {
+        $w = New-World; $p = Get-PreflightPair $w
+        foreach ($n in @('Invoke-NsA4Preflight', 'Assert-NsA4Preflight')) {
+            $names = (@((Get-Command $n).Parameters.Keys) | Sort-Object) -join ','
+            Assert-True ($names -ceq 'Request') "$n exposes parameters other than Request: $names"
+        }
+        $r = Invoke-NsA4Preflight -Request $p.Request
+        if ($r.MayProceed -or $r.Outcome -cne 'NOT_AUTHORIZED' -or $r.Code -cne 'PRODUCTION_AUTHORITY_UNAVAILABLE' -or $r.TestOnly) { throw "production preflight: $($r.Outcome)/$($r.Code)" }
+        $threw = $false; try { [void](Assert-NsA4Preflight -Request $p.Request) } catch { $threw = ($_.Exception.Message -like 'STOP: A4 preflight PRODUCTION_AUTHORITY_UNAVAILABLE*') }
+        Assert-True $threw 'Assert-NsA4Preflight did not STOP'
+        Assert-True (@(Get-ChildItem -LiteralPath $w.Work -Force).Count -eq 0) 'the production preflight wrote to the work root'
+    }
+    Invoke-Case 'A4V2A-27' 'A4-T48' 'a test-only success cannot authorize an operation' -NeedsOpenSsh {
+        $w = New-World; $r = Invoke-Pre $w (Get-PreflightPair $w)
+        Assert-True ($r.Outcome -ceq 'VERIFIED_TEST_ONLY' -and -not $r.MayProceed) 'a test-only success allowed an operation'
+        $src = [System.IO.File]::ReadAllText($preflightPath)
+        Assert-True ($src.Contains("MayProceed = (`$Outcome -ceq 'VERIFIED')") -and -not $src.Contains('MayProceed = $true') -and ([regex]::Matches($src, 'MayProceed = \(')).Count -eq 1) 'MayProceed is set other than from a production VERIFIED outcome'
+        Assert-True (-not $src.Contains("'VERIFIED' '")) 'a path constructs a VERIFIED preflight result'
+    }
+    Invoke-Case 'A4V2A-28' 'A4-T48 (side effects)' 'no operational side effect after a failed or a passed preflight' -NeedsOpenSsh {
+        $w = New-World; $before = Get-Snapshot $w.Dir
+        $fail = Invoke-Pre $w (Get-PreflightPair $w @{ HighWaterNoPriorRun = $false; HighWaterSequence = '9'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))) })
+        Assert-Pre $fail 'STOP' 'ROLLBACK_DETECTED' 'P4/V13'
+        Assert-True ((Get-Snapshot $w.Dir) -ceq $before) 'a failed preflight changed a file or created state'
+        Assert-Pre (Invoke-Pre $w (Get-PreflightPair $w)) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P5'
+        Assert-True ((Get-Snapshot $w.Dir) -ceq $before) 'a passed preflight changed a file or created state'
+        [void](Invoke-NsA4Preflight -Request (Get-PreflightPair $w).Request)
+        Assert-True ((Get-Snapshot $w.Dir) -ceq $before) 'the production preflight changed a file or created state'
+    }
+    Invoke-Case 'A4V2A-29' 'A4-T48, A4-T35 (static)' 'preflight module: no signing, no writes, no environment reads, no top-level execution' {
+        $src = [System.IO.File]::ReadAllText($preflightPath)
+        foreach ($bad in @("'sign'", '-Y sign', 'ssh-add', '$env:', 'GetEnvironmentVariable', 'WriteAllBytes', 'WriteAllText', 'Set-Content', 'Add-Content', 'Out-File', 'New-Item', 'Remove-Item', 'Copy-Item', 'Move-Item', 'ProcessStartInfo', 'Start-Process', 'Get-Content', 'ReadAllBytes')) {
+            Assert-True (-not $src.Contains($bad)) "the preflight module contains '$bad'"
+        }
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($preflightPath, [ref]$null, [ref]$null)
+        foreach ($st in $ast.EndBlock.Statements) {
+            if ($st -is [System.Management.Automation.Language.FunctionDefinitionAst]) { continue }
+            foreach ($c in $st.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true)) {
+                Assert-True (@('Set-StrictMode', 'Import-Module', 'Join-Path', 'Export-ModuleMember') -contains $c.GetCommandName()) "top-level command '$($c.GetCommandName())'"
+            }
+        }
+        $fn = $ast.Find({ param($n) $n -is [System.Management.Automation.Language.FunctionDefinitionAst] -and $n.Name -ceq 'Resolve-NsA4ProductionAuthority' }, $true)
+        $uses = @($fn.Body.FindAll({ param($n) $n -is [System.Management.Automation.Language.VariableExpressionAst] -and $n.VariablePath.UserPath -ceq 'Request' }, $true) | Where-Object { $_.Parent -isnot [System.Management.Automation.Language.ParameterAst] })
+        Assert-True ($uses.Count -eq 0) 'the production resolver reads the request'
+    }
+    Invoke-Case 'A4V2A-30' 'A4-R16 (production resolver)' 'the production resolver manufactures no trust from request, settings or environment' {
+        $req = New-NsA4PreflightRequest -RunId $script:C.RunId -A1Reference $script:C.A1 -CandidateDatabaseSha256 $script:C.DbSha
+        $prev = [System.Environment]::GetEnvironmentVariable('NORTHSTAR_A4_AUTHORITY')
+        [System.Environment]::SetEnvironmentVariable('NORTHSTAR_A4_AUTHORITY', 'TEST-ONLY attempted override')
+        try { $a = Resolve-NsA4ProductionAuthority -Request $req } finally { [System.Environment]::SetEnvironmentVariable('NORTHSTAR_A4_AUTHORITY', $prev) }
+        Assert-True ($a.Status -ceq 'UNAVAILABLE' -and $a.Class -ceq 'INDEPENDENTLY-AUTHENTICATED') "production resolver: $($a.Class)/$($a.Status)"
+        foreach ($f in @('ReferenceSequence', 'ReferenceSha256', 'CurrentApprovalId', 'ExpectedRunId', 'ExpectedDatabaseSha256', 'SignerLines', 'HighWaterSequence')) {
+            Assert-True ($null -eq $a.$f) "the production resolver returned a value for $f"
+        }
+        $r = Invoke-NsA4Preflight -Request $req
+        Assert-True ($r.Outcome -ceq 'NOT_AUTHORIZED' -and -not $r.MayProceed) 'production preflight did not refuse'
+    }
 } finally {
     # Remove every test key and synthetic world; nothing is retained.
     $removed = $false
@@ -848,7 +1093,7 @@ $pass = @($script:Results | Where-Object { $_.Status -eq 'PASS' }).Count
 $fail = @($script:Results | Where-Object { $_.Status -eq 'FAIL' }).Count
 $notRun = @($script:Results | Where-Object { $_.Status -eq 'NOT RUN' }).Count
 $kgInfo = if ($script:Kg) { $script:Kg } else { 'not available' }
-Write-Output ("A4-V1 tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
+Write-Output ("A4-V1 and A4-V2A tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
 if ($Only) { Write-Output 'FILTERED RUN (-Only): not a full acceptance run.' }
 if ($fail -gt 0) { exit 1 }
 if ($notRun -gt 0 -or $Only) { exit 2 }

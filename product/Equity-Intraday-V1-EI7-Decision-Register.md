@@ -261,6 +261,19 @@
 > - **A4-V1.** An isolated, synthetic-only verifier and its mock tests were built in northstar-docs ([A4-V1 verifier](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md)): 90 of 90 tests pass on the engineering machine. In production mode it ends at most **NOT_AUTHORIZED**. It is not integrated into any runbook template.
 > - **Unchanged.** C1-5: design direction **APPROVED**, implementation acceptance **PENDING**. Criterion 6 is **NOT MET**. OD-7 stays **CLOSED WITH DOCUMENTED LIMITATIONS**; OD-4 and OD-9 stay conditional; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
 
+> **Note, 2026-12-13 (A4-V2A trust authority and test-only preflight).** The bullets and notes above are not rewritten.
+>
+> - **Built.** An authority-resolver boundary and a test-only preflight were added beside the unchanged A4-V1 verifier ([section 42](#42-a4-v2a-trust-authority-boundary-and-test-only-preflight-2026-12-13)): 120 of 120 synthetic tests pass. Production preflight always returns **NOT_AUTHORIZED**.
+> - **Proposed, not decided.** The A4-P4 V1 baseline and the A4-P11 production boundary. One contract conflict, key-revocation recovery, needs an owner decision.
+> - **Unchanged.** Every status listed in the note above.
+
+> **Note, 2026-12-13, later (P4-1 approved).** The bullets and notes above are not rewritten.
+>
+> - **Approved.** P4-1, epoch-aware A4 key revocation and recovery, under eight rules ([section 43](#43-p4-1-approved-epoch-aware-a4-key-revocation-and-recovery-2026-12-13)).
+> - **Still pending.** The rest of A4-P4, and A4-P11.
+> - **Not yet implemented.** The verifier keeps its strict fail-closed behaviour until replacement code is tested.
+> - **Unchanged.** Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, the D1 activation and V1 stay **NOT AUTHORIZED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5584,3 +5597,91 @@ This section records the owner's approval, on 2026-12-12, of the C1-5 design dir
 | EI7E-D05 | **NOT SATISFIED** |
 | D05-01 to D05-18 | **PLANNED** |
 | Operational Equity database and exposure | **Prohibited**; no real PARADOX runtime acceptance exists |
+
+## 42. A4-V2A trust-authority boundary and test-only preflight (2026-12-13)
+
+This section records an engineering slice. **No owner decision is made or implied.**
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's A4-V2A instruction (received 2026-12-13) |
+| Repository state read | northstar-docs `3944087` (`develop`, including A4-V1 as northstar-docs #101) |
+| Record | [EI7E-D05 A4-V2A Trust Authority and Test-Only Preflight](../operations/Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md) |
+| Built | `operations/equity-d05-a4-verifier/NorthstarA4Preflight.psm1`, and 30 new cases in the existing suite. The A4-V1 module is unchanged |
+| Authority classes | INDEPENDENTLY-AUTHENTICATED (production resolver **UNAVAILABLE**); TEST-ONLY-SIMULATED (test entrypoint only; best outcome VERIFIED_TEST_ONLY); UNAUTHENTICATED (executor-supplied; always refused) |
+| Production | `Invoke-NsA4Preflight` and `Assert-NsA4Preflight` take only the request, and always end **NOT_AUTHORIZED** / STOP. No flag, variable, hook or fallback can change this |
+| Results (engineering machine; not PARADOX) | **120 of 120 PASS** under two console encodings. Without `ssh-keygen`: 16 PASS and 104 NOT RUN, exit 2. A4-T01 to A4-T58 statuses: **unchanged** (32 / 5 / 21) |
+| Historical 90-case template baseline | **NOT RERUN**: its harness was never retained in a repository (section 37.9) |
+
+**Proposed for owner decision** (record, sections 2, 3 and 5):
+1. **A4-P4.** Accept the merged A4-V1 contract, with IC-1 to IC-11, as the V1 baseline.
+2. **P4-1.** A contract conflict: key-revocation recovery cannot pass as the package describes it. Recommended: a new chain genesis under a new trust-anchor decision. *Decided 2026-12-13: **APPROVED** as epoch-aware revocation and recovery (section 43), superseding this recommendation.*
+3. **A4-P11.** An owner-signed authority statement in a new namespace, with a strictly increasing revision, bound to one A1, and freshness from a high-water store writable only by a separate owner account. Enabling it needs that decision and the host protection evidence of the record, section 5.
+
+**Status: unchanged.**
+- C1-5: design direction **APPROVED**; implementation acceptance **PENDING**.
+- Criterion 6: **NOT MET**.
+- D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+- D05-X, the D1 activation and V1: **NOT AUTHORIZED**.
+- EI7E-D05: **NOT SATISFIED**.
+- Drill 0, SL6 to SL8 and the D1 and V1 write-refusal evidence stay mandatory.
+
+## 43. P4-1 approved: epoch-aware A4 key revocation and recovery (2026-12-13)
+
+This section records the owner's approval of the A4-P4 sub-decision **P4-1** ([A4-V2A note, section 2](../operations/Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md#2-a4-p4-proposed-resolution)).
+- **Only P4-1 is decided.** The rest of A4-P4 (the V1 baseline, IC-1 to IC-11 and P4-2) and A4-P11 stay **PENDING**.
+- **Nothing is implemented.** The verifier keeps its current strict, fail-closed behaviour (a `REVOKED` key refuses every record it signed) until replacement code is tested. That is more restrictive than rule 2, never less.
+- **Earlier sections are not rewritten.** Section 42, and C1-5 package sections 6.5 and 6.6, stand. Where package section 6.5's revocation and recovery text conflicts with this section, this section governs.
+- **No governance identifier is added.**
+
+### 43.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Slice | P4-1 decision record, documentation only, 2026-12-13 |
+| Source | The owner's P4-1 decision of 2026-12-13 |
+| Repository state | Branch `feature/equity-d05r-a4-v2-trust-preflight` on northstar-docs `3944087`, with the uncommitted A4-V2A work of section 42 |
+
+### 43.2 Owner decision (2026-12-13): P4-1 approved
+
+**Epoch-aware A4 key revocation and recovery. APPROVED.**
+
+| # | Rule |
+| --- | --- |
+| 1 | **Normal retirement** keeps historical signatures auditable, but prohibits new approvals under the retired key |
+| 2 | **Prospective revocation** keeps previously valid history, while preventing further authorization by that key |
+| 3 | **Suspected or confirmed compromise** requires fail-closed handling, quarantine of the affected authority, and independently authenticated recovery and re-approval |
+| 4 | **Loss of all trusted signing authority** requires a separately authenticated, owner-approved **new trust epoch** |
+| 5 | **Historical chains** stay immutable and retained. Historical validity is **not** current authorization |
+| 6 | **Revocation boundaries and epoch transitions** rest on independently authenticated sequence and authority evidence, not on self-declared timestamps alone |
+| 7 | **Anti-rollback protection,** including the high-water boundary, survives recovery and every epoch change |
+| 8 | **No new epoch** may self-authorize its trust anchors, or reset the current-approval sequence to bypass earlier revocations |
+
+**What this decision is not:**
+- not approval of the rest of A4-P4, of IC-1 to IC-11, or of any key-state vocabulary, epoch format or record change;
+- not approval of A4-P11;
+- not authorization of any key, enrollment, signing, PARADOX operation, D05-R, D05-X, D1 or V1.
+
+### 43.3 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| C1-5 package, sections 6.5 and 6.6 | The revocation and lost-key recovery semantics are governed by section 43.2. The package text is not rewritten |
+| Section 42, P4-1 | Decided; its recommendation is superseded by section 43.2 |
+| A4-V2A note, sections 1, 2 and 7 | Dated cross-references. Section 9 lists the exact verifier, preflight and test changes for the next slice |
+| `NorthstarA4Verifier.psm1`, `NorthstarA4Preflight.psm1` and the test suite | **Unchanged.** Strict behaviour stays until replacement code is tested |
+| Runbook templates | **Unchanged** |
+
+### 43.4 Status
+
+| Item | Status |
+| --- | --- |
+| P4-1 | **APPROVED — 2026-12-13**; **NOT IMPLEMENTED** |
+| A4-P4 (other parts); A4-P11 | **PENDING** |
+| A4 verifier behaviour | Strict, fail-closed; unchanged |
+| C1-5 | Design direction **APPROVED**; implementation acceptance **PENDING** |
+| Criterion 6 | **NOT MET** |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| EI7E-D05 | **NOT SATISFIED** |
+| Runtime gates | **Preserved and mandatory:** drill 0; SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
