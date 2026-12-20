@@ -11,7 +11,7 @@
 | Revised | 2026-12-12, later: the owner-reported PARADOX software evidence (section 6.2), and four design corrections: independent key enrollment (section 6.7); a separate current-approval reference (sections 5.6 and 9.5); vault read-back verification (section 7.5); exact-byte handling and protected trust anchors (sections 5.5 and 6.8) |
 | PARADOX signing software (2026-12-12) | **SOFTWARE PREREQUISITES VERIFIED** (owner-reported; section 6.2). **Physical hardware signing is NOT VERIFIED**: no security key has been used, enrolled or bought |
 | Executed | **Nothing.** No PARADOX operation, key, signature, approval record, hash, directory, ACL, OneDrive action or deployment artifact was made |
-| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified *A4-V2B-1 (2026-12-13):* 64 scenarios: 38 VERIFIED, 7 PARTIAL and 19 PLANNED, all synthetic verifier scope where verified |
+| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified *A4-V2B-1 (2026-12-13):* 64 scenarios: 38 VERIFIED, 7 PARTIAL and 19 PLANNED, all synthetic verifier scope where verified. *A4-V2B-2 (2026-12-13; [register section 45](Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)):* 69 scenarios: 45 VERIFIED, 9 PARTIAL and 15 PLANNED. The new ones are runbook integration and static template scope, synthetic, with no host |
 | D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
@@ -767,6 +767,13 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 - **Mapping.** The test-to-scenario mapping is in the verifier record, section 9.
 - **Counts.** 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED. No scenario is added or removed.
 
+*Status labels added 2026-12-13 (A4-V2B-2; [verifier record, section 14](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#14-a4-v2b-2-fail-closed-runbook-integration)):*
+- **VERIFIED — A4-V2B-2 integration scope** means **synthetic integration acceptance only**. The runbook's own PowerShell blocks run in fresh PowerShell 5.1 processes against disposable fixtures:
+  - Docker is mocked to refuse every call except inventory listing; ACL preparation and the Futures snapshot are mocked.
+  - A result that only a future production authority could give comes from a **harness-only double** of the production preflight.
+  - It is **not** production, PARADOX, host, hardware or custody acceptance. Where a scenario's verified path depends on the double, the production part stays PLANNED.
+- **VERIFIED — A4-V2B-2 static template scope:** shown by static checks of the template text: code identity and scans.
+
 | ID | Scenario | Requirement | Layer | Preconditions | Expected result | Required evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A4-T01 | Valid signed approval | V1–V14 | M | TEST key; canonical record, receipt and chain; matching capture | Passes; `a4-verified.txt` written once | Harness log; evidence files | VERIFIED — A4-V1 verifier scope |
@@ -799,10 +806,10 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T28 | `ssh-keygen` absent, or unexpected output | V1; section 9.3 | M | Mock missing; mock output differs | STOP | Failure record | VERIFIED — A4-V1 verifier scope |
 | A4-T29 | Message passed byte-exact | Section 9.3 | M | A record whose bytes a pipeline would change | Passes only through the base-stream path | Harness log | VERIFIED — A4-V1 verifier scope |
 | A4-T30 | Restart and repeated verification | V14; Z4 | M, D | Two runs; every MP8 call site; D1 restart | Same result each time; nothing written after the first record | Harness log; D1 log | PARTIAL — A4-V1 |
-| A4-T31 | MP1 to MP8 integration | Section 9.4 | M | Verified head; empty OD-4 directory | Manifest placed read-only; MP6 passes | Harness log | PLANNED |
-| A4-T32 | MR1 to MR8 integration: route 18 with a verified record; MR with an invalid record | Section 9.4 | M | As MR fixtures (register section 37.9) | Route 18 re-places identical bytes; an invalid record STOPs before any run folder or Docker call | Harness log | PLANNED |
+| A4-T31 | MP1 to MP8 integration | Section 9.4 | M | Verified head; empty OD-4 directory | Manifest placed read-only; MP6 passes | Harness log | PARTIAL — A4-V2B-2 |
+| A4-T32 | MR1 to MR8 integration: route 18 with a verified record; MR with an invalid record | Section 9.4 | M | As MR fixtures (register section 37.9) | Route 18 re-places identical bytes; an invalid record STOPs before any run folder or Docker call | Harness log | PARTIAL — A4-V2B-2 |
 | A4-T33 | Existing D05-R STOP behaviour preserved | Runbook sections 5 and 27 | M | The 90 existing cases (register section 37.9) | All pass; code identity of unchanged functions | Harness log | PLANNED |
-| A4-T34 | Drill 0, SL6 to SL8 unchanged | Register section 38.2 | S, M | Amended templates | Byte-identical, apart from `Assert-NsApprovedManifest`'s added verification | Code-identity check | PLANNED |
+| A4-T34 | Drill 0, SL6 to SL8 unchanged | Register section 38.2 | S, M | Amended templates | Byte-identical, apart from `Assert-NsApprovedManifest`'s added verification | Code-identity check | VERIFIED — A4-V2B-2 static template scope |
 | A4-T35 | Deployment script attempts self-approval | Section 6.4 | S, H | Static: no template contains `-Y sign`. Host: a script invokes `-Y sign` with a TEST sk key and nobody touches it | No signature produced; the static scan is clean | Scan output; host log | PARTIAL — A4-V1 |
 | A4-T36 | Unauthorized signing-key access | HE-3 | H | The key handle copied, device absent; and device present without the PIN | No signature | Host log | PLANNED |
 | A4-T37 | Vault locked or unavailable | Sections 7.3 and 9.5 | H, S | Vault locked | The owner cannot make a receipt, so G cannot complete. The verifier never accesses the vault (static) | Host observation; scan | PLANNED |
@@ -817,7 +824,7 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T46 | D1 gate refuses an invalid A4 before T1 and E1 | Section 9.1 | D | D1 authorized | E1 does not start; result line kept | D1 evidence | PLANNED |
 | A4-T47 | Python and PowerShell verifiers agree on the shared vectors | Section 9.1 | P, M | Vectors from a TEST-only key | Identical accept and refuse results for every vector | Both test logs | PLANNED |
 | A4-T48 | No private key, credential or vault path in any verifier | A4-R12 | S | Amended templates and package | Scan clean | Scan output | VERIFIED — A4-V1 verifier scope |
-| A4-T49 | No development-machine dependency | Register section 39.3, principle 8 | S | Amended runbook | No step names the development machine | Scan output | PLANNED |
+| A4-T49 | No development-machine dependency | Register section 39.3, principle 8 | S | Amended runbook | No step names the development machine | Scan output | VERIFIED — A4-V2B-2 static template scope |
 | A4-T50 | Independent enrollment and proof of possession | Section 6.7 | H | Two TEST devices, each with its own PIN | Each statement verifies only with its own key; the fingerprints differ; a duplicate fingerprint stops enrollment | Host log; statements | PLANNED |
 | A4-T51 | ECDSA fallback per device, and type pinning | Sections 6.7 and 6.8 (TA4) | H, M | A TEST `ecdsa-sk` key published as `ecdsa-sk` | Verifies. The same key listed with another type STOPs | Host log; harness log | PARTIAL — A4-V1 |
 | A4-T52 | Software key type in the anchor | Section 6.8 (TA4) | M | An `ssh-ed25519` line present in both A1 and `allowed_signers` | STOP: never accepted, even if listed | Failure record | VERIFIED — A4-V1 verifier scope |
@@ -833,8 +840,14 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T62 | A self-authorized or unauthenticated epoch is refused | Register section 43, rules 4, 6 and 8 | M | An epoch declared without the authority; a wrong or self-made transition; a transition signed by an earlier-epoch, unlisted or tampered key; version-1 states with a transition; untrusted recovery evidence | `TRUST_ANCHOR_INVALID`, `EPOCH_TRANSITION_UNAUTHORIZED`, `EPOCH_TRANSITION_INVALID`, `KEY_EPOCH_MISMATCH`, `SIGNATURE_INVALID` or `AUTHORITY_INVALID` | Failure records | VERIFIED — A4-V2B-1 verifier scope |
 | A4-T63 | Epoch rollback refused; high-water continuity across epochs | Register section 43, rules 7 and 8 | M | A sequence reset; a non-advancing revision; malformed epochs; a lower epoch; a lower revision; replaced key states at the same revision; a reference-sequence reset; a missing epoch-aware high-water | `ROLLBACK_DETECTED`, `TRUST_ANCHOR_INVALID` or `INPUT_INVALID`; continuity across recovery passes | Failure records; harness log | VERIFIED — A4-V2B-1 verifier scope |
 | A4-T64 | An old approval is never current after supersession or an epoch change | Register section 43, rule 5 | M | An epoch-1 approval named current after recovery or rotation; a superseded approval | `APPROVAL_NOT_CURRENT` | Failure records | VERIFIED — A4-V2B-1 verifier scope |
+| A4-T65 | Every A4 procedure STOPs at the runbook gate without a production authority | A4-R20 | M | Composed MP, MR, SL and drill 0 scripts; production preflight; disposable fixtures | *T32 correction:* STOP `PRODUCTION_AUTHORITY_UNAVAILABLE` at `h0-a4`, before any run folder or Docker call; nothing in the fixture changed; a run that did record a failure is still recovered | Console STOP; Docker log; snapshots; post-run | VERIFIED — A4-V2B-2 integration scope |
+| A4-T66 | Re-verification before every manifest use | A4-R20; V14 | M | Synthetic: composed MP and SL scripts, disposable fixtures, the harness-only double of the production preflight | The gate runs at run start, MP6, SL1 and the SL4 mount; each later use passes the first inventory | Gate log; evidence files | VERIFIED — A4-V2B-2 integration scope |
+| A4-T67 | The gate accepts only a production VERIFIED result | A4-R20 | M, S | Test-only, NOT_AUTHORIZED and wrong-provenance results; each gate condition alone; environment variables set | STOP in every case; no test-only entrypoint, signing call or environment read in the run library | Failure records; scan output | VERIFIED — A4-V2B-2 integration scope |
+| A4-T68 | `a4-verified.txt` is factual evidence, never written on failure | A4-R20 | M | Synthetic: composed MP and SL scripts, disposable fixtures; a passing use under the harness-only double of the production preflight, then an input changed between uses | First use: `a4-verified.txt` with provenance and inventory; later uses `a4-use-<n>.txt`; a failed use writes nothing | Evidence files | VERIFIED — A4-V2B-2 integration scope |
+| A4-T69 | Procedures that do not require A4 are not gated | A4-R20 | M | A non-A4 procedure with the A4 settings left unset | Completes; no preflight call; no `a4-inputs.txt` | Post-run; gate log | VERIFIED — A4-V2B-2 integration scope |
 
-**Counts:** 64 scenarios. Before A4-V1 all were **PLANNED**. *Since A4-V1 (2026-12-13):* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED, of 58. *Since A4-V2B-1 (2026-12-13):* 38 VERIFIED (32 A4-V1 plus 6 A4-V2B-1 verifier scope), 7 PARTIAL (5 A4-V1 plus 2 A4-V2B-1) and 19 PLANNED, of 64.
+**Counts:** 64 scenarios. Before A4-V1 all were **PLANNED**. *Since A4-V1 (2026-12-13):* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED, of 58. *Since A4-V2B-1 (2026-12-13):* 38 VERIFIED (32 A4-V1 plus 6 A4-V2B-1 verifier scope), 7 PARTIAL (5 A4-V1 plus 2 A4-V2B-1) and 19 PLANNED, of 64. *Since A4-V2B-2 (2026-12-13):* 45 VERIFIED (plus 2 static template scope and 5 integration scope), 9 PARTIAL (plus 2 A4-V2B-2) and 15 PLANNED, of 69.
+- **A4-V2B-2 changes.** Added T65 to T69 (runbook integration). A4-T31 and A4-T32 move from PLANNED to PARTIAL. *T32 correction (2026-12-13):* A4-T32's ordering requirement is now demonstrated (an invalid MR record STOPs before any run folder or Docker call), and so is route 18 with a verified record, but only under the harness double; A4-T32 stays PARTIAL for that reason, as A4-T31 does. A4-T34 and A4-T49 move from PLANNED to VERIFIED, static template scope. A4-T33 stays PLANNED: the historical 90 cases were not retained ([verifier record, section 14.8](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#14-a4-v2b-2-fail-closed-runbook-integration)).
 - **A4-V2B-1 changes.** Added T59 to T64 (P4-1). A4-T26 and A4-T41 move from PLANNED to PARTIAL: their revocation and recovery logic is now demonstrated synthetically, while the host and hardware parts stay PLANNED. The scope of A4-T15, T16, T23, T24 and T25 is extended by the epoch-aware tests, with their statuses unchanged ([verifier record, section 13.8](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery)).
 - **Preserved.** The original 49 (T01 to T49) are all kept.
 - **Refined 2026-12-12.** T14, T15, T22, T27 and T41.
@@ -842,14 +855,14 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 
 | Layer | Scenarios |
 | --- | --- |
-| M | 50 (T01–T34, T41, T47, T51–T64) |
-| S | 6 (T34, T35, T37, T48, T49, T58) |
+| M | 55 (T01–T34, T41, T47, T51–T69) |
+| S | 7 (T34, T35, T37, T48, T49, T58, T67) |
 | H | 15 (T25, T26, T35–T43, T50, T51, T54, T55) |
 | X | 2 (T44, T45) |
 | P | 1 (T47) |
 | D | 2 (T30, T46) |
 
-Some scenarios have several layers, so the layer counts (76) sum to more than 64.
+Some scenarios have several layers, so the layer counts (82) sum to more than 69.
 
 **Requirement index:**
 
@@ -874,6 +887,7 @@ Some scenarios have several layers, so the layer counts (76) sum to more than 64
 | A4-R17 Custody read-back, separate from authenticity | 7.5, 9.3 (V12) | T27, T38, T55 |
 | A4-R18 Exact-byte handling and protected trust anchors | 5.5, 6.8, 9.3 (V2) | T29, T52, T56, T57, T58 |
 | A4-R19 Epoch-aware key revocation and recovery (P4-1; register section 43) | 6.5, 6.6 | T15, T16, T23, T24, T26, T41, T59–T64 |
+| A4-R20 Fail-closed runbook A4 entry boundary (A4-V2B-2; register section 45) | 9.2, 9.4 | T31, T32, T34, T65–T69 |
 
 ## 12. D05-R criterion 6 mapping
 

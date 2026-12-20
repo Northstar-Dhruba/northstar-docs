@@ -280,6 +280,13 @@
 > - **Still pending.** The contract extensions are **PROPOSED**, part of A4-P4's remaining decisions; A4-P11 is **PENDING**.
 > - **Unchanged.** Production trust is not established; physical hardware is not verified; criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
 
+> **Note, 2026-12-13, latest (IC-16 and IC-17 approved; A4-V2B-2 runbook integration).** The bullets and notes above are not rewritten.
+>
+> - **Approved.** IC-16 (compromise recovery opens a new epoch) and IC-17 (every epoch change requires re-approval), on 2026-12-13 ([section 45](#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)).
+> - **Integrated, fail-closed.** The D05 runbook now asks the production A4 preflight at run start and before every manifest use, and every A4 procedure STOPs while the production authority is unavailable, before any run folder or Docker call: 179 of 179 synthetic tests pass.
+> - **Still pending.** The rest of A4-P4; A4-P11; C1-5 implementation acceptance.
+> - **Unchanged.** Every other status in the note above.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5712,6 +5719,52 @@ This section records implementation evidence for section 43. **No owner decision
 - A4-P11 (production authority): **PENDING**.
 - Physical hardware: **NOT VERIFIED**.
 - Production trust: **NOT ESTABLISHED**; production verification and preflight stay **NOT_AUTHORIZED**.
+- Criterion 6: **NOT MET**.
+- D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+- D05-X, the D1 activation and V1: **NOT AUTHORIZED**.
+- EI7E-D05: **NOT SATISFIED**.
+- Drill 0, SL6 to SL8 and the D1 and V1 write-refusal evidence stay mandatory.
+
+## 45. IC-16 and IC-17 approved; A4-V2B-2 fail-closed runbook integration (2026-12-13)
+
+This section records two owner decisions and the A4-V2B-2 implementation evidence. **No other owner decision is made or implied.**
+
+### 45.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's A4-V2B-2 instruction (2026-12-13), which states that IC-16 and IC-17 were approved and must be recorded here |
+| Repository state read | northstar-docs `3e0b5b4` (`develop`, including A4-V2B-1 and section 44 as northstar-docs #103) |
+| Record | [A4-V1 verifier record, section 14](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#14-a4-v2b-2-fail-closed-runbook-integration) |
+
+### 45.2 Owner decisions (2026-12-13)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| IC-16 | Recovery from compromise always opens a new trust epoch; there is no recovery within an epoch | **OWNER APPROVED 2026-12-13** |
+| IC-17 | The current approval must lie in the current epoch, so every epoch change, rotation included, requires re-approval | **OWNER APPROVED 2026-12-13** |
+
+IC-12 to IC-15 and IC-18 to IC-22 stay **PROPOSED**, as part of A4-P4's remaining decisions (section 44).
+
+### 45.3 A4-V2B-2 implementation evidence
+
+| Item | Value |
+| --- | --- |
+| Changed | The [D05 runbook](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md): sections 19, 27.2, 27.3, 27.5.3, 27.5.4, 27.8 (restore fragment) and 27.12, and Appendices A1 and A4. The suite gained 29 integration cases. The verifier and preflight modules are **unchanged** |
+| Boundary | Every A4 procedure calls the **production** preflight at run start and before every use of the approved manifest. It STOPs `PRODUCTION_AUTHORITY_UNAVAILABLE` while the resolver is UNAVAILABLE. No test-only entrypoint, environment variable or flag can bypass it |
+| Results (engineering machine; not PARADOX) | **179 of 179 PASS** with and without a BOM console input encoding. Without `ssh-keygen`: 18 PASS and 161 NOT RUN, exit 2. Twelve gate and ordering mutations were each caught. No side effects outside the temporary test directory |
+| T32 correction (2026-12-13) | A run-start A4 refusal now comes **before the run folder and any Docker call** (verifier record, section 14.9). A missing or different approved manifest stays a recorded manifest failure (routes 18 and 19), which MR2 needs. A4-T32 stays **PARTIAL**: its verified route-18 path runs only under the harness double |
+| Coverage | Package matrix: 69 scenarios. A4-T65 to A4-T69 added; A4-T31 and A4-T32 PLANNED → PARTIAL; A4-T34 and A4-T49 PLANNED → VERIFIED, static template scope. Now 45 VERIFIED, 9 PARTIAL and 15 PLANNED. A4-T33 stays PLANNED: the historical 90 template cases were not retained and **were not rerun** |
+| Recommended, not approved | The decision table of the verifier record, section 14.1: the A4-P4 remaining details, A4-P11, trust-anchor provisioning, reference authentication, high-water protection, epoch publication, revocation and V12 custody |
+
+### 45.4 Status
+
+- P4-1: **APPROVED** (section 43). IC-16 and IC-17: **OWNER APPROVED 2026-12-13**.
+- A4-P4 (remaining decisions): **PENDING**.
+- A4-P11 (production authority): **PENDING**. The production resolver stays **UNAVAILABLE**.
+- C1-5 implementation acceptance: **PENDING**.
+- Physical hardware: **NOT VERIFIED**.
+- Production trust: **NOT ESTABLISHED**; every A4 procedure STOPs.
 - Criterion 6: **NOT MET**.
 - D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
 - D05-X, the D1 activation and V1: **NOT AUTHORIZED**.

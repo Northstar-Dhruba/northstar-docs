@@ -11,6 +11,7 @@
 | Result on the engineering machine | 90 of 90 tests PASS (section 8). **Synthetic records and test-only keys only.** No physical security key, no PARADOX, no custody and no runbook integration was tested |
 | Production outcome | In A4-V1 the production policy can end at most **NOT_AUTHORIZED**, never VERIFIED: no production authority for the trust anchor or the current-approval reference is established (section 4) |
 | D05-R; D05-X; D1; V1 | D05-R **DRAFT — NOT AUTHORIZED**. D05-X, D1 and V1 **NOT AUTHORIZED** |
+| *Update, 2026-12-13, A4-V2B-2* | **Wired into the D05 runbook, fail-closed** (section 14; [register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)). Every A4 procedure asks the production preflight at run start and before every manifest use, and STOPs while the production authority is UNAVAILABLE. This module is unchanged. The suite holds 179 cases: the 150 earlier ones and 29 runbook integration cases. *T32 correction:* a run-start A4 refusal now comes before the run folder and any Docker call (section 14.9) |
 | *Update, 2026-12-13, A4-V2B-1* | **P4-1 epoch-aware revocation and recovery is synthetically implemented** in this module and the A4-V2A preflight (section 13; [register section 44](../product/Equity-Intraday-V1-EI7-Decision-Register.md#44-a4-v2b-1-synthetic-implementation-of-p4-1-epoch-aware-revocation-and-recovery-2026-12-13)). The suite holds 150 cases: 90 A4-V1, 30 A4-V2A and 30 A4-V2B-1. Production stays **NOT_AUTHORIZED** |
 | *Update, 2026-12-13* | The suite now also holds 30 A4-V2A cases (120 in all); this module is unchanged. The authority boundary, the test-only preflight and the A4-P4 and A4-P11 proposals are in the [A4-V2A note](Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md) |
 
@@ -34,6 +35,7 @@
 11. [Implementation choices not decided by the owner](#11-implementation-choices-not-decided-by-the-owner)
 12. [Future integration responsibilities](#12-future-integration-responsibilities)
 13. [A4-V2B-1: epoch-aware revocation and recovery](#13-a4-v2b-1-epoch-aware-revocation-and-recovery)
+14. [A4-V2B-2: fail-closed runbook integration](#14-a4-v2b-2-fail-closed-runbook-integration)
 
 ## 1. Scope
 
@@ -328,6 +330,8 @@ None of these is authorized by A4-V1.
 | FI-7 | The D1 verifier and the Python parity vectors (A4-T46, A4-T47) | D1 |
 | FI-8 | Rerun the 90 earlier template mock cases after integration (A4-T33, A4-T34) | Runbook amendment slice |
 
+*Update, 2026-12-13 (A4-V2B-2; section 14):* FI-2 and FI-3 are done in the runbook templates, fail-closed. FI-4 is met by the existing `Assert-NsNoReparsePath` checks; the runtime directory's ACL entry set stays with C1-4. FI-8: the 90 historical cases were never retained and were not rerun; code identity is checked instead (RB-27). FI-1, FI-5, FI-6 and FI-7 remain.
+
 ## 13. A4-V2B-1: epoch-aware revocation and recovery
 
 *Added 2026-12-13.* This section records the synthetic implementation of the owner-approved P4-1 rules ([register section 43](../product/Equity-Intraday-V1-EI7-Decision-Register.md#43-p4-1-approved-epoch-aware-a4-key-revocation-and-recovery-2026-12-13); evidence in [register section 44](../product/Equity-Intraday-V1-EI7-Decision-Register.md#44-a4-v2b-1-synthetic-implementation-of-p4-1-epoch-aware-revocation-and-recovery-2026-12-13)).
@@ -521,4 +525,200 @@ Engineering machine, 2026-12-13: Windows PowerShell 5.1.26100.10229 and OpenSSH_
 - **Simulated authority.** The independent authority is simulated (TEST-MOCK). No production authority (A4-P11) or recovery issuer exists, and production is NOT_AUTHORIZED.
 - **No hardware.** No physical security key was used, and security-key behaviour is mocked as before.
 - **Not exercised:** custody (V12), the Vault, host ACLs, PARADOX, MP and MR integration, and D1.
-- **The proposed contract** (IC-12 to IC-22) is not owner-approved.
+- **The proposed contract** (IC-12 to IC-22) is not owner-approved. *2026-12-13:* IC-16 and IC-17 are now **OWNER APPROVED** ([register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)); IC-12 to IC-15 and IC-18 to IC-22 stay PROPOSED.
+
+## 14. A4-V2B-2: fail-closed runbook integration
+
+*Added 2026-12-13* ([register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)). This section records how the merged verifier and preflight are wired into the D05 runbook's approval boundary.
+- **Fail-closed.** Every A4 procedure now asks the **production** preflight, which STOPs while its resolver is UNAVAILABLE. No production authority is made available here.
+- **Unchanged.** `NorthstarA4Verifier.psm1` and `NorthstarA4Preflight.psm1` are unchanged, byte for byte. The changes are in the runbook templates and the test suite.
+
+### 14.1 Decisions still needed (Phase 4)
+
+Nothing in this table is approved unless the "Approved rule" column says so. **Recommended** means proposed for the owner's decision, not approved. "Blocks" means "blocks a production VERIFIED".
+
+| # | Item | Approved rule | Existing behaviour | Recommended V1 decision | Evidence required | Remaining owner approval | Blocks |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| D-1 | A4-P4 baseline: record schemas, EB1 to EB7, TA2 to TA7, V1 to V11, V13, V14 | Design direction approved (register section 41.2); the contract is not | Implemented as the A4-V1 contract (A4-V2A note, section 1) | Accept as the V1 baseline, as proposed in A4-V2A note section 2 | 150 synthetic cases; this slice's 27 integration cases | A4-P4 | **Yes** |
+| D-2 | IC-1 to IC-11 | None | Implemented (A4-V2A note, section 3) | Accept as reconciled. Re-check IC-6, the single success line, against HE-5 | HE-5 with a TEST security key | A4-P4 | **Yes** (IC-6 needs HE-5) |
+| D-3 | IC-12 to IC-15 and IC-18 to IC-22 (the format-2 contract) | P4-1's eight rules (register section 43) | Implemented (section 13) | Accept as proposed in section 13.9 | Sections 13.6 and 13.8 | A4-P4 | **Yes** |
+| D-4 | IC-16: compromise recovery opens a new epoch | **OWNER APPROVED 2026-12-13** (register section 45) | Implemented: `AUTHORITY_QUARANTINED` while a compromised key's epoch is current | — (decided) | ER-06, ER-07 | None | No |
+| D-5 | IC-17: every epoch change requires re-approval | **OWNER APPROVED 2026-12-13** (register section 45) | Implemented: the current approval must lie in the current epoch (`APPROVAL_NOT_CURRENT`) | — (decided) | ER-07, ER-11 | None | No |
+| D-6 | A4-P11: the production authority | None. Production stays NOT_AUTHORIZED (register sections 42 and 44) | `Resolve-NsA4ProductionAuthority` returns UNAVAILABLE; `$script:ProductionAuthorityKinds` is empty | An owner-signed authority statement, PA-1 to PA-6 of the A4-V2A note section 5, through the interface of section 14.4 | Host protection evidence (A4-V2A note, section 5, items 1 to 6) | A4-P11 | **Yes** |
+| D-7 | Trust-anchor provisioning and replacement | Independent enrollment (package 6.7); protected anchors TA1 to TA8 (package 6.8) | Anchor values (lines, SHA-256, epoch, revision) come only from the authority. The runtime `allowed_signers` must equal them (RB-17) | Provision through the signed authority statement. Replacing it only by a new statement with a higher `authority-revision`, published off-host; never by editing the runtime copy | HE-1 to HE-6; A4-T50; a replaced anchor refused on PARADOX | A4-P11; A4-P12 (hardware) | **Yes** |
+| D-8 | Current-reference authentication | A separate current-approval reference (package 5.6) | The reference is signed (`northstar-a4-current@1`) and must equal the authority's sequence and SHA-256 (V8) | The authority statement carries the expected sequence and SHA-256 (PA-2); typed values are never an authority | A4-T53 on PARADOX with TEST statements | A4-P11 | **Yes** |
+| D-9 | High-water protection | P4-1 rule 7: anti-rollback survives every epoch | Epoch-aware high-water taken only from the authority (V13); `AUTHORITY_INVALID` when missing (RB-16) | A store on PARADOX writable only by a separate owner account (PA-3). The deployment account can read it | Host protection items 1 to 3 | A4-P11; the account model (C1-4) | **Yes** |
+| D-10 | Epoch and key-state publication | P4-1 rules 4, 6 and 8: no self-authorized epoch | Format-2 key states must equal the authority's lines and epoch (RB-12, ER-08) | Publish the key states and epoch in the signed authority statement; a new epoch only with an owner-signed transition and a new revision | ER-07, ER-08 on PARADOX with TEST keys | A4-P4 (format); A4-P11 (channel) | **Yes** |
+| D-11 | Revocation and recovery operations | P4-1 rules 1 to 8; IC-16 and IC-17 | Synthetic only (section 13) | RT-1 delayed revocation (register section 41.2, decision 7); the revocation procedure of package 6.5 | A4-T26, A4-T41 host parts; TEST devices | A4-P12 (hardware), host preparation | **Yes** (for recovery; not for a first approval) |
+| D-12 | Custody and freshness (V12) | Custody read-back separate from authenticity (package 7.5) | **Not implemented**; nothing in V1 to V14 reads a receipt | Implement V12 as specified in section 14.6 before any production enablement (P4-2) | A4-T27, A4-T38, A4-T55 | A4-P4 (P4-2) | **Yes** |
+
+### 14.2 Entry points integrated (runbook section 27.3)
+
+| Function | Role |
+| --- | --- |
+| `Import-NsA4Preflight` | Once per procedure script: resolve `$A4ModuleRoot`; refuse reparse components; require each module's SHA-256 to equal the A1 value (upper case); import the preflight module, which loads the verifier |
+| `Get-NsA4RuntimeFile` | A plain file name inside `$A4RuntimeDir` (A1) |
+| `Get-NsA4Request` | Builds an **untrusted** request: the candidate's own identities read from the candidate file; the runtime copies; `WorkRoot` = the run's evidence folder; and `PriorInventory` from `a4-verified.txt`, when present |
+| `Assert-NsA4Gate` | Calls **only** `Assert-NsA4Preflight -Request`. Then it requires a production VERIFIED result: outcome `VERIFIED`, `MayProceed`, not `TestOnly`, class `INDEPENDENTLY-AUTHENTICATED`, and an authorized inner `VERIFIED`. It requires that result to be for this candidate's manifest and database, and to agree with the settings cross-check values. Only then does it write evidence |
+| `Start-NsRun -RequiresA4` | *T32 correction (section 14.9):* as step `h0-a4`, **before the open-run check, the Docker listing and the run folder**: `Assert-NsA4Inputs -ValidateOnly`, then the gate (`-PreRun`) on `$AcceptedCandidatePath` where the script defines it (MP, MR), else on `$Manifest`. After the run folder exists, it records the A4 inputs and that verification's `a4-verified.txt` |
+| `Get-NsA4PreRunWorkRoot` | *T32 correction:* the verifier's transient work directory for the run-start verification: the A1 `$A4PreRunWorkRoot`, which must exist, be empty and reparse-free, and lie outside every Equity root and A4 input directory |
+| `Assert-NsApprovedManifestFile` | *T32 correction:* the file checks of `Assert-NsApprovedManifest`, unchanged and separated, so that a missing or different manifest can be told from an A4 refusal before the run folder exists |
+| `Assert-NsApprovedManifest` | Its existing checks, unchanged, then the gate for this use. The use label is the current step |
+| `Assert-NsMountPolicy` | For a bind of the approved manifest: `Assert-NsApprovedManifest` before the helper is created |
+
+### 14.3 Manifest-use call sites inspected
+
+| Site | Procedure | Path through the gate | Change |
+| --- | --- | --- | --- |
+| MP1, MP2, MP4 | `od7-mp` | Run-start gate on the accepted S1 capture | Comment; MP1 now ends in the gate |
+| MP5 | `od7-mp` | After the run-start gate | None |
+| MP6 | `od7-mp` | `Assert-NsApprovedManifest` → gate (`use mp6`) | None (through the library) |
+| MP7 | `od7-mp` | V12 (receipt) not implemented: no gate change | Table note |
+| MP8, SL1 | SL fragment | `Assert-NsApprovedManifest` → gate | None |
+| SL4, SL7 | SL fragment (helpers) | `Invoke-NsHelper` → `Assert-NsMountPolicy` → gate | None |
+| B1, B2, B4, B5 | B fragment | B1 `Assert-NsApprovedManifest`; B2, B4 and B5 through the helper mount policy | None |
+| R6 | Restore fragment | `Assert-NsApprovedManifest` → gate | **Added.** R5 and R6 required the manifest's identity, but the fragment had no call |
+| R7, R12 | Restore fragment (helpers) | Helper mount policy → gate | None |
+| MR1, MR4 | `od7-mr` | Run-start gate on the accepted capture | Comment |
+| MR2 | `od7-mr` | The original placement must hold `a4-verified.txt`, and its inventory must equal this run's | **Added** |
+| MR6, MR7 | `od7-mr` | `Assert-NsApprovedManifest` and the mount policy → gate | None |
+| Drill 0 (D0-1, D0-4) | `od7-drill0` | Run start; then `Assert-NsApprovedManifest` → gate | None (block byte-identical) |
+| Drills 1 to 3 | `od7-drill` | Run start; then `Assert-NsApprovedManifest` → gate | None (block byte-identical) |
+| P1, S1, NV, quarantine, host preparation, OD-9 archive, recovery | — | Not A4 procedures: no gate | None |
+
+No check was removed or duplicated. The OD-7 controls are unchanged; 14 of the 19 PowerShell blocks are byte-identical to `3e0b5b4` (RB-27).
+
+### 14.4 Production interface (for A4-P11)
+
+`Resolve-NsA4ProductionAuthority -Request` stays **UNAVAILABLE**. A future, reviewed implementation must:
+1. **Return the 24 fields** of `$script:AuthorityFields`, class `INDEPENDENTLY-AUTHENTICATED`, status `RESOLVED`;
+2. **Read only** owner-authenticated sources: the signed authority statement (PA-1) and the protected high-water (PA-3);
+3. **Never read** the request, the settings, environment variables, the candidate or the runtime copy as a source of trust;
+4. **Have an approved kind** added to `$script:ProductionAuthorityKinds`, with its own validation.
+
+No change to the runbook gate is needed when that happens: the gate already accepts only that result.
+
+### 14.5 Evidence: `a4-verified.txt`
+
+| Property | Rule |
+| --- | --- |
+| When written | Only after a production VERIFIED result for this candidate. **Never on NOT_AUTHORIZED**, on any STOP, or for a failed use (RB-01, RB-19). *T32 correction:* the run-start verification runs before the run folder exists; its result is recorded as the run's `a4-verified.txt` once the folder exists, with the line `phase pre-run: verified before the run folder existed and before any Docker call` |
+| Content | Facts: run, use, candidate run, approval, epoch, revision, reference, manifest and database SHA-256, module SHA-256s, outcome, UTC time, provenance, and the verifier inventory |
+| Later uses | `a4-use-<n>.txt`, without the inventory |
+| Never | A trust anchor; a replacement for re-verification; an input to the authority. It is passed back only as `PriorInventory`, so a changed file is refused (V14) |
+
+### 14.6 V12 custody: remaining work
+
+V12 is **not implemented**, and A4-V2B-2 does not need it: production STOPs earlier, at P2 (`PRODUCTION_AUTHORITY_UNAVAILABLE`), with a typed failure. MP7 keeps its OD-7 text, and nothing A4-gated runs.
+
+**Before production enablement (P4-2):**
+1. Parse and verify the signed receipt (`northstar-a4-receipt@1`).
+2. Require the read-back hashes to equal `bundle-sha256`, with `readback-source CLOUD-WEB`.
+3. Require the bundle summary to equal the chain head and the reference.
+4. Add a `RECEIPT_INVALID` code at V12, and the cases for A4-T27, A4-T38 and A4-T55.
+
+### 14.7 Test harness and results
+
+**Harness.** The 29 `A4V2B2-RB-*` cases read the runbook's own PowerShell blocks. They compose settings, futures, the run library and the procedure body with:
+- disposable fixtures;
+- a Docker mock that refuses everything except `container ls` and `volume ls`;
+- mocks of ACL preparation and the Futures snapshot.
+
+Each composed script runs in a fresh Windows PowerShell 5.1 process. Cases needing a VERIFIED result use a **HARNESS-ONLY double** of `Assert-NsA4Preflight`. That double exists only in the composed test scripts and runs the real verifier through the test-only preflight; production cannot produce VERIFIED.
+
+**Results.** Engineering machine, 2026-12-13: Windows PowerShell 5.1.26100.10229 and OpenSSH_for_Windows_9.5p2. This is **not** PARADOX evidence.
+
+| Run | Result |
+| --- | --- |
+| A. Child process; console input UTF-8 **with** BOM | **179 total, 179 PASS, 0 FAIL, 0 NOT RUN**; exit 0 |
+| B. Console input **without** BOM | **179 total, 179 PASS, 0 FAIL, 0 NOT RUN**; exit 0 |
+| C. `ssh-keygen` unavailable | 179 total, **18 PASS, 0 FAIL, 161 NOT RUN**; exit 2, a limitation, not a full run. The 18: the 17 of section 13.6 and RB-27 (static). Every other RB case needs OpenSSH |
+
+- **Composition.** The 150 earlier cases are preserved, with identifiers and expectations unchanged; 29 `A4V2B2-RB-*` cases are added (RB-28 and RB-29 with the T32 correction).
+- **Side effects:** no test directory was left, the user TEMP was unchanged, `~/.ssh` was unchanged, and the `ssh-agent` service stayed Stopped and Disabled.
+
+**Mutation check.** Scratch edits of the runbook gate, each disabling one control, were run against the guarding cases. The runbook was restored byte-identical. Every mutation was caught:
+
+| Mutation | Caught by |
+| --- | --- |
+| No gate in `Assert-NsApprovedManifest` | RB-18, RB-19 |
+| No gate at manifest mounts | RB-18, RB-19 |
+| No run-start gate | RB-01, RB-02, RB-08 |
+| Authority class not checked | RB-15 |
+| Outer outcome, `MayProceed`, `TestOnly`, inner outcome or inner `Authorized` not checked (five mutations) | RB-04 (isolating double modes; added after the first check showed the outer-outcome mutation was masked by the other conditions) |
+| *T32:* the run-start gate moved back after the run folder (the pre-correction order) | RB-01, RB-20, RB-28 |
+| *T32:* no manifest-failure deferral (a missing manifest refused before the run folder) | RB-05, RB-21, RB-29 |
+| *T32:* a non-empty pre-run work root not refused | RB-26 |
+
+**Historical harness.** The 90 template mock cases of register section 37.9 were never retained in a repository. They were **not rerun**, so A4-T33 stays PLANNED. RB-27 checks code identity instead.
+
+### 14.8 Coverage changes (package section 11)
+
+| Scenario | Owning tests | Status | Remaining limitation |
+| --- | --- | --- | --- |
+| A4-T30 | + RB-18 | PARTIAL (unchanged) | D1 restart PLANNED |
+| A4-T31 | RB-01, RB-18 | **PLANNED → PARTIAL** | The MP flow passes only under the harness double; the production authority is PLANNED |
+| A4-T32 | RB-02, RB-05, RB-20, RB-21, RB-28, RB-29 | **PLANNED → PARTIAL** | *T32 correction (section 14.9):* an MR with an invalid record now STOPs before any run folder or Docker call (RB-28), and route 18 with a verified record re-places identical bytes (RB-29). The verified route-18 path runs only under the harness double, the same limitation that keeps A4-T31 PARTIAL; the production authority is PLANNED |
+| A4-T33 | — | PLANNED (unchanged) | The historical 90 cases were not retained |
+| A4-T34 | RB-02, RB-27 | **PLANNED → VERIFIED — A4-V2B-2 static template scope** | Host execution PLANNED |
+| A4-T49 | RB-27 | **PLANNED → VERIFIED — A4-V2B-2 static template scope** | — |
+| A4-T65 to A4-T69 | RB-01 to RB-29 | **VERIFIED — A4-V2B-2 integration scope** (new) | Synthetic; harness double; no host |
+
+### 14.9 T32 correction: authorization before the run folder
+
+*Added 2026-12-13.* Before this correction, an A4 procedure created its run folder, wrote `run-state.txt` and the volume baseline, and listed Docker containers and volumes before the run-start gate refused it. A4-T32 requires an invalid record to STOP **before any run folder or Docker call**.
+
+**Dependency analysis.**
+
+| Gate dependency | On the run folder? | Resolution |
+| --- | --- | --- |
+| The request's identities, runtime copies and settings | No | Unchanged |
+| `WorkRoot`: the verifier makes one private subfolder there and removes it | Yes (it was `$Ev`) | A new A1 setting, `$A4PreRunWorkRoot`: an existing, empty, reparse-free directory outside every Equity root and A4 input directory. The user temporary directory was rejected: it is often an 8.3 short path, which the reparse gate refuses |
+| `PriorInventory` | No: a new run has none | None at run start |
+| `a4-inputs.txt` and `a4-verified.txt` | Yes: written into `$Ev` | The inputs are validated before the folder (`-ValidateOnly`) and recorded after it. The run-start verification's own result is recorded after it, marked `phase pre-run` |
+| Routes 18 and 19: MR2 needs a **closed failure run** recording the manifest failure | Yes | A missing or different approved manifest is a **manifest failure**, not an authorization result. It is detected first (`Assert-NsApprovedManifestFile`), and then STOPped and recorded inside the new run at `h0-a4`, before FS1, with its route-18/19 message. This also repairs the first A4-V2B-2 version, where the run-start gate reported a missing manifest as an "A4 candidate manifest" failure |
+
+**New `Start-NsRun -RequiresA4` order:**
+1. `Initialize-NsRunRoot`: session, RUN_ID, Docker CLI presence (not a Docker call), evidence root. Unchanged.
+2. **`h0-a4`:**
+   - validate the A4 inputs;
+   - for procedures that use the approved manifest, run its file checks;
+   - run the gate (`-PreRun`). A refusal STOPs here: console only, with no run folder, no Docker call and no evidence.
+3. The open-run check, the run-labelled container listing, the run folder, `run-state.txt` and the volume baseline. Unchanged.
+4. Record `a4-inputs.txt` and `a4-verified.txt`. If the manifest checks failed in step 2, run `Assert-NsApprovedManifest` instead, which STOPs and is recorded.
+5. FS1.
+
+**Classifications:**
+- **Run-start A4 refusal.** Now the H-0 class "STOP before the run folder", like a malformed RUN_ID or an open run. Nothing exists to recover, and the recovery script reports that the run folder does not exist (RB-21).
+- **Unchanged:** a refusal at any later manifest use (`failure-<n>.txt`, post-run RECOVERED); a manifest failure; procedures without `-RequiresA4`.
+- **Re-verification.** Before every approved-manifest use, A4 is still re-verified against the run-start inventory (V14).
+
+**Security.**
+- **Modules:** the A4 modules are unchanged.
+- **Gate:** it still calls only `Assert-NsA4Preflight` with the same result checks, and the production resolver stays UNAVAILABLE.
+- **Deferral cannot authorize:** the manifest-failure path never skips the gate. It only moves an already-failing manifest check into the run, and the in-run check runs the gate if the file checks pass.
+- **Work root:** the pre-run work root is not a trust input.
+
+**Tests.** RB-01 to RB-04, RB-06, RB-08 to RB-17, RB-23, RB-25 and RB-26 now assert:
+- no new run or evidence folder;
+- no Docker call;
+- an empty pre-run work root;
+- no files for the refused run.
+
+Changed or added cases:
+
+| Case | Asserts |
+| --- | --- |
+| RB-05, RB-07 | The route-18/19 manifest failures are still recorded in a run |
+| RB-20 | Snapshots the whole fixture, which must be unchanged, with zero Docker calls |
+| RB-21 | The recovery classifications |
+| RB-24 | Non-A4 behaviour, including its H-0 Docker listing |
+| RB-26 | The pre-run work root's placeholder, overlap and non-empty STOPs |
+| RB-28 (new) | An MR with an invalid record, in a real route-18 setting: refused before any run folder or Docker call; fixture unchanged; deterministic exit code and STOP line |
+| RB-29 (new) | MR route 18 with a verified record (harness double) re-places identical read-only bytes, re-verifies at MR6 and MR7, and the resumed procedure then passes as a new run |
+
+**A4-T32 status: PARTIAL (unchanged).**
+- **Demonstrated:** its ordering requirement, and route 18 with a verified record.
+- **Why it stays PARTIAL:** the verified path runs only under the harness double, because production cannot return VERIFIED. That is the limitation that keeps A4-T31 PARTIAL.
+
+**Host prerequisite.** `$A4PreRunWorkRoot` is a new, mandatory A1 host directory. Its requirements are recorded in runbook section 27.13; its PARADOX path, owner and access control are **PENDING**. HP1 to HP8 do not create it. The run library does not yet check its access-control entry set: that is an open item, caught today only by host-preparation evidence.
