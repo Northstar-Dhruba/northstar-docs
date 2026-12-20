@@ -11,7 +11,7 @@
 | Revised | 2026-12-12, later: the owner-reported PARADOX software evidence (section 6.2), and four design corrections: independent key enrollment (section 6.7); a separate current-approval reference (sections 5.6 and 9.5); vault read-back verification (section 7.5); exact-byte handling and protected trust anchors (sections 5.5 and 6.8) |
 | PARADOX signing software (2026-12-12) | **SOFTWARE PREREQUISITES VERIFIED** (owner-reported; section 6.2). **Physical hardware signing is NOT VERIFIED**: no security key has been used, enrolled or bought |
 | Executed | **Nothing.** No PARADOX operation, key, signature, approval record, hash, directory, ACL, OneDrive action or deployment artifact was made |
-| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified *A4-V2B-1 (2026-12-13):* 64 scenarios: 38 VERIFIED, 7 PARTIAL and 19 PLANNED, all synthetic verifier scope where verified. *A4-V2B-2 (2026-12-13; [register section 45](Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)):* 69 scenarios: 45 VERIFIED, 9 PARTIAL and 15 PLANNED. The new ones are runbook integration and static template scope, synthetic, with no host |
+| Tests | *Updated 2026-12-13 (A4-V1; [register section 41](Equity-Intraday-V1-EI7-Decision-Register.md#41-c1-5-design-direction-approval-and-a4-v1-mock-verifier-slice-2026-12-12)):* 32 scenarios **VERIFIED — A4-V1 verifier scope**, 5 **PARTIAL — A4-V1**, 21 **PLANNED** (section 11). Verifier scope means synthetic records and test-only keys in an isolated verifier: no device, custody, host, PARADOX, runbook or D1 part is verified *A4-V2B-1 (2026-12-13):* 64 scenarios: 38 VERIFIED, 7 PARTIAL and 19 PLANNED, all synthetic verifier scope where verified. *A4-V2B-2 (2026-12-13; [register section 45](Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)):* 69 scenarios: 45 VERIFIED, 9 PARTIAL and 15 PLANNED. The new ones are runbook integration and static template scope, synthetic, with no host. *A4-V3A (2026-12-20; [register section 46](Equity-Intraday-V1-EI7-Decision-Register.md#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)):* 78 scenarios: 54 VERIFIED, 9 PARTIAL and 15 PLANNED. The new ones, A4-T70 to A4-T78, are owner-signed authority-statement verification against TEST-ONLY trust inputs: synthetic, with no production authority |
 | D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
@@ -85,14 +85,14 @@
 | A4-P1 | The signing algorithm and tooling | Section 6.2 |
 | A4-P2 | Private-key custody and the lost-key recovery arrangement, including any new hardware | Sections 6.3 and 6.6 |
 | A4-P3 | The final verifier architecture, for D05-X and for D1 | Section 9 |
-| A4-P4 | The record format, and the off-host bundle and retention procedure | Sections 5, 7 and 8 |
+| A4-P4 | The record format, and the off-host bundle and retention procedure. *2026-12-20: design direction approved, conditionally: the merged versioned contract as the proposed V1 baseline, subject to IC-by-IC reconciliation (register section 46)* | Sections 5, 7 and 8 |
 | A4-P5 | The final location of the local A4 runtime copy | Section 7.6 |
 | A4-P6 | The runtime freshness interpretation: authenticated local copy versus mandatory off-host retrieval. *Decided 2026-12-12: RT-1, with delayed revocation accepted (register section 41)* | Section 9.5 |
 | A4-P7 | The Personal Vault placement method (web or local unlock) | Section 7.3 |
 | A4-P8 | The independent recovery medium and its encryption | Section 8 |
 | A4-P9 | The home of the PowerShell mock test harness | Section 11 |
 | A4-P10 | Operational execution of any of it | Section 14 |
-| A4-P11 | The publication channel of the authoritative current-approval reference | Sections 5.6 and 9.5 |
+| A4-P11 | The publication channel of the authoritative current-approval reference. *2026-12-20: design direction approved, conditionally: an independently authenticated, owner-signed authority statement in `northstar-a4-authority@1` (register section 46). Synthetic implementation: [verifier record, section 15](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification). No production source is established* | Sections 5.6 and 9.5 |
 | A4-P12 | Purchase and independent enrollment of the primary and backup keys, and their trust-anchor publication | Section 6.7 |
 
 ## 3. Existing implementation gap analysis
@@ -774,6 +774,10 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
   - It is **not** production, PARADOX, host, hardware or custody acceptance. Where a scenario's verified path depends on the double, the production part stays PLANNED.
 - **VERIFIED — A4-V2B-2 static template scope:** shown by static checks of the template text: code identity and scans.
 
+*Status label added 2026-12-20 (A4-V3A; [verifier record, section 15](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification)):*
+- **VERIFIED — A4-V3A verifier scope** means synthetic owner-signed authority statements, signed with TEST-ONLY software keys and verified against TEST-ONLY-SIMULATED trust anchors, current evidence and high-waters.
+- It is **not** production authority, trust-anchor custody, host, hardware or Personal Vault acceptance. No production source for any of those inputs exists.
+
 | ID | Scenario | Requirement | Layer | Preconditions | Expected result | Required evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | A4-T01 | Valid signed approval | V1–V14 | M | TEST key; canonical record, receipt and chain; matching capture | Passes; `a4-verified.txt` written once | Harness log; evidence files | VERIFIED — A4-V1 verifier scope |
@@ -845,8 +849,18 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 | A4-T67 | The gate accepts only a production VERIFIED result | A4-R20 | M, S | Test-only, NOT_AUTHORIZED and wrong-provenance results; each gate condition alone; environment variables set | STOP in every case; no test-only entrypoint, signing call or environment read in the run library | Failure records; scan output | VERIFIED — A4-V2B-2 integration scope |
 | A4-T68 | `a4-verified.txt` is factual evidence, never written on failure | A4-R20 | M | Synthetic: composed MP and SL scripts, disposable fixtures; a passing use under the harness-only double of the production preflight, then an input changed between uses | First use: `a4-verified.txt` with provenance and inventory; later uses `a4-use-<n>.txt`; a failed use writes nothing | Evidence files | VERIFIED — A4-V2B-2 integration scope |
 | A4-T69 | Procedures that do not require A4 are not gated | A4-R20 | M | A non-A4 procedure with the A4 settings left unset | Completes; no preflight call; no `a4-inputs.txt` | Post-run; gate log | VERIFIED — A4-V2B-2 integration scope |
+| A4-T70 | Valid owner-signed authority statement against an independent trust anchor | A4-R21 | M | A TEST-ONLY anchor, current evidence and high-water; a genesis statement, and a chain from an earlier run's high-water | `AUTHORITY_VERIFIED_TEST_ONLY`; never `Authorized`; the 24 preflight values; a proposed high-water, never written | Harness log | VERIFIED — A4-V3A verifier scope |
+| A4-T71 | Statement authenticity and exact bytes | A4-R21 | M | An altered payload or signature; the record, current or receipt namespace; another principal or signer; unsigned; CRLF, trailing space, tab, BOM or no final LF; repeated, reordered, missing or extra fields; another version; a failing or unexpected `ssh-keygen` | `AUTHORITY_INVALID` or `AUTHORITY_UNAVAILABLE`, refused and never normalized. A BOM console encoding still verifies byte-exact | Failure records; harness log | VERIFIED — A4-V3A verifier scope |
+| A4-T72 | The trust anchor is independent and exact | A4-R21 | M | A record key the statement binds; an untrusted key; an anchor from the candidate, the statement, settings, a writable file, Git or OneDrive; extra options, duplicates, unknown states, a type downgrade, `ssh-rsa`; untrusted evidence | `AUTHORITY_UNTRUSTED` | Failure records | VERIFIED — A4-V3A verifier scope |
+| A4-T73 | A valid signature is not currency | A4-R21 | M | An older, newer or equal-revision conflicting statement; a replay with a later `issued-utc`; a lowered high-water or evidence; a re-signed statement within a run | `AUTHORITY_STALE`, or `SUBSTITUTION_DETECTED` at the next use; no timestamp is used | Failure records | VERIFIED — A4-V3A verifier scope |
+| A4-T74 | Statement chain integrity | A4-R21 | M | `none` at revision 2; a chain that misses the high-water or revision 1; a wrong link; a gap; a reversed order | `CHAIN_INVALID` or `SCHEMA_INVALID` | Failure records | VERIFIED — A4-V3A verifier scope |
+| A4-T75 | Exact bindings and explicit status | A4-R21 | M | Another A1, RUN_ID, database, approval, reference, record allowed_signers or key states; version-1 or other-revision key states; other verifier or preflight modules; `WITHDRAWN`; another or inconsistent status | `BINDING_MISMATCH`, `PROVENANCE_MISMATCH`, `AUTHORITY_WITHDRAWN` or `SCHEMA_INVALID`; the verifier's V8 catches the rest | Failure records | VERIFIED — A4-V3A verifier scope |
+| A4-T76 | Authority key lifecycle, epochs and owner-controlled recovery | A4-R21; A4-R19 | M | Retired, revoked and compromised authority keys; a substituted, reinstating or rolled-back anchor; a replacement signer; a self-declared epoch; a wrong transition; an old-epoch signer; a recovery from an unauthenticated source or reopening recorded revisions; a recovery with re-approval | Refused with `AUTHORITY_UNTRUSTED`, `AUTHORITY_STALE` or `REAPPROVAL_REQUIRED`; a valid recovery passes, also through the preflight; history stays auditable | Failure records; StatementAudit | VERIFIED — A4-V3A verifier scope |
+| A4-T77 | Production fails closed; no test-only leak | A4-R21; A4-R20 | M, S | Test-only or forged inputs offered to production; no anchor; the production preflight and resolver; static scans; snapshots; a composed runbook procedure with the module present | `TEST_ONLY_TRUST_REFUSED`, `TRUST_ANCHOR_UNTRUSTED` or `PRODUCTION_AUTHORITY_UNAVAILABLE`; NOT_AUTHORIZED / STOP; no file changed; no wiring; the base modules byte-identical | Failure records; scan output; snapshots | VERIFIED — A4-V3A verifier scope |
+| A4-T78 | Composition with the unchanged epoch-aware verifier | A4-R21 | M | A verified statement passed as a TEST-ONLY-SIMULATED authority to the test-only preflight | `VERIFIED_TEST_ONLY`, `MayProceed $false`. An approval identifier, reference sequence or epoch-1 approval the statement misstates STOPs at V8 | Harness log | VERIFIED — A4-V3A verifier scope |
 
-**Counts:** 64 scenarios. Before A4-V1 all were **PLANNED**. *Since A4-V1 (2026-12-13):* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED, of 58. *Since A4-V2B-1 (2026-12-13):* 38 VERIFIED (32 A4-V1 plus 6 A4-V2B-1 verifier scope), 7 PARTIAL (5 A4-V1 plus 2 A4-V2B-1) and 19 PLANNED, of 64. *Since A4-V2B-2 (2026-12-13):* 45 VERIFIED (plus 2 static template scope and 5 integration scope), 9 PARTIAL (plus 2 A4-V2B-2) and 15 PLANNED, of 69.
+**Counts:** 64 scenarios. Before A4-V1 all were **PLANNED**. *Since A4-V1 (2026-12-13):* 32 VERIFIED — A4-V1 verifier scope, 5 PARTIAL — A4-V1, 21 PLANNED, of 58. *Since A4-V2B-1 (2026-12-13):* 38 VERIFIED (32 A4-V1 plus 6 A4-V2B-1 verifier scope), 7 PARTIAL (5 A4-V1 plus 2 A4-V2B-1) and 19 PLANNED, of 64. *Since A4-V2B-2 (2026-12-13):* 45 VERIFIED (plus 2 static template scope and 5 integration scope), 9 PARTIAL (plus 2 A4-V2B-2) and 15 PLANNED, of 69. *Since A4-V3A (2026-12-20):* 54 VERIFIED (plus 9 A4-V3A verifier scope), 9 PARTIAL and 15 PLANNED, of 78.
+- **A4-V3A changes.** Added T70 to T78 (owner-signed authority statement; register section 46). No existing status changes. Production authority, trust-anchor custody, the evidence source and the high-water store are **not** verified ([verifier record, section 15.9](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification)).
 - **A4-V2B-2 changes.** Added T65 to T69 (runbook integration). A4-T31 and A4-T32 move from PLANNED to PARTIAL. *T32 correction (2026-12-13):* A4-T32's ordering requirement is now demonstrated (an invalid MR record STOPs before any run folder or Docker call), and so is route 18 with a verified record, but only under the harness double; A4-T32 stays PARTIAL for that reason, as A4-T31 does. A4-T34 and A4-T49 move from PLANNED to VERIFIED, static template scope. A4-T33 stays PLANNED: the historical 90 cases were not retained ([verifier record, section 14.8](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#14-a4-v2b-2-fail-closed-runbook-integration)).
 - **A4-V2B-1 changes.** Added T59 to T64 (P4-1). A4-T26 and A4-T41 move from PLANNED to PARTIAL: their revocation and recovery logic is now demonstrated synthetically, while the host and hardware parts stay PLANNED. The scope of A4-T15, T16, T23, T24 and T25 is extended by the epoch-aware tests, with their statuses unchanged ([verifier record, section 13.8](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#13-a4-v2b-1-epoch-aware-revocation-and-recovery)).
 - **Preserved.** The original 49 (T01 to T49) are all kept.
@@ -855,14 +869,14 @@ This is weaker than RT-2 only in revocation freshness within an open run. The ow
 
 | Layer | Scenarios |
 | --- | --- |
-| M | 55 (T01–T34, T41, T47, T51–T69) |
-| S | 7 (T34, T35, T37, T48, T49, T58, T67) |
+| M | 64 (T01–T34, T41, T47, T51–T78) |
+| S | 8 (T34, T35, T37, T48, T49, T58, T67, T77) |
 | H | 15 (T25, T26, T35–T43, T50, T51, T54, T55) |
 | X | 2 (T44, T45) |
 | P | 1 (T47) |
 | D | 2 (T30, T46) |
 
-Some scenarios have several layers, so the layer counts (82) sum to more than 69.
+Some scenarios have several layers, so the layer counts (92) sum to more than 78.
 
 **Requirement index:**
 
@@ -886,8 +900,9 @@ Some scenarios have several layers, so the layer counts (82) sum to more than 69
 | A4-R16 Separate authoritative current-approval reference | 5.6, 9.3 (V8, V13), 9.5 | T14, T15, T22, T53, T54 |
 | A4-R17 Custody read-back, separate from authenticity | 7.5, 9.3 (V12) | T27, T38, T55 |
 | A4-R18 Exact-byte handling and protected trust anchors | 5.5, 6.8, 9.3 (V2) | T29, T52, T56, T57, T58 |
-| A4-R19 Epoch-aware key revocation and recovery (P4-1; register section 43) | 6.5, 6.6 | T15, T16, T23, T24, T26, T41, T59–T64 |
-| A4-R20 Fail-closed runbook A4 entry boundary (A4-V2B-2; register section 45) | 9.2, 9.4 | T31, T32, T34, T65–T69 |
+| A4-R19 Epoch-aware key revocation and recovery (P4-1; register section 43) | 6.5, 6.6 | T15, T16, T23, T24, T26, T41, T59–T64, T76 |
+| A4-R20 Fail-closed runbook A4 entry boundary (A4-V2B-2; register section 45) | 9.2, 9.4 | T31, T32, T34, T65–T69, T77 |
+| A4-R21 Owner-signed authority statement, independent trust anchor and authenticated freshness (A4-P11 direction; register section 46) | 5.6, 9.5 | T70–T78 |
 
 ## 12. D05-R criterion 6 mapping
 
