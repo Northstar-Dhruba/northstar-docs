@@ -794,6 +794,10 @@ Legend: **New auth** = whether a new owner authorization is required to proceed;
 | 30 | Startup verification failure | S4 | Any non-zero gate exit | E1 does not start | A7 | Yes | Per the exit code | No |
 | 31 | Restore of older or different content | Restore | T1 12 against A4 | Stop; separate governance decision required | A6 | Yes (governance) | None without a decision | No |
 | 32 | Futures database selected accidentally | P1, S1, S4 | Operator 3 (a configured or foreign database); T1 9 SCHEMA_INVALID. E1's own collision guard acts only when `NORTHSTAR_DATABASE` is set, which the Equity container must not have (V-5), so the mount layout and the gate are the controls | Stop | Result line, mounts | Yes | Re-run P0 | No |
+| 33 | A4 production authority unavailable (*A4-V2B-2*) | H-0 of every A4 procedure; every manifest use | `STOP: A4 preflight PRODUCTION_AUTHORITY_UNAVAILABLE`: always, until A4-P11 is approved and host protection is verified | Stop before any A4-gated effect; nothing is placed, sealed, backed up, restored or drilled | At run start (*T32 correction*): the console only; no run folder, no Docker call. At a later use: `failure-<n>.txt`. Never `a4-verified.txt` | Yes: A4-P11 and host evidence | None until a production authority exists | No |
+| 34 | A4 verification refused (*A4-V2B-2*): signature, trust anchor, key state, epoch, chain, reference, rollback, candidate, hash or substitution | As 33 | `STOP: A4 preflight <verifier code> at P4/<V-step>` | Stop; never re-sign, regenerate or substitute | As 33 | Yes | Owner investigation; a new A4 approval, or a new trust epoch (register sections 43 to 45) | No |
+| 35 | A4 gate result not a production VERIFIED, or not for this candidate, or disagreeing with the settings cross-check (*A4-V2B-2*) | As 33 | `STOP: A4 gate: …` | Stop | As 33 | Yes | Owner investigation | No |
+| 36 | A4 module or runtime copy unset, missing, altered or a reparse point (*A4-V2B-2*) | As 33 | STOP: placeholder, module SHA-256 or reparse gate | Stop | As 33 | Yes | Restore the reviewed module or runtime copy from its recorded source | No |
 
 *2026-12-07, rows 18 and 19 ([register section 37.3](../product/Equity-Intraday-V1-EI7-Decision-Register.md#373-runbook-section-24-criteria-assessment)):* the recovery route is written in [section 27.5.4](#2754-approved-manifest-recovery-failure-routes-18-and-19-mr1-to-mr8) (MR1 to MR8).
 - **Values and bytes.** The protected record is the independent, owner-controlled A4 record for the values, and the accepted S1 capture for the bytes.
@@ -1098,6 +1102,20 @@ $A4ApprovalIdentity = '<A4_APPROVAL_IDENTITY>'  # added 2026-12-07: who approved
 $A4ManifestFileName = '<A4_MANIFEST_FILE_NAME>' # added 2026-12-07: the file name A4 approves for this S1 candidate
 $A4ManifestSha256 = '<A4_MANIFEST_SHA256>'      # upper-case hex
 $A4DatabaseSha256 = '<A4_DATABASE_SHA256>'      # upper-case hex
+# A4-V2B-2 (register section 45): the values above are display and cross-check values only (class UNAUTHENTICATED);
+# they never establish A4 authority. Authority comes only from the production A4 preflight, whose resolver is
+# UNAVAILABLE until A4-P11 is approved and host protection is verified: every A4 gate therefore STOPs.
+$A4ModuleRoot            = '<A1: ABSOLUTE DIRECTORY OF THE REVIEWED A4 VERIFIER MODULES>'
+$A4VerifierModuleSha256  = '<A1: UPPER-CASE SHA-256 OF THE REVIEWED NorthstarA4Verifier.psm1>'
+$A4PreflightModuleSha256 = '<A1: UPPER-CASE SHA-256 OF THE REVIEWED NorthstarA4Preflight.psm1>'
+$A4RuntimeDir            = '<A1: A4 RUNTIME COPY DIRECTORY (C1-5 PACKAGE SECTION 7.6)>'
+$A4PreRunWorkRoot        = '<A1: EMPTY DIRECTORY FOR THE RUN-START A4 VERIFICATION, OUTSIDE EVERY EQUITY ROOT>'   # T32 correction
+$A4ApprovalRecordFile    = '<A4 APPROVAL RECORD FILE NAME IN THE RUNTIME DIRECTORY>'
+$A4ChainRecordFiles      = @('<EVERY A4 CHAIN RECORD FILE NAME, IN SEQUENCE ORDER>')
+$A4ReferenceFile         = '<CURRENT-APPROVAL REFERENCE FILE NAME IN THE RUNTIME DIRECTORY>'
+$A4SshKeygenPath         = '<A1: ABSOLUTE PATH OF ssh-keygen.exe (HE-1)>'
+$A4CandidateRunId        = '<A3: RUN_ID OF THE S1 RUN THAT PRODUCED THE CANDIDATE>'
+$A4A1Reference           = '<A1 REFERENCE THAT THE A4 APPROVAL NAMES>'
 # A local anchor copy, if the owner allows one, is never a source of these values (register section 36.2, decision 4).
 # OD-4 and OD-9 host paths and access control (added 2026-12-07; register section 37). Filled only after the
 # host-preparation evidence (section 27.13) is accepted and recorded in A1. Each entry set is the owner-approved
@@ -1145,6 +1163,7 @@ Every procedure is one saved script with the same shape (sections 27.5.1 to 27.5
 - the Docker CLI is missing;
 - the evidence root is unresolved, missing or not a restricted root, or it overlaps the backup root, the source workspace or a Futures path;
 - *(2026-12-07)* the evidence root, the backup root, a Futures path or the source workspace is missing, unreadable or has a reparse component; or the evidence root's access control differs from its approved entry set; or a folder in the evidence root is a reparse point;
+- *(A4-V2B-2, T32 correction)* for a procedure that needs A4: the A4 inputs are malformed, or the **A4 gate** refuses (it STOPs today: the production A4 authority is unavailable). This check runs before the two below, so a refusal leaves no run folder, makes no Docker call and records nothing; the STOP is on the console only. Exception: for a procedure that uses the approved manifest, a missing or different manifest is a **manifest failure** (routes 18 and 19), not an authorization result. It is STOPped and recorded inside the new run, at step `h0-a4` and before FS1, so that MR2 has its closed failure run;
 - **any earlier run folder is not closed**;
 - **any run-labelled container exists**.
 
@@ -1152,8 +1171,15 @@ It then writes, in this order:
 1. the new run folder `$Ev`, which inherits exactly the root's entries and is never reused;
 2. `run-state.txt`, naming the volumes to quarantine on failure;
 3. the volume baseline;
-4. the A4 inputs, when the procedure needs them;
+4. the A4 inputs, when the procedure needs them; *A4-V2B-2 ([register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)):* then `a4-verified.txt`, the result of the A4 gate that already passed before the run folder was created;
 5. FS1.
+
+*A4 gate (A4-V2B-2; register section 45).* `Assert-NsA4Gate` asks only the production A4 preflight (`Assert-NsA4Preflight`) to verify the signed approval for one exact candidate.
+- **Where it runs:** at run start, before the run folder and any Docker call (above; its transient work directory is the A1 `$A4PreRunWorkRoot`, which must be empty); at the end of `Assert-NsApprovedManifest`, so before every listed manifest use; and inside `Assert-NsMountPolicy` for every helper that mounts the approved manifest.
+- **Today it always STOPs:** the production resolver is UNAVAILABLE until A4-P11 is approved and host protection is verified. Nothing A4-gated runs.
+- **On a future production VERIFIED only,** it records `a4-verified.txt` (the first use in a run, with the verifier inventory) or `a4-use-<n>.txt` (each later use), and passes that inventory back so a changed input is refused (V14). These are evidence, never a trust anchor, and never replace re-verification.
+- **Settings.** The settings block's A4 values are cross-check values only. The gate never uses a test-only entrypoint, never signs, and never derives authority from the candidate or the settings.
+- **Not gated:** procedures without `-RequiresA4` (P1, S1, NV, quarantine, host preparation, the archive, recovery).
 
 **`Invoke-NsPostRun`** runs in the `finally` block and in the recovery script. It never creates a resource.
 - **Helpers.** It lists containers by this run's label **and** by name. A container is removed only if all of these hold:
@@ -1597,6 +1623,8 @@ function Assert-NsA4Inputs {
     # The owner-approved A4 inputs of the settings block: present, well formed, distinct,
     # and unchanged since this run started (never derived during a run).
     # 2026-12-07: also the approval identity and the approved manifest file name (register section 37).
+    # A4-V2B-2 T32 correction: -ValidateOnly checks the values without recording them, before the run folder exists.
+    param([switch]$ValidateOnly)
     foreach ($n in @('A4Reference', 'A4Source', 'A4ApprovalIdentity', 'A4ManifestFileName', 'A4ManifestSha256', 'A4DatabaseSha256')) {
         try { $v = Get-Variable -Name $n -ValueOnly } catch { throw "STOP: A4 input `$$n is not defined in the settings block" }
         if ($v -isnot [string] -or [string]::IsNullOrWhiteSpace($v) -or $v -match '[<>|]') { throw "STOP: A4 input `$$n is unset or unsafe" }
@@ -1605,6 +1633,7 @@ function Assert-NsA4Inputs {
     if ($A4ManifestSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4ManifestSha256 is not an upper-case SHA-256' }
     if ($A4DatabaseSha256 -cnotmatch '^[0-9A-F]{64}$') { throw 'STOP: $A4DatabaseSha256 is not an upper-case SHA-256' }
     if ($A4ManifestSha256 -ceq $A4DatabaseSha256) { throw 'STOP: the A4 manifest and database hashes are identical' }
+    if ($ValidateOnly) { return }
     $recorded = [System.IO.Path]::Combine($Ev, 'a4-inputs.txt')
     $now = @("reference $A4Reference", "source $A4Source", "approval-identity $A4ApprovalIdentity", "manifest-file-name $A4ManifestFileName",
              "manifest-sha256 $A4ManifestSha256", "database-sha256 $A4DatabaseSha256")
@@ -1615,11 +1644,12 @@ function Assert-NsA4Inputs {
     }
 }
 
-function Assert-NsApprovedManifest {
+function Assert-NsApprovedManifestFile {
     # Before every use of the approved manifest: present, read-only, T1 bytes, SHA-256 equal to A4,
-    # and the database SHA-256 it records equal to A4's.
+    # and the database SHA-256 it records equal to A4's. (A4-V2B-2 T32 correction: separated, unchanged, so that
+    # Start-NsRun can tell a manifest failure from an A4 authorization refusal before the run folder exists.)
     param([string]$Path)
-    Assert-NsA4Inputs
+    Assert-NsA4Inputs -ValidateOnly:($null -eq $Ev)                  # before the run folder: validated, not recorded
     if (-not [System.IO.File]::Exists($Path)) { throw "STOP: approved manifest $Path is missing" }
     # 2026-12-07: the A4 file, directly in the OD-4 approved directory, with no reparse component (register section 37)
     $full = Resolve-NsFullPath $Path 'approved manifest'
@@ -1629,6 +1659,129 @@ function Assert-NsApprovedManifest {
     if (-not (Get-Item -LiteralPath $Path).IsReadOnly) { throw "STOP: approved manifest $Path is not read-only" }
     if ((Get-NsSha256 $Path 'approved manifest') -cne $A4ManifestSha256) { throw "STOP: approved manifest $Path does not match A4" }
     if ((Get-NsManifestDatabaseSha256 $Path) -cne $A4DatabaseSha256) { throw 'STOP: the approved manifest and A4 disagree on the database SHA-256' }
+}
+
+function Assert-NsApprovedManifest {
+    # Before every use of the approved manifest: the file checks above, then the A4 gate.
+    param([string]$Path)
+    Assert-NsApprovedManifestFile -Path $Path
+    # A4-V2B-2 (register section 45): the checks above compare the settings cross-check values only. Before this use
+    # the production A4 preflight must verify the signed approval for this exact manifest again.
+    $use = if ([string]$script:NsCurrentStep -cmatch '^[a-z0-9][a-z0-9-]*$') { [string]$script:NsCurrentStep } else { 'manifest-use' }
+    Assert-NsA4Gate -CandidateManifestPath $Path -Use $use
+}
+
+function Import-NsA4Preflight {
+    # A4-V2B-2 (register section 45): load the reviewed A4 verifier and preflight once per procedure script, from
+    # the A1 directory, after checking each module file's SHA-256 against its A1 value. Nothing else is loaded.
+    if ($null -ne (Get-Variable -Name NsA4Loaded -Scope Script -ErrorAction SilentlyContinue)) { return }
+    $root = Resolve-NsFullPath $A4ModuleRoot 'A4 module directory (A1)'
+    Assert-NsNoReparsePath $root 'A4 module directory'
+    foreach ($pair in @(@('NorthstarA4Verifier.psm1', $A4VerifierModuleSha256), @('NorthstarA4Preflight.psm1', $A4PreflightModuleSha256))) {
+        $file = [System.IO.Path]::Combine($root, $pair[0])
+        Assert-NsNoReparsePath $file "A4 module $($pair[0])" -Leaf File
+        if ([string]$pair[1] -cnotmatch '^[0-9A-F]{64}$') { throw "STOP: the A1 SHA-256 of $($pair[0]) is unset or not upper-case" }
+        if ((Get-NsSha256 $file "A4 module $($pair[0])") -cne $pair[1]) { throw "STOP: $($pair[0]) differs from the reviewed module recorded in A1" }
+    }
+    Import-Module ([System.IO.Path]::Combine($root, 'NorthstarA4Preflight.psm1')) -Force
+    if ($null -eq (Get-Command Assert-NsA4Preflight -ErrorAction SilentlyContinue)) { throw 'STOP: the A4 production preflight is not available' }
+    $script:NsA4Loaded = $true
+}
+
+function Get-NsA4RuntimeFile {
+    # A plain file name inside the A1 runtime copy directory.
+    param([string]$Name, [string]$What)
+    if ([string]$Name -cnotmatch '^[A-Za-z0-9][A-Za-z0-9._-]*$') { throw "STOP: the $What file name is unset or not a plain file name" }
+    return [System.IO.Path]::Combine((Resolve-NsFullPath $A4RuntimeDir 'A4 runtime directory (A1)'), $Name)
+}
+
+function Get-NsA4PreRunWorkRoot {
+    # A4-V2B-2 T32 correction: the verifier's transient work directory for the run-start verification, which runs
+    # before the run folder exists. An existing, empty, reparse-free A1 directory outside every Equity root and every
+    # A4 input directory. It is never a trust input: the verifier makes one private subfolder there and removes it.
+    $root = Resolve-NsFullPath $A4PreRunWorkRoot 'A4 pre-run work root (A1)'
+    Assert-NsNoReparsePath $root 'A4 pre-run work root'
+    foreach ($o in @(@($EvidenceRoot, 'evidence root'), @($BackupRoot, 'backup root'), @($FuturesDeploy, 'Futures deployment folder'), @($FuturesEvidenceRoot, 'Futures evidence root'),
+                     @($SourceWorkspace, 'source workspace'), @($ApprovedManifestDir, 'approved manifest directory (OD-4)'), @($A4RuntimeDir, 'A4 runtime directory (A1)'), @($A4ModuleRoot, 'A4 module directory (A1)'))) {
+        if (Test-NsPathOverlap $root $o[0] 'A4 pre-run work root' $o[1]) { throw "STOP: the A4 pre-run work root overlaps the $($o[1])" }
+    }
+    if (@([System.IO.Directory]::GetFileSystemEntries($root)).Count -ne 0) { throw 'STOP: the A4 pre-run work root is not empty (an interrupted verification?); owner review' }
+    return $root
+}
+
+function Get-NsA4Request {
+    # A4-V2B-2: the executor's proposal for one A4 use. Every value is untrusted: the candidate's own identities read
+    # from the candidate file, the local runtime copies and the settings. The authority comes only from the production
+    # preflight's own resolver, never from here. A run's first verification inventory (a4-verified.txt) is passed back
+    # so that the verifier refuses any input changed between uses (V14); it is never an authority.
+    # -PreRun (T32 correction): the run-start verification, before the run folder exists: the A1 pre-run work root,
+    # and no earlier inventory.
+    param([string]$CandidateManifestPath, [switch]$PreRun)
+    $candidate = Resolve-NsFullPath $CandidateManifestPath 'A4 candidate manifest'
+    Assert-NsNoReparsePath $candidate 'A4 candidate manifest' -Leaf File
+    Assert-NsNoReparsePath (Resolve-NsFullPath $A4RuntimeDir 'A4 runtime directory (A1)') 'A4 runtime directory'
+    $chain = [string[]]@($A4ChainRecordFiles | ForEach-Object { Get-NsA4RuntimeFile $_ 'A4 chain record' })
+    if ($chain.Count -eq 0) { throw 'STOP: no A4 chain record file is named' }
+    $approval = Get-NsA4RuntimeFile $A4ApprovalRecordFile 'A4 approval record'
+    $reference = Get-NsA4RuntimeFile $A4ReferenceFile 'A4 current-approval reference'
+    $a = @{
+        RunId = $A4CandidateRunId; ServedVolume = $Served; A1Reference = $A4A1Reference
+        ServedVolumeAnchorPath = (Resolve-NsFullPath $ServedAnchorPath 'served-volume anchor'); ManifestPath = $candidate
+        ManifestDirectory = $ApprovedManifestDir; ManifestFileName = $A4ManifestFileName
+        CandidateDatabaseSha256 = (Get-NsManifestDatabaseSha256 $candidate).ToLowerInvariant()
+        ApprovalRecordPath = $approval; ApprovalSignaturePath = "$approval.sig"
+        ChainRecordPaths = $chain; ChainSignaturePaths = [string[]]@($chain | ForEach-Object { "$_.sig" })
+        CurrentReferencePath = $reference; CurrentReferenceSignaturePath = "$reference.sig"
+        AllowedSignersPath = (Get-NsA4RuntimeFile 'allowed_signers' 'A4 trust anchor'); KeyStatesPath = (Get-NsA4RuntimeFile 'key-states.txt' 'A4 key states')
+        SshKeygenPath = (Resolve-NsFullPath $A4SshKeygenPath 'ssh-keygen (A1)'); WorkRoot = $(if ($PreRun) { Get-NsA4PreRunWorkRoot } else { $Ev })
+    }
+    if ($PreRun) { return New-NsA4PreflightRequest @a }
+    $verified = [System.IO.Path]::Combine($Ev, 'a4-verified.txt')
+    if ([System.IO.File]::Exists($verified)) {
+        $a.PriorInventory = [string[]]@((Read-NsLines $verified 'A4 verification evidence') | Where-Object { $_.StartsWith('inventory ', [System.StringComparison]::Ordinal) } | ForEach-Object { $_.Substring(10) })
+    }
+    return New-NsA4PreflightRequest @a
+}
+
+function Assert-NsA4Gate {
+    # A4-V2B-2 (register section 45): the A4 entry boundary, before any A4-gated effect and before every use of the
+    # approved manifest. It asks only the PRODUCTION preflight (Assert-NsA4Preflight), which STOPs unless the
+    # independently authenticated authority verifies this exact candidate. That authority is UNAVAILABLE until A4-P11
+    # is approved and host protection is verified, so this gate STOPs today. It never uses a test-only entrypoint,
+    # never signs, never derives authority from the candidate or the settings, and records success evidence only
+    # after a production VERIFIED result. a4-verified.txt is evidence, never a trust anchor.
+    # -PreRun (T32 correction): the run-start use, before the run folder and any Docker call. It writes nothing and
+    # returns the evidence lines, which Start-NsRun records once the run folder exists.
+    param([string]$CandidateManifestPath, [string]$Use, [switch]$PreRun)
+    if ($Use -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw 'STOP: the A4 use label is not allowed' }
+    Import-NsA4Preflight
+    $request = Get-NsA4Request -CandidateManifestPath $CandidateManifestPath -PreRun:$PreRun
+    $r = Assert-NsA4Preflight -Request $request
+    # Defence in depth: only a production VERIFIED result, for this exact candidate, may pass.
+    $v = Get-NsProp $r 'Verification'
+    if ([string](Get-NsProp $r 'Outcome') -cne 'VERIFIED' -or (Get-NsProp $r 'MayProceed') -ne $true -or (Get-NsProp $r 'TestOnly') -ne $false -or
+        [string](Get-NsProp $r 'AuthorityClass') -cne 'INDEPENDENTLY-AUTHENTICATED' -or [string](Get-NsProp $v 'Outcome') -cne 'VERIFIED' -or (Get-NsProp $v 'Authorized') -ne $true) {
+        throw 'STOP: A4 gate: the preflight did not return a production VERIFIED result'
+    }
+    $manifestSha = (Get-NsSha256 $CandidateManifestPath 'A4 candidate manifest').ToLowerInvariant()
+    if ([string]$v.ManifestSha256 -cne $manifestSha -or [string]$v.DatabaseSha256 -cne $request.CandidateDatabaseSha256) { throw 'STOP: A4 gate: the verified approval is not for this candidate' }
+    if ([string]$v.ManifestSha256.ToUpperInvariant() -cne $A4ManifestSha256 -or [string]$v.DatabaseSha256.ToUpperInvariant() -cne $A4DatabaseSha256 -or [string]$v.ApprovalId -cne $A4Reference) {
+        throw 'STOP: A4 gate: the verified approval disagrees with the settings cross-check values'
+    }
+    $lines = @("run $RunId", "use $Use", "candidate-run-id $A4CandidateRunId", "approval-id $($v.ApprovalId)", "trust-epoch $($v.TrustEpoch)",
+        "authority-revision $($v.AuthorityRevision)", "reference-sequence $($v.ReferenceSequence)", "reference-sha256 $($v.ReferenceSha256)",
+        "manifest-sha256 $($v.ManifestSha256)", "database-sha256 $($v.DatabaseSha256)", "verifier-module-sha256 $A4VerifierModuleSha256",
+        "preflight-module-sha256 $A4PreflightModuleSha256", "outcome $($r.Outcome) $($r.Code)", "verified-utc $([DateTime]::UtcNow.ToString('o'))",
+        "provenance production preflight Assert-NsA4Preflight; authority class $($r.AuthorityClass)")
+    if ($PreRun) {
+        if (@([System.IO.Directory]::GetFileSystemEntries($request.WorkRoot)).Count -ne 0) { throw 'STOP: A4 gate: the pre-run work root was not left empty' }
+        return ,[string[]]@($lines + @('phase pre-run: verified before the run folder existed and before any Docker call') + @(@($v.Inventory) | ForEach-Object { "inventory $_" }))
+    }
+    if (-not [System.IO.File]::Exists([System.IO.Path]::Combine($Ev, 'a4-verified.txt'))) {
+        Write-NsEvidence -Name 'a4-verified.txt' -Lines ($lines + @(@($v.Inventory) | ForEach-Object { "inventory $_" }))
+    } else {
+        Write-NsEvidence -Name (Get-NsNextEvidenceName 'a4-use' '.txt') -Lines $lines
+    }
 }
 
 function Assert-NsManifestDirectory {
@@ -1759,8 +1912,11 @@ function Assert-NsMountPolicy {
             foreach ($f in @($FuturesDeploy, $FuturesEvidenceRoot)) { if (Test-NsPathOverlap $m.Source $f 'bind source' 'Futures path') { throw "STOP: $Step would bind Futures path $($m.Source)" } }
             $ok = (Test-NsPathOverlap $m.Source $BackupRoot 'bind source' 'backup root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $BackupRoot 'backup root').Length)
             if (-not $ok) { $ok = (Test-NsPathOverlap $m.Source $EvidenceRoot 'bind source' 'evidence root') -and ((Resolve-NsFullPath $m.Source 'bind source').Length -gt (Resolve-NsFullPath $EvidenceRoot 'evidence root').Length) }
-            if (-not $ok) { $ok = (Resolve-NsFullPath $m.Source 'bind source') -ieq (Resolve-NsFullPath $Manifest 'approved manifest path') }
+            $isManifest = $false
+            if (-not $ok) { $isManifest = (Resolve-NsFullPath $m.Source 'bind source') -ieq (Resolve-NsFullPath $Manifest 'approved manifest path'); $ok = $isManifest }
             if (-not $ok) { throw "STOP: bind source $($m.Source) is not a backup or drill folder, a run evidence path or the approved manifest" }
+            # A4-V2B-2 (register section 45): a helper that mounts the approved manifest re-verifies A4 first (MP8)
+            if ($isManifest) { Assert-NsApprovedManifest -Path $Manifest }
         } elseif ($m.Type -ceq 'tmpfs') {
             if ($m.Target -cne '/data' -or $m.SizeBytes -ne 1048576 -or $m.Mode -ne 448) { throw "STOP: unexpected tmpfs at $($m.Target)" }
             $dataCovered = $true
@@ -1944,6 +2100,24 @@ function Start-NsRun {
     Initialize-NsRunRoot
     if ($Procedure -cnotmatch '^[a-z0-9][a-z0-9-]*$') { throw 'STOP: procedure name not allowed' }
     foreach ($q in $QuarantineOnFailure) { if ($q -cnotmatch '^[A-Za-z0-9][A-Za-z0-9_.-]+$') { throw "STOP: quarantine volume name '$q' is not allowed" } }
+    $a4Start = $null; $a4Defer = $false
+    if ($RequiresA4) {
+        # A4-V2B-2 T32 correction (register section 45): authorization before any run folder or Docker call. MP and
+        # MR verify their accepted S1 capture ($AcceptedCandidatePath); every other A4 procedure the approved
+        # manifest. A refusal STOPs here, like the H-0 checks above: no run folder, no Docker call, no evidence.
+        Assert-NsA4Inputs -ValidateOnly
+        $script:NsCurrentStep = 'h0-a4'
+        $accepted = Get-Variable -Name AcceptedCandidatePath -ValueOnly -ErrorAction SilentlyContinue
+        if ($null -ne $accepted) { $a4Candidate = $accepted }
+        else {
+            $a4Candidate = $Manifest
+            # A missing or different approved manifest is a manifest failure (routes 18 and 19, section 27.5.4), not
+            # an authorization result: it is recorded in a run folder, which MR2 needs, by the deferred check below.
+            try { Assert-NsApprovedManifestFile -Path $Manifest; $a4Defer = $false } catch { $a4Defer = $true }
+        }
+        if (-not $a4Defer) { $a4Start = Assert-NsA4Gate -CandidateManifestPath $a4Candidate -Use 'run-start' -PreRun }
+        $script:NsCurrentStep = 'h0'
+    }
     foreach ($d in @(Get-ChildItem -LiteralPath $script:EvidenceRoot -Directory -Force)) {
         if (([int]$d.Attributes -band [int][System.IO.FileAttributes]::ReparsePoint) -ne 0) { throw "STOP: $($d.Name) in the evidence root is a reparse point; it is never followed" }   # 2026-12-07
         if (-not (Test-NsRunClosed $d.FullName)) { throw "STOP: run $($d.Name) is not closed; run the recovery procedure (section 27.3) first" }
@@ -1955,7 +2129,14 @@ function Start-NsRun {
         "started-utc $([DateTime]::UtcNow.ToString('o'))", "powershell $($PSVersionTable.PSVersion)")
     $script:NsCurrentStep = 'h0'
     Write-NsEvidence -Name 'run-volumes-before.txt' -Lines (Get-NsVolumeSet)
-    if ($RequiresA4) { Assert-NsA4Inputs }
+    if ($RequiresA4) {
+        Assert-NsA4Inputs
+        # The run-start verification's own result, recorded now that the run folder exists. Every later manifest
+        # use verifies again against its inventory (V14).
+        $script:NsCurrentStep = 'h0-a4'
+        if ($a4Defer) { Assert-NsApprovedManifest -Path $Manifest }       # STOPs with the route 18 or 19 message, recorded
+        else { Write-NsEvidence -Name 'a4-verified.txt' -Lines $a4Start }
+    }
     $script:NsCurrentStep = 'fs1'
     Write-NsEvidence -Name 'fs1-futures-before.txt' -Lines (Get-NsFuturesSnapshot)
 }
@@ -2530,14 +2711,14 @@ try {
 
 | # | Step | Requirement | STOP if |
 | --- | --- | --- | --- |
-| MP1 | Owner approval | A4 records the owner's acceptance (reference and time) of the **exact** candidate bytes: the CV5 SHA-256. The settings block carries it; `Start-NsRun -RequiresA4` records it | Any A4 input refused |
-| MP2 | OD-4 decided | `<APPROVED_MANIFEST_PATH>` and the anchor location are recorded in A4 | Unresolved: **BLOCKED** |
+| MP1 | Owner approval | A4 records the owner's acceptance (reference and time) of the **exact** candidate bytes: the CV5 SHA-256. The settings block carries it; `Start-NsRun -RequiresA4` records it. *A4-V2B-2:* `Start-NsRun` then runs the A4 gate on the accepted S1 capture: the production preflight must verify the signed approval | Any A4 input refused. *A4-V2B-2:* the A4 gate STOPs (always, while the production authority is unavailable) |
+| MP2 | OD-4 decided | `<APPROVED_MANIFEST_PATH>` and the anchor location are recorded in A4. *A4-V2B-2:* the signed approval's `manifest-directory` and `manifest-file-name` must equal `$ApprovedManifestDir` and `$A4ManifestFileName` (V10) | Unresolved: **BLOCKED** |
 | MP3 | Protected storage | The manifest folder is outside every Equity root, the backup root, the source workspace and the Futures paths; it passes `Assert-NsRestrictedRoot`; the target file does not exist. *2026-12-07:* the manifest file is named as A4 approves (`$A4ManifestFileName`), directly in `$ApprovedManifestDir`. `Assert-NsNoReparsePath` finds no reparse point in the folder or any ancestor, including the intermediate folder. The folder and the intermediate folder equal their approved entry sets exactly (`Assert-NsApprovedAcl`) | Overlap; wider access; the file exists (**never overwritten**). *2026-12-07:* a different folder or name; a reparse component; any ACL difference, including an extra principal on the intermediate folder |
-| MP4 | Source check | The accepted candidate is an S1 `candidate-manifest.json` under the evidence root, read-only, with the A4 SHA-256 and the A4 database SHA-256 | Any difference |
+| MP4 | Source check | The accepted candidate is an S1 `candidate-manifest.json` under the evidence root, read-only, with the A4 SHA-256 and the A4 database SHA-256. *A4-V2B-2:* these settings comparisons are cross-checks; the binding check is the run-start A4 gate on this capture (V10, V11) | Any difference |
 | MP5 | Placement | `[System.IO.File]::Copy` with overwrite **false**: a byte copy. The new file inherits the folder's access entries, not the source's | The copy fails |
 | MP6 | Verify | Inherited access entries only; read-only attribute set; `Assert-NsApprovedManifest` | Any difference: remove nothing. The procedure is FAILED, and post-run records `completed False`: the run is closed `RECOVERED`, or stays open `INCOMPLETE` (*wording corrected 2026-12-09*) |
-| MP7 | Anchor | A4's SHA-256 is also recorded at the OD-4 anchor location, off the host's writable paths | Not recorded |
-| MP8 | Use | Containers see the manifest only through `$ManifestMount` (single file, `readonly`; PV-7). `Assert-NsApprovedManifest` runs before SL1, SL4, SL7, B2, B4, B5, R6, R7, R12, drill 0 and every drill | Any check fails: STOP; do not seal, back up, restore or serve; never regenerate the manifest (section 19, rows 18 and 19) |
+| MP7 | Anchor | A4's SHA-256 is also recorded at the OD-4 anchor location, off the host's writable paths. *A4-V2B-2:* custody (V12) is not implemented; until it is, the production authority stays unavailable and MP7 cannot be met | Not recorded |
+| MP8 | Use | Containers see the manifest only through `$ManifestMount` (single file, `readonly`; PV-7). `Assert-NsApprovedManifest` runs before SL1, SL4, SL7, B2, B4, B5, R6, R7, R12, drill 0 and every drill. *A4-V2B-2:* it ends with the A4 gate, and `Assert-NsMountPolicy` calls it for every helper that mounts the approved manifest | Any check fails: STOP; do not seal, back up, restore or serve; never regenerate the manifest (section 19, rows 18 and 19) |
 
 **Replacement.** An approved manifest is **never** replaced, overwritten or deleted. A different manifest means a rebuild or a new acceptance (section 13): a new A4, a new file name, and the old file kept.
 
@@ -2551,7 +2732,7 @@ Set-StrictMode -Version 2.0
 $AcceptedCandidatePath = '<candidate-manifest.json of the S1 run that A4 accepts>'
 $Ev = $null; $Completed = $false
 try {
-    Start-NsRun -Procedure 'mp' -RequiresA4                              # MP1: the A4 inputs, recorded at run start
+    Start-NsRun -Procedure 'mp' -RequiresA4                              # MP1: the A4 inputs, then the A4 gate on the accepted capture (A4-V2B-2)
     # MP2, MP3
     $script:NsCurrentStep = 'mp3'
     $manifestFull = Resolve-NsFullPath $Manifest 'approved manifest path (OD-4)'
@@ -2607,10 +2788,10 @@ try {
 
 | # | Step | Requirement | STOP if |
 | --- | --- | --- | --- |
-| MR1 | Authority and record | The owner's recovery authorization (`$ManifestRecoveryAuthorization`, A6), and confirmation that the A4 inputs were re-read for this recovery from the independent owner-controlled record (`$A4RecordConfirmation`). Both are checked before any run folder, file or Docker call, together with `$A4Reference`, `$A4Source` and `$A4ApprovalIdentity` | Any is unset: the record cannot be verified |
-| MR2 | Failure and original placement | `Start-NsRun -RequiresA4` runs the H-0 gates (reparse, ACL, isolation) and records the A4 inputs. The failure run is closed and holds its failure records, which are copied into this run. The original MP run is COMPLETE, holding `mp6-manifest-placed.txt` and `a4-inputs.txt`. Its A4 inputs must equal this run's: recovery never changes the approved record | An open or unrecorded failure run; missing placement evidence; any A4 difference |
+| MR1 | Authority and record | The owner's recovery authorization (`$ManifestRecoveryAuthorization`, A6), and confirmation that the A4 inputs were re-read for this recovery from the independent owner-controlled record (`$A4RecordConfirmation`). *A4-V2B-2:* that confirmation is a cross-check only; the run-start A4 gate verifies the signed approval on the accepted capture. Both are checked before any run folder, file or Docker call, together with `$A4Reference`, `$A4Source` and `$A4ApprovalIdentity` | Any is unset: the record cannot be verified |
+| MR2 | Failure and original placement | `Start-NsRun -RequiresA4` runs the H-0 gates (reparse, ACL, isolation) and records the A4 inputs. *A4-V2B-2:* the original MP run's `a4-verified.txt` inventory must equal this run's. The failure run is closed and holds its failure records, which are copied into this run. The original MP run is COMPLETE, holding `mp6-manifest-placed.txt` and `a4-inputs.txt`. Its A4 inputs must equal this run's: recovery never changes the approved record | An open or unrecorded failure run; missing placement evidence; any A4 difference |
 | MR3 | Directory gates and route | The MP3 gates (`Assert-NsManifestDirectory`). **Nothing at the approved path:** route 18, which continues. **Something present** (file, folder or reparse point): route 19. Its identity (attributes; SHA-256 and size if it is a plain file) is recorded, and the run **STOPs**; nothing present is touched | A directory gate fails; route 19 |
-| MR4 | Source | The MP4 checks on the accepted S1 capture, plus no reparse component: under the evidence root, named `candidate-manifest.json`, read-only, with the A4 manifest SHA-256 and database SHA-256 | Missing or different: **no verified source** |
+| MR4 | Source | The MP4 checks on the accepted S1 capture, plus no reparse component: under the evidence root, named `candidate-manifest.json`, read-only, with the A4 manifest SHA-256 and database SHA-256. *A4-V2B-2:* cross-checks; the binding check is the run-start A4 gate on this capture | Missing or different: **no verified source** |
 | MR5 | Placement | MP5: a no-overwrite byte copy to `$Manifest` | The copy fails |
 | MR6 | Verification of the recovered bytes | MP6: inherited access entries only; read-only; `Assert-NsApprovedManifest`, so the SHA-256 equals A4's, the recorded database SHA-256 equals A4's, and the place, name and reparse checks pass | Any difference: nothing is removed. The procedure is FAILED, and post-run records `completed False`: the run is closed `RECOVERED`, or stays open `INCOMPLETE` (*wording corrected 2026-12-09*) |
 | MR7 | Gate for resumed use | `Assert-NsMountPolicy` accepts the manifest bind (`$ManifestMount`, `$DataCover`). No container is created. Recorded in `mr7-recovered.txt` with the authorization, the A4 reference, both runs and the source | Refused |
@@ -2659,9 +2840,13 @@ try {
     foreach ($f in $failures) { Write-NsEvidence -Name "mr2-$($f.Name)" -Lines (Read-NsLines $f.FullName 'failure record') }
     $placeRun = [System.IO.Path]::Combine($EvidenceRoot, $OriginalPlacementRunId)
     Assert-NsNoReparsePath $placeRun 'original placement run'
-    foreach ($req in @('run-complete.txt', 'mp6-manifest-placed.txt', 'a4-inputs.txt')) {
+    foreach ($req in @('run-complete.txt', 'mp6-manifest-placed.txt', 'a4-inputs.txt', 'a4-verified.txt')) {
         if (-not [System.IO.File]::Exists([System.IO.Path]::Combine($placeRun, $req))) { throw "STOP: the original placement run lacks $req; its evidence cannot be verified" }
     }
+    # A4-V2B-2: the same signed approval and runtime copy as the original placement (verifier inventories, V14)
+    $invOrig = @((Read-NsLines ([System.IO.Path]::Combine($placeRun, 'a4-verified.txt')) 'original A4 verification') | Where-Object { $_.StartsWith('inventory ', [System.StringComparison]::Ordinal) })
+    $invNow = @((Read-NsLines ([System.IO.Path]::Combine($Ev, 'a4-verified.txt')) 'A4 verification of this run') | Where-Object { $_.StartsWith('inventory ', [System.StringComparison]::Ordinal) })
+    if ($invOrig.Count -eq 0 -or ($invOrig -join "`n") -cne ($invNow -join "`n")) { throw 'STOP: the A4 verification inventory differs from the original placement' }
     $orig = (Read-NsLines ([System.IO.Path]::Combine($placeRun, 'a4-inputs.txt')) 'original A4 inputs') -join "`n"
     $now = (Read-NsLines ([System.IO.Path]::Combine($Ev, 'a4-inputs.txt')) 'A4 inputs of this run') -join "`n"
     if ($orig -cne $now) { throw 'STOP: the A4 inputs differ from those of the original placement; recovery never changes the approved record' }
@@ -2849,6 +3034,9 @@ TEMPLATE — NOT EXECUTED:
 # Start-NsRun -Procedure 'restore' -QuarantineOnFailure @($Restore) -RequiresA4
 $Restore   = '<RESTORE_EQUITY_VOLUME>'
 $BackupDir = [System.IO.Path]::Combine((Resolve-NsFullPath $BackupRoot 'backup root'), '<BACKUP_ID>')   # the folder of a COMPLETE A5 backup
+# R5, R6: the approved manifest and its A4 gate (MP8; made explicit A4-V2B-2). R7 and R12 re-verify through the mount policy
+Assert-NsApprovedManifest -Path $Manifest
+
 # R4 and R15
 Assert-NsVolumeAnchor -Vol $Served -AnchorPath $ServedAnchorPath
 $users = Invoke-NsDocker @('container', 'ls', '--all', '--no-trunc', '--filter', "volume=$Served", '--format', '{{.ID}} {{.Names}} {{.State}}')
@@ -3146,6 +3334,7 @@ These are existing obligations, or details that the existing ones leave open; no
 | D05-R | **DRAFTED; NOT AUTHORIZED FOR EXECUTION** |
 | D05-X; D1 activation; V1 | **NOT AUTHORIZED** |
 | EI7E-D05 | **NOT SATISFIED** |
+| A4 runbook integration (A4-V2B-2, 2026-12-13) | The A4 gate is in the run library: at run start, in `Assert-NsApprovedManifest` and in the mount policy ([register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)). **Every A4-gated procedure STOPs** while the production A4 authority is unavailable; *T32 correction:* the run-start refusal comes before the run folder and any Docker call. Synthetic runbook tests only; **TEMPLATE — NOT EXECUTED** on PARADOX |
 | D05-R-P1 executable-review preparation (2026-12-07) | Reparse-safe path gate, exact ACL checks and the A1 and A4 fields added. Host-directory preparation (section 27.13) and the OD-9 archive (section 27.14) written. All are **TEMPLATE — NOT EXECUTED**, mock-tested only, **not owner-reviewed** and **not host-verified**. This is a delta to the templates accepted on 2026-12-06; OD-7 is not reopened ([register section 37](../product/Equity-Intraday-V1-EI7-Decision-Register.md#37-d05-r-executable-review-preparation-d05-r-p1-2026-12-07)) |
 
 ### 27.13 Host-directory preparation (HP1 to HP8)
@@ -3164,6 +3353,27 @@ These are existing obligations, or details that the existing ones leave open; no
 - read or change a Futures, volume, database, backup or OneDrive resource;
 - adopt, change or delete an existing folder;
 - widen any access control.
+
+**A4 pre-run work root (`$A4PreRunWorkRoot`): a mandatory prerequisite, not prepared here.** *Added 2026-12-13 (A4-V2B-2, T32 correction; [register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)).* Every procedure that needs A4 verifies its A4 approval before it creates its run folder (section 27.3, H-0). The verifier's transient work directory for that check is `$A4PreRunWorkRoot`. HP1 to HP8 do **not** create it, and this text authorizes nothing.
+1. **The PARADOX directory is not chosen.** Its exact path is **PENDING** the owner's selection and authorization, recorded in A1. The settings placeholder STOPs until then.
+2. **It must already exist** before any A4-required procedure begins.
+3. **What it must be:**
+   - empty;
+   - reparse-safe: no junction, symbolic link, mount point or other reparse point in the directory or any ancestor, on a local fixed drive (`Assert-NsNoReparsePath`);
+   - outside every operational Equity root: the evidence root, the backup root, the Futures deployment and evidence paths, the source workspace and the OD-4 approved manifest directory;
+   - outside the A4 input paths: the A4 runtime copy directory and the A4 module directory.
+4. **Verified by host-preparation evidence, recorded in A1:** its owner; its effective NTFS permissions (the `Get-NsAclLines` entry set, owner-approved); the safety of every ancestor; and who can create, modify, replace or delete it and its contents.
+5. **No operational command creates or repairs it.** No procedure, recovery script or helper creates, empties, adopts or repairs the directory or its access control. A leftover entry is the owner's to dispose of.
+6. **Fail-closed.** The run-start A4 check STOPs before the run folder and any Docker call when the work root is:
+   - unset;
+   - missing;
+   - not empty;
+   - not reparse-safe;
+   - overlapping an Equity root or an A4 input path (`Get-NsA4PreRunWorkRoot`).
+
+   **Not yet enforced in code:** the owner and access-control checks of item 4. The run library does not compare the work root's entry set with an approved one. Until a reviewed change adds that check, unauthorized access control is caught only by the host-preparation evidence, and this is an **open item**. The executable PowerShell is unchanged here.
+7. **Preparing it** needs the **separate owner PARADOX host-preparation authorization**, like HP1 to HP8. Neither that authorization nor an approved entry set exists.
+8. **Nothing is authorized here.** No host preparation, directory creation or access-control change on PARADOX is authorized by this text.
 
 | # | Step | Requirement | STOP if |
 | --- | --- | --- | --- |
@@ -3535,6 +3745,10 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Filesystem and reparse isolation evidence: `Assert-NsNoReparsePath` results for every Equity root and every compared path; drive type and SUBST check; overlap results | |
 | OD-9 archive: destination folder name (`Northstar-Equity-OD9-Archives`, never the profile path); archive approval and readiness references; the first verified archive (section 27.14, AR11) | |
 | BitLocker protection of the drive holding each root: **as observed**, with the command, time and result, or **UNKNOWN** | |
+| *A4-V2B-2:* the A4 module directory (`$A4ModuleRoot`) and the upper-case SHA-256 of the reviewed `NorthstarA4Verifier.psm1` and `NorthstarA4Preflight.psm1` | |
+| *A4-V2B-2:* the A4 runtime copy directory (`$A4RuntimeDir`), the approval, chain and reference file names, and the `ssh-keygen.exe` path (HE-1) | |
+| *A4-V2B-2, T32 correction:* the A4 pre-run work root (`$A4PreRunWorkRoot`): an existing, empty, reparse-free directory outside every Equity root and A4 input directory, writable by the deployment account. A mandatory prerequisite of every A4-required procedure; its path, owner and verified access control are **PENDING** (section 27.13). It is not created by HP1 to HP8 or by any procedure | |
+| *A4-V2B-2:* the candidate's S1 `RUN_ID` (`$A4CandidateRunId`) and the A1 reference the A4 approval names (`$A4A1Reference`) | |
 
 ### A2. Provisioning execution record
 
@@ -3582,6 +3796,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 | Independent owner-controlled record location (`$A4Source`). **Authoritative** | |
 | Record reference (`$A4Reference`) and approval identity (`$A4ApprovalIdentity`) | |
 | Local anchor copy (optional): reference and protection. **NOT AUTHORITATIVE**: never a source of the A4 inputs | |
+| *A4-V2B-2:* A4 gate evidence of each run (`a4-verified.txt`, `a4-use-<n>.txt`): factual results of a production VERIFIED only. **Never a trust anchor** | |
 | Approved directory inventories (original; restored) | |
 | Read-only transition evidence | |
 | Sealing helpers (section 27.6): IDs, SL3 and SL6 owner and mode output, SL4 and SL7 result lines, removal | |

@@ -1,8 +1,8 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    A4-V1, A4-V2A and A4-V2B-1 synthetic acceptance tests for NorthstarA4Verifier.psm1 and
-    NorthstarA4Preflight.psm1. TEST-ONLY.
+    A4-V1, A4-V2A, A4-V2B-1 and A4-V2B-2 synthetic acceptance tests for NorthstarA4Verifier.psm1,
+    NorthstarA4Preflight.psm1 and (A4-V2B-2) the D05 runbook's A4 gate. TEST-ONLY.
 
 .DESCRIPTION
     Every key, record, reference, manifest and signature used here is synthetic and TEST-ONLY.
@@ -13,6 +13,11 @@
     - Security-key (sk) behaviour cannot be produced without a physical device. It is simulated by
       synthetic sk public keys and a mocked process runner; no physical FIDO2 test is performed.
     - Nothing is written outside the temporary test directory.
+    - A4-V2B-2 (A4V2B2-RB-*): the runbook's own PowerShell blocks are read from the runbook and composed
+      with disposable fixture settings and mocks (Docker refused except inventory listing; ACL preparation;
+      Futures) into scripts run in fresh Windows PowerShell 5.1 processes. Production authority stays
+      UNAVAILABLE; cases that need a VERIFIED result use a HARNESS-ONLY double of Assert-NsA4Preflight
+      that exists only in those composed test scripts.
 
     Exit code: 0 when every test ran and passed; 1 when any test failed; 2 when any test could not
     run (for example, ssh-keygen unavailable). A NOT RUN test is never counted as a pass.
@@ -524,6 +529,298 @@ function Assert-Audit {
     param($R, [string]$Prefix, [string]$Contains)
     $line = @($R.RecordAudit | Where-Object { $_.StartsWith($Prefix) })
     if ($line.Count -ne 1 -or -not $line[0].Contains($Contains)) { throw "audit '$Prefix' should contain '$Contains'; got: $($R.RecordAudit -join ' | ')" }
+}
+
+# --- A4-V2B-2 runbook integration helpers ------------------------------------------------------------------
+# The runbook's own PowerShell blocks are extracted from the runbook text and composed, with disposable fixture
+# settings and mocks around every dangerous boundary (Docker, ACL preparation, Futures), into a saved script that
+# runs in a fresh Windows PowerShell 5.1 process, as the runbook prescribes (section 27.3). Nothing reaches PARADOX,
+# Docker, OneDrive or an operational resource: an unexpected Docker call is refused and logged.
+
+$script:RunbookPath = Join-Path (Split-Path -Parent (Split-Path -Parent $here)) 'Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md'
+$script:ModuleDir = Split-Path -Parent $modulePath
+$script:RbN = 0
+$script:RbRun = 0
+
+function Get-RunbookBlocks {
+    $text = [System.IO.File]::ReadAllText($script:RunbookPath)
+    return @([regex]::Matches($text, '(?ms)^```powershell\r?\n(.*?)^```') | ForEach-Object { $_.Groups[1].Value })
+}
+
+function Get-RunbookBlock {
+    param([string]$Prefix)
+    $m = @(Get-RunbookBlocks | Where-Object { $_.StartsWith($Prefix, [System.StringComparison]::Ordinal) })
+    if ($m.Count -ne 1) { throw "runbook block '$Prefix' found $($m.Count) times" }
+    return $m[0]
+}
+
+function ConvertTo-PsLiteral {
+    param($V)
+    if ($null -eq $V) { return '$null' }
+    if ($V -is [bool]) { if ($V) { return '$true' } else { return '$false' } }
+    if ($V -is [System.Array]) { return '@(' + ((@($V) | ForEach-Object { ConvertTo-PsLiteral $_ }) -join ', ') + ')' }
+    return "'" + ([string]$V).Replace("'", "''") + "'"
+}
+
+function Get-ProcedureBody {
+    # The procedure part of a tagged runbook script, with its own placeholder variables set to fixture values.
+    param([string]$Tag, [hashtable]$Set = @{})
+    $lines = @((Get-RunbookBlock "# [$Tag]") -split "\r?\n")
+    $i = 0
+    while ($i -lt $lines.Count -and ($lines[$i].StartsWith('#') -or $lines[$i].StartsWith('$ErrorActionPreference') -or $lines[$i].StartsWith('Set-StrictMode'))) { $i++ }
+    $body = New-Object System.Collections.Generic.List[string]
+    foreach ($l in $lines[$i..($lines.Count - 1)]) { $body.Add($l) }
+    foreach ($k in $Set.Keys) {
+        $hit = $false
+        for ($j = 0; $j -lt $body.Count; $j++) {
+            if ($body[$j] -match ('^\$' + [regex]::Escape($k) + '\s*=')) { $body[$j] = '$' + $k + ' = ' + (ConvertTo-PsLiteral $Set[$k]); $hit = $true; break }
+        }
+        if (-not $hit) { throw "procedure [$Tag] has no variable `$$k" }
+    }
+    return (($body.ToArray()) -join "`n")
+}
+
+function New-WorldIn {
+    # A synthetic A4 world whose approval names the given approved-manifest directory.
+    param([string]$ManifestDir, [hashtable]$Spec = @{})
+    $saved = $script:C.Dir; $script:C.Dir = $ManifestDir
+    try { return (New-World $Spec) } finally { $script:C.Dir = $saved }
+}
+
+function New-RbFixture {
+    # A disposable runbook fixture: evidence, backup, source and Futures folders; an approved-manifest directory; a
+    # synthetic A4 world (the A4 runtime copy) whose approval names that directory; the accepted S1 capture in a
+    # closed S1 run folder; and the TEST-ONLY authority values for the harness double.
+    param([hashtable]$Spec = @{}, [switch]$PlaceManifest, [hashtable]$Auth = @{})
+    $script:RbN++
+    $root = Join-Path $script:Root ('rb{0:D3}' -f $script:RbN)
+    foreach ($d in @('evidence', 'backup', 'src', 'futdeploy', 'futev', 'pd\approved-manifest', 'a4work')) { [void][System.IO.Directory]::CreateDirectory((Join-Path $root $d)) }
+    $mdir = Join-Path $root 'pd\approved-manifest'
+    $w = New-WorldIn $mdir $Spec
+    $s1 = Join-Path (Join-Path $root 'evidence') $script:C.RunId
+    [void][System.IO.Directory]::CreateDirectory((Join-Path $s1 's1-capture'))
+    [System.IO.File]::WriteAllBytes((Join-Path $s1 'run-complete.txt'), $script:Ascii.GetBytes("run $($script:C.RunId) complete`n"))
+    $capture = Join-Path $s1 's1-capture\candidate-manifest.json'
+    [System.IO.File]::Copy($w.Candidate.ManifestPath, $capture); (Get-Item -LiteralPath $capture).IsReadOnly = $true
+    $manifest = Join-Path $mdir $script:C.File
+    if ($PlaceManifest) { [System.IO.File]::Copy($capture, $manifest); (Get-Item -LiteralPath $manifest).IsReadOnly = $true }
+    $pair = Get-PreflightPair $w $Auth
+    return @{ Root = $root; World = $w; Capture = $capture; Manifest = $manifest; ManifestDir = $mdir; Authority = $pair.Values
+              DockerLog = (Join-Path $root 'docker-calls.log'); GateLog = (Join-Path $root 'gate-calls.log'); Marker = (Join-Path $root 'marker.txt')
+              WorkRoot = (Join-Path $root 'a4work') }
+}
+
+function Get-RbSettings {
+    param($Fx, [string]$RunId, [hashtable]$Over = @{})
+    $w = $Fx.World
+    $v = [ordered]@{
+        RunId = $RunId; EvidenceRoot = (Join-Path $Fx.Root 'evidence'); BackupRoot = (Join-Path $Fx.Root 'backup'); SourceWorkspace = (Join-Path $Fx.Root 'src')
+        FuturesDeploy = (Join-Path $Fx.Root 'futdeploy'); FuturesEvidenceRoot = (Join-Path $Fx.Root 'futev'); Served = $script:C.Volume
+        ServedAnchorPath = $w.Candidate.ServedVolumeAnchorPath; Manifest = $Fx.Manifest; ApprovedManifestDir = $Fx.ManifestDir
+        A4Reference = $w.Present.Id; A4Source = 'TEST-ONLY simulated Personal Vault'; A4ApprovalIdentity = 'northstar-owner'; A4ManifestFileName = $script:C.File
+        A4ManifestSha256 = (Get-Sha ([System.IO.File]::ReadAllBytes($Fx.Capture))).ToUpperInvariant(); A4DatabaseSha256 = $script:C.DbSha.ToUpperInvariant()
+        A4ModuleRoot = $script:ModuleDir
+        A4VerifierModuleSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $script:ModuleDir 'NorthstarA4Verifier.psm1')).Hash
+        A4PreflightModuleSha256 = (Get-FileHash -Algorithm SHA256 -LiteralPath (Join-Path $script:ModuleDir 'NorthstarA4Preflight.psm1')).Hash
+        A4RuntimeDir = $w.Dir; A4ApprovalRecordFile = (Split-Path -Leaf $w.Present.Path)
+        A4ChainRecordFiles = [string[]]@($w.Records | ForEach-Object { Split-Path -Leaf $_.Path }); A4ReferenceFile = (Split-Path -Leaf $w.RefPath)
+        A4SshKeygenPath = $script:Kg; A4CandidateRunId = $script:C.RunId; A4A1Reference = $script:C.A1
+        A4PreRunWorkRoot = $Fx.WorkRoot
+    }
+    foreach ($k in $Over.Keys) { $v[$k] = $Over[$k] }
+    $lines = @('# --- HARNESS: disposable fixture settings (override the settings block) ---')
+    foreach ($k in $v.Keys) { $lines += ('$' + $k + ' = ' + (ConvertTo-PsLiteral $v[$k])) }
+    $lines += '$ManifestMount = "type=bind,source=$Manifest,target=/manifest/approved-manifest.json,readonly"'
+    return ($lines -join "`n")
+}
+
+function Get-RbMocks {
+    param($Fx)
+    $log = $Fx.DockerLog.Replace("'", "''")
+    return @"
+# --- HARNESS: mocks around dangerous boundaries (Docker, ACL preparation, Futures). Not under test here. ---
+function Invoke-NsDocker {
+    param([string[]]`$Arguments)
+    [System.IO.File]::AppendAllText('$log', ((`$Arguments -join ' ') + "``n"))
+    if (`$Arguments.Count -ge 2 -and `$Arguments[0] -ceq 'container' -and `$Arguments[1] -ceq 'ls') { return ,[string[]]@() }
+    if (`$Arguments.Count -ge 2 -and `$Arguments[0] -ceq 'volume' -and `$Arguments[1] -ceq 'ls') { return ,[string[]]@() }
+    throw "STOP: HARNESS MOCK refused docker `$(`$Arguments -join ' ')"
+}
+function Initialize-NsRunRoot {
+    # MOCK of H-0's root checks: the session, RUN_ID and the evidence root are checked; the Docker CLI presence and
+    # the owner-approved ACL entry sets are OD-7 controls not under test here.
+    Assert-NsSession
+    `$script:NsImageEnv = `$null; `$script:NsCurrentStep = 'h0'
+    if (`$RunId -cnotmatch '^northstar-od7-[a-z0-9]+-[0-9]{8}t[0-9]{6}z-[0-9a-f]{8}`$') { throw 'STOP: <RUN_ID> is malformed' }
+    `$script:EvidenceRoot = Resolve-NsFullPath `$EvidenceRoot 'evidence root'
+    if (-not [System.IO.Directory]::Exists(`$script:EvidenceRoot)) { throw 'STOP: the evidence root does not exist' }
+    Assert-NsNoReparsePath `$script:EvidenceRoot 'evidence root'
+}
+function Assert-NsRestrictedRoot { param([string]`$Path) }
+function Assert-NsApprovedAcl { param([string]`$Path, `$Approved, [string]`$What, [switch]`$Root) }
+function Assert-NsInheritedChildAcl { param([string]`$Path, [string]`$Root) }
+function Get-NsFuturesSnapshot { return ,[string[]]@('futures HARNESS-MOCK unchanged') }
+"@
+}
+
+function Get-RbDouble {
+    # HARNESS-ONLY double of the UNAVAILABLE production boundary. It exists only in composed test scripts, to exercise
+    # the gate's handling of results the production preflight cannot produce today. Mode 'future': the real verifier
+    # runs (test-only preflight) and a verified result is shaped as a future production VERIFIED would be.
+    param($Fx, [string]$Mode)
+    if (-not $Mode) { return '' }
+    $gl = $Fx.GateLog.Replace("'", "''")
+    $authLiteral = '@{ ' + (($Fx.Authority.Keys | Sort-Object | ForEach-Object { "$_ = $(ConvertTo-PsLiteral $Fx.Authority[$_])" }) -join '; ') + ' }'
+    return @"
+# --- HARNESS-ONLY double of Assert-NsA4Preflight (mode $Mode). Never present outside this test harness. ---
+`$script:HarnessAuthority = $authLiteral
+# The runbook imports the production module inside Import-NsA4Preflight; the double replaces its command afterwards.
+`$script:HarnessRealImport = `${function:Import-NsA4Preflight}
+function Import-NsA4Preflight {
+    & `$script:HarnessRealImport
+    Set-Item -Path function:script:Assert-NsA4Preflight -Value `$script:HarnessDouble
+    Set-Item -Path function:global:Assert-NsA4Preflight -Value `$script:HarnessDouble
+}
+`$script:HarnessDouble = {
+    param(`$Request)
+    `$prior = if (`$null -ne `$Request.PriorInventory) { @(`$Request.PriorInventory).Count } else { 0 }
+    [System.IO.File]::AppendAllText('$gl', ("gate prior=`$prior manifest=`$(Split-Path -Leaf `$Request.ManifestPath)``n"))
+    if ('$Mode' -ceq 'not-authorized') { return (New-Object psobject -Property @{ Outcome = 'NOT_AUTHORIZED'; Code = 'HARNESS'; Step = 'P2'; Reason = 'HARNESS'; MayProceed = `$false; TestOnly = `$false; AuthorityClass = 'INDEPENDENTLY-AUTHENTICATED'; Verification = `$null }) }
+    `$t = Invoke-NsA4TestOnlyPreflight -Request `$Request -Authority (New-NsA4TestOnlySimulatedAuthority -Values `$script:HarnessAuthority)
+    if ('$Mode' -ceq 'testonly-raw') { return `$t }
+    if (`$t.Outcome -cne 'VERIFIED_TEST_ONLY') { throw ("STOP: A4 preflight {0} at {1}: {2}" -f `$t.Code, `$t.Step, `$t.Reason) }
+    `$v = `$t.Verification | Select-Object *
+    `$v.Outcome = 'VERIFIED'; `$v.Authorized = `$true
+    `$class = if ('$Mode' -ceq 'wrong-provenance') { 'TEST-ONLY-SIMULATED' } else { 'INDEPENDENTLY-AUTHENTICATED' }
+    `$res = New-Object psobject -Property @{ Outcome = 'VERIFIED'; Code = 'VERIFIED'; Step = 'P5'; Reason = 'HARNESS future production shape'; MayProceed = `$true; TestOnly = `$false; AuthorityClass = `$class; Verification = `$v }
+    # Isolating modes: one field of an otherwise production-shaped VERIFIED result is wrong.
+    if ('$Mode' -ceq 'refused-outcome') { `$res.Outcome = 'NOT_AUTHORIZED' }
+    if ('$Mode' -ceq 'refused-mayproceed') { `$res.MayProceed = `$false }
+    if ('$Mode' -ceq 'refused-testonly') { `$res.TestOnly = `$true }
+    if ('$Mode' -ceq 'refused-verification') { `$res.Verification.Outcome = 'VERIFIED_TEST_ONLY' }
+    if ('$Mode' -ceq 'refused-authorized') { `$res.Verification.Authorized = `$false }
+    return `$res
+}
+"@
+}
+
+function Invoke-RbScript {
+    # Composes and runs one procedure in a fresh Windows PowerShell 5.1 process. Returns its exit code, output,
+    # run folder and the Docker and gate call logs.
+    param($Fx, [string]$Procedure, [string]$Body, [string]$Double = '', [hashtable]$Over = @{}, [string]$Prefix = '', [string]$RunId, [hashtable]$Env = @{})
+    $script:RbRun++
+    if (-not $RunId) { $RunId = 'northstar-od7-{0}-20261213t{1:D6}z-{2:x8}' -f $Procedure, $script:RbRun, (0x5a000000 + $script:RbRun) }
+    $text = @("`$ErrorActionPreference = 'Stop'", 'Set-StrictMode -Version 2.0', (Get-RunbookBlock '# [od7-settings]'), (Get-RunbookBlock '# [od7-futures]'),
+              (Get-RunbookBlock '# [od7-lib]'), (Get-RbSettings $Fx $RunId $Over), (Get-RbMocks $Fx), (Get-RbDouble $Fx $Double), $Prefix, $Body) -join "`n"
+    $path = Join-Path $Fx.Root ("composed-{0:D3}.ps1" -f $script:RbRun)
+    [System.IO.File]::WriteAllText($path, $text, (New-Object System.Text.UTF8Encoding($true)))
+    $psi = New-Object System.Diagnostics.ProcessStartInfo
+    $psi.FileName = (Join-Path $PSHOME 'powershell.exe'); $psi.Arguments = '-NoProfile -NonInteractive -ExecutionPolicy Bypass -File "' + $path + '"'
+    $psi.UseShellExecute = $false; $psi.CreateNoWindow = $true; $psi.RedirectStandardOutput = $true; $psi.RedirectStandardError = $true
+    foreach ($k in $Env.Keys) { $psi.EnvironmentVariables[$k] = $Env[$k] }
+    $dockerBefore = @(if (Test-Path -LiteralPath $Fx.DockerLog) { [System.IO.File]::ReadAllLines($Fx.DockerLog) }).Count
+    $evBefore = @(Get-ChildItem -LiteralPath (Join-Path $Fx.Root 'evidence') -Directory -Force | ForEach-Object Name)
+    $p = [System.Diagnostics.Process]::Start($psi)
+    $o = $p.StandardOutput.ReadToEndAsync(); $e = $p.StandardError.ReadToEndAsync()
+    if (-not $p.WaitForExit(300000)) { $p.Kill(); throw 'composed runbook script timed out' }
+    $p.WaitForExit()
+    $runDir = Join-Path (Join-Path $Fx.Root 'evidence') $RunId
+    $docker = @(if (Test-Path -LiteralPath $Fx.DockerLog) { [System.IO.File]::ReadAllLines($Fx.DockerLog) })
+    $gate = @(if (Test-Path -LiteralPath $Fx.GateLog) { [System.IO.File]::ReadAllLines($Fx.GateLog) })
+    $evNew = @(Get-ChildItem -LiteralPath (Join-Path $Fx.Root 'evidence') -Directory -Force | Where-Object { $evBefore -notcontains $_.Name } | ForEach-Object Name)
+    return @{ ExitCode = $p.ExitCode; Output = ($o.Result + $e.Result); RunDir = $runDir; RunId = $RunId; Docker = $docker; Gate = $gate
+              DockerNew = @($docker | Select-Object -Skip $dockerBefore); EvidenceNew = $evNew; WorkRoot = $Fx.WorkRoot }
+}
+
+function Get-RbFileText { param($R, [string]$Name) $f = Join-Path $R.RunDir $Name; if (Test-Path -LiteralPath $f) { return [System.IO.File]::ReadAllText($f) } return $null }
+
+function Assert-RbStop {
+    # The procedure STOPped: non-zero exit, the reason in its failure record, the run closed RECOVERED, and no A4
+    # success evidence for a failed use.
+    param($R, [string]$Contains, [switch]$AllowEarlierSuccess)
+    if ($R.ExitCode -eq 0) { throw "expected a STOP containing '$Contains'; the procedure completed" }
+    $failure = Get-RbFileText $R 'failure-1.txt'
+    if ($null -eq $failure -or -not $failure.Contains($Contains)) { throw "the failure record does not contain '$Contains': $failure $($R.Output)" }
+    $post = Get-RbFileText $R 'post-run-1.txt'
+    if ($null -eq $post -or -not $post.StartsWith('outcome RECOVERED')) { throw "post-run is not RECOVERED: $post" }
+    if (-not $AllowEarlierSuccess) {
+        $ok = @(Get-ChildItem -LiteralPath $R.RunDir -File | Where-Object { $_.Name -like 'a4-verified*' -or $_.Name -like 'a4-use-*' })
+        if ($ok.Count -ne 0) { throw "a failed A4 run holds success evidence: $($ok.Name -join ', ')" }
+    }
+    foreach ($d in $R.Docker) { if ($d -notmatch '^(container ls|volume ls) ') { throw "an unexpected Docker call was attempted: $d" } }
+}
+
+function Assert-RbPreRunStop {
+    # A4-V2B-2 T32 correction: an A4 authorization refusal at run start. Non-zero exit with the STOP on the console;
+    # no run folder (nor any other new evidence folder); no Docker call; the pre-run work root left empty; no A4
+    # evidence for the refused run anywhere in the fixture.
+    param($R, [string]$Contains)
+    if ($R.ExitCode -eq 0) { throw "expected a pre-run STOP containing '$Contains'; the procedure completed" }
+    if (-not $R.Output.Contains($Contains)) { throw "the console output does not contain '$Contains': $($R.Output)" }
+    if ([System.IO.Directory]::Exists($R.RunDir) -or @($R.EvidenceNew).Count -ne 0) { throw "a run folder was created before the A4 refusal: $(@($R.EvidenceNew) -join ', ')" }
+    if (@($R.DockerNew).Count -ne 0) { throw "Docker was called before the A4 refusal: $(@($R.DockerNew) -join ' | ')" }
+    if (@([System.IO.Directory]::GetFileSystemEntries($R.WorkRoot)).Count -ne 0) { throw 'the A4 pre-run work root was not left empty' }
+    $ok = @(Get-ChildItem -LiteralPath (Split-Path -Parent $R.WorkRoot) -Recurse -File -Force | Where-Object { $_.FullName.Contains($R.RunId) })
+    if ($ok.Count -ne 0) { throw "files exist for the refused run: $($ok.Name -join ', ')" }
+}
+
+function Get-RbStopLine { param($R) return (@(($R.Output -split "\r?\n") | Where-Object { $_ -match '^STOP: ' } | Select-Object -First 1) -join '') }
+
+function New-RbRecoveryFixture {
+    # Route 18 under the harness double: MP places the manifest (run P), the manifest is then lost, and an SL run
+    # records the route 18 failure (run F, closed). Returns the fixture and both run identities.
+    $fx = New-RbFixture
+    $p = Invoke-RbScript $fx 'mp' (Get-ProcedureBody 'od7-mp' @{ AcceptedCandidatePath = $fx.Capture }) -Double 'future'
+    if ($p.ExitCode -ne 0) { throw "fixture MP failed: $($p.Output)" }
+    (Get-Item -LiteralPath $fx.Manifest).IsReadOnly = $false; [System.IO.File]::Delete($fx.Manifest)
+    $f = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future'
+    Assert-RbStop $f 'is missing'
+    return @{ Fx = $fx; Placement = $p.RunId; Failure = $f.RunId }
+}
+
+function Get-RbMrBody {
+    param($Rc)
+    return (Get-ProcedureBody 'od7-mr' @{ ManifestRecoveryAuthorization = 'TEST-ONLY-A6-0001'; A4RecordConfirmation = 'TEST-ONLY-CONFIRMATION'
+        ManifestFailureRunId = $Rc.Failure; OriginalPlacementRunId = $Rc.Placement; AcceptedCandidatePath = $Rc.Fx.Capture })
+}
+
+function Get-RbSlBody {
+    # A sealing-shaped A4 procedure (SL1 and the SL4 helper's mount-policy gate), with an optional step in between.
+    param([string]$Between = '')
+    return @"
+`$Ev = `$null; `$Completed = `$false
+try {
+    Start-NsRun -Procedure 'sl' -RequiresA4
+    `$script:NsCurrentStep = 'sl1'
+    Assert-NsApprovedManifest -Path `$Manifest
+    $Between
+    `$script:NsCurrentStep = 'sl4-verify'
+    Assert-NsMountPolicy -Step 'sl4-verify' -Map (ConvertFrom-NsMountArgs @('--mount', "type=volume,source=`$Served,target=/equity,readonly", '--mount', `$ManifestMount, '--mount', `$DataCover))
+    `$Completed = `$true
+} catch {
+    if (`$null -ne `$Ev) { Write-NsFailure `$_ }
+    throw
+} finally {
+    if (`$null -ne `$Ev) { Invoke-NsPostRun -Completed `$Completed }
+}
+"@
+}
+
+$script:RbUnchangedBlocks = [ordered]@{
+    '# [od7-recovery]' = 'ac19307b75d6144552a1255f9617931b196826fffdec025060a554270182442c'
+    '# [od7-futures]' = '83541d7875e3ca9a7b8e11fb057c52b84bf8e5793f52110f86a731760b2e39fa'
+    '# [od7-nv]' = 'f1b7ff0c41db0fb7fc3e6e93d4fb681155c27d524622c84a790eb5fd1be71f63'
+    "`$Step = 'p1-build'" = '465781987d1f72497eb51849a6bf45b2258ea16cf078e19d24e19696d84caf56'
+    '# [od7-p1]' = '22cd8334b8b52e894b5d34d9e9559de1e1032b3cbe1dcdb8986a7d7a6301fb8b'
+    '# [od7-s1]' = '6b3e9997a38f984da902fb4de40575aa40f6a661fa0eb4b9fb088b663a195201'
+    '# SL1: the approved manifest' = 'f67abab751a641c99a813daff467126cf86932d229708437eacc321ec2781cd0'
+    "# B1`n" = '458c97665fc1dc4c18dc2b16fa5915c14da3d1b901c1160ac1aad7182555f14e'
+    '# [od7-drill0]' = '8168abf95d67d8573c2cbacbe958325a64afe442133a5b3965dc363578a33ca2'
+    '# [od7-drill]' = 'a494f41d63960d8b57fb46c4ff6d1093e4b0e7d7e9ed05aba58acb32ec98c72d'
+    '# [od7-hostprep]' = '0ea6e8dcfc80251c54220492e6abbb6b66ddbd5110a4a975a160a7b881410f40'
+    '# [od9-lib]' = 'dc8f4aaf38676c58dca43f60a38004c449ee2d86a2131352950e65a0f6aa4ff9'
+    '# [od9-archive]' = '29ca06de364a0229a760bc8ea96d63a894ebd10a6575ad450adb2a30bedc2b76'
+    '# [od9-verify]' = '43c2258ff1834efa407ac5363f83def6625247907700c9b90d16217e837a9035'
 }
 
 # --- Keys for the whole run ------------------------------------------------------------------------------
@@ -1397,6 +1694,246 @@ try {
         Assert-True ((@($r1.Inventory) -join "`n") -ceq (@($r2.Inventory) -join "`n") -and (@($r1.RecordAudit) -join "`n") -ceq (@($r2.RecordAudit) -join "`n")) 'repeated results differ'
         Assert-Result (Invoke-World $w @{ PriorInventory = [string[]]$r1.Inventory }) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'GATE'
     }
+
+    # ============ A4-V2B-2: fail-closed runbook integration (composed runbook blocks, fresh PS 5.1 process) ============
+    $mpBody = { param($fx) Get-ProcedureBody 'od7-mp' @{ AcceptedCandidatePath = $fx.Capture } }
+    Invoke-Case 'A4V2B2-RB-01' 'A4-T65' 'MP with no production authority STOPs at run start, before the run folder and any Docker call' -NeedsOpenSsh {
+        $fx = New-RbFixture; $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx)
+        Assert-RbPreRunStop $r 'STOP: A4 preflight PRODUCTION_AUTHORITY_UNAVAILABLE at P2'
+        Assert-True (-not (Test-Path -LiteralPath $fx.Manifest)) 'MP5 placed a manifest after the A4 STOP'
+    }
+    Invoke-Case 'A4V2B2-RB-02' 'A4-T65' 'drill 0 and MR STOP at run start while the production authority is unavailable' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        $r = Invoke-RbScript $fx 'drill0' (Get-ProcedureBody 'od7-drill0' @{ A5BackupId = 'backup-20261213t000000z-0000abcd'; Drill0Id = 'drill-0-20261213t000000z-0000abcd' })
+        Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+        Assert-True (@(Get-ChildItem -LiteralPath (Join-Path $fx.Root 'backup') -Force).Count -eq 0) 'drill 0 created a folder after the A4 STOP'
+        $mr = Get-ProcedureBody 'od7-mr' @{ ManifestRecoveryAuthorization = 'TEST-ONLY-A6-0001'; A4RecordConfirmation = 'TEST-ONLY-CONFIRMATION'
+            ManifestFailureRunId = 'northstar-od7-sl-20261213t000001z-0000abcd'; OriginalPlacementRunId = 'northstar-od7-mp-20261213t000001z-0000abcd'; AcceptedCandidatePath = $fx.Capture }
+        $r = Invoke-RbScript $fx 'mr' $mr
+        Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+        Assert-True (-not [System.IO.Directory]::Exists($r.RunDir)) 'MR reached MR2 after the A4 STOP'
+    }
+    Invoke-Case 'A4V2B2-RB-03' 'A4-T67' 'a test-only verification result never permits an operation' -NeedsOpenSsh {
+        $fx = New-RbFixture; $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx) -Double 'testonly-raw'
+        Assert-RbPreRunStop $r 'did not return a production VERIFIED result'
+        Assert-True ($r.Gate.Count -eq 1) 'the gate did not consult the preflight exactly once'
+        Assert-True (-not (Test-Path -LiteralPath $fx.Manifest)) 'a manifest was placed on a test-only result'
+    }
+    Invoke-Case 'A4V2B2-RB-04' 'A4-T67' 'no execution after a NOT_AUTHORIZED result, even if it is returned rather than thrown' -NeedsOpenSsh {
+        $fx = New-RbFixture; $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx) -Double 'not-authorized'
+        Assert-RbPreRunStop $r 'did not return a production VERIFIED result'
+        Assert-True (-not (Test-Path -LiteralPath $fx.Manifest)) 'a manifest was placed after NOT_AUTHORIZED'
+        # Each condition alone: one field of an otherwise production-shaped VERIFIED result is wrong.
+        foreach ($mode in @('refused-outcome', 'refused-mayproceed', 'refused-testonly', 'refused-verification', 'refused-authorized')) {
+            Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest) 'sl' (Get-RbSlBody) -Double $mode) 'did not return a production VERIFIED result'
+        }
+    }
+    Invoke-Case 'A4V2B2-RB-05' 'A4-T12, A4-T32' 'missing approved manifest: a manifest failure (route 18), recorded in its run for MR2, before the preflight is asked' -NeedsOpenSsh {
+        $fx = New-RbFixture; $r = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future'
+        Assert-RbStop $r 'is missing'
+        Assert-True ((Get-RbFileText $r 'failure-1.txt').Contains('step h0-a4')) 'the route 18 failure was not recorded at h0-a4'
+        Assert-True ($r.Gate.Count -eq 0) 'the preflight was asked without a candidate'
+        Assert-True ($null -eq (Get-RbFileText $r 'fs1-futures-before.txt')) 'the run continued past H-0 after the manifest failure'
+    }
+    Invoke-Case 'A4V2B2-RB-06' 'A4-T07' 'incorrect manifest hash, even with the settings made to match it' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        $bad = $script:Ascii.GetBytes([System.IO.File]::ReadAllText($fx.Capture).Replace('TEST-ONLY"', 'TEST-ONLX"'))
+        (Get-Item -LiteralPath $fx.Manifest).IsReadOnly = $false; [System.IO.File]::WriteAllBytes($fx.Manifest, $bad); (Get-Item -LiteralPath $fx.Manifest).IsReadOnly = $true
+        $r = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future' -Over @{ A4ManifestSha256 = (Get-Sha $bad).ToUpperInvariant() }
+        Assert-RbPreRunStop $r 'HASH_MISMATCH'
+    }
+    Invoke-Case 'A4V2B2-RB-07' 'A4-T08, A4-T09' 'incorrect database hash: a settings mismatch is a recorded manifest failure; the authority must match' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        $r = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future' -Over @{ A4DatabaseSha256 = ('A' * 64) }
+        Assert-RbStop $r 'the approved manifest and A4 disagree on the database SHA-256'
+        Assert-True ($r.Gate.Count -eq 0) 'the preflight was asked for a manifest that fails its file checks'
+        $other = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY other database'))
+        $fx2 = New-RbFixture -PlaceManifest -Auth @{ ExpectedDatabaseSha256 = $other }
+        $r = Invoke-RbScript $fx2 'sl' (Get-RbSlBody) -Double 'future'
+        Assert-RbPreRunStop $r 'DATABASE_IDENTITY_MISMATCH'
+    }
+    Invoke-Case 'A4V2B2-RB-08' 'A4-T10, A4-T22' 'substituted candidate capture with matching settings is refused' -NeedsOpenSsh {
+        $fx = New-RbFixture
+        $alt = Join-Path $fx.Root 'evidence\northstar-od7-s1-20261213t000099z-0000ffff'
+        [void][System.IO.Directory]::CreateDirectory((Join-Path $alt 's1-capture')); [System.IO.File]::WriteAllBytes((Join-Path $alt 'run-complete.txt'), $script:Ascii.GetBytes("run complete`n"))
+        $altCapture = Join-Path $alt 's1-capture\candidate-manifest.json'
+        $bytes = Get-ManifestBytes -Extra '-substituted'; [System.IO.File]::WriteAllBytes($altCapture, $bytes); (Get-Item -LiteralPath $altCapture).IsReadOnly = $true
+        $r = Invoke-RbScript $fx 'mp' (Get-ProcedureBody 'od7-mp' @{ AcceptedCandidatePath = $altCapture }) -Double 'future' -Over @{ A4ManifestSha256 = (Get-Sha $bytes).ToUpperInvariant() }
+        Assert-RbPreRunStop $r 'HASH_MISMATCH'
+        Assert-True (-not (Test-Path -LiteralPath $fx.Manifest)) 'the substituted candidate was placed'
+    }
+    Invoke-Case 'A4V2B2-RB-09' 'A4-T53, A4-T15' 'stale signed reference in the runtime copy is refused' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest -Spec @{ Reference = @{ Seq = 2 } }
+        $old = New-WorldIn $fx.ManifestDir @{}
+        Copy-Item -LiteralPath $old.RefPath -Destination $fx.World.RefPath -Force; Copy-Item -LiteralPath "$($old.RefPath).sig" -Destination "$($fx.World.RefPath).sig" -Force
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future') 'REFERENCE_MISMATCH'
+    }
+    Invoke-Case 'A4V2B2-RB-10' 'A4-T23' 'revoked signing key: the A4 operation STOPs' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'REVOKED 1'; $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest -Spec $spec) 'sl' (Get-RbSlBody) -Double 'future') 'KEY_STATE_REFUSED'
+    }
+    Invoke-Case 'A4V2B2-RB-11' 'A4-T60' 'compromised authority: the A4 operation STOPs' -NeedsOpenSsh {
+        $spec = Get-V2Spec 'COMPROMISED none'; $spec.Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Owner'] }, @{ Id = 'a4-20261213-002'; Key = $script:K['Backup']; Supersedes = 'a4-20261213-001' }); $spec.Reference = @{ Key = $script:K['Backup'] }
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest -Spec $spec) 'sl' (Get-RbSlBody) -Double 'future') 'AUTHORITY_QUARANTINED'
+    }
+    Invoke-Case 'A4V2B2-RB-12' 'A4-T62' 'invalid epoch transition: the A4 operation STOPs' -NeedsOpenSsh {
+        $spec = Get-RecoverySpec; $spec.TrustState.Epochs[1].OpenedBy = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY self-declared transition'))
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest -Spec $spec) 'sl' (Get-RbSlBody) -Double 'future') 'EPOCH_TRANSITION_UNAUTHORIZED'
+    }
+    Invoke-Case 'A4V2B2-RB-13' 'A4-T63' 'cross-epoch rollback: the A4 operation STOPs' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest -Spec (Get-RecoverySpec)
+        $fx.Authority.HighWaterNoPriorRun = $false; $fx.Authority.HighWaterSequence = '2'; $fx.Authority.HighWaterSha256 = $fx.World.RefSha
+        $fx.Authority.HighWaterTrustEpoch = '3'; $fx.Authority.HighWaterAuthorityRevision = '3'; $fx.Authority.HighWaterKeyStatesSha256 = 'none'
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future') 'ROLLBACK_DETECTED'
+    }
+    Invoke-Case 'A4V2B2-RB-14' 'A4-T03' 'wrong owner approval: an untrusted signer, or a different approval named in the settings' -NeedsOpenSsh {
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest -Spec @{ Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Untrusted'] }) }) 'sl' (Get-RbSlBody) -Double 'future') 'SIGNATURE_INVALID'
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest) 'sl' (Get-RbSlBody) -Double 'future' -Over @{ A4Reference = 'a4-20261213-999' }) 'disagrees with the settings cross-check values'
+    }
+    Invoke-Case 'A4V2B2-RB-15' 'A4-T67' 'incorrect provenance (test-only authority class on a VERIFIED-shaped result) is refused' -NeedsOpenSsh {
+        Assert-RbPreRunStop (Invoke-RbScript (New-RbFixture -PlaceManifest) 'sl' (Get-RbSlBody) -Double 'wrong-provenance') 'did not return a production VERIFIED result'
+    }
+    Invoke-Case 'A4V2B2-RB-16' 'A4-T63' 'missing epoch-aware high-water: the A4 operation STOPs' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest -Auth @{ HighWaterNoPriorRun = $false; HighWaterSequence = '1'; HighWaterSha256 = (Get-Sha ($script:Ascii.GetBytes('x'))) }
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future') 'AUTHORITY_INVALID'
+    }
+    Invoke-Case 'A4V2B2-RB-17' 'A4-T06' 'unauthorized trust-anchor replacement in the runtime copy is refused' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        [System.IO.File]::AppendAllText($fx.World.SignersPath, ('northstar-owner namespaces="{0}" {1} {2}' -f $script:Ns, $script:K['Untrusted'].Type, $script:K['Untrusted'].Blob) + "`n")
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future') 'TRUST_ANCHOR_INVALID'
+    }
+    Invoke-Case 'A4V2B2-RB-18' 'A4-T66, A4-T68, A4-T31' 'A4 is re-verified before every manifest use, with factual evidence (harness double for the future production result)' -NeedsOpenSsh {
+        $fx = New-RbFixture
+        $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx) -Double 'future'
+        Assert-True ($r.ExitCode -eq 0) "MP did not complete under the harness double: $($r.Output)"
+        Assert-True ((Get-RbFileText $r 'post-run-1.txt').StartsWith('outcome COMPLETE')) 'MP post-run is not COMPLETE'
+        Assert-True ((Test-Path -LiteralPath $fx.Manifest) -and (Get-Item -LiteralPath $fx.Manifest).IsReadOnly) 'the manifest was not placed read-only'
+        $ver = Get-RbFileText $r 'a4-verified.txt'; $use = Get-RbFileText $r 'a4-use-1.txt'
+        Assert-True (@([System.IO.Directory]::GetFileSystemEntries($fx.WorkRoot)).Count -eq 0) 'the A4 pre-run work root was not left empty'
+        foreach ($f in @('use run-start', 'phase pre-run: verified before the run folder existed and before any Docker call', 'approval-id a4-20261213-001', 'trust-epoch 1', 'outcome VERIFIED VERIFIED', 'provenance production preflight Assert-NsA4Preflight; authority class INDEPENDENTLY-AUTHENTICATED', 'inventory allowed-signers ')) {
+            Assert-True ($ver.Contains($f)) "a4-verified.txt lacks '$f'"
+        }
+        Assert-True ($use.Contains('use mp6') -and -not $use.Contains('inventory ')) 'a4-use-1.txt is not the MP6 use record'
+        Assert-True ($r.Gate.Count -eq 2 -and $r.Gate[0].StartsWith('gate prior=0 manifest=candidate-manifest.json') -and $r.Gate[1] -match '^gate prior=([1-9][0-9]*) ') 'the gate did not run at run start and again, with the first inventory, at MP6'
+        $s = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future'
+        Assert-True ($s.ExitCode -eq 0) "SL did not complete under the harness double: $($s.Output)"
+        Assert-True ($s.Gate.Count -eq 5) "SL did not re-verify at run start, SL1 and the SL4 mount ($($s.Gate.Count - 2) calls)"
+        Assert-True ((Get-RbFileText $s 'a4-use-1.txt').Contains('use sl1') -and (Get-RbFileText $s 'a4-use-2.txt').Contains('use sl4-verify')) 'SL use records are missing'
+    }
+    Invoke-Case 'A4V2B2-RB-19' 'A4-T21, A4-T68' 'an input changed between uses STOPs the next use; the failed use records no success' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest -Spec @{ Records = @(@{ Id = 'a4-20261213-001'; Key = $script:K['Backup'] }); Reference = @{ Key = $script:K['Backup'] } }
+        $alt = Join-Path $fx.Root 'resigned.a4.txt'; Write-Signed $alt $fx.World.Present.Bytes $script:K['Backup'] 'northstar-a4-record@1'
+        $between = "[System.IO.File]::Copy('" + ("$alt.sig").Replace("'", "''") + "', '" + $fx.World.Present.Sig.Replace("'", "''") + "', `$true)"
+        $r = Invoke-RbScript $fx 'sl' (Get-RbSlBody -Between $between) -Double 'future'
+        Assert-RbStop $r 'SUBSTITUTION_DETECTED' -AllowEarlierSuccess
+        Assert-True ($null -ne (Get-RbFileText $r 'a4-verified.txt') -and $null -ne (Get-RbFileText $r 'a4-use-1.txt') -and $null -eq (Get-RbFileText $r 'a4-use-2.txt')) 'the failed SL4 use left success evidence, or earlier evidence is missing'
+    }
+    Invoke-Case 'A4V2B2-RB-20' 'A4-T65, A4-T32' 'no operational change at all after a run-start A4 refusal' -NeedsOpenSsh {
+        $fx = New-RbFixture
+        $scope = @(@('evidence', 'backup', 'src', 'futdeploy', 'futev', 'pd', 'a4work') | ForEach-Object { Join-Path $fx.Root $_ }) + @($fx.World.Dir)
+        $before = ($scope | ForEach-Object { "$_`n" + (Get-Snapshot $_) }) -join "`n"
+        $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx)
+        Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+        $after = ($scope | ForEach-Object { "$_`n" + (Get-Snapshot $_) }) -join "`n"
+        Assert-True ($before -ceq $after) 'a run-start A4 refusal changed a file in the fixture'
+        Assert-True ($r.Docker.Count -eq 0 -and -not (Test-Path -LiteralPath $fx.DockerLog)) 'Docker was called'
+    }
+    Invoke-Case 'A4V2B2-RB-21' 'A4-T32, A4-T65' 'recovery classifications: nothing to recover after a run-start refusal; a recorded run is still recovered' -NeedsOpenSsh {
+        $fx = New-RbFixture
+        $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx); Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+        $rec = Invoke-RbScript $fx 'mp' (Get-ProcedureBody 'od7-recovery') -RunId $r.RunId
+        Assert-True ($rec.ExitCode -ne 0 -and $rec.Output.Contains('does not exist') -and @($rec.EvidenceNew).Count -eq 0 -and @($rec.DockerNew).Count -eq 0) "recovery of a refused run did not STOP cleanly: $($rec.Output)"
+        $f = Invoke-RbScript $fx 'sl' (Get-RbSlBody); Assert-RbStop $f 'is missing'
+        $rec = Invoke-RbScript $fx 'sl' (Get-ProcedureBody 'od7-recovery') -RunId $f.RunId
+        Assert-True ($rec.ExitCode -eq 0 -and (Get-RbFileText $rec 'post-run-2.txt').StartsWith('outcome RECOVERED')) "the recovery script did not reconcile the recorded run: $($rec.Output)"
+        $again = Invoke-RbScript $fx 'mp' (& $mpBody $fx)
+        Assert-RbPreRunStop $again 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+    }
+    Invoke-Case 'A4V2B2-RB-22' 'A4-T29' 'UTF-8 BOM console input: the runbook gate still verifies byte-exact signatures' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        $marker = $fx.Marker.Replace("'", "''")
+        $prefix = "try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding(`$true) } catch { }`n[System.IO.File]::WriteAllText('$marker', [string][Console]::InputEncoding.GetPreamble().Length)"
+        $r = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future' -Prefix $prefix
+        $pre = if (Test-Path -LiteralPath $fx.Marker) { [System.IO.File]::ReadAllText($fx.Marker) } else { '' }
+        if ($pre -ne '3') { throw "NOTRUN: the child console did not keep a BOM-bearing input encoding (preamble '$pre')" }
+        Assert-True ($r.ExitCode -eq 0 -and $null -ne (Get-RbFileText $r 'a4-verified.txt')) "the gate failed under a BOM console input encoding: $($r.Output)"
+    }
+    Invoke-Case 'A4V2B2-RB-23' 'A4-T48, A4-T67' 'no production bypass: static library checks, and environment variables change nothing' -NeedsOpenSsh {
+        $lib = Get-RunbookBlock '# [od7-lib]'
+        foreach ($bad in @('Invoke-NsA4TestOnlyPreflight', 'New-NsA4TestOnlySimulatedAuthority', 'VERIFIED_TEST_ONLY', 'TEST-ONLY-SIMULATED', '-Policy', '-ProcessRunner', '$env:', 'GetEnvironmentVariable', "'sign'", '-Y sign')) {
+            Assert-True (-not $lib.Contains($bad)) "the run library contains '$bad'"
+        }
+        Assert-True (([regex]::Matches($lib, 'Assert-NsA4Preflight -Request')).Count -eq 1) 'the run library calls the A4 preflight other than once, in the gate'
+        $settings = Get-RunbookBlock '# [od7-settings]'
+        Assert-True (-not $settings.Contains('TestOnly') -and -not $settings.Contains('$env:')) 'the settings block holds a test-only or environment switch'
+        $fx = New-RbFixture
+        $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx) -Env @{ NORTHSTAR_A4_AUTHORITY = 'TEST-ONLY attempted override'; NORTHSTAR_A4_TEST_ONLY = '1'; NORTHSTAR_A4_ALLOW = 'true' }
+        Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+    }
+    Invoke-Case 'A4V2B2-RB-24' 'A4-T69' 'procedures that do not require A4 are not gated, even with the A4 settings unset' -NeedsOpenSsh {
+        $fx = New-RbFixture
+        $body = "`$Ev = `$null; `$Completed = `$false`ntry { Start-NsRun -Procedure 'p1'; `$Completed = `$true } catch { if (`$null -ne `$Ev) { Write-NsFailure `$_ }; throw } finally { if (`$null -ne `$Ev) { Invoke-NsPostRun -Completed `$Completed } }"
+        $r = Invoke-RbScript $fx 'p1' $body -Double 'future' -Over @{ A4ModuleRoot = '<A1: ABSOLUTE DIRECTORY OF THE REVIEWED A4 VERIFIER MODULES>'; A4RuntimeDir = '<unset>'; A4PreRunWorkRoot = '<unset>'; A4Reference = '<A4_REFERENCE>' }
+        Assert-True ($r.ExitCode -eq 0 -and (Get-RbFileText $r 'post-run-1.txt').StartsWith('outcome COMPLETE')) "a non-A4 procedure was blocked: $($r.Output)"
+        Assert-True ($r.Gate.Count -eq 0 -and $null -eq (Get-RbFileText $r 'a4-inputs.txt') -and $null -eq (Get-RbFileText $r 'a4-verified.txt')) 'a non-A4 procedure consulted A4'
+        foreach ($n in @('run-state.txt', 'run-volumes-before.txt', 'fs1-futures-before.txt')) { Assert-True ($null -ne (Get-RbFileText $r $n)) "a non-A4 procedure lost its $n" }
+        Assert-True (@($r.DockerNew | Where-Object { $_ -like 'container ls *label=northstar.od7.run *' }).Count -eq 1) 'the non-A4 H-0 Docker listing changed'
+    }
+    Invoke-Case 'A4V2B2-RB-25' 'A4-T48' 'an A4 module differing from the reviewed one recorded in A1 STOPs' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future' -Over @{ A4VerifierModuleSha256 = ('A' * 64) }) 'differs from the reviewed module recorded in A1'
+    }
+    Invoke-Case 'A4V2B2-RB-26' 'A4-T05, A4-T65' 'A4 settings left as written (placeholders) STOP fail-closed' -NeedsOpenSsh {
+        $fx = New-RbFixture -PlaceManifest
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Over @{ A4ModuleRoot = '<A1: ABSOLUTE DIRECTORY OF THE REVIEWED A4 VERIFIER MODULES>' }) 'A4 module directory (A1)'
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Over @{ A4RuntimeDir = '<A1: A4 RUNTIME COPY DIRECTORY (C1-5 PACKAGE SECTION 7.6)>' }) 'A4 runtime directory (A1)'
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Over @{ A4PreRunWorkRoot = '<A1: EMPTY DIRECTORY FOR THE RUN-START A4 VERIFICATION, OUTSIDE EVERY EQUITY ROOT>' }) 'A4 pre-run work root (A1)'
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'mp' (Get-ProcedureBody 'od7-mp' @{ AcceptedCandidatePath = $fx.Capture }) -Over @{ A4Reference = '<A4_REFERENCE>' }) 'A4 input $A4Reference is unset or unsafe'
+        # The pre-run work root: inside an Equity root, or not empty, STOPs fail-closed
+        Assert-RbPreRunStop (Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future' -Over @{ A4PreRunWorkRoot = (Join-Path $fx.Root 'backup') }) 'the A4 pre-run work root overlaps the backup root'
+        [void][System.IO.Directory]::CreateDirectory((Join-Path $fx.WorkRoot 'a4v1-leftover'))
+        try { Assert-True ((Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future').Output.Contains('the A4 pre-run work root is not empty')) 'a non-empty pre-run work root did not STOP' }
+        finally { [System.IO.Directory]::Delete((Join-Path $fx.WorkRoot 'a4v1-leftover')) }
+    }
+    Invoke-Case 'A4V2B2-RB-28' 'A4-T32, A4-T65' 'MR with an invalid A4 record: refused before any run folder or Docker call; no change; deterministic' -NeedsOpenSsh {
+        $rc = New-RbRecoveryFixture; $fx = $rc.Fx
+        [System.IO.File]::AppendAllText($fx.World.SignersPath, ('northstar-owner namespaces="{0}" {1} {2}' -f $script:Ns, $script:K['Untrusted'].Type, $script:K['Untrusted'].Blob) + "`n")
+        $scope = @(@('evidence', 'backup', 'src', 'futdeploy', 'futev', 'pd', 'a4work') | ForEach-Object { Join-Path $fx.Root $_ }) + @($fx.World.Dir)
+        $before = ($scope | ForEach-Object { "$_`n" + (Get-Snapshot $_) }) -join "`n"
+        $lines = @()
+        foreach ($double in @('', 'future', 'future')) {
+            $r = Invoke-RbScript $fx 'mr' (Get-RbMrBody $rc) -Double $double
+            $code = if ($double) { 'STOP: A4 preflight TRUST_ANCHOR_INVALID' } else { 'STOP: A4 preflight PRODUCTION_AUTHORITY_UNAVAILABLE at P2' }
+            Assert-RbPreRunStop $r $code
+            if ($double) { $lines += ('{0}|{1}' -f $r.ExitCode, (Get-RbStopLine $r)) }
+        }
+        Assert-True ($lines[0] -ceq $lines[1] -and $lines[0] -match '^1\|STOP: A4 preflight TRUST_ANCHOR_INVALID at ') "the refusal is not deterministic: $($lines -join ' / ')"
+        $after = ($scope | ForEach-Object { "$_`n" + (Get-Snapshot $_) }) -join "`n"
+        Assert-True ($before -ceq $after) 'a refused MR changed a file in the fixture'
+        Assert-True (-not (Test-Path -LiteralPath $fx.Manifest)) 'a refused MR placed a manifest'
+    }
+    Invoke-Case 'A4V2B2-RB-29' 'A4-T32' 'MR route 18 with a verified record re-places identical bytes (harness double for the future production result)' -NeedsOpenSsh {
+        $rc = New-RbRecoveryFixture; $fx = $rc.Fx
+        $r = Invoke-RbScript $fx 'mr' (Get-RbMrBody $rc) -Double 'future'
+        Assert-True ($r.ExitCode -eq 0 -and (Get-RbFileText $r 'post-run-1.txt').StartsWith('outcome COMPLETE')) "route 18 did not complete: $($r.Output)"
+        Assert-True ((Get-Sha ([System.IO.File]::ReadAllBytes($fx.Manifest))) -ceq (Get-Sha ([System.IO.File]::ReadAllBytes($fx.Capture))) -and (Get-Item -LiteralPath $fx.Manifest).IsReadOnly) 'route 18 did not re-place identical read-only bytes'
+        foreach ($n in @('mr3-route-18-absent.txt', 'mr7-recovered.txt', 'a4-verified.txt', 'a4-use-1.txt', 'a4-use-2.txt')) { Assert-True ($null -ne (Get-RbFileText $r $n)) "route 18 lacks $n" }
+        Assert-True ((Get-RbFileText $r 'a4-use-1.txt').Contains('use mr6') -and (Get-RbFileText $r 'a4-use-2.txt').Contains('use mr7')) 'route 18 did not re-verify at MR6 and the MR7 mount check'
+        $s = Invoke-RbScript $fx 'sl' (Get-RbSlBody) -Double 'future'
+        Assert-True ($s.ExitCode -eq 0) "MR8: the resumed procedure did not pass as a new run: $($s.Output)"
+    }
+    Invoke-Case 'A4V2B2-RB-27' 'A4-T34, A4-T49, A4-T33 (partial)' 'unrelated runbook templates are byte-identical to the merged base; no development-machine step' {
+        foreach ($k in $script:RbUnchangedBlocks.Keys) {
+            $sha = Get-Sha ([System.Text.Encoding]::UTF8.GetBytes((Get-RunbookBlock $k)))
+            Assert-True ($sha -ceq $script:RbUnchangedBlocks[$k]) "runbook block '$k' changed"
+        }
+        Assert-True (@(Get-RunbookBlocks).Count -eq 19) 'the runbook no longer has 19 PowerShell blocks'
+        foreach ($b in Get-RunbookBlocks) { $errs = $null; [void][System.Management.Automation.Language.Parser]::ParseInput($b, [ref]$null, [ref]$errs); Assert-True (@($errs).Count -eq 0) 'a runbook PowerShell block does not parse' }
+        # The one existing mention (H-0 item 6, a status note that the A4 must not live there) is unchanged; no A4
+        # block names the development machine.
+        Assert-True (([regex]::Matches([System.IO.File]::ReadAllText($script:RunbookPath), '(?i)development machine')).Count -eq 1) 'the runbook adds a development-machine mention'
+        foreach ($k in @('# [od7-settings]', '# [od7-lib]', '# [od7-mp]', '# [od7-mr]')) { Assert-True (-not ((Get-RunbookBlock $k) -match '(?i)development|dev machine|dev-machine')) "runbook block '$k' names the development machine" }
+    }
 } finally {
     # Remove every test key and synthetic world; nothing is retained.
     $removed = $false
@@ -1414,7 +1951,7 @@ $pass = @($script:Results | Where-Object { $_.Status -eq 'PASS' }).Count
 $fail = @($script:Results | Where-Object { $_.Status -eq 'FAIL' }).Count
 $notRun = @($script:Results | Where-Object { $_.Status -eq 'NOT RUN' }).Count
 $kgInfo = if ($script:Kg) { $script:Kg } else { 'not available' }
-Write-Output ("A4-V1, A4-V2A and A4-V2B-1 tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
+Write-Output ("A4-V1, A4-V2A, A4-V2B-1 and A4-V2B-2 tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
 if ($Only) { Write-Output 'FILTERED RUN (-Only): not a full acceptance run.' }
 if ($fail -gt 0) { exit 1 }
 if ($notRun -gt 0 -or $Only) { exit 2 }

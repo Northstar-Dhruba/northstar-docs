@@ -231,6 +231,12 @@ None is approved. Each is recommended for inclusion in the A4-P4 V1 baseline, wi
 
 These are proposed; none is made here.
 
+*Update, 2026-12-13 (A4-V2B-2):* made, fail-closed ([A4-V1 verifier record, section 14](Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#14-a4-v2b-2-fail-closed-runbook-integration); [register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)). Differences from the table below:
+- **MP7** is unchanged: V12 is not implemented.
+- **MR1** keeps `$A4RecordConfirmation` as an executor-recorded reference; the run-start A4 gate is the authority check.
+- **Appendix A4** records the gate evidence; the signed record contract stays in the package.
+- **Section 19** STOP rows are grouped, rather than one per code.
+
 | Runbook place | Change |
 | --- | --- |
 | Section 27.2 settings | Keep `$A4ManifestSha256`, `$A4DatabaseSha256` and the others as **class C** inputs, for display and cross-check only. Add the request fields: `$A4RuntimeDir` and the copy paths, `$SshKeygenPath`, `$CandidateDatabaseSha256` |
