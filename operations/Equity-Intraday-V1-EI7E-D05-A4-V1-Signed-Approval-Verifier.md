@@ -11,6 +11,7 @@
 | Result on the engineering machine | 90 of 90 tests PASS (section 8). **Synthetic records and test-only keys only.** No physical security key, no PARADOX, no custody and no runbook integration was tested |
 | Production outcome | In A4-V1 the production policy can end at most **NOT_AUTHORIZED**, never VERIFIED: no production authority for the trust anchor or the current-approval reference is established (section 4) |
 | D05-R; D05-X; D1; V1 | D05-R **DRAFT — NOT AUTHORIZED**. D05-X, D1 and V1 **NOT AUTHORIZED** |
+| *Update, 2026-12-20, A4-V3A* | **Owner-signed authority statement, synthetically verified** (section 15; [register section 46](../product/Equity-Intraday-V1-EI7-Decision-Register.md#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)). A new, separate module, `NorthstarA4Authority.psm1`, verifies `northstar-a4-authority@1` statements against a TEST-ONLY trust anchor. This module, the preflight module and the runbook are **unchanged, byte for byte**. Production stays **NOT_AUTHORIZED**. The suite holds 224 cases: the 179 earlier ones and 45 A4-V3A cases |
 | *Update, 2026-12-13, A4-V2B-2* | **Wired into the D05 runbook, fail-closed** (section 14; [register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)). Every A4 procedure asks the production preflight at run start and before every manifest use, and STOPs while the production authority is UNAVAILABLE. This module is unchanged. The suite holds 179 cases: the 150 earlier ones and 29 runbook integration cases. *T32 correction:* a run-start A4 refusal now comes before the run folder and any Docker call (section 14.9) |
 | *Update, 2026-12-13, A4-V2B-1* | **P4-1 epoch-aware revocation and recovery is synthetically implemented** in this module and the A4-V2A preflight (section 13; [register section 44](../product/Equity-Intraday-V1-EI7-Decision-Register.md#44-a4-v2b-1-synthetic-implementation-of-p4-1-epoch-aware-revocation-and-recovery-2026-12-13)). The suite holds 150 cases: 90 A4-V1, 30 A4-V2A and 30 A4-V2B-1. Production stays **NOT_AUTHORIZED** |
 | *Update, 2026-12-13* | The suite now also holds 30 A4-V2A cases (120 in all); this module is unchanged. The authority boundary, the test-only preflight and the A4-P4 and A4-P11 proposals are in the [A4-V2A note](Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md) |
@@ -36,6 +37,7 @@
 12. [Future integration responsibilities](#12-future-integration-responsibilities)
 13. [A4-V2B-1: epoch-aware revocation and recovery](#13-a4-v2b-1-epoch-aware-revocation-and-recovery)
 14. [A4-V2B-2: fail-closed runbook integration](#14-a4-v2b-2-fail-closed-runbook-integration)
+15. [A4-V3A: owner-signed authority statement and trust verification](#15-a4-v3a-owner-signed-authority-statement-and-trust-verification)
 
 ## 1. Scope
 
@@ -57,6 +59,7 @@
 | File | Role |
 | --- | --- |
 | `operations/equity-d05-a4-verifier/NorthstarA4Verifier.psm1` | The verifier module, Windows PowerShell 5.1. Pure ASCII. Importing it defines functions and constants only |
+| `operations/equity-d05-a4-verifier/NorthstarA4Authority.psm1` | *Added 2026-12-20 (A4-V3A; section 15).* The authority-statement verifier. Pure ASCII. Not imported by the preflight module or the runbook |
 | `operations/equity-d05-a4-verifier/tests/Invoke-NsA4VerifierTests.ps1` | The synthetic acceptance harness. Self-contained: no Pester or other module is required |
 | This document | Interface, trust boundaries, results and coverage |
 
@@ -722,3 +725,252 @@ Changed or added cases:
 - **Why it stays PARTIAL:** the verified path runs only under the harness double, because production cannot return VERIFIED. That is the limitation that keeps A4-T31 PARTIAL.
 
 **Host prerequisite.** `$A4PreRunWorkRoot` is a new, mandatory A1 host directory. Its requirements are recorded in runbook section 27.13; its PARADOX path, owner and access control are **PENDING**. HP1 to HP8 do not create it. The run library does not yet check its access-control entry set: that is an open item, caught today only by host-preparation evidence.
+
+## 15. A4-V3A: owner-signed authority statement and trust verification
+
+*Added 2026-12-20* ([register section 46](../product/Equity-Intraday-V1-EI7-Decision-Register.md#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)). This section records the synthetic implementation of the owner's conditional A4-P11 design direction.
+
+| Label | Status |
+| --- | --- |
+| A4-P4 and A4-P11 | **DESIGN DIRECTION APPROVED** (2026-12-20, conditional) |
+| The authority-statement verifier | **SYNTHETIC IMPLEMENTATION VERIFIED**: synthetic statements and TEST-ONLY trust inputs only |
+| Production authority | **NOT ESTABLISHED**. No production trust anchor, current-evidence source or high-water store exists |
+| Host evidence | **PENDING** |
+| Execution | **NOT AUTHORIZED** |
+
+**What changed.**
+- **Added:** one module, `NorthstarA4Authority.psm1`, and 45 cases (`A4V3A-01` to `A4V3A-45`).
+- **Unchanged, byte for byte:** `NorthstarA4Verifier.psm1` (SHA-256 `a133c8ad…aa95b13`), `NorthstarA4Preflight.psm1` (`9bf4f6e3…c999f38d`) and the runbook. A4V3A-41 checks both module hashes against the merged base, `9298227`.
+- **Reuse.** The new module calls the verifier's byte-exact helpers unchanged, in the verifier's own module scope:
+  - one-read input bytes; the canonical line rules;
+  - SSHSIG armour; key-blob fingerprints;
+  - held per-run copies;
+  - the BOM-safe `ssh-keygen` call and its output checks.
+
+  No canonicalization or SSHSIG logic is duplicated.
+
+### 15.1 Contract reconciliation
+
+"Pending" means not owner-approved. Nothing here approves a pending item.
+
+| Decision | Existing behaviour | Proposed baseline | Owner approval | A4-V3A consequence | Blocking uncertainty |
+| --- | --- | --- | --- | --- | --- |
+| A4-P4 V1 baseline: schemas, EB1–EB7, TA2–TA7, V1–V11, V13, V14 | The merged A4-V1 contract | That contract, as the V1 baseline | **Direction approved 2026-12-20**, subject to IC-by-IC reconciliation | No signed-record format changes. The statement is a new, separately versioned object | IC-1 to IC-15 and IC-18 to IC-22 are still pending |
+| P4-1 epoch-aware revocation and recovery | Implemented (A4-V2B-1) | — | **APPROVED 2026-12-13** | Preserved. Authority keys use the same lifecycle, counted in statement revisions (AS-4) | None |
+| P4-2 V12 custody and the reference chain | Not implemented | Section 14.6 | Pending | None. The interface is recorded in section 15.7 | **Yes**: blocks production |
+| IC-1, IC-2, IC-3, IC-9, IC-10, IC-19 | Implemented | Accept (A4-V2A note, section 3; section 13.9) | Pending | Unchanged | None (format only, or stricter) |
+| IC-4 no production authority kind | `$script:ProductionAuthorityKinds` is empty | Accept until A4-P11 | Pending | Preserved. The new module also has no production class or source (`$script:ProductionClasses` and `$script:ProductionSources` are empty) | Needs production trust-anchor bootstrap and host custody |
+| IC-5, IC-7, IC-8, IC-11 (seam cap, timeout, preamble-free stdin, bounds) | Implemented | Accept | Pending | Reused unchanged for statements. One choice is added: a chain of at most 256 statements | None |
+| IC-6 one success line, empty stderr | Implemented | Accept provisionally | Pending | Reused unchanged | **Yes**: HE-5, the real security-key output |
+| IC-12 key-states format 2 | Implemented (PROPOSED) | Accept | Pending | **A statement binds only format-2 key states** (AS-2). Version-1 states are refused (`BINDING_MISMATCH`) | **Yes**: changes authority semantics. This stays TEST-ONLY until IC-12 and AS-2 are approved |
+| IC-13, IC-14, IC-15, IC-21, IC-22 | Implemented (PROPOSED) | Accept | Pending | Analogues for authority keys and revisions: AS-4, AS-5 and AS-6 | **Yes**, as for IC-12 |
+| IC-16 compromise recovery opens a new epoch | Implemented | — | **APPROVED 2026-12-13** | Preserved. A compromised authority key in the anchor epoch quarantines every statement (`AUTHORITY_QUARANTINED`). Recovery is only through a new anchor epoch | None |
+| IC-17 every epoch change needs re-approval | Implemented (V8) | — | **APPROVED 2026-12-13** | Enforced twice: statement chain (`REAPPROVAL_REQUIRED`) and V8 (`APPROVAL_NOT_CURRENT`), A4V3A-30 | None |
+| IC-18 transition proof of possession; cause preconditions | Implemented (PROPOSED) | Accept | Pending | Unchanged for records. The authority anchor has **no** cause preconditions | **Yes**: the authority-epoch causes are open (AS-6) |
+| IC-20 epoch-aware high-water | Implemented (PROPOSED) | Accept | Pending | Extended: statement revision and SHA-256, anchor revision and SHA-256 | **Yes**: the protected store (PA-3) does not exist |
+| A4-P11 production authority | Resolver UNAVAILABLE | PA-1 to PA-6 (A4-V2A note, section 5) | **Direction approved 2026-12-20**, conditional | PA-1, PA-2 and PA-4 implemented synthetically. PA-3 is modelled as a TEST-ONLY input. PA-5 and PA-6 are unchanged | **Yes**: section 15.8 |
+
+### 15.2 Authority statement contract (PROPOSED: AS-1)
+
+**Form:**
+- the file `<statement-id>.a4s.txt`, with a detached SSHSIG `<file>.sig`;
+- namespace **`northstar-a4-authority@1`**, never valid in the record, current or receipt namespace;
+- principal `northstar-owner`.
+
+**Canonical rules.** Those of package section 5.2, enforced by the verifier's own helpers:
+- ASCII 0x20 to 0x7E and LF only: no BOM, CR or tab;
+- a final LF, and no empty line;
+- `<key> <value>`, with exactly one space;
+- at most 8 KiB;
+- no missing, extra, repeated or reordered field;
+- no default for any field. Any deviation is refused, never normalized.
+
+The format line is `northstar-a4-authority 1`. Then, in order:
+
+| # | Field | Value | Reuses |
+| --- | --- | --- | --- |
+| 1 | `statement-id` | `a4s-<YYYYMMDD>-<NNN>` | — |
+| 2 | `authority-revision` | Integer ≥ 1; exactly one more than the previous statement | The key-states format-2 `authority-revision` and the preflight `AuthorityRevision` (AS-2) |
+| 3 | `previous-statement-sha256` | The exact SHA-256 of the previous statement; `none` exactly at revision 1 | — |
+| 4 | `status` | `AUTHORIZED` or `WITHDRAWN`, explicit | — |
+| 5–8 | `target`, `environment`, `scope`, `approver-principal` | The same fixed literals as `APPROVAL` | Record schema |
+| 9 | `signing-key-fingerprint` | The authority key; it must equal the key `ssh-keygen` reports | Record schema |
+| 10 | `issued-utc` | Validated, **never compared**: no time establishes freshness | Record schema |
+| 11 | `decision-reference` | The owner approval identity | Preflight `DecisionReference` |
+| 12 | `a1-reference` | The exact A1 | `APPROVAL` field 15 |
+| 13, 14 | `trust-epoch`; `epoch-transition-record-sha256` | The record trust epoch; its EPOCH-TRANSITION SHA-256, or `none` exactly in epoch 1 | Key-states format 2; preflight `EpochTransitionEvidence` |
+| 15, 16 | `allowed-signers-sha256`; `key-states-sha256` | The permitted record signer keys and states | TA2; preflight fields |
+| 17, 18 | `current-reference-sequence`; `current-reference-sha256` | The current reference | Package section 5.6; V8 |
+| 19, 20 | `current-approval-id`; `current-record-sha256` | The current approval; `none` only with `WITHDRAWN` | Reference fields 5 and 6 |
+| 21 | `s1-run-id` | The applicable candidate's RUN_ID | `APPROVAL` field 16 |
+| 22, 23 | `manifest-sha256`; `database-sha256` | The manifest and database identity | `APPROVAL` fields 24 and 27 |
+| 24, 25 | `verifier-module-sha256`; `preflight-module-sha256` | The required verification provenance: the loaded modules must have these hashes | Runbook A1 module hashes (lower case here, EB7) |
+
+**Cross-field rules:**
+- `previous-statement-sha256` is `none` exactly at revision 1;
+- `epoch-transition-record-sha256` is `none` exactly in epoch 1;
+- `current-approval-id` and `current-record-sha256` are both `none` or both set;
+- `AUTHORIZED` requires an approval, and `WITHDRAWN` requires `none`.
+
+A4V3A-41 checks that every overlapping field uses the verifier's exact pattern or literal.
+
+### 15.3 Trust-anchor model
+
+**The anchor is a separate typed input,** `Northstar.A4.AuthorityTrustAnchor`. A statement never names, adds or re-states an authority key. The per-run `allowed_signers` given to `ssh-keygen` is built **from the anchor's own lines**, not from any file.
+
+| Element | Rule |
+| --- | --- |
+| Signer lines | Exactly `northstar-owner namespaces="northstar-a4-authority@1" <type> <blob>`. Another principal or namespace, or any option (`cert-authority`, `valid-before`), is refused. So are a duplicate key, more than 16 keys, and a blob whose embedded type differs |
+| Key states (AS-4) | `key <fp> epoch <e> type <type> <ACTIVE \| RETIRED <r> \| REVOKED <r> \| COMPROMISED <r\|none>>`. Boundaries are statement revisions. The type is pinned per key, so an algorithm substitution is refused. Unknown states, unbounded or leading-zero boundaries, and missing or extra states are refused |
+| Types | Under the TestOnly policy, the verifier's security-key and software test types. Under the production policy, the two security-key types only. `ssh-rsa` is never accepted |
+| Revision, epoch | `AnchorRevision` (authenticated, monotonic); `TrustEpoch`; `EpochOpenedAtRevision`; `EpochTransitionRecordSha256`. Epoch 1 opens at revision 1 with `none` |
+| Identity | The SHA-256 of the anchor's canonical serialization (`northstar-a4-authority-anchor 1`), reported and compared with the high-water |
+| Provenance | `Class`, `Source` and `Evidence`. The sources `CANDIDATE`, `AUTHORITY-STATEMENT`, `EXECUTOR-SETTINGS`, `WRITABLE-FILE`, `GIT-CHECKOUT` and `ONEDRIVE-SYNC` are always refused. The TestOnly policy accepts only class `TEST-ONLY-SIMULATED` from `TEST-FIXTURE`. The production policy refuses every test-only input (`TEST_ONLY_TRUST_REFUSED`), and no production class or source exists |
+
+**Constructors.** Only TEST-ONLY constructors exist: `New-NsA4TestOnlyAuthorityTrustAnchor`, `-CurrentEvidence` and `-HighWater`. No production trust-anchor bootstrap is implemented.
+
+### 15.4 Authentication and freshness
+
+`Invoke-NsA4AuthorityStatementVerification -Request -StatementPaths -StatementSignaturePaths -TrustAnchor -CurrentEvidence -HighWater [-PriorInventory] [-Policy Production|TestOnly] [-ProcessRunner]`:
+- it returns a typed `Northstar.A4.AuthorityStatementResult` and never throws;
+- `Authorized` is always `$false`;
+- the default policy is `Production`.
+
+| Step | Checks |
+| --- | --- |
+| AS1 | Inputs present and typed; the request; statement and signature pairs (≤ 256); `ssh-keygen` at the absolute path; the work root |
+| AS2 | The trust anchor (section 15.3) |
+| AS3 | The current evidence and the high-water: provenance and form. Trust-anchor continuity: anchor epoch and revision not below the high-water; the same revision with a different SHA-256 is a substitution; a recovery epoch cannot open at or below a recorded revision; the evidence not below the high-water |
+| AS4 | One read of every input; the canonical form and schema of every statement; signature armour |
+| AS5 | The signer must be an anchor key (`SIGNER_UNTRUSTED`), checked before `ssh-keygen`. Then `ssh-keygen -Y verify -f <anchor copy> -I northstar-owner -n northstar-a4-authority@1 -s <copy>`, with the exact bytes on the base stream. Then the verifier's fingerprint, principal, type and single-line checks |
+| AS6 | Quarantine if the anchor epoch holds a compromised key. Per statement: its epoch is not above the anchor epoch, and it matches the anchor's opening revision and transition; the key's epoch equals the statement's; the revision boundaries hold. The current statement must be signed by an `ACTIVE` key |
+| AS7 | Consecutive revisions, exact SHA-256 links, epochs advancing by at most one with a new transition, re-approval on an epoch change (IC-17) |
+| AS8 | **Freshness.** Against the high-water: no lower revision or epoch; the chain reaches back to it; the statement at its revision has its SHA-256. Against the current evidence: exactly its revision and SHA-256. Older is a replay, newer is premature, and the same revision with a different SHA-256 is a conflict |
+| AS9 | `WITHDRAWN` authorizes nothing. Binding to the request: A1, RUN_ID and database SHA-256. The record `allowed_signers`, key states, reference and presented approval must have the bound SHA-256 values. The key states must be format 2 at the same revision, epoch and transition. The loaded verifier and preflight modules must match |
+| AS10 | The inventory; `PriorInventory` equality (RT-1, each use); the held copies |
+| GATE | TestOnly: `AUTHORITY_VERIFIED_TEST_ONLY`, with the 24 preflight values and a proposed high-water, which is **never written**. Production: `AUTHORITY_UNAVAILABLE` / `PRODUCTION_AUTHORITY_UNAVAILABLE` |
+
+**Outcomes:**
+
+| Outcome | Codes |
+| --- | --- |
+| `AUTHORITY_UNAVAILABLE` | `PRODUCTION_AUTHORITY_UNAVAILABLE`, `TRUST_ANCHOR_MISSING`, `CURRENT_EVIDENCE_MISSING`, `HIGH_WATER_MISSING`, `INPUT_MISSING`, `TOOL_UNAVAILABLE`, `VERIFIER_PROCESS_FAILED` |
+| `AUTHORITY_UNTRUSTED` | `TRUST_ANCHOR_UNTRUSTED`, `TEST_ONLY_TRUST_REFUSED`, `TRUST_ANCHOR_INVALID`, `TRUST_ANCHOR_SUBSTITUTED`, `EVIDENCE_UNTRUSTED`, `KEY_TYPE_NOT_PERMITTED`, `SIGNER_UNTRUSTED`, `SIGNER_MISMATCH`, `KEY_TYPE_MISMATCH`, `KEY_STATE_REFUSED`, `KEY_EPOCH_MISMATCH`, `AUTHORITY_QUARANTINED`, `EPOCH_UNAUTHORIZED` |
+| `AUTHORITY_STALE` | `AUTHORITY_STALE`, `ROLLBACK_DETECTED` |
+| `AUTHORITY_INVALID` | Every other code, including any unknown one: `ENCODING_INVALID`, `SCHEMA_INVALID`, `SIGNATURE_INVALID`, `VERIFIER_OUTPUT_UNEXPECTED`, `CHAIN_INVALID`, `BINDING_MISMATCH`, `PROVENANCE_MISMATCH`, `AUTHORITY_WITHDRAWN`, `REAPPROVAL_REQUIRED`, `REQUEST_INVALID`, `INPUT_INVALID`, `SUBSTITUTION_DETECTED`, `INTERNAL_ERROR` |
+
+### 15.5 Epoch and recovery compatibility
+
+- **P4-1 rules 1 to 8** apply to authority keys, counted in statement revisions:
+  - retirement and prospective revocation keep earlier statements auditable (A4V3A-24, A4V3A-44);
+  - compromise quarantines the anchor epoch (A4V3A-25);
+  - historical statements stay in the chain, reported as `audit-AUDITABLE` or `audit-QUARANTINED` and `head-YES` or `head-NO`. History is never current authorization.
+- **No self-authorized epoch:**
+  - only the anchor opens an epoch, at its `EpochOpenedAtRevision` and with its transition SHA-256;
+  - a statement declaring another epoch is `EPOCH_UNAUTHORIZED`;
+  - an old-epoch key signing in the new epoch is `KEY_EPOCH_MISMATCH` (A4V3A-28).
+- **Owner-controlled recovery (TEST-ONLY), A4V3A-29.** A new anchor revision and epoch, and a new authority key. The record world recovers too (`Get-RecoverySpec`), and the composed preflight passes. Recovery never resets the revision or the high-water (A4V3A-27):
+  - no anchor rollback;
+  - no reopening of recorded revisions;
+  - no unauthenticated source or class.
+- **IC-16 and IC-17** are preserved (section 15.1). The statements are also checked against the unchanged epoch-aware verifier, through `Invoke-NsA4TestOnlyAuthorityPreflight` (A4V3A-03, -15, -16, -29, -30).
+
+### 15.6 Resolver integration and production boundary
+
+- **The composition.** `Invoke-NsA4TestOnlyAuthorityPreflight` maps a verified statement to exactly the 24 `$script:AuthorityFields` (section 14.4).
+  - **Mapping.** The signer and key-state lines are the bytes whose SHA-256 the statement binds. The high-water fields come only from the high-water input.
+  - **Destination.** The values go to the unchanged `Invoke-NsA4TestOnlyPreflight` as a TEST-ONLY-SIMULATED authority.
+  - **Limits.** Its best outcome is `VERIFIED_TEST_ONLY`, with `MayProceed = $false`. It has no policy parameter.
+- **Unchanged.** `Resolve-NsA4ProductionAuthority` stays UNAVAILABLE, and `Invoke-NsA4Preflight` and `Assert-NsA4Preflight` stay NOT_AUTHORIZED / STOP. The runbook gate is unchanged too.
+- **Not wired in.** Neither the preflight module nor the runbook refers to the new module (A4V3A-41). With the new module next to the reviewed modules, an A4 procedure still STOPs `PRODUCTION_AUTHORITY_UNAVAILABLE` before any run folder or Docker call (A4V3A-45).
+- **No bypass.** The module has no environment-variable, argument, file or hook bypass, and reads no environment variable (A4V3A-41).
+
+### 15.7 V12 and custody: required interface
+
+A signed statement **establishes no custody**. V12 stays unimplemented (P4-2). A future slice must:
+1. add `authority-statement-sha256` and `authority-revision` to the signed custody receipt (`northstar-a4-receipt@1`);
+2. require the receipt to name the verified head statement, and its bundle to contain the statement chain from the high-water;
+3. keep the Personal Vault read-back (`readback-source CLOUD-WEB`) and the independent recovery medium as separate prerequisites. A statement never stands in for them.
+
+No OneDrive record was read, written or uploaded. No cloud credential or token is in any module.
+
+### 15.8 Results
+
+Engineering machine, 2026-12-20: Windows PowerShell 5.1.26100.10229 and OpenSSH_for_Windows_9.5p2. This is **not** PARADOX evidence.
+
+| Run | Result |
+| --- | --- |
+| A. Child process; console input UTF-8 **with** BOM | **224 total, 224 PASS, 0 FAIL, 0 NOT RUN**; exit 0 |
+| B. Console input **without** BOM | **224 total, 224 PASS, 0 FAIL, 0 NOT RUN**; exit 0 |
+| C. `ssh-keygen` unavailable | 224 total, **27 PASS, 0 FAIL, 197 NOT RUN**; exit 2: a limitation, not a full run. The 27: the 18 of section 14.7, and A4V3A-27, -31, -32, -33, -35, -36, -37, -41 and -43 (mock, synthetic-key and static) |
+
+- **Composition.** The 179 earlier cases are preserved, with identifiers, expectations and fixtures unchanged. 45 `A4V3A-*` cases are added.
+  - **How the 179 count.** 178 are declared through `Invoke-Case`. The 179th is the cleanup result `A4V1-90`, which the harness's `finally` block records directly, after every case has run.
+  - **How the 224 count.** 178 + 45 `Invoke-Case` cases, plus `A4V1-90`.
+- **Side effects.** No test directory was left. `~/.ssh` was absent before and after, and the `ssh-agent` service stayed Stopped and Disabled.
+
+**Mutation check.** Scratch copies of the new module, each disabling one control, were run against the guarding cases. The repository was not written. All 22 mutations were caught.
+- **First pass.** The first pass missed three of them: the replay revision, the revoked boundary and the ACTIVE-head check. In each, a second control returned the same code and step.
+- **Isolation.** A4V3A-17, -21, -24 and -44 now assert the specific refusal, with isolating fixtures, and the three are caught. Defence in depth stays: each control is now also shown alone.
+
+| Control disabled | Caught by |
+| --- | --- |
+| Signer is an anchor key; signer `ACTIVE`; key epoch | A4V3A-08; A4V3A-44; A4V3A-28 |
+| Current evidence revision; current evidence SHA-256 | A4V3A-17, -21; A4V3A-18 |
+| High-water revision; high-water statement conflict | A4V3A-21; A4V3A-18 |
+| Anchor substitution; recovery reopening revisions | A4V3A-26; A4V3A-27 |
+| Epoch not authenticated by the anchor; re-approval (IC-17) | A4V3A-28; A4V3A-30 |
+| Statement hash link | A4V3A-20 |
+| TestOnly class and source; forbidden sources; test-only refusal in production | A4V3A-27, -31; A4V3A-27; A4V3A-31, -42 |
+| Revoked boundary; compromise quarantine; type pinning | A4V3A-24; A4V3A-25; A4V3A-36 |
+| A1 binding; key-states binding; verifier module provenance | A4V3A-13; A4V3A-39; A4V3A-39 |
+| Success outside the TestOnly gate | A4V3A-41 |
+
+**Remaining production prerequisites.** None is met by this slice:
+1. A production trust-anchor source and its host custody: who publishes the anchor, where, and how PARADOX reads it without trusting a writable file, a Git checkout or OneDrive.
+2. A production current-evidence source, and the protected high-water store of PA-3, with the account-model evidence of the A4-V2A note, section 5, items 1 to 3.
+3. Owner decisions:
+   - IC-12 to IC-15 and IC-18 to IC-22;
+   - AS-1 to AS-12 (section 15.10);
+   - P4-2.
+4. HE-1 to HE-6 with a TEST security key, including the real success line (IC-6).
+5. Procurement and enrollment (A4-P12), and the decision whether the authority keys are the record-signing keys (AS-12).
+6. V12 (section 15.7).
+7. A reviewed slice that enables a production class and source, and the resolver.
+
+### 15.9 Coverage changes (package section 11)
+
+Nine scenarios are added, A4-T70 to A4-T78, each **VERIFIED — A4-V3A verifier scope**:
+- synthetic statements and TEST-ONLY trust anchors, evidence and high-waters only;
+- **not** production authority, host, hardware or custody evidence.
+
+No existing status changes.
+
+| Scenario | Owning tests |
+| --- | --- |
+| A4-T70 Valid statement against an independent trust anchor | 01, 02 |
+| A4-T71 Authenticity and exact bytes | 04, 05, 06, 07, 09, 10, 11, 12, 33, 43 |
+| A4-T72 Trust-anchor independence and form | 05, 06, 07, 08, 26, 27, 35, 36, 37 |
+| A4-T73 Freshness: current evidence, high-water, replay, conflict, timestamps | 02, 17, 18, 21, 22, 23, 34, 37, 40 |
+| A4-T74 Statement chain integrity | 02, 19, 20 |
+| A4-T75 Bindings and explicit status | 13, 14, 15, 16, 38, 39 |
+| A4-T76 Authority key lifecycle, epochs and recovery | 23, 24, 25, 26, 27, 28, 29, 30, 44 |
+| A4-T77 Production fail-closed; no test-only leak | 31, 32, 41, 42, 45 |
+| A4-T78 Composition with the unchanged epoch-aware verifier | 03, 15, 16, 29, 30 |
+
+### 15.10 Implementation choices (PROPOSED; part of A4-P4 and A4-P11)
+
+| # | Choice |
+| --- | --- |
+| AS-1 | The statement contract of section 15.2 |
+| AS-2 | `authority-revision` is one identity: the statement's, the key-states format-2 value and the preflight `AuthorityRevision`. A statement therefore binds format-2 key states only |
+| AS-3 | A separate authority anchor whose lines carry only `northstar-a4-authority@1`. The record anchor's TA4 line is unchanged |
+| AS-4 | Authority key states by statement revision, each with a pinned type and an epoch |
+| AS-5 | The chain starts at revision 1, or at or below the high-water revision; it is gapless and linked, with at most 256 statements |
+| AS-6 | An authority epoch opens only by the anchor, at its revision and with its transition SHA-256. It has no cause preconditions (open) |
+| AS-7 | Freshness: exactly the current evidence's revision and SHA-256, never below the high-water. No time is compared |
+| AS-8 | `WITHDRAWN` as an explicit, current status that authorizes nothing |
+| AS-9 | The record signer and key-state lines are taken from the bytes whose SHA-256 the signed statement binds |
+| AS-10 | The verification provenance is the verifier and preflight module SHA-256 values |
+| AS-11 | The outcome classes of section 15.4 |
+| AS-12 | **OPEN.** Whether the authority keys are the record-signing hardware keys. The tests use separate TEST-ONLY authority keys |

@@ -10,6 +10,7 @@
 | Production | **Always NOT_AUTHORIZED.** The production authority resolver is **UNAVAILABLE** until A4-P11 is approved and host protection is demonstrated (section 5) |
 | Results | **120 of 120 PASS**: the 90 A4-V1 cases plus 30 A4-V2A cases, on the engineering machine, synthetic only (section 6) |
 | Decisions | **None made here.** A4-P4 and A4-P11 resolutions are **PROPOSED** (sections 2 and 5); IC-1 to IC-11 are reconciled, not approved (section 3). *2026-12-13:* the owner **APPROVED P4-1** only: epoch-aware key revocation and recovery ([register section 43](../product/Equity-Intraday-V1-EI7-Decision-Register.md#43-p4-1-approved-epoch-aware-a4-key-revocation-and-recovery-2026-12-13); section 9). A4-P4 otherwise, and A4-P11, stay **PENDING** |
+| *Update, 2026-12-20* | The owner **conditionally approved the design directions** of A4-P4 and A4-P11 ([register section 46](../product/Equity-Intraday-V1-EI7-Decision-Register.md#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)). A4-V3A implements PA-1, PA-2 and PA-4 synthetically, in a separate module ([verifier record, section 15](Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification)). This module and the resolver are **unchanged**: production is still **NOT_AUTHORIZED** |
 
 **Contents:**
 1. [Contract reconciliation](#1-contract-reconciliation)
@@ -127,6 +128,12 @@ None is approved. Each is recommended for inclusion in the A4-P4 V1 baseline, wi
 ## 5. A4-P11: proposed production boundary
 
 **PROPOSED — NOT APPROVED.** The production resolver stays UNAVAILABLE until this is decided and evidenced.
+
+*Update, 2026-12-20.* The owner **conditionally approved this direction** ([register section 46](../product/Equity-Intraday-V1-EI7-Decision-Register.md#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)). The text below is not rewritten. A4-V3A ([verifier record, section 15](Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification)):
+- **PA-1, PA-2, PA-4:** implemented, synthetically. PA-1's namespace stays out of TA4's record anchor line: the statement has its own trust anchor (AS-3).
+- **PA-3:** modelled as a TEST-ONLY input. No store exists.
+- **PA-5, PA-6:** unchanged.
+- **Host protection evidence, items 1 to 6:** still **PENDING**.
 
 **The problem.** Signatures prove authenticity, not freshness. Every older reference and authority statement stays validly signed for ever. A production authority therefore needs a freshness anchor that the deployment account can neither substitute nor roll back.
 

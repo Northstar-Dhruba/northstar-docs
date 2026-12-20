@@ -1,8 +1,9 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    A4-V1, A4-V2A, A4-V2B-1 and A4-V2B-2 synthetic acceptance tests for NorthstarA4Verifier.psm1,
-    NorthstarA4Preflight.psm1 and (A4-V2B-2) the D05 runbook's A4 gate. TEST-ONLY.
+    A4-V1, A4-V2A, A4-V2B-1, A4-V2B-2 and A4-V3A synthetic acceptance tests for NorthstarA4Verifier.psm1,
+    NorthstarA4Preflight.psm1, (A4-V2B-2) the D05 runbook's A4 gate and (A4-V3A) NorthstarA4Authority.psm1.
+    TEST-ONLY.
 
 .DESCRIPTION
     Every key, record, reference, manifest and signature used here is synthetic and TEST-ONLY.
@@ -18,6 +19,10 @@
       Futures) into scripts run in fresh Windows PowerShell 5.1 processes. Production authority stays
       UNAVAILABLE; cases that need a VERIFIED result use a HARNESS-ONLY double of Assert-NsA4Preflight
       that exists only in those composed test scripts.
+    - A4-V3A (A4V3A-*): owner-signed authority statements (NorthstarA4Authority.psm1), signed in
+      northstar-a4-authority@1 with separate TEST-ONLY authority keys, verified against TEST-ONLY trust
+      anchors, current evidence and high-waters, and composed with the unchanged test-only preflight. No
+      production trust anchor, evidence source or authority is created; production stays fail-closed.
 
     Exit code: 0 when every test ran and passed; 1 when any test failed; 2 when any test could not
     run (for example, ssh-keygen unavailable). A NOT RUN test is never counted as a pass.
@@ -44,6 +49,10 @@ Import-Module $modulePath -Force
 $script:Mod = Get-Module NorthstarA4Verifier
 $preflightPath = Join-Path (Split-Path -Parent $here) 'NorthstarA4Preflight.psm1'
 Import-Module $preflightPath -Force
+$authorityPath = Join-Path (Split-Path -Parent $here) 'NorthstarA4Authority.psm1'
+Import-Module $authorityPath -Force
+$script:AuthMod = Get-Module NorthstarA4Authority
+$script:PreMod = Get-Module NorthstarA4Preflight
 
 if (-not $SshKeygenPath) { $c = Get-Command ssh-keygen.exe -ErrorAction SilentlyContinue; if ($c) { $SshKeygenPath = $c.Source } }
 $script:Kg = if ($SshKeygenPath -and [System.IO.File]::Exists($SshKeygenPath)) { $SshKeygenPath } else { $null }
@@ -823,6 +832,182 @@ $script:RbUnchangedBlocks = [ordered]@{
     '# [od9-verify]' = '43c2258ff1834efa407ac5363f83def6625247907700c9b90d16217e837a9035'
 }
 
+# --- A4-V3A authority-statement helpers ------------------------------------------------------------------
+# Authority statements are signed with separate TEST-ONLY authority keys in northstar-a4-authority@1. The trust anchor,
+# the current evidence and the high-water are TEST-ONLY-SIMULATED objects: no production source exists for any of them.
+
+$script:VerifierSha = Get-Sha ([System.IO.File]::ReadAllBytes($modulePath))
+$script:PreflightSha = Get-Sha ([System.IO.File]::ReadAllBytes($preflightPath))
+# The merged base (northstar-docs 9298227) of the modules this slice must leave byte-identical.
+$script:BaseVerifierSha = 'a133c8ad4af94108ed4b1fd12bcb712326ba5005ec0f8b41044212c42aa95b13'
+$script:BasePreflightSha = '9bf4f6e301dc9b662065c0e285a9247f5df5235a9db7431c60e656f9c999f38d'
+
+function Get-V2SpecRev {
+    # One trust epoch, key-states format 2, at the given authority revision (the statement revision it is bound to).
+    param([int]$Revision = 1, $Owner = $script:K['Owner'], $Backup = $script:K['Backup'])
+    return @{ TrustState = @{ Revision = $Revision; Epochs = @(@{ E = 1; First = 1; Cause = 'GENESIS'; Rev = 1 })
+              Keys = @(@{ Key = $Owner; E = 1; State = 'ACTIVE' }, @{ Key = $Backup; E = 1; State = 'ACTIVE' }) }
+              Records = @(@{ Id = 'a4-20261213-001'; Key = $Owner }); Reference = @{ Key = $Owner } }
+}
+
+function Get-AuthSignerLine { param($Key, [string]$Principal = 'northstar-owner', [string]$Ns = 'northstar-a4-authority@1')
+    return ('{0} namespaces="{1}" {2} {3}' -f $Principal, $Ns, $Key.Type, $Key.Blob) }
+function Get-AuthStateLine { param($Key, [int]$E = 1, [string]$State = 'ACTIVE', [string]$Type)
+    if (-not $Type) { $Type = $Key.Type }
+    return ('key {0} epoch {1} type {2} {3}' -f $Key.Fingerprint, $E, $Type, $State) }
+
+function New-AuthAnchor {
+    # Keys: list of @{ Key; E; State }. Every other field explicit, with test defaults for one epoch.
+    param([object[]]$Keys, [string]$Revision = '1', [string]$Epoch = '1', [string]$Opened = '1', [string]$Transition = 'none',
+          [string[]]$SignerLines, [string[]]$StateLines, [string]$Source = 'TEST-FIXTURE', [string]$Principal = 'northstar-owner', [string]$Evidence = 'TEST-ONLY simulated owner trust-anchor publication')
+    if (-not $PSBoundParameters.ContainsKey('SignerLines')) { $SignerLines = [string[]]@($Keys | ForEach-Object { Get-AuthSignerLine $_.Key }) }
+    if (-not $PSBoundParameters.ContainsKey('StateLines')) { $StateLines = [string[]]@($Keys | ForEach-Object { Get-AuthStateLine $_.Key (Get-Opt $_ 'E' 1) (Get-Opt $_ 'State' 'ACTIVE') }) }
+    return New-NsA4TestOnlyAuthorityTrustAnchor -AnchorRevision $Revision -TrustEpoch $Epoch -EpochOpenedAtRevision $Opened -EpochTransitionRecordSha256 $Transition `
+        -SignerLines $SignerLines -KeyStateLines $StateLines -OwnerPrincipal $Principal -Source $Source -Evidence $Evidence
+}
+
+function Get-AnchorSha { param($A, [string]$Policy = 'TestOnly') return (& $script:AuthMod { param($x, $p) (Read-NsA4AuthorityAnchor -Anchor $x -Policy $p).Sha256 } $A $Policy) }
+
+function Get-StatementPairs {
+    param($Aw, [int]$Rev, [string]$Prev, $Claim, [hashtable]$Over = @{})
+    $w = $Aw.W
+    $p = [ordered]@{
+        'statement-id' = ('a4s-20261220-{0:D3}' -f $Rev); 'authority-revision' = "$Rev"; 'previous-statement-sha256' = $Prev; 'status' = 'AUTHORIZED'
+        'target' = 'equity-d05-sealed-synthetic'; 'environment' = 'PARADOX'; 'scope' = 'SYNTHETIC'; 'approver-principal' = 'northstar-owner'
+        'signing-key-fingerprint' = $Claim.Fingerprint; 'issued-utc' = '2026-12-20T00:00:00Z'; 'decision-reference' = 'TEST-ONLY-AUTHORITY-DECISION-0001'
+        'a1-reference' = $script:C.A1; 'trust-epoch' = $w.TrustEpoch; 'epoch-transition-record-sha256' = $(if ($w.TrustEpoch -ceq '1') { 'none' } else { $Aw.Transition })
+        'allowed-signers-sha256' = $Aw.SignersSha; 'key-states-sha256' = $w.StatesSha
+        'current-reference-sequence' = $w.TrustedReference.ReferenceSequence; 'current-reference-sha256' = $w.RefSha
+        'current-approval-id' = $w.TrustedReference.CurrentApprovalId; 'current-record-sha256' = $w.TrustedReference.CurrentRecordSha256
+        's1-run-id' = $script:C.RunId; 'manifest-sha256' = $script:C.ManifestSha; 'database-sha256' = $script:C.DbSha
+        'verifier-module-sha256' = $script:VerifierSha; 'preflight-module-sha256' = $script:PreflightSha
+    }
+    foreach ($k in $Over.Keys) { $p[$k] = $Over[$k] }
+    return $p
+}
+
+function New-AuthStatement {
+    # One signed statement file. St keys (all optional): Key; ClaimKey; SignKey; Prev; Over; LineMutate; MutateBytes;
+    # PostSignBytes; PostSignSig; Namespace; FormatVersion; Tag.
+    param($Aw, [int]$Rev, [string]$Prev, [hashtable]$St = @{})
+    $key = Get-Opt $St 'Key' $Aw.DefaultKey
+    $pairs = Get-StatementPairs $Aw $Rev (Get-Opt $St 'Prev' $Prev) (Get-Opt $St 'ClaimKey' $key) (Get-Opt $St 'Over' @{})
+    $bytes = ConvertTo-ObjectBytes 'northstar-a4-authority' $pairs (Get-Opt $St 'LineMutate' $null) (Get-Opt $St 'FormatVersion' '1')
+    $mb = Get-Opt $St 'MutateBytes' $null; if ($mb) { $bytes = & $mb $bytes }
+    $script:WorldN++
+    $path = Join-Path $Aw.W.Dir ('statement-{0:D3}-{1:D4}.a4s.txt' -f $Rev, $script:WorldN)
+    Write-Signed $path $bytes (Get-Opt $St 'SignKey' $key) (Get-Opt $St 'Namespace' 'northstar-a4-authority@1')
+    $psb = Get-Opt $St 'PostSignBytes' $null; if ($psb) { [System.IO.File]::WriteAllBytes($path, (& $psb $bytes)) }
+    $pss = Get-Opt $St 'PostSignSig' $null; if ($pss) { [System.IO.File]::WriteAllBytes("$path.sig", (& $pss ([System.IO.File]::ReadAllBytes("$path.sig")))) }
+    return @{ Rev = $Rev; Path = $path; Sig = "$path.sig"; Sha = (Get-Sha $bytes); Bytes = $bytes; Pairs = $pairs }
+}
+
+function New-AuthWorld {
+    <#
+      A record world (key-states format 2 at the head revision) with an authority statement chain. Spec keys (optional):
+        World      : the record-world spec (default Get-V2SpecRev <head revision>)
+        Revs, Base : the number of statements, and the first revision (default 1 and 1)
+        Statements : per-statement New-AuthStatement options, by position
+        Key        : the default authority signing key (default Auth1)
+        Anchor     : an anchor object, or a hashtable of New-AuthAnchor arguments, where Transition '@world' stands for the
+                     world's epoch transition record SHA-256 (default Auth1 and Auth2 ACTIVE, epoch 1)
+        HighWater  : 'none' (default), 'prior' (the protected high-water at the first statement), or an object
+        HwOver     : overrides of the 'prior' high-water arguments
+        Policy     : 'TestOnly' (default) or 'Production'
+    #>
+    param([hashtable]$Spec = @{})
+    $revs = [int](Get-Opt $Spec 'Revs' 1); $base = [int](Get-Opt $Spec 'Base' 1); $headRev = $base + $revs - 1
+    $w = New-World (Get-Opt $Spec 'World' (Get-V2SpecRev $headRev))
+    $aw = @{ W = $w; Statements = New-Object System.Collections.ArrayList; DefaultKey = (Get-Opt $Spec 'Key' $script:K['Auth1']) }
+    $aw.SignersSha = Get-Sha ([System.IO.File]::ReadAllBytes($w.SignersPath))
+    $m = [regex]::Match([System.IO.File]::ReadAllText($w.StatesPath), "(?m)^epoch $($w.TrustEpoch) first-sequence [0-9]+ previous \S+ opened-by (\S+) ")
+    $aw.Transition = $m.Groups[1].Value
+    $sts = @(Get-Opt $Spec 'Statements' @())
+    $prev = if ($base -eq 1) { 'none' } else { Get-Sha ($script:Ascii.GetBytes("TEST-ONLY statement before revision $base")) }
+    for ($i = 0; $i -lt $revs; $i++) {
+        $st = if ($i -lt $sts.Count -and $null -ne $sts[$i]) { $sts[$i] } else { @{} }
+        $s = New-AuthStatement $aw ($base + $i) $prev $st
+        [void]$aw.Statements.Add($s); $prev = $s.Sha
+    }
+    $aw.Head = $aw.Statements[$aw.Statements.Count - 1]
+    # The default anchor is built only when needed: Auth1 and Auth2 exist only when OpenSSH is available.
+    $an = if ($Spec.ContainsKey('Anchor')) { $Spec['Anchor'] } else { New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Auth2'] }) }
+    if ($an -is [hashtable]) {
+        # GetEnumerator: the spec has a 'Keys' entry, which would shadow the hashtable's own .Keys property.
+        $aa = @{}; foreach ($e in $an.GetEnumerator()) { $aa[$e.Key] = $e.Value }
+        if ($aa.ContainsKey('Transition') -and $aa['Transition'] -ceq '@world') { $aa['Transition'] = $aw.Transition }
+        $an = New-AuthAnchor @aa
+    }
+    $aw.Anchor = $an
+    $aw.Evidence = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision "$headRev" -StatementSha256 $aw.Head.Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY simulated current-revision publication'
+    $hwSpec = Get-Opt $Spec 'HighWater' 'none'
+    if ($hwSpec -is [string] -and $hwSpec -ceq 'none') { $aw.HighWater = New-NsA4TestOnlyAuthorityHighWater -NoPriorRun -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY simulated protected high-water' }
+    elseif ($hwSpec -is [string] -and $hwSpec -ceq 'prior') {
+        $b0 = $aw.Statements[0]
+        $h = @{ AuthorityRevision = "$base"; StatementSha256 = $b0.Sha; TrustEpoch = $b0.Pairs['trust-epoch']; AnchorRevision = [string]$an.AnchorRevision
+                AnchorSha256 = (Get-AnchorSha $an); ReferenceSequence = '1'; ReferenceSha256 = $w.RefSha; KeyStatesSha256 = 'none'; Source = 'TEST-FIXTURE'; Evidence = 'TEST-ONLY simulated protected high-water' }
+        foreach ($k in (Get-Opt $Spec 'HwOver' @{}).Keys) { $h[$k] = (Get-Opt $Spec 'HwOver' @{})[$k] }
+        $aw.HighWater = New-NsA4TestOnlyAuthorityHighWater @h
+    } else { $aw.HighWater = $hwSpec }
+    $aw.Request = (Get-PreflightPair $w).Request
+    $aw.Policy = Get-Opt $Spec 'Policy' 'TestOnly'
+    return $aw
+}
+
+function Get-AuthArgs {
+    param($Aw, [hashtable]$Override = @{})
+    $a = @{ Request = $Aw.Request; StatementPaths = [string[]]@($Aw.Statements | ForEach-Object { $_.Path }); StatementSignaturePaths = [string[]]@($Aw.Statements | ForEach-Object { $_.Sig })
+            TrustAnchor = $Aw.Anchor; CurrentEvidence = $Aw.Evidence; HighWater = $Aw.HighWater; Policy = $Aw.Policy }
+    foreach ($k in $Override.Keys) { if ($null -eq $Override[$k]) { $a.Remove($k) } else { $a[$k] = $Override[$k] } }
+    return $a
+}
+
+function Invoke-Auth {
+    param($Aw, [hashtable]$Override = @{})
+    $a = Get-AuthArgs $Aw $Override
+    $r = Invoke-NsA4AuthorityStatementVerification @a
+    $left = @(Get-ChildItem -LiteralPath $Aw.W.Work -Force)
+    if ($left.Count -ne 0) { throw "the work root is not empty after authority verification ($($left.Count) entries)" }
+    return $r
+}
+
+function Invoke-AuthPre {
+    param($Aw, [hashtable]$Override = @{})
+    $a = Get-AuthArgs $Aw $Override; $a.Remove('Policy')
+    $r = Invoke-NsA4TestOnlyAuthorityPreflight @a
+    $left = @(Get-ChildItem -LiteralPath $Aw.W.Work -Force)
+    if ($left.Count -ne 0) { throw "the work root is not empty after the authority preflight ($($left.Count) entries)" }
+    return $r
+}
+
+function Assert-Auth {
+    param($R, [string]$Outcome, [string]$Code, [string]$Step)
+    if (@($R.PSObject.TypeNames) -notcontains 'Northstar.A4.AuthorityStatementResult') { throw 'not an authority statement result' }
+    if ($R.Authorized) { throw 'an authority statement result must never be Authorized' }
+    if (@('AUTHORITY_VERIFIED_TEST_ONLY', 'AUTHORITY_INVALID', 'AUTHORITY_STALE', 'AUTHORITY_UNTRUSTED', 'AUTHORITY_UNAVAILABLE') -cnotcontains $R.Outcome) { throw "an outcome outside the contract: $($R.Outcome)" }
+    if ($R.Outcome -ceq 'AUTHORITY_VERIFIED_TEST_ONLY' -and ($R.Policy -cne 'TestOnly' -or -not $R.TestOnly)) { throw 'a test-only success outside the TestOnly policy' }
+    if ($R.Outcome -cne 'AUTHORITY_VERIFIED_TEST_ONLY' -and ($null -ne $R.Values -or $null -ne $R.ProposedHighWater)) { throw 'a refused statement result carries authority values' }
+    if ($R.Outcome -cne $Outcome -or $R.Code -cne $Code -or ($Step -and $R.Step -cne $Step)) { throw "expected $Outcome/$Code/$Step; got $($R.Outcome)/$($R.Code)/$($R.Step): $($R.Detail)" }
+    if (-not $R.CleanupComplete) { throw 'the authority verifier did not remove its work directory' }
+}
+
+function Assert-AuthPre {
+    param($R, [string]$Outcome, [string]$Code, [string]$Step)
+    if ($R.MayProceed) { throw 'an authority preflight must never allow an operation to proceed' }
+    if ($R.Outcome -ceq 'VERIFIED') { throw 'a production VERIFIED must be impossible' }
+    if ($R.Outcome -cne $Outcome -or $R.Code -cne $Code -or ($Step -and $R.Step -cne $Step)) { throw "expected $Outcome/$Code/$Step; got $($R.Outcome)/$($R.Code)/$($R.Step): $($R.Reason)" }
+    if (-not $R.CleanupComplete) { throw 'the authority preflight did not remove its work directories' }
+}
+
+function Get-SynAuthSpec {
+    # A statement world needing no OpenSSH: synthetic keys and signatures, for mock-runner and pre-signature cases only.
+    param($AuthKey = $script:K['SynAuth'], [string]$Policy = 'TestOnly')
+    return @{ World = (Get-V2SpecRev 1 $script:K['Syn'] $script:K['SkB']); Key = $AuthKey; Policy = $Policy
+              Anchor = (New-AuthAnchor @(@{ Key = $AuthKey })) }
+}
+
+function Set-AuthLine { param($Lines, [string]$Key, [string]$Value) Set-Line $Lines $Key $Value }
+
 # --- Keys for the whole run ------------------------------------------------------------------------------
 
 $script:K = @{}
@@ -834,7 +1019,13 @@ try {
         $script:K['Rsa'] = New-TestKey 'rsa-test-only' 'rsa'
         $script:K['R1'] = New-TestKey 'recovery1-test-only' 'ed25519'
         $script:K['R2'] = New-TestKey 'recovery2-test-only' 'ed25519'
+        # A4-V3A: separate TEST-ONLY authority keys (northstar-a4-authority@1). Auth2 is ECDSA, so re-signing gives new bytes.
+        $script:K['Auth1'] = New-TestKey 'authority1-test-only' 'ed25519'
+        $script:K['Auth2'] = New-TestKey 'authority2-test-only' 'ecdsa'
+        $script:K['AuthR'] = New-TestKey 'authority-recovery-test-only' 'ed25519'
     }
+    $script:K['SynAuth'] = New-SyntheticKey 'authority-software-synthetic' 'ed25519' 21
+    $script:K['SkAuth'] = New-SyntheticKey 'authority-sk-synthetic' 'ed25519-sk' 23
     $script:K['SkA'] = New-SyntheticKey 'sk-primary-synthetic' 'ed25519-sk' 7
     $script:K['SkB'] = New-SyntheticKey 'sk-backup-synthetic' 'ecdsa-sk' 9
     $script:K['SkC'] = New-SyntheticKey 'sk-recovery-synthetic' 'ed25519-sk' 11
@@ -1934,6 +2125,418 @@ try {
         Assert-True (([regex]::Matches([System.IO.File]::ReadAllText($script:RunbookPath), '(?i)development machine')).Count -eq 1) 'the runbook adds a development-machine mention'
         foreach ($k in @('# [od7-settings]', '# [od7-lib]', '# [od7-mp]', '# [od7-mr]')) { Assert-True (-not ((Get-RunbookBlock $k) -match '(?i)development|dev machine|dev-machine')) "runbook block '$k' names the development machine" }
     }
+
+    # ============ A4-V3A: owner-signed authority statement and trust verification ============
+    $histSha = Get-Sha ($script:Ascii.GetBytes('TEST-ONLY historical value'))
+    $epoch1Over = @{ 'trust-epoch' = '1'; 'epoch-transition-record-sha256' = 'none'; 'current-approval-id' = $o2; 'current-record-sha256' = $histSha }
+    function Get-RecAuthSpec {
+        # Recovery: record epochs 1 -> 2 (Get-RecoverySpec); statements revision 1 (epoch 1, Auth1) and 2 (epoch 2, AuthR, opening it);
+        # the TEST-ONLY anchor revision 2 authenticates epoch 2 at revision 2 and its transition record.
+        param([string]$Cause = 'COMPROMISE', [string]$S1 = 'COMPROMISED 2', [string]$S2 = 'COMPROMISED none', [hashtable]$HeadSt = @{}, [hashtable]$Rev1Over = $epoch1Over)
+        $head = @{ Key = $script:K['AuthR'] }; foreach ($k in $HeadSt.Keys) { $head[$k] = $HeadSt[$k] }
+        return @{ World = (Get-RecoverySpec $Cause); Revs = 2; HighWater = 'prior'; HwOver = @{ AnchorRevision = '1'; AnchorSha256 = $histSha }
+                  Statements = @(@{ Over = $Rev1Over }, $head)
+                  Anchor = @{ Keys = @(@{ Key = $script:K['Auth1']; State = $S1 }, @{ Key = $script:K['Auth2']; State = $S2 }, @{ Key = $script:K['AuthR']; E = 2 })
+                              Revision = '2'; Epoch = '2'; Opened = '2'; Transition = '@world' } }
+    }
+
+    Invoke-Case 'A4V3A-01' 'A4-T70' 'valid synthetic authority statement (genesis, no prior run) is AUTHORITY_VERIFIED_TEST_ONLY and never authorizes' -NeedsOpenSsh {
+        $aw = New-AuthWorld; $r = Invoke-Auth $aw
+        Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        $fields = @(& $script:PreMod { $script:AuthorityFields })
+        Assert-True ((@($r.Values.Keys) | Sort-Object) -join ',' -ceq (($fields | Sort-Object) -join ',')) 'the verified values are not exactly the 24 preflight authority fields'
+        Assert-True ($r.AuthorityRevision -eq 1 -and $r.StatementSha256 -ceq $aw.Head.Sha -and $r.AnchorSha256 -ceq (Get-AnchorSha $aw.Anchor)) 'the statement identity is not reported'
+        Assert-True ($r.ProposedHighWater.AuthorityRevision -ceq '1' -and $r.ProposedHighWater.StatementSha256 -ceq $aw.Head.Sha) 'the proposed high-water is not the verified statement'
+        Assert-True ($r.StatementAudit[0] -cmatch '^statement-1 a4s-20261220-001 epoch-1 key-ACTIVE crypto-VALID audit-AUDITABLE head-YES$') "audit: $($r.StatementAudit -join ' | ')"
+    }
+    Invoke-Case 'A4V3A-02' 'A4-T70, A4-T73, A4-T74' 'valid two-statement chain from the protected high-water of an earlier closed run' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior' }; $r = Invoke-Auth $aw
+        Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.ChainLength -eq 2 -and $r.ProposedHighWater.AuthorityRevision -ceq '2' -and $r.Values.HighWaterNoPriorRun -eq $false -and $r.Values.HighWaterAuthorityRevision -ceq '1') 'the chain or the high-water is not carried'
+    }
+    Invoke-Case 'A4V3A-03' 'A4-T78, A4-T70' 'composition: a verified statement feeds the unchanged test-only preflight and epoch-aware verifier' -NeedsOpenSsh {
+        foreach ($spec in @(@{}, @{ Revs = 2; HighWater = 'prior' })) {
+            $aw = New-AuthWorld $spec; $r = Invoke-AuthPre $aw
+            Assert-AuthPre $r 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P/P5'
+            Assert-True ($r.TestOnly -and $r.Preflight.AuthorityClass -ceq 'TEST-ONLY-SIMULATED' -and $r.Preflight.Verification.Outcome -ceq 'VERIFIED_TEST_ONLY' -and -not $r.Preflight.Verification.Authorized) 'the composed result is not test-only'
+            Assert-True ($r.Preflight.Verification.ApprovalId -ceq $aw.Head.Pairs['current-approval-id'] -and $r.Preflight.Verification.ReferenceSha256 -ceq $aw.Head.Pairs['current-reference-sha256']) 'the verified approval is not the one the statement names'
+        }
+    }
+    Invoke-Case 'A4V3A-04' 'A4-T71' 'invalid authority signature: altered payload (still canonical) and altered detached signature' -NeedsOpenSsh {
+        $alt = { param($b) $c = [byte[]]$b.Clone(); $i = [System.Text.Encoding]::ASCII.GetString($c).IndexOf('DECISION-0001'); $c[$i + 12] = [byte][char]'2'; ,$c }
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ PostSignBytes = $alt }) })) 'AUTHORITY_INVALID' 'SIGNATURE_INVALID' 'AS5'
+        $flip = { param($s) $c = [byte[]]$s.Clone(); $i = 60; while ($c[$i] -eq 10) { $i++ }; $c[$i] = $(if ($c[$i] -eq [byte][char]'A') { [byte][char]'B' } else { [byte][char]'A' }); ,$c }
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ PostSignSig = $flip }) })) 'AUTHORITY_INVALID' 'SIGNATURE_INVALID' 'AS5'
+    }
+    Invoke-Case 'A4V3A-05' 'A4-T71, A4-T72' 'wrong namespace: record and current namespaces never verify a statement; a record-namespace anchor line is refused' -NeedsOpenSsh {
+        foreach ($ns in @('northstar-a4-record@1', 'northstar-a4-current@1', 'northstar-a4-receipt@1')) {
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Namespace = $ns }) })) 'AUTHORITY_INVALID' 'SIGNATURE_INVALID' 'AS5'
+        }
+        $lines = [string[]]@((Get-AuthSignerLine $script:K['Auth1'] -Ns $script:Ns), (Get-AuthSignerLine $script:K['Auth2']))
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Anchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Auth2'] }) -SignerLines $lines) })) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_INVALID' 'AS2'
+    }
+    Invoke-Case 'A4V3A-06' 'A4-T71, A4-T72' 'wrong owner principal: in the statement, the anchor, or an anchor line; ssh-rsa refused in the anchor' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'approver-principal' = 'northstar-other' } }) })) 'AUTHORITY_INVALID' 'SCHEMA_INVALID' 'AS4'
+        $k2 = @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Auth2'] })
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Anchor = (New-AuthAnchor $k2 -Principal 'northstar-other') })) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_INVALID' 'AS2'
+        $lines = [string[]]@((Get-AuthSignerLine $script:K['Auth1'] -Principal 'northstar-other'), (Get-AuthSignerLine $script:K['Auth2']))
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Anchor = (New-AuthAnchor $k2 -SignerLines $lines) })) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_INVALID' 'AS2'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Anchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Rsa'] })) })) 'AUTHORITY_UNTRUSTED' 'KEY_TYPE_NOT_PERMITTED' 'AS2'
+    }
+    Invoke-Case 'A4V3A-07' 'A4-T71, A4-T72' 'wrong signer fingerprint: signed by one trusted key while naming the other; a state fingerprint not matching any blob' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Key = $script:K['Auth1']; SignKey = $script:K['Auth2'] }) })) 'AUTHORITY_UNTRUSTED' 'SIGNER_MISMATCH' 'AS5'
+        $states = [string[]]@((Get-AuthStateLine $script:K['Untrusted']), (Get-AuthStateLine $script:K['Auth2']))
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Anchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Auth2'] }) -StateLines $states) })) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_INVALID' 'AS2'
+    }
+    Invoke-Case 'A4V3A-08' 'A4-T72' 'untrusted public key: a record key the statement itself binds cannot sign it; an untrusted key naming a trusted one' -NeedsOpenSsh {
+        # The record allowed_signers that the statement binds holds Owner; that never makes Owner an authority key.
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Key = $script:K['Owner'] })) 'AUTHORITY_UNTRUSTED' 'SIGNER_UNTRUSTED' 'AS5'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Key = $script:K['Untrusted'] })) 'AUTHORITY_UNTRUSTED' 'SIGNER_UNTRUSTED' 'AS5'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Key = $script:K['Auth1']; SignKey = $script:K['Untrusted'] }) })) 'AUTHORITY_INVALID' 'SIGNATURE_INVALID' 'AS5'
+    }
+    Invoke-Case 'A4V3A-09' 'A4-T71' 'unsigned statement: no signature file; a signature file that is not an armoured SSHSIG' -NeedsOpenSsh {
+        $aw = New-AuthWorld; Remove-Item -LiteralPath $aw.Head.Sig -Force
+        Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_UNAVAILABLE' 'INPUT_MISSING' 'AS4'
+        $aw = New-AuthWorld; [System.IO.File]::WriteAllBytes($aw.Head.Sig, $aw.Head.Bytes)
+        Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_INVALID' 'SIGNATURE_INVALID' 'AS4'
+    }
+    Invoke-Case 'A4V3A-10' 'A4-T71' 'modified canonical bytes (CRLF, trailing space, tab, no final LF), each signed over the deviant bytes' -NeedsOpenSsh {
+        $noLf = { param($b) ,([byte[]]$b[0..($b.Length - 2)]) }
+        foreach ($st in @(@{ MutateBytes = $crlf }, @{ LineMutate = { param($l) $l[3] = $l[3] + ' ' } }, @{ LineMutate = { param($l) $l[11] = $l[11].Replace(' ', "`t") } }, @{ MutateBytes = $noLf })) {
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @($st) })) 'AUTHORITY_INVALID' 'ENCODING_INVALID' 'AS4'
+        }
+    }
+    Invoke-Case 'A4V3A-11' 'A4-T71, A4-T29' 'UTF-8 BOM: a BOM-prefixed statement is refused; a BOM console input encoding still verifies byte-exact and is restored' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ MutateBytes = $bom }) })) 'AUTHORITY_INVALID' 'ENCODING_INVALID' 'AS4'
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior' }
+        $orig = [Console]::InputEncoding
+        try { [Console]::InputEncoding = New-Object System.Text.UTF8Encoding($true) } catch { throw 'NOTRUN: the console input encoding cannot be set in this host' }
+        try {
+            if ([Console]::InputEncoding.GetPreamble().Length -ne 3) { throw 'NOTRUN: this host did not keep a BOM-bearing console input encoding' }
+            Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+            Assert-AuthPre (Invoke-AuthPre $aw) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P/P5'
+            Assert-True ([Console]::InputEncoding.GetPreamble().Length -eq 3) 'the console input encoding was not restored'
+        } finally { [Console]::InputEncoding = $orig }
+    }
+    Invoke-Case 'A4V3A-12' 'A4-T71' 'duplicated, reordered, missing or extra field; unsupported format version; another format line' -NeedsOpenSsh {
+        $mut = @({ param($l) $l.Insert(5, $l[5]) }, { param($l) $t = $l[13]; $l[13] = $l[14]; $l[14] = $t }, { param($l) $l.RemoveAt(20) },
+                 { param($l) $l.Add('comment TEST-ONLY') }, { param($l) $l[0] = 'northstar-a4-authority 2' }, { param($l) $l[0] = 'northstar-a4-current 1' })
+        foreach ($m in $mut) { Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ LineMutate = $m }) })) 'AUTHORITY_INVALID' 'SCHEMA_INVALID' 'AS4' }
+    }
+    Invoke-Case 'A4V3A-13' 'A4-T75' 'wrong A1: the statement is bound to another A1 authorization' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'a1-reference' = 'TEST-ONLY-A1-9999' } }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+    }
+    Invoke-Case 'A4V3A-14' 'A4-T75' 'wrong RUN_ID, and wrong database identity' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 's1-run-id' = 'northstar-od7-s1-20261213t000000z-ffff0001' } }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'database-sha256' = $histSha } }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+    }
+    Invoke-Case 'A4V3A-15' 'A4-T75, A4-T78' 'wrong current approval: another record SHA-256 at AS9; another approval identifier at the verifier (V8)' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'current-record-sha256' = $histSha } }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        Assert-AuthPre (Invoke-AuthPre (New-AuthWorld @{ Statements = @(@{ Over = @{ 'current-approval-id' = 'a4-20261213-009' } }) })) 'STOP' 'REFERENCE_MISMATCH' 'P/P4/V8'
+    }
+    Invoke-Case 'A4V3A-16' 'A4-T75, A4-T78' 'wrong reference hash at AS9; wrong reference sequence at the verifier (V8)' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'current-reference-sha256' = $histSha } }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        Assert-AuthPre (Invoke-AuthPre (New-AuthWorld @{ Statements = @(@{ Over = @{ 'current-reference-sequence' = '7' } }) })) 'STOP' 'REFERENCE_MISMATCH' 'P/P4/V8'
+    }
+    Invoke-Case 'A4V3A-17' 'A4-T73' 'stale authority revision: an older statement, or one newer than the authenticated current revision' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2 }; $s1 = $aw.Statements[0]
+        $r = Invoke-Auth $aw @{ StatementPaths = [string[]]@($s1.Path); StatementSignaturePaths = [string[]]@($s1.Sig) }; Assert-Auth $r 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-True ($r.Detail.Contains('(replay)')) "the older statement is not refused as a replay: $($r.Detail)"
+        $ev1 = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $s1.Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        $r = Invoke-Auth $aw @{ CurrentEvidence = $ev1 }; Assert-Auth $r 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-True ($r.Detail.Contains('newer than the authenticated current revision')) "detail: $($r.Detail)"
+    }
+    Invoke-Case 'A4V3A-18' 'A4-T73' 'equal-revision conflicting statements: against the current evidence, and against the high-water' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2 }; $s1 = $aw.Statements[0]
+        $b = New-AuthStatement $aw 2 $s1.Sha @{ Over = @{ 'decision-reference' = 'TEST-ONLY-AUTHORITY-DECISION-0002' } }
+        $fork = @{ StatementPaths = [string[]]@($s1.Path, $b.Path); StatementSignaturePaths = [string[]]@($s1.Sig, $b.Sig) }
+        $r = Invoke-Auth $aw $fork; Assert-Auth $r 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-True ($r.Detail.Contains('same revision')) "detail: $($r.Detail)"
+        $hw = New-NsA4TestOnlyAuthorityHighWater -AuthorityRevision '2' -StatementSha256 $aw.Head.Sha -TrustEpoch '1' -AnchorRevision '1' -AnchorSha256 (Get-AnchorSha $aw.Anchor) `
+            -ReferenceSequence '1' -ReferenceSha256 $aw.W.RefSha -KeyStatesSha256 'none' -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        $evB = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '2' -StatementSha256 $b.Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        $fork.HighWater = $hw; $fork.CurrentEvidence = $evB
+        $r = Invoke-Auth $aw $fork; Assert-Auth $r 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-True ($r.Detail.Contains('earlier closed run')) "detail: $($r.Detail)"
+    }
+    Invoke-Case 'A4V3A-19' 'A4-T74' 'missing previous-statement link: none at revision 2; a chain that does not reach the high-water or revision 1' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Statements = @(@{}, @{ Prev = 'none' }) })) 'AUTHORITY_INVALID' 'SCHEMA_INVALID' 'AS4'
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior' }; $s2 = $aw.Statements[1]
+        $only2 = @{ StatementPaths = [string[]]@($s2.Path); StatementSignaturePaths = [string[]]@($s2.Sig) }
+        Assert-Auth (Invoke-Auth $aw $only2) 'AUTHORITY_INVALID' 'CHAIN_INVALID' 'AS8'
+        $only2.HighWater = New-NsA4TestOnlyAuthorityHighWater -NoPriorRun -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        Assert-Auth (Invoke-Auth $aw $only2) 'AUTHORITY_INVALID' 'CHAIN_INVALID' 'AS8'
+    }
+    Invoke-Case 'A4V3A-20' 'A4-T74' 'broken authority chain: a wrong link, a revision gap, and a reversed order' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Statements = @(@{}, @{ Prev = $histSha }) })) 'AUTHORITY_INVALID' 'CHAIN_INVALID' 'AS7'
+        $aw = New-AuthWorld @{ Revs = 3 }; $s = $aw.Statements
+        Assert-Auth (Invoke-Auth $aw @{ StatementPaths = [string[]]@($s[0].Path, $s[2].Path); StatementSignaturePaths = [string[]]@($s[0].Sig, $s[2].Sig) }) 'AUTHORITY_INVALID' 'CHAIN_INVALID' 'AS7'
+        $ev = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $s[0].Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        Assert-Auth (Invoke-Auth $aw @{ StatementPaths = [string[]]@($s[1].Path, $s[0].Path); StatementSignaturePaths = [string[]]@($s[1].Sig, $s[0].Sig); CurrentEvidence = $ev }) 'AUTHORITY_INVALID' 'CHAIN_INVALID' 'AS7'
+    }
+    Invoke-Case 'A4V3A-21' 'A4-T73' 'old statement replay (with a later issued-utc): stale against the current evidence; rollback against the high-water' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2; Statements = @(@{ Over = @{ 'issued-utc' = '2099-12-31T23:59:59Z' } }) }; $s1 = $aw.Statements[0]
+        $old = @{ StatementPaths = [string[]]@($s1.Path); StatementSignaturePaths = [string[]]@($s1.Sig) }
+        $r = Invoke-Auth $aw $old; Assert-Auth $r 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-True ($r.Detail.Contains('(replay)')) "the replay is not refused as a replay: $($r.Detail)"
+        $old.HighWater = New-NsA4TestOnlyAuthorityHighWater -AuthorityRevision '2' -StatementSha256 $aw.Head.Sha -TrustEpoch '1' -AnchorRevision '1' -AnchorSha256 (Get-AnchorSha $aw.Anchor) `
+            -ReferenceSequence '1' -ReferenceSha256 $aw.W.RefSha -KeyStatesSha256 'none' -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        Assert-Auth (Invoke-Auth $aw $old) 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS8'
+    }
+    Invoke-Case 'A4V3A-22' 'A4-T73' 'high-water rollback: current evidence below the protected high-water' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2 }; $s1 = $aw.Statements[0]
+        $hw = New-NsA4TestOnlyAuthorityHighWater -AuthorityRevision '2' -StatementSha256 $aw.Head.Sha -TrustEpoch '1' -AnchorRevision '1' -AnchorSha256 (Get-AnchorSha $aw.Anchor) `
+            -ReferenceSequence '1' -ReferenceSha256 $aw.W.RefSha -KeyStatesSha256 'none' -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        $ev = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $s1.Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        Assert-Auth (Invoke-Auth $aw @{ StatementPaths = [string[]]@($s1.Path); StatementSignaturePaths = [string[]]@($s1.Sig); HighWater = $hw; CurrentEvidence = $ev }) 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS3'
+    }
+    Invoke-Case 'A4V3A-23' 'A4-T76, A4-T73' 'epoch rollback: an anchor epoch, or a statement epoch, below the high-water epoch' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; HighWater = 'prior'; HwOver = @{ TrustEpoch = '2' } })) 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS3'
+        $spec = Get-RecAuthSpec 'ROTATION' 'ACTIVE' 'RETIRED 1'; $spec.HwOver = @{ TrustEpoch = '2' }
+        $aw = New-AuthWorld $spec; $s1 = $aw.Statements[0]
+        $ev = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $s1.Sha -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        Assert-Auth (Invoke-Auth $aw @{ StatementPaths = [string[]]@($s1.Path); StatementSignaturePaths = [string[]]@($s1.Sig); CurrentEvidence = $ev }) 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS8'
+    }
+    Invoke-Case 'A4V3A-24' 'A4-T76' 'revoked authority key: it cannot sign at or after its boundary; its earlier statement stays auditable history' -NeedsOpenSsh {
+        $an = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'REVOKED 2' }, @{ Key = $script:K['Auth2'] })
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an })) 'AUTHORITY_UNTRUSTED' 'KEY_STATE_REFUSED' 'AS6'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 1; Anchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'REVOKED 1' }, @{ Key = $script:K['Auth2'] })) })) 'AUTHORITY_UNTRUSTED' 'KEY_STATE_REFUSED' 'AS6'
+        # Isolating: the revoked key signs a non-head statement at its boundary, and the head is signed by an ACTIVE key.
+        $an1 = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'REVOKED 1' }, @{ Key = $script:K['Auth2'] })
+        $r = Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an1; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) }); Assert-Auth $r 'AUTHORITY_UNTRUSTED' 'KEY_STATE_REFUSED' 'AS6'
+        Assert-True ($r.Detail.Contains('REVOKED at or before its revision')) "detail: $($r.Detail)"
+        $r = Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) })
+        Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.StatementAudit[0] -cmatch 'key-REVOKED crypto-VALID audit-AUDITABLE head-NO$') "audit: $($r.StatementAudit -join ' | ')"
+    }
+    Invoke-Case 'A4V3A-25' 'A4-T76' 'compromised authority: a compromised key in the anchor epoch quarantines every statement of that epoch' -NeedsOpenSsh {
+        foreach ($st in @('COMPROMISED none', 'COMPROMISED 2')) {
+            $an = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = $st }, @{ Key = $script:K['Auth2'] })
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) })) 'AUTHORITY_UNTRUSTED' 'AUTHORITY_QUARANTINED' 'AS6'
+        }
+    }
+    Invoke-Case 'A4V3A-26' 'A4-T76, A4-T72' 'unauthorized key replacement: a substituted or reinstating anchor at a recorded revision; an anchor rollback; a replacement signer' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior' }
+        Assert-Auth (Invoke-Auth $aw @{ TrustAnchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['AuthR'] })) }) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_SUBSTITUTED' 'AS3'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; HighWater = 'prior'; HwOver = @{ AnchorRevision = '2' } })) 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS3'
+        $rev = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'REVOKED 2' }, @{ Key = $script:K['Auth2'] })
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior'; Anchor = $rev; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) }
+        Assert-Auth (Invoke-Auth $aw @{ TrustAnchor = (New-AuthAnchor @(@{ Key = $script:K['Auth1'] }, @{ Key = $script:K['Auth2'] })) }) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_SUBSTITUTED' 'AS3'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; HighWater = 'prior'; Statements = @(@{}, @{ Key = $script:K['AuthR'] }) })) 'AUTHORITY_UNTRUSTED' 'SIGNER_UNTRUSTED' 'AS5'
+    }
+    Invoke-Case 'A4V3A-27' 'A4-T76, A4-T72' 'unauthenticated recovery: a recovery anchor from a forbidden source or class; a recovery that reopens recorded revisions' {
+        $aw = New-AuthWorld (Get-SynAuthSpec)
+        foreach ($src in @('CANDIDATE', 'AUTHORITY-STATEMENT', 'EXECUTOR-SETTINGS', 'WRITABLE-FILE', 'GIT-CHECKOUT', 'ONEDRIVE-SYNC', 'UNKNOWN-SOURCE')) {
+            $an = New-AuthAnchor @(@{ Key = $script:K['SynAuth']; E = 2 }) -Revision '2' -Epoch '2' -Opened '2' -Transition $histSha -Source $src
+            $r = Invoke-Auth $aw @{ TrustAnchor = $an; ProcessRunner = $script:MockGood }; Assert-Auth $r 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_UNTRUSTED' 'AS2'
+            if ($src -cne 'UNKNOWN-SOURCE') { Assert-True ($r.Detail.Contains('cannot originate from')) "detail for ${src}: $($r.Detail)" }
+        }
+        $an = New-AuthAnchor @(@{ Key = $script:K['SynAuth']; E = 2 }) -Revision '2' -Epoch '2' -Opened '2' -Transition $histSha; $an.Class = 'UNAUTHENTICATED'
+        Assert-Auth (Invoke-Auth $aw @{ TrustAnchor = $an; ProcessRunner = $script:MockGood }) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_UNTRUSTED' 'AS2'
+        $an = New-AuthAnchor @(@{ Key = $script:K['SynAuth']; E = 2 }) -Revision '2' -Epoch '2' -Opened '2' -Transition $histSha
+        $hw = New-NsA4TestOnlyAuthorityHighWater -AuthorityRevision '2' -StatementSha256 $histSha -TrustEpoch '1' -AnchorRevision '1' -AnchorSha256 $histSha `
+            -ReferenceSequence '1' -ReferenceSha256 $histSha -KeyStatesSha256 'none' -Source 'TEST-FIXTURE' -Evidence 'TEST-ONLY'
+        $r = Invoke-Auth $aw @{ TrustAnchor = $an; HighWater = $hw; ProcessRunner = $script:MockGood }; Assert-Auth $r 'AUTHORITY_STALE' 'ROLLBACK_DETECTED' 'AS3'
+        Assert-True ($r.Detail.Contains('cannot reopen')) "detail: $($r.Detail)"
+    }
+    Invoke-Case 'A4V3A-28' 'A4-T76' 'self-authorized new epoch: declared without the anchor; a wrong transition; an old-epoch signer; a pre-recovery epoch after the boundary' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'trust-epoch' = '2'; 'epoch-transition-record-sha256' = $histSha } }) })) 'AUTHORITY_UNTRUSTED' 'EPOCH_UNAUTHORIZED' 'AS6'
+        Assert-Auth (Invoke-Auth (New-AuthWorld (Get-RecAuthSpec -HeadSt @{ Over = @{ 'epoch-transition-record-sha256' = $histSha } }))) 'AUTHORITY_UNTRUSTED' 'EPOCH_UNAUTHORIZED' 'AS6'
+        Assert-Auth (Invoke-Auth (New-AuthWorld (Get-RecAuthSpec 'COMPROMISE' 'COMPROMISED 2' 'RETIRED 3' -HeadSt @{ Key = $script:K['Auth2'] }))) 'AUTHORITY_UNTRUSTED' 'KEY_EPOCH_MISMATCH' 'AS6'
+        Assert-Auth (Invoke-Auth (New-AuthWorld (Get-RecAuthSpec -HeadSt @{ Key = $script:K['Auth1']; Over = @{ 'trust-epoch' = '1'; 'epoch-transition-record-sha256' = 'none' } }))) 'AUTHORITY_UNTRUSTED' 'EPOCH_UNAUTHORIZED' 'AS6'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Statements = @(@{}, @{ Key = $script:K['AuthR'] }) })) 'AUTHORITY_UNTRUSTED' 'SIGNER_UNTRUSTED' 'AS5'
+    }
+    Invoke-Case 'A4V3A-29' 'A4-T76, A4-T78' 'owner-controlled recovery through an authenticated new anchor epoch, with no revision or high-water reset (TEST-ONLY)' -NeedsOpenSsh {
+        foreach ($s2 in @('COMPROMISED none', 'RETIRED 1')) {
+            $aw = New-AuthWorld (Get-RecAuthSpec -S2 $s2); $r = Invoke-Auth $aw
+            Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+            Assert-True ($r.TrustEpoch -eq 2 -and $r.AnchorRevision -eq 2 -and $r.StatementAudit[1] -cmatch '^statement-2 \S+ epoch-2 key-ACTIVE crypto-VALID audit-AUDITABLE head-YES$') "audit: $($r.StatementAudit -join ' | ')"
+            Assert-AuthPre (Invoke-AuthPre $aw) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P/P5'
+        }
+        $aw = New-AuthWorld (Get-RecAuthSpec 'COMPROMISE' 'COMPROMISED none'); $r = Invoke-Auth $aw
+        Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.StatementAudit[0] -cmatch 'epoch-1 key-COMPROMISED crypto-VALID audit-QUARANTINED head-NO$') "quarantined history is not reported: $($r.StatementAudit -join ' | ')"
+    }
+    Invoke-Case 'A4V3A-30' 'A4-T76, A4-T78' 're-approval required after an epoch change: at the statement chain, and at the epoch-aware verifier' -NeedsOpenSsh {
+        $carry = @{}; foreach ($k in $epoch1Over.Keys) { $carry[$k] = $epoch1Over[$k] }; $carry['current-approval-id'] = $o4
+        Assert-Auth (Invoke-Auth (New-AuthWorld (Get-RecAuthSpec -Rev1Over $carry))) 'AUTHORITY_INVALID' 'REAPPROVAL_REQUIRED' 'AS7'
+        $spec = Get-RecAuthSpec 'ROTATION' 'RETIRED 2' 'RETIRED 2'; $spec.World.Reference = @{ Key = $script:K['R1']; Seq = 2; CurrentId = $o2 }
+        $over = @{}; foreach ($k in $epoch1Over.Keys) { $over[$k] = $epoch1Over[$k] }; $over['current-approval-id'] = $o1; $spec.Statements[0] = @{ Over = $over }
+        $aw = New-AuthWorld $spec
+        Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-AuthPre (Invoke-AuthPre $aw) 'STOP' 'APPROVAL_NOT_CURRENT' 'P/P4/V8'
+    }
+    Invoke-Case 'A4V3A-31' 'A4-T77' 'test-only trust mistakenly offered to production is refused; a forged production-class anchor is refused under both policies' {
+        $aw = New-AuthWorld (Get-SynAuthSpec)
+        $r = Invoke-Auth $aw @{ Policy = 'Production'; ProcessRunner = $script:MockGood }; Assert-Auth $r 'AUTHORITY_UNTRUSTED' 'TEST_ONLY_TRUST_REFUSED' 'AS2'
+        $a = Get-AuthArgs $aw @{ ProcessRunner = $script:MockGood }; $a.Remove('Policy')
+        Assert-Auth (Invoke-NsA4AuthorityStatementVerification @a) 'AUTHORITY_UNTRUSTED' 'TEST_ONLY_TRUST_REFUSED' 'AS2'
+        $sk = New-AuthAnchor @(@{ Key = $script:K['SkAuth'] }) -Source 'PARADOX-OWNER-STORE'; $sk.Class = 'INDEPENDENTLY-AUTHENTICATED'
+        foreach ($p in @('Production', 'TestOnly')) { Assert-Auth (Invoke-Auth $aw @{ TrustAnchor = $sk; Policy = $p; ProcessRunner = $script:MockGood }) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_UNTRUSTED' 'AS2' }
+        $forgedEv = New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $aw.Head.Sha -Source 'PARADOX-OWNER-STORE' -Evidence 'forged'; $forgedEv.Class = 'INDEPENDENTLY-AUTHENTICATED'
+        Assert-Auth (Invoke-Auth $aw @{ CurrentEvidence = $forgedEv; ProcessRunner = $script:MockGood }) 'AUTHORITY_UNTRUSTED' 'EVIDENCE_UNTRUSTED' 'AS3'
+        Assert-True (-not (Get-Command Invoke-NsA4TestOnlyAuthorityPreflight).Parameters.ContainsKey('Policy')) 'the test-only composition exposes a policy parameter'
+    }
+    Invoke-Case 'A4V3A-32' 'A4-T77' 'missing production authority: production ends AUTHORITY_UNAVAILABLE; the production preflight, gate and resolver are unchanged' {
+        $aw = New-AuthWorld (Get-SynAuthSpec)
+        Assert-Auth (Invoke-Auth $aw @{ Policy = 'Production'; TrustAnchor = $null; ProcessRunner = $script:MockGood }) 'AUTHORITY_UNAVAILABLE' 'PRODUCTION_AUTHORITY_UNAVAILABLE' 'AS1'
+        foreach ($n in @('Resolve-NsA4ProductionAuthority', 'Invoke-NsA4Preflight', 'Assert-NsA4Preflight')) { Assert-True ((Get-Command $n).Source -ceq 'NorthstarA4Preflight') "$n is not the preflight module's own" }
+        $a = Resolve-NsA4ProductionAuthority -Request $aw.Request
+        Assert-True ($a.Status -ceq 'UNAVAILABLE' -and $null -eq $a.ReferenceSha256 -and $null -eq $a.TrustEpoch) 'the production resolver returned authority'
+        $p = Invoke-NsA4Preflight -Request $aw.Request
+        Assert-True ($p.Outcome -ceq 'NOT_AUTHORIZED' -and $p.Code -ceq 'PRODUCTION_AUTHORITY_UNAVAILABLE' -and -not $p.MayProceed) "production preflight: $($p.Outcome)/$($p.Code)"
+        $threw = $false; try { [void](Assert-NsA4Preflight -Request $aw.Request) } catch { $threw = ($_.Exception.Message -like 'STOP: A4 preflight PRODUCTION_AUTHORITY_UNAVAILABLE*') }
+        Assert-True $threw 'Assert-NsA4Preflight did not STOP'
+    }
+    Invoke-Case 'A4V3A-33' 'A4-T71, A4-T28' 'missing ssh-keygen: AUTHORITY_UNAVAILABLE before any statement is read' {
+        $aw = New-AuthWorld (Get-SynAuthSpec)
+        $req = (Get-PreflightPair $aw.W @{} @{ SshKeygenPath = (Join-Path $aw.W.Dir 'absent\ssh-keygen.exe') }).Request
+        Assert-Auth (Invoke-Auth $aw @{ Request = $req }) 'AUTHORITY_UNAVAILABLE' 'TOOL_UNAVAILABLE' 'AS1'
+        Assert-Auth (Invoke-Auth $aw @{ Request = (Get-PreflightPair $aw.W @{} @{ SshKeygenPath = '' }).Request }) 'AUTHORITY_UNAVAILABLE' 'TOOL_UNAVAILABLE' 'AS1'
+    }
+    Invoke-Case 'A4V3A-34' 'A4-T73, A4-T30, A4-T21' 'repeated verification is consistent; a re-signed statement within the run is caught' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior'; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) }
+        $r1 = Invoke-Auth $aw; $r2 = Invoke-Auth $aw
+        Assert-Auth $r1 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'; Assert-Auth $r2 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ((@($r1.Inventory) -join "`n") -ceq (@($r2.Inventory) -join "`n") -and $r1.StatementSha256 -ceq $r2.StatementSha256) 'inventories differ between identical verifications'
+        Assert-Auth (Invoke-Auth $aw @{ PriorInventory = [string[]]$r1.Inventory }) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Write-Signed $aw.Head.Path $aw.Head.Bytes $script:K['Auth2'] 'northstar-a4-authority@1'
+        Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-Auth (Invoke-Auth $aw @{ PriorInventory = [string[]]$r1.Inventory }) 'AUTHORITY_INVALID' 'SUBSTITUTION_DETECTED' 'AS10'
+    }
+    Invoke-Case 'A4V3A-35' 'A4-T72' 'missing or untyped inputs fail closed (anchor, evidence, high-water, request, statement pairs)' {
+        $aw = New-AuthWorld (Get-SynAuthSpec); $m = @{ ProcessRunner = $script:MockGood }
+        $cases = @(
+            @(@{ TrustAnchor = $null }, 'AUTHORITY_UNAVAILABLE', 'TRUST_ANCHOR_MISSING', 'AS1'), @(@{ CurrentEvidence = $null }, 'AUTHORITY_UNAVAILABLE', 'CURRENT_EVIDENCE_MISSING', 'AS1'),
+            @(@{ HighWater = $null }, 'AUTHORITY_UNAVAILABLE', 'HIGH_WATER_MISSING', 'AS1'), @(@{ Request = @{ RunId = $script:C.RunId } }, 'AUTHORITY_INVALID', 'REQUEST_INVALID', 'AS1'),
+            @(@{ CurrentEvidence = [pscustomobject]@{ AuthorityRevision = '1'; StatementSha256 = $aw.Head.Sha } }, 'AUTHORITY_INVALID', 'INPUT_INVALID', 'AS1'),
+            @(@{ TrustAnchor = [pscustomobject]@{ Class = 'TEST-ONLY-SIMULATED' } }, 'AUTHORITY_UNTRUSTED', 'TRUST_ANCHOR_UNTRUSTED', 'AS2'),
+            @(@{ StatementSignaturePaths = [string[]]@() }, 'AUTHORITY_UNAVAILABLE', 'INPUT_MISSING', 'AS1'))
+        foreach ($c in $cases) { $o = $c[0].Clone(); foreach ($k in $m.Keys) { $o[$k] = $m[$k] }; Assert-Auth (Invoke-Auth $aw $o) $c[1] $c[2] $c[3] }
+    }
+    Invoke-Case 'A4V3A-36' 'A4-T72' 'trust-anchor form: duplicate key, extra options, unknown or unbounded state, type downgrade, unknown or missing key state, epoch form' {
+        $aw = New-AuthWorld (Get-SynAuthSpec); $k = $script:K['SynAuth']; $line = Get-AuthSignerLine $k; $state = Get-AuthStateLine $k
+        $bad = @(
+            @{ SignerLines = [string[]]@($line, $line); StateLines = [string[]]@($state) },
+            @{ SignerLines = [string[]]@($line.Replace('northstar-owner namespaces=', 'northstar-owner cert-authority,namespaces=')) },
+            @{ SignerLines = [string[]]@($line.Replace('northstar-owner namespaces=', 'northstar-owner valid-before="20991231",namespaces=')) },
+            @{ SignerLines = [string[]]@($line.Replace('"northstar-a4-authority@1"', '"northstar-a4-authority@1,northstar-a4-record@1"')) },
+            @{ StateLines = [string[]]@((Get-AuthStateLine $k 1 'SUSPENDED')) }, @{ StateLines = [string[]]@((Get-AuthStateLine $k 1 'REVOKED 01')) },
+            @{ StateLines = [string[]]@((Get-AuthStateLine $k 1 'RETIRED')) }, @{ StateLines = [string[]]@((Get-AuthStateLine $k 1 'ACTIVE' 'sk-ssh-ed25519@openssh.com')) },
+            @{ StateLines = [string[]]@($state, (Get-AuthStateLine $script:K['SkAuth'])) }, @{ StateLines = [string[]]@() }, @{ StateLines = [string[]]@((Get-AuthStateLine $k 2)) },
+            @{ SignerLines = [string[]]@() }, @{ Opened = '2' }, @{ Epoch = '2'; Opened = '2' }, @{ Revision = '01' })
+        foreach ($b in $bad) {
+            $an = New-AuthAnchor @(@{ Key = $k }) @b
+            Assert-Auth (Invoke-Auth $aw @{ TrustAnchor = $an; ProcessRunner = $script:MockGood }) 'AUTHORITY_UNTRUSTED' 'TRUST_ANCHOR_INVALID' 'AS2'
+        }
+        $script:MockLabel = 'ECDSA'
+        try { $r = Invoke-Auth $aw @{ ProcessRunner = $script:MockGood } } finally { $script:MockLabel = 'ED25519-SK' }
+        Assert-Auth $r 'AUTHORITY_UNTRUSTED' 'KEY_TYPE_MISMATCH' 'AS5'
+    }
+    Invoke-Case 'A4V3A-37' 'A4-T72, A4-T73' 'current evidence and high-water provenance: forbidden or unknown sources, classes, empty evidence, malformed values' {
+        $aw = New-AuthWorld (Get-SynAuthSpec); $m = $script:MockGood
+        $ev = { param($src, $evd) New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '1' -StatementSha256 $aw.Head.Sha -Source $src -Evidence $evd }
+        foreach ($e in @((& $ev 'WRITABLE-FILE' 'x'), (& $ev 'ONEDRIVE-SYNC' 'x'), (& $ev 'TEST-FIXTURE' ''), (& $ev 'SETTINGS' 'x'))) {
+            Assert-Auth (Invoke-Auth $aw @{ CurrentEvidence = $e; ProcessRunner = $m }) 'AUTHORITY_UNTRUSTED' 'EVIDENCE_UNTRUSTED' 'AS3'
+        }
+        $h = New-NsA4TestOnlyAuthorityHighWater -NoPriorRun -Source 'GIT-CHECKOUT' -Evidence 'x'
+        Assert-Auth (Invoke-Auth $aw @{ HighWater = $h; ProcessRunner = $m }) 'AUTHORITY_UNTRUSTED' 'EVIDENCE_UNTRUSTED' 'AS3'
+        $e = & $ev 'TEST-FIXTURE' 'x'; $e.AuthorityRevision = '01'
+        Assert-Auth (Invoke-Auth $aw @{ CurrentEvidence = $e; ProcessRunner = $m }) 'AUTHORITY_INVALID' 'INPUT_INVALID' 'AS3'
+        $h = New-NsA4TestOnlyAuthorityHighWater -AuthorityRevision '1' -StatementSha256 $aw.Head.Sha -TrustEpoch '1' -Source 'TEST-FIXTURE' -Evidence 'x'
+        Assert-Auth (Invoke-Auth $aw @{ HighWater = $h; ProcessRunner = $m }) 'AUTHORITY_INVALID' 'INPUT_INVALID' 'AS3'
+    }
+    Invoke-Case 'A4V3A-38' 'A4-T75' 'explicit authority status: WITHDRAWN authorizes nothing; no other or implicit status is accepted' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'status' = 'WITHDRAWN'; 'current-approval-id' = 'none'; 'current-record-sha256' = 'none' } }) })) 'AUTHORITY_INVALID' 'AUTHORITY_WITHDRAWN' 'AS9'
+        foreach ($o in @(@{ 'status' = 'DRAFT' }, @{ 'current-approval-id' = 'none'; 'current-record-sha256' = 'none' }, @{ 'status' = 'WITHDRAWN' })) {
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = $o }) })) 'AUTHORITY_INVALID' 'SCHEMA_INVALID' 'AS4'
+        }
+    }
+    Invoke-Case 'A4V3A-39' 'A4-T75' 'record trust-anchor and verification provenance bindings: key states, signers, revision, format, verifier and preflight modules' -NeedsOpenSsh {
+        foreach ($o in @(@{ 'key-states-sha256' = $histSha }, @{ 'allowed-signers-sha256' = $histSha })) {
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = $o }) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        }
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; World = (Get-V2SpecRev 1) })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ World = @{} })) 'AUTHORITY_INVALID' 'BINDING_MISMATCH' 'AS9'
+        foreach ($o in @(@{ 'verifier-module-sha256' = $histSha }, @{ 'preflight-module-sha256' = $histSha })) {
+            Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = $o }) })) 'AUTHORITY_INVALID' 'PROVENANCE_MISMATCH' 'AS9'
+        }
+    }
+    Invoke-Case 'A4V3A-40' 'A4-T73' 'no timestamp establishes freshness: a very old issued-utc still verifies; an invalid one is refused' -NeedsOpenSsh {
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'issued-utc' = '2000-01-01T00:00:00Z' } }) })) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Statements = @(@{ Over = @{ 'issued-utc' = '2026-02-30T00:00:00Z' } }) })) 'AUTHORITY_INVALID' 'SCHEMA_INVALID' 'AS4'
+    }
+    Invoke-Case 'A4V3A-41' 'A4-T77, A4-T48, A4-T35 (static)' 'static: no signing, writes, environment or text reads; no production success; nothing wires it in; base modules byte-identical' {
+        $src = [System.IO.File]::ReadAllText($authorityPath)
+        foreach ($bad in @("'sign'", '-Y sign', 'ssh-add', '$env:', 'GetEnvironmentVariable', 'Get-Content', 'ReadAllText', 'ReadAllLines', 'ReadAllBytes', 'StreamReader', 'WriteAllBytes',
+                           'WriteAllText', 'Set-Content', 'Add-Content', 'Out-File', 'New-Item', 'Remove-Item', 'Copy-Item', 'Move-Item', 'ProcessStartInfo', 'Start-Process',
+                           'ConvertFrom-Json', 'MayProceed = $true', 'Authorized = $true', 'INDEPENDENTLY-AUTHENTICATED', "'VERIFIED'", '[datetime]', 'ParseExact', 'Get-Date')) {
+            Assert-True (-not $src.Contains($bad)) "the authority module contains '$bad'"
+        }
+        Assert-True ($src -cnotmatch "issued-utc'\]\s*-c?(lt|gt|le|ge|eq|ne)") 'the authority module compares a time'
+        Assert-True (([regex]::Matches($src, "Outcome = 'AUTHORITY_VERIFIED_TEST_ONLY'")).Count -eq 1 -and
+                     $src -cmatch "if \(\`$Policy -ceq 'TestOnly'\) \{\r?\n\s*\`$result\.Outcome = 'AUTHORITY_VERIFIED_TEST_ONLY'") 'the only success is not set solely under the TestOnly policy'
+        Assert-True ($src.Contains('$script:ProductionClasses  = @()') -and $src.Contains('$script:ProductionSources  = @()')) 'a production provenance class or source is established'
+        $ast = [System.Management.Automation.Language.Parser]::ParseFile($authorityPath, [ref]$null, [ref]$null)
+        foreach ($st in $ast.EndBlock.Statements) {
+            if ($st -is [System.Management.Automation.Language.FunctionDefinitionAst]) { continue }
+            foreach ($c in $st.FindAll({ param($n) $n -is [System.Management.Automation.Language.CommandAst] }, $true)) {
+                Assert-True (@('Set-StrictMode', 'Import-Module', 'Join-Path', 'Export-ModuleMember') -contains $c.GetCommandName()) "top-level command '$($c.GetCommandName())'"
+            }
+        }
+        $rb = [System.IO.File]::ReadAllText($script:RunbookPath); $pre = [System.IO.File]::ReadAllText($preflightPath); $ver = [System.IO.File]::ReadAllText($modulePath)
+        foreach ($t in @($rb, $pre, $ver)) { foreach ($n in @('NorthstarA4Authority', 'Invoke-NsA4AuthorityStatementVerification', 'Invoke-NsA4TestOnlyAuthorityPreflight', 'northstar-a4-authority')) { Assert-True (-not $t.Contains($n)) "a production path refers to '$n'" } }
+        Assert-True ($script:VerifierSha -ceq $script:BaseVerifierSha -and $script:PreflightSha -ceq $script:BasePreflightSha) 'the verifier or preflight module differs from the merged base'
+        $mine = @($script:AuthMod.ExportedFunctions.Keys); $theirs = @((Get-Module NorthstarA4Verifier).ExportedFunctions.Keys) + @($script:PreMod.ExportedFunctions.Keys)
+        Assert-True (@($mine | Where-Object { $theirs -contains $_ }).Count -eq 0) 'the authority module shadows a verifier or preflight function'
+        # Overlapping fields reuse the verifier's exact definitions.
+        $sch = @{}; foreach ($e in @(& $script:AuthMod { (Get-NsA4AuthorityConstants).Schema })) { $sch[$e[0]] = $e[1] }
+        $vs = @{}; foreach ($e in @(& $script:Mod { $script:SchemaApproval + $script:SchemaCurrent })) { if (-not $vs.ContainsKey($e[0])) { $vs[$e[0]] = $e[1] } }
+        foreach ($f in @('approver-principal', 'signing-key-fingerprint', 'target', 'environment', 'scope', 'a1-reference', 's1-run-id', 'manifest-sha256', 'database-sha256', 'current-approval-id', 'current-record-sha256')) {
+            Assert-True ($sch[$f] -ceq $vs[$f]) "statement field '$f' is not defined exactly as the verifier defines it"
+        }
+        Assert-True (-not (& $script:Mod { $script:AnchorNamespaces }).Contains('northstar-a4-authority@1')) 'the authority namespace is accepted by the record trust anchor'
+    }
+    Invoke-Case 'A4V3A-42' 'A4-T77, A4-T48 (side effects)' 'no operational side effect after passed, failed, composed or production verifications' -NeedsOpenSsh {
+        $aw = New-AuthWorld @{ Revs = 2; HighWater = 'prior' }; $before = Get-Snapshot $aw.W.Dir
+        Assert-Auth (Invoke-Auth $aw) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-Auth (Invoke-Auth $aw @{ CurrentEvidence = (New-NsA4TestOnlyAuthorityCurrentEvidence -AuthorityRevision '3' -StatementSha256 $histSha -Source 'TEST-FIXTURE' -Evidence 'x') }) 'AUTHORITY_STALE' 'AUTHORITY_STALE' 'AS8'
+        Assert-AuthPre (Invoke-AuthPre $aw) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P/P5'
+        Assert-Auth (Invoke-Auth $aw @{ Policy = 'Production' }) 'AUTHORITY_UNTRUSTED' 'TEST_ONLY_TRUST_REFUSED' 'AS2'
+        Assert-True ((Get-Snapshot $aw.W.Dir) -ceq $before) 'an authority verification changed a file or created state'
+    }
+    Invoke-Case 'A4V3A-43' 'A4-T71, A4-T28' 'mock process seam: a passing mock, and every failed or unexpected subprocess result refused' {
+        $aw = New-AuthWorld (Get-SynAuthSpec)
+        $script:MockLabel = 'ED25519'
+        try {
+            Assert-Auth (Invoke-Auth $aw @{ ProcessRunner = $script:MockGood }) 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+            Assert-AuthPre (Invoke-AuthPre $aw @{ ProcessRunner = $script:MockGood }) 'VERIFIED_TEST_ONLY' 'VERIFIED_TEST_ONLY' 'P/P5'
+        } finally { $script:MockLabel = 'ED25519-SK' }
+        $runners = @(
+            @({ param($f, $a, $b) throw 'TEST-ONLY process start failure' }, 'AUTHORITY_UNAVAILABLE', 'VERIFIER_PROCESS_FAILED'),
+            @({ param($f, $a, $b) [pscustomobject]@{ ExitCode = -1; StdOut = ''; StdErr = ''; TimedOut = $true } }, 'AUTHORITY_UNAVAILABLE', 'VERIFIER_PROCESS_FAILED'),
+            @({ param($f, $a, $b) [pscustomobject]@{ ExitCode = 255; StdOut = ''; StdErr = 'Could not verify signature.'; TimedOut = $false } }, 'AUTHORITY_INVALID', 'SIGNATURE_INVALID'),
+            @({ param($f, $a, $b) [pscustomobject]@{ ExitCode = 0; StdOut = 'Good'; StdErr = ''; TimedOut = $false } }, 'AUTHORITY_INVALID', 'VERIFIER_OUTPUT_UNEXPECTED'),
+            @({ param($f, $a, $b) [pscustomobject]@{ ExitCode = 0; StdOut = '' } }, 'AUTHORITY_UNAVAILABLE', 'VERIFIER_PROCESS_FAILED'))
+        foreach ($x in $runners) { Assert-Auth (Invoke-Auth $aw @{ ProcessRunner = $x[0] }) $x[1] $x[2] 'AS5' }
+    }
+    Invoke-Case 'A4V3A-44' 'A4-T76' 'authority key rotation: a retired key''s statement stays history; a retired key cannot sign a new statement' -NeedsOpenSsh {
+        $an = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'RETIRED 1' }, @{ Key = $script:K['Auth2'] })
+        $r = Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an; Statements = @(@{}, @{ Key = $script:K['Auth2'] }) })
+        Assert-Auth $r 'AUTHORITY_VERIFIED_TEST_ONLY' 'AUTHORITY_VERIFIED_TEST_ONLY' 'GATE'
+        Assert-True ($r.StatementAudit[0] -cmatch 'key-RETIRED crypto-VALID audit-AUDITABLE head-NO$') "audit: $($r.StatementAudit -join ' | ')"
+        Assert-Auth (Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an })) 'AUTHORITY_UNTRUSTED' 'KEY_STATE_REFUSED' 'AS6'
+        # Isolating: a key retired at the head's own revision is within its boundary, but cannot sign the current statement.
+        $an2 = New-AuthAnchor @(@{ Key = $script:K['Auth1']; State = 'RETIRED 2' }, @{ Key = $script:K['Auth2'] })
+        $r = Invoke-Auth (New-AuthWorld @{ Revs = 2; Anchor = $an2 }); Assert-Auth $r 'AUTHORITY_UNTRUSTED' 'KEY_STATE_REFUSED' 'AS6'
+        Assert-True ($r.Detail.Contains('not signed by an ACTIVE authority key')) "detail: $($r.Detail)"
+    }
+    Invoke-Case 'A4V3A-45' 'A4-T77, A4-T65' 'the runbook gate is unchanged: an A4 procedure still STOPs with the authority module beside the reviewed modules' -NeedsOpenSsh {
+        Assert-True ([System.IO.File]::Exists((Join-Path $script:ModuleDir 'NorthstarA4Authority.psm1'))) 'the authority module is not in the module directory'
+        $fx = New-RbFixture
+        $r = Invoke-RbScript $fx 'mp' (& $mpBody $fx) -Env @{ NORTHSTAR_A4_AUTHORITY = 'TEST-ONLY attempted override'; NORTHSTAR_A4_AUTHORITY_STATEMENT = 'TEST-ONLY' }
+        Assert-RbPreRunStop $r 'PRODUCTION_AUTHORITY_UNAVAILABLE'
+    }
 } finally {
     # Remove every test key and synthetic world; nothing is retained.
     $removed = $false
@@ -1951,7 +2554,7 @@ $pass = @($script:Results | Where-Object { $_.Status -eq 'PASS' }).Count
 $fail = @($script:Results | Where-Object { $_.Status -eq 'FAIL' }).Count
 $notRun = @($script:Results | Where-Object { $_.Status -eq 'NOT RUN' }).Count
 $kgInfo = if ($script:Kg) { $script:Kg } else { 'not available' }
-Write-Output ("A4-V1, A4-V2A, A4-V2B-1 and A4-V2B-2 tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
+Write-Output ("A4-V1, A4-V2A, A4-V2B-1, A4-V2B-2 and A4-V3A tests: {0} total, {1} PASS, {2} FAIL, {3} NOT RUN. ssh-keygen: {4}. PowerShell {5}. Console input preamble: {6} bytes." -f $script:Results.Count, $pass, $fail, $notRun, $kgInfo, $PSVersionTable.PSVersion, $script:InputPreamble)
 if ($Only) { Write-Output 'FILTERED RUN (-Only): not a full acceptance run.' }
 if ($fail -gt 0) { exit 1 }
 if ($notRun -gt 0 -or $Only) { exit 2 }

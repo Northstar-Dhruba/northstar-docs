@@ -287,6 +287,13 @@
 > - **Still pending.** The rest of A4-P4; A4-P11; C1-5 implementation acceptance.
 > - **Unchanged.** Every other status in the note above.
 
+> **Note, 2026-12-20 (A4-P4 and A4-P11 design directions; A4-V3A).** The bullets and notes above are not rewritten.
+>
+> - **Approved, conditionally.** The design directions of A4-P4 (the merged versioned contract as the proposed V1 baseline, subject to IC-by-IC reconciliation) and A4-P11 (an independently authenticated, owner-signed authority statement), on 2026-12-20 ([section 46](#46-a4-p4-and-a4-p11-design-directions-conditionally-approved-a4-v3a-signed-authority-verification-2026-12-20)).
+> - **Implemented, synthetically.** The authority statement is verified against a TEST-ONLY trust anchor in a new, separate module: 224 of 224 synthetic tests pass. The verifier, the preflight and the runbook are unchanged.
+> - **Not established.** Production authority; every A4 procedure still STOPs. Host evidence is **PENDING**; execution is **NOT AUTHORIZED**.
+> - **Still pending.** IC-1 to IC-15 and IC-18 to IC-22; P4-2; the A4-V3A implementation choices AS-1 to AS-12; C1-5 implementation acceptance.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5765,6 +5772,74 @@ IC-12 to IC-15 and IC-18 to IC-22 stay **PROPOSED**, as part of A4-P4's remainin
 - C1-5 implementation acceptance: **PENDING**.
 - Physical hardware: **NOT VERIFIED**.
 - Production trust: **NOT ESTABLISHED**; every A4 procedure STOPs.
+- Criterion 6: **NOT MET**.
+- D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
+- D05-X, the D1 activation and V1: **NOT AUTHORIZED**.
+- EI7E-D05: **NOT SATISFIED**.
+- Drill 0, SL6 to SL8 and the D1 and V1 write-refusal evidence stay mandatory.
+
+## 46. A4-P4 and A4-P11 design directions conditionally approved; A4-V3A signed authority verification (2026-12-20)
+
+This section records the owner's conditional design approval of 2026-12-20, and the A4-V3A synthetic implementation evidence.
+- **Conditional.** The approval is a design direction only. It does **not** approve every IC choice, actual host ACLs, key enrollment or execution.
+- **No production authority** is established by this approval.
+- **Earlier sections are not rewritten.** Sections 41 to 45 stand.
+- **No governance identifier is added.** "A4-V3A" names the engineering slice only.
+
+### 46.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's A4-V3A instruction (2026-12-20), which states the approval below |
+| Repository state read | northstar-docs `9298227` (`develop`, including A4-V2B-2 and section 45 as northstar-docs #104); every other repository read-only and unchanged |
+| Record | [A4-V1 verifier record, section 15](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md#15-a4-v3a-owner-signed-authority-statement-and-trust-verification) |
+
+### 46.2 Owner decisions (2026-12-20)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| A4-P4 | Use the merged versioned record contract as the **proposed production V1 baseline**, subject to final IC-by-IC reconciliation | **DESIGN DIRECTION APPROVED — CONDITIONAL** |
+| A4-P11 | An **independently authenticated, owner-signed authority statement**, proposed namespace `northstar-a4-authority@1` | **DESIGN DIRECTION APPROVED — CONDITIONAL** |
+| A4-P11: binding | The statement binds the exact A1, the owner approval identity, the authority revision, the trust epoch, the current approval, the current reference and its SHA-256, the permitted signer keys and states, the applicable candidate, and the required verification provenance | Part of the direction |
+| A4-P11: freshness | An independently authenticated current reference, and a protected monotonic high-water | Part of the direction |
+| A4-P11: runtime | RT-1: signed local-copy verification before each authorized manifest use | Part of the direction (A4-P6, section 41.2) |
+| A4-P11: trust | Deployment scripts receive verification-only authority, and cannot mint owner approvals | Part of the direction |
+| A4-P11: recovery | Owner-controlled recovery, with no epoch or high-water rollback | Part of the direction |
+| P4-1, IC-16, IC-17 | Remain approved | **APPROVED** (sections 43 and 45) |
+
+**What this decision is not:**
+- not approval of IC-1 to IC-15 or IC-18 to IC-22, of P4-2, or of the A4-V3A implementation choices AS-1 to AS-12;
+- not approval of a production trust-anchor source, a current-evidence source or a high-water store;
+- not approval of actual host ACLs, key purchase or enrollment;
+- not authorization of any signing, PARADOX operation, D05-R, D05-X, D1 or V1.
+
+### 46.3 A4-V3A implementation evidence
+
+| Item | Value |
+| --- | --- |
+| Built | `operations/equity-d05-a4-verifier/NorthstarA4Authority.psm1` (new), and 45 `A4V3A-*` cases. `NorthstarA4Verifier.psm1`, `NorthstarA4Preflight.psm1` and the runbook are **unchanged, byte for byte** |
+| Contract | `northstar-a4-authority 1`, 25 fields; a detached SSHSIG in `northstar-a4-authority@1`; the verifier's canonical byte rules. **PROPOSED** (AS-1 to AS-12) |
+| Root of trust | A separate, typed authority trust anchor. The statement never supplies its own key, and `ssh-keygen` sees only the anchor's lines. Forbidden sources: the candidate, the statement, the executor's settings, a writable file, a Git checkout, OneDrive |
+| Freshness | The head statement must equal independently authenticated current evidence (revision and SHA-256), and must not fall below the protected high-water. No timestamp is compared |
+| Production | No production trust-anchor, evidence or high-water source exists. Production ends at most `AUTHORITY_UNAVAILABLE`, and a test-only input offered to it is `TEST_ONLY_TRUST_REFUSED`. The production resolver stays **UNAVAILABLE**, and every A4 procedure STOPs |
+| Results (engineering machine; not PARADOX) | **224 of 224 PASS** with and without a BOM console input encoding. Without `ssh-keygen`: 27 PASS and 197 NOT RUN, exit 2. 22 control mutations were each caught |
+| Coverage | Package matrix: 78 scenarios. A4-T70 to A4-T78 added, VERIFIED — A4-V3A verifier scope (synthetic). Now 54 VERIFIED, 9 PARTIAL and 15 PLANNED |
+| Reconciliation | Verifier record, section 15.1: every IC, P4-1, P4-2 and A4-P11, with its implementation consequence and blocking uncertainty |
+
+### 46.4 Status
+
+| Label | Status |
+| --- | --- |
+| A4-P4; A4-P11 | **DESIGN DIRECTION APPROVED** — conditional (2026-12-20) |
+| A4-V3A authority-statement verification | **SYNTHETIC IMPLEMENTATION VERIFIED** |
+| Production authority | **NOT ESTABLISHED** |
+| Host evidence (trust-anchor custody, evidence source, high-water store, HE-1 to HE-6) | **PENDING** |
+| Execution | **NOT AUTHORIZED** |
+
+- IC-1 to IC-15, IC-18 to IC-22, P4-2 and AS-1 to AS-12: **PENDING**. P4-1, IC-16 and IC-17: **APPROVED**.
+- V12 custody: **NOT IMPLEMENTED**. A signed statement establishes no custody (verifier record, section 15.7).
+- C1-5 implementation acceptance: **PENDING**.
+- Physical hardware: **NOT VERIFIED**.
 - Criterion 6: **NOT MET**.
 - D05-R: **DRAFT — NOT AUTHORIZED FOR EXECUTION**.
 - D05-X, the D1 activation and V1: **NOT AUTHORIZED**.
