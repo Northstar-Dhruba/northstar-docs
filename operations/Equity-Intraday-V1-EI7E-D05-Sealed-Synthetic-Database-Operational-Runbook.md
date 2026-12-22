@@ -3355,7 +3355,7 @@ These are existing obligations, or details that the existing ones leave open; no
 - widen any access control.
 
 **A4 pre-run work root (`$A4PreRunWorkRoot`): a mandatory prerequisite, not prepared here.** *Added 2026-12-13 (A4-V2B-2, T32 correction; [register section 45](../product/Equity-Intraday-V1-EI7-Decision-Register.md#45-ic-16-and-ic-17-approved-a4-v2b-2-fail-closed-runbook-integration-2026-12-13)).* Every procedure that needs A4 verifies its A4 approval before it creates its run folder (section 27.3, H-0). The verifier's transient work directory for that check is `$A4PreRunWorkRoot`. HP1 to HP8 do **not** create it, and this text authorizes nothing.
-1. **The PARADOX directory is not chosen.** Its exact path is **PENDING** the owner's selection and authorization, recorded in A1. The settings placeholder STOPs until then.
+1. **The PARADOX directory is not chosen.** Its exact path is **PENDING** the owner's selection and authorization, recorded in A1. The settings placeholder STOPs until then. *Note, 2026-12-22 ([register section 47](../product/Equity-Intraday-V1-EI7-Decision-Register.md#47-paradox-two-account-architecture-conditionally-approved-host-preparation-package-2026-12-22)):* a path, owner and entry set are **PROPOSED**, not approved, in the [PARADOX two-account host preparation, section 6](Equity-Intraday-V1-EI7E-D05-PARADOX-Two-Account-Host-Preparation.md#6-a4-pre-run-work-root), as its phase H5. This text and the code are unchanged.
 2. **It must already exist** before any A4-required procedure begins.
 3. **What it must be:**
    - empty;
@@ -3875,6 +3875,7 @@ Blank future templates. **None has been filled in.** Do not record credentials, 
 
 - [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 14.3 (EI7-CF5), 15.5 (EI7E-D04), 15.6 (EI7E-D05), 17.3 (EI7-CF7-2), 17.7 (EI7-CF7-6), 20 to 27, 28 (OD-7 preparation), 29 (OD-7 PV evidence reconciliation), 30 (OD-7 focused and host-only PV results), 31 (OD-7 owner decision and closure readiness), 32 (OD-7 host template completion), 33 (OD-7 owner acceptance), 34 (OD-4 and OD-9 policy approval), 35 (OD-9 off-host destination), 36 (OD-4 and OD-9 conditional host-path selection) and 37 (D05-R executable-review preparation)
 - [EI7E-D05 Sealed Synthetic Database Acceptance Plan](../product/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Acceptance-Plan.md)
+- [EI7E-D05 PARADOX Two-Account Host Preparation](Equity-Intraday-V1-EI7E-D05-PARADOX-Two-Account-Host-Preparation.md) (PROPOSED; register section 47)
 - [EI-7 Private API and Web Design v1.0](../architecture/Equity-Intraday-V1-EI7-Private-API-and-Web-Design-v1.0.md): sections 24.9, 25.4, 25.10 and 29
 - [EI-7H Local Integrated Engineering Acceptance Record](../product/Equity-Intraday-V1-EI7H-Local-Integrated-Engineering-Acceptance-Record.md)
 - [ADR-024: Equity Intraday V1 Recommendation Issuance and Lifecycle Architecture](../adr/ADR-024-Equity-Intraday-V1-Recommendation-Issuance-and-Lifecycle-Architecture.md), section 7
