@@ -302,6 +302,14 @@
 > - **Proposed.** A host-preparation package: paths and entry sets, Docker compatibility (unverified), trust-anchor and high-water protection, and 41 planned acceptance checks.
 > - **Unchanged.** Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**.
 
+> **Note, 2026-12-23 (single-account V1 host model).** The bullets and notes above are not rewritten.
+>
+> - **Approved.** Northstar V1 on PARADOX runs under one Windows account, `PARADOX\dhrub`, with its existing Docker Desktop. `PARADOX\northstar-runner` is not created, and no second Docker Desktop is installed ([section 48](#48-single-account-v1-host-model-on-paradox-two-account-direction-superseded-for-v1-2026-12-23)).
+> - **Superseded for V1.** The two-account direction and the sequential H2 methodology of section 47, preserved as history. The package's H1 and H2 procedures are **SUPERSEDED — NOT APPLICABLE**; none of their checks was executed or passed.
+> - **Not relaxed.** The single account removes the owner-versus-runtime Windows boundary. NTFS ACLs are not treated as one. The rollback-resistant high-water and the production trust anchor are **BLOCKED** until a new owner decision.
+> - **Futures Docker.** No longer a mandatory preservation constraint; **no destructive operation is authorized**. A scheduler is intended later; none is selected.
+> - **Unchanged.** Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**; production authority is **NOT ESTABLISHED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -5862,6 +5870,8 @@ This section records the owner's approval, on 2026-12-22, of a **two-account arc
 - **Earlier sections are not rewritten.** Sections 28 and 34 to 46 stand.
 - **No governance identifier is added.** "H1" to "H6", "HA-", "HD-", "DK-", "RC-", "PE-" and "D1" to "D8" are package labels only. The package's D1 to D8 are directory labels, unrelated to the EI-7E D1 activation.
 
+> **Note, 2026-12-23.** This section is not rewritten. Its decisions 1 to 3 (the two-account direction and the sequential H2 methodology) are **SUPERSEDED FOR V1** by the single-account decision of [section 48](#48-single-account-v1-host-model-on-paradox-two-account-direction-superseded-for-v1-2026-12-23). They stay in the record as historical decisions. The H1 and H2 procedures are **SUPERSEDED — NOT APPLICABLE**, and none of their checks is reported as passed.
+
 ### 47.1 Record scope and sources
 
 | Item | Value |
@@ -6018,6 +6028,205 @@ Unchanged from section 46, plus the host-dependent items the package identifies 
 | A4-V3A | Merged; synthetic verification only; 224 of 224 PASS (owner-reported) |
 | P4-1; IC-16; IC-17 | **APPROVED** |
 | A4-P4; A4-P11 | Conditional design directions **APPROVED**; remaining details **PENDING** |
+| Production authority | **NOT ESTABLISHED**; resolver **UNAVAILABLE** |
+| C1-5 | Implementation acceptance **PENDING** |
+| Criterion 6 | **NOT MET** |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| EI7E-D05 | **NOT SATISFIED** |
+| Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
+
+> **Note, 2026-12-23.** The table above records the state on 2026-12-22 and is not rewritten. Its two-account, `northstar-runner`, Docker compatibility, H2 methodology and maintenance-window rows are superseded by [section 48.9](#489-status). Its H1 to H6 row is superseded for H1 and H2; H3 to H6 stay **NOT AUTHORIZED**, pending reassessment (section 48.5, 48C-6).
+
+## 48. Single-account V1 host model on PARADOX; two-account direction superseded for V1 (2026-12-23)
+
+This section records the owner's decision of 2026-12-23 to run Northstar V1 on PARADOX under **one Windows account**, `PARADOX\dhrub`. It also records the effect of that decision on the A4 security requirements, and a V1 readiness summary.
+- **Section 47 superseded for V1.** Section 47's decisions 1 to 3 stay in the record as historical decisions. Their text is not rewritten. Section 47 carries dated notes that point here.
+- **No host change.** Nothing on PARADOX is created, changed, stopped, deleted or activated by this decision.
+- **No security gate is relaxed.** The single account removes the intended Windows identity boundary between owner and deployment execution. Requirements that depended on that boundary are **not waived**: they need alternative protection, or stay blocked until a new owner decision (section 48.5).
+- **Earlier sections are not rewritten.** Sections 28 and 34 to 46 stand. Section 47 stands, superseded for V1 as stated here.
+- **No governance identifier is added.** The labels 48A-1 to 48D-5 in section 48.5 are record labels only.
+
+### 48.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's single-account V1 instruction of 2026-12-23, which states the decision below |
+| Repository state read | northstar-docs `c6eeeae` (`develop`, including section 47 and the host-preparation package as northstar-docs #106); every other repository read-only and unchanged |
+| Records reviewed | Sections 28 to 47; the [host-preparation package](../operations/Equity-Intraday-V1-EI7E-D05-PARADOX-Two-Account-Host-Preparation.md); [runbook section 27.13](../operations/Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md); the [A4-V2A note](../operations/Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md), section 5; the [C1-5 package](Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md), sections 4 and 6. The [verifier record](../operations/Equity-Intraday-V1-EI7E-D05-A4-V1-Signed-Approval-Verifier.md) was searched for account-model assumptions (D-9) |
+
+### 48.2 Owner decision (2026-12-23)
+
+| # | Decision | Status |
+| --- | --- | --- |
+| 1 | **One Windows account for V1.** `PARADOX\dhrub` is the primary Windows execution identity for Northstar V1 on PARADOX: the existing Microsoft-linked administrator account, with its existing Docker Desktop installation, in an owner-controlled operational environment | **APPROVED — 2026-12-23** (architecture) |
+| 2 | **No deployment account.** `PARADOX\northstar-runner` is **not** created | **APPROVED — 2026-12-23** |
+| 3 | **No second Docker Desktop.** No second Docker Desktop instance is installed | **APPROVED — 2026-12-23** |
+| 4 | **Section 47 superseded for V1.** The conditional two-account direction (section 47.2, decisions 1 and 2) and the sequential H2 methodology (decision 3) are superseded for V1. Both are preserved as historical decisions. The package's H1 and H2 account-isolation procedures are **SUPERSEDED — NOT APPLICABLE**. None of their checks was executed, and none is reported as passed | **APPROVED — 2026-12-23** |
+| 5 | **Futures Docker policy** (section 48.3) | **APPROVED — 2026-12-23** (policy). No operation is authorized |
+| 6 | **A future scheduler** (section 48.4) | Intent recorded. **No mechanism is selected** |
+
+**Not authorized by this decision:**
+- any host operation on PARADOX;
+- any Docker deletion, cleanup, volume removal, database destruction, reset or reinstall;
+- any scheduled-task change;
+- selecting or implementing a scheduler;
+- directory creation or any ACL change;
+- key purchase or enrollment, or trust-anchor publication;
+- production A4 authority;
+- D05-R or D05-X execution, the D1 activation, or V1.
+
+### 48.3 Futures Docker configuration
+
+- **No longer a mandatory preservation constraint** for the V1 deployment architecture. The existing Futures Docker configuration may be retired, replaced or rebuilt **if it causes a real conflict**.
+- **Nothing destructive is authorized.** No deletion, Docker cleanup, volume removal, database destruction, reset or reinstall.
+- **Before any destructive operation, two things are required:**
+  - an inventory of the affected resources: containers, images, volumes, networks, bind-mounted host paths, scheduled tasks and Docker Desktop settings;
+  - a **separate owner approval** covering data retention, backups and the exact removal scope.
+- **Futures data is not assumed disposable.**
+- **Unchanged.** The D05 runbook's Futures bracketing snapshots (FS1 and FS2) and their open scope (C1-7); the Futures scheduled tasks; the backup root of section 28. A D05 procedure still never changes a Futures resource.
+
+### 48.4 Future scheduler
+
+- **Intent.** Northstar will introduce scheduled execution later.
+- **Not selected.** Candidates include Windows Task Scheduler, application-level scheduling and a container-based cron-style service. None is evaluated or implemented here.
+- **Existing tasks unchanged.** `Northstar Futures Daily` and `Northstar India Operations` stay as reported in section 47.3: Disabled, running as `dhrub`.
+- **Requirements on any future scheduler.** These are recorded requirements. Nothing that exists meets them yet:
+  - it runs the applicable fail-closed A4 preflight before every protected operation, and STOPs whenever the preflight does not permit the operation;
+  - it holds verification-only authority: it cannot sign, approve, advance a high-water or current reference, or publish an authority revision;
+  - its own configuration is never an A4 trust input, as `EXECUTOR-SETTINGS` is refused today.
+- **A constraint, not a selection.** Docker Desktop is not a headless service, and a Windows task that needs it runs only while its account is signed in ([Futures runbook](../operations/Indian-Futures-Deployment-Runbook.md), section A).
+- **The same principal.** A scheduler running as `dhrub` is the same principal as every other `dhrub` process, so the limitation of section 48.5 applies to it in full.
+
+### 48.5 A4 security reassessment
+
+**The limitation.**
+- **One principal.** `dhrub` is an administrator, and is now also the runtime identity. The following all act with `dhrub`'s Windows rights, and can reach administrator rights through elevation:
+  - the deployment scripts;
+  - a future scheduler;
+  - containers started through `dhrub`'s Docker engine, whose bind mounts carry `dhrub`'s rights (package, section 4.2);
+  - any malware in `dhrub`'s session.
+
+  This record does not treat the UAC elevation prompt as a security boundary.
+- **No ACL boundary.** NTFS ACLs on PARADOX give **no** owner-versus-runtime boundary. An entry set that `dhrub` owns, or that an administrator can change or take ownership of, does not stop a process running as `dhrub`. Exact entry-set checks still detect drift and accidental change. They are not independent protection.
+- **Local files are not an independent authority.** A file on PARADOX that `dhrub` can write, replace or restore cannot by itself establish authority against a compromise of `dhrub`. That covers the trust anchor, the current reference, the high-water, the runtime copy, the modules, the run library and the A1 settings. An actor with those rights can replace the anchor, the current reference and the high-water consistently. The C1-5 package recorded this as a residual (section 4, T-4; section 6.8, TA8). Under one account it applies to **every runtime process**.
+- **External authority only if the runtime cannot rewrite it.** An off-host source is **not independent** if any credential usable from `dhrub`'s session can rewrite it. This covers the Register on GitHub, OneDrive and the Personal Vault. Such credentials include a Git credential, a `gh` token, a browser session, the OneDrive sync client and an unlocked vault (A4-V2A note, section 5, channel table). Whether any of them exists on PARADOX is **not recorded**.
+- **What still holds: signing.** Every signature needs the owner's hardware key present, its PIN and a physical touch, and the private key never leaves the device (C1-5 package, section 6.2: isolation without an account model). A compromised `dhrub` session cannot mint a signature without the owner's touch. Two residuals remain:
+  - it can request a signature at a moment when the owner touches the key for another purpose;
+  - it can replay or substitute **older** valid signatures. The freshness controls exist to catch exactly that, and they are the ones blocked below.
+
+**A. Unchanged.** Each requirement and its status stand.
+
+| # | Requirement | Source | Status |
+| --- | --- | --- | --- |
+| 48A-1 | Hardware-backed owner signing: SSHSIG, `ed25519-sk` preferred with a validated `ecdsa-sk` fallback, two independently enrolled keys | Section 41.2, decisions 1 to 3; C1-5 package, section 6.2 | Direction **APPROVED**; purchase and enrollment **NOT AUTHORIZED** |
+| 48A-2 | RT-1 signed local verification before every authorized manifest use; delayed revocation accepted | Section 41.2, decisions 5 and 7 | **APPROVED** |
+| 48A-3 | Epoch-aware revocation and recovery | P4-1, IC-16, IC-17 (sections 43 and 45) | **APPROVED** |
+| 48A-4 | Fail-closed A4 preflight; no silent fallback (PA-4); the production resolver **UNAVAILABLE** until enabled by a reviewed slice | Section 45; A4-V2A note, PA-4; section 46.3 | Unchanged |
+| 48A-5 | Owner-signed authority statement `northstar-a4-authority@1`, its bindings, and RT-1 runtime use | A4-P11 (section 46.2); PA-1, PA-2 | Conditional direction **APPROVED** |
+| 48A-6 | Explicit authority bootstrap: device-derived keys compared with the Register publication (TA1) before any anchor is trusted | C1-5 package, sections 6.7 and 6.8; package, section 7.1, step 1 | Requirement unchanged. Where the anchor is then kept is 48D-2 |
+| 48A-7 | No self-authorization by runtime jobs: deployment scripts and any scheduler hold verification-only authority | Section 46.2 (A4-P11: trust); section 48.4 | Requirement unchanged. Its enforcement depends on 48D-1 and 48D-2 |
+| 48A-8 | The pre-run work root: empty, reparse-safe, non-overlapping, never created or repaired by a procedure | Runbook section 27.13, items 2, 3, 5 and 6 | Unchanged |
+| 48A-9 | Section 39.3, principles 1 to 8; drill 0 (PV-6), SL6 to SL8, and the D1 and V1 write-refusal evidence | Sections 33, 39 | Unchanged; mandatory |
+
+**B. Inapplicable: the superseded two-account design.**
+
+| # | Requirement | Status |
+| --- | --- | --- |
+| 48B-1 | Section 47.2, decisions 1 to 3 | **SUPERSEDED FOR V1**; historical |
+| 48B-2 | Package AM-1 to AM-7; the runner's creation, verification and rollback (package sections 3.2 to 3.4); phase H1 | **SUPERSEDED — NOT APPLICABLE** |
+| 48B-3 | Package option DK-1 and the sequential H2 (package section 4.6: MW-1 to MW-8, S1 to S11); phase H2 | **SUPERSEDED — NOT APPLICABLE**. Option DK-5 ("no second account") was refused as contrary to section 47; that verdict is superseded. Its stated reason, that PA-3 cannot then be met, is carried into 48D-1 |
+| 48B-4 | The runner-actor checks HA-03 to HA-08, HA-11 to HA-16, HA-20, HA-21, HA-25 to HA-27 and HA-39 to HA-41 (20 checks) | **SUPERSEDED — NOT APPLICABLE.** Never executed; **none is PASS** (package section 12) |
+| 48B-5 | Package RC-1 to RC-4: FS1 under two engines, a backup-root entry for the runner, the PV evidence and image in the runner's engine, the runner's create-only placement. Package decisions HD-1, HD-2, HD-5 to HD-8 and HD-11 to HD-13 | **NOT APPLICABLE.** V1 runs as `dhrub`: under the engine where the PV evidence was gathered, and as the account the backup root grants (section 28.2) |
+| 48B-6 | C1-5 package option K3, a separate Windows signing account | **NOT APPLICABLE**. It was already not recommended |
+
+**C. Alternative protection or additional evidence needed.** None of these exists, and none meets acceptance.
+
+| # | Requirement | What changes | Status |
+| --- | --- | --- | --- |
+| 48C-1 | The entry sets (C1-4) and the directories D1 to D7 of the package | A principal set without a runner. Their purpose becomes drift and accident detection, never separation | HD-3, HD-4: **PENDING**. Affected checks **PENDING REASSESSMENT** (package section 12) |
+| 48C-2 | A credential inventory of `dhrub`'s session: GitHub, `gh`, the Git credential manager, OneDrive, the Personal Vault state, Docker Hub. It replaces A4-V2A host evidence item 6, package HA-07 and PE-6 | It decides whether any off-host channel can be independent of the runtime | **NOT COLLECTED** |
+| 48C-3 | Container bind scope | Under `dhrub`'s engine a container can reach whatever `dhrub` can. Protection rests on the runbook's bind gates (H-2 read-only flags, exact bind lists), not on account rights | A template-level gate review; **PENDING** |
+| 48C-4 | Independent recovery custody (A4-P8; the Personal Vault) | The offline medium is independent only while detached. The vault is exposed whenever it is unlocked in `dhrub`'s session (section 39.4) | A4-P7 and A4-P8 methods **OPEN**; V12 **NOT IMPLEMENTED** |
+| 48C-5 | Module and run-library integrity (package RC-5; the A1 hashes) | Hash pinning still detects change. A process running as `dhrub` can change a module and its pinned value together (T-4) | A residual, unless 48D-2's anchor binds them; **PENDING** |
+| 48C-6 | The C1-10 host-preparation scope | Under one account the package reduces to its H3 to H6 content, revised. A new bounded phase is needed | **OPEN; NOT AUTHORIZED** |
+
+**D. Blocked until a new owner decision.**
+
+| # | Requirement | Why it is blocked | Status |
+| --- | --- | --- | --- |
+| 48D-1 | A protected, rollback-resistant high-water (A4-P11; PA-3: "writable only by a separate owner Windows account") | There is no separate account. A local store writable by `dhrub` does not resist rollback by a process running as `dhrub` | **BLOCKED — NEW OWNER DECISION REQUIRED** |
+| 48D-2 | The production trust-anchor source, and independent authentication of the current authority and revision (section 41.2, decision 6; A4-P11; package section 7.1; HD-9) | The package's owner-protected local store (D6) relied on the runner being unable to write it. Under one account it is not independent | **BLOCKED — NEW OWNER DECISION REQUIRED** |
+| 48D-3 | A4-V2A host protection evidence items 1 to 3; package PE-1 to PE-3 and PE-7 | Cannot be produced as written. Their replacement depends on 48D-1 and 48D-2 | **BLOCKED** |
+| 48D-4 | Section 39.4, and section 39.7 items 3, 4 and 8: no uncontrolled modification by "the ordinary PARADOX deployment account"; the owner-only write model; access-control verification | The deployment account is now the owner account. ACL evidence alone cannot close them | **PENDING**; blocked on 48D-1 and 48D-2 |
+| 48D-5 | Enabling `Resolve-NsA4ProductionAuthority` | Its prerequisites (package PE-1 to PE-10) assumed two accounts. A revised list follows 48D-1 and 48D-2 | **UNAVAILABLE**; blocked |
+
+**Possible directions for 48D-1 and 48D-2.** None is evaluated, selected or built. Each would need its own design, review and host evidence:
+- state held off PARADOX, writable only with a credential that is never present on PARADOX;
+- freshness bound to owner presence, for example a hardware-key signature over a run-specific challenge, so that no older signature satisfies a new run. That has consequences for unattended scheduling (section 48.4);
+- a separate device or host for authority management.
+
+### 48.6 Effect on existing records
+
+| Record | Effect |
+| --- | --- |
+| Section 47 | Decisions 1 to 3 **SUPERSEDED FOR V1**. Text not rewritten; dated notes added after its introduction and after section 47.9 |
+| Host-preparation package | Its two-account execution plan is labelled **SUPERSEDED FOR V1**, with historical text kept. Its checks: 20 **SUPERSEDED — NOT APPLICABLE**, 19 **PENDING REASSESSMENT**, 2 **PLANNED**; 0 executed; 0 PASS (package section 12) |
+| Runbook section 27.13 | A dated note: the work-root path stays **PROPOSED**; the package's runner entry set is superseded; owner and entry set **PENDING REASSESSMENT**. Code and templates unchanged |
+| A4-V2A note, section 5 (PA-3; host evidence items 1 to 3 and 6); verifier record, D-9; C1-5 package, K3 | **Not edited.** Read with this section: 48D-1, 48D-3, 48C-2, 48B-6 |
+| Section 39.7, items 1 to 8; section 39.8 | Still **PENDING**. Items 3, 4 and 8 depend on 48D-1 and 48D-2 |
+| Section 37.7, C1-4 and C1-10 | Still **OPEN**; reassessed (48C-1, 48C-6) |
+| OD-4 and OD-9 (section 36) | Conditional path selections unchanged |
+| OD-7 (section 33); PV-1 to PV-10; the backup root (section 28) | **Unchanged.** Their evidence was gathered under `dhrub`'s engine and account, which the single-account model keeps. Their scopes are not extended |
+| Criteria determinations (section 38) | Unchanged |
+
+### 48.7 V1 readiness
+
+| Area | State |
+| --- | --- |
+| **Completed synthetic engineering** | The EI-7C, EI-7D and EI-7F to EI-7H slices, and the EI-7E slices G, P1, P2, E1 and D1-A, merged (not the D1 activation or V1). EI-7H local engineering acceptance **CLOSED: PASS WITH DOCUMENTED LIMITATIONS** (section 19). The D05 templates mock-tested (section 32.3). A4-V1 verifier, A4-V2A test-only preflight, A4-V2B-1 epoch recovery, A4-V2B-2 runbook integration, A4-V3A authority verification (224 of 224 PASS, engineering machine). None of it is PARADOX evidence |
+| **Actual PARADOX evidence** (operator- or owner-reported; not re-run) | H2-I2 and H2-B storage evidence, within the H2-X scope (sections 24 and 25). The UID 10001 access test and the backup root's ACL (section 28). PV-1 to PV-5 and PV-7 to PV-10 within their scopes; PV-6 **PARTIAL** (sections 30 and 33). The host facts of section 47.3. No template has run on PARADOX, and there is **no runtime acceptance** |
+| **Pending A4 production authority** | 48D-1 to 48D-5. IC-1 to IC-15, IC-18 to IC-22, P4-2, AS-1 to AS-12. A4-P3, A4-P5, A4-P7, the A4-P8 method. V12 custody. A4-P12 purchase and enrollment, and HE-1 to HE-6. The resolver stays **UNAVAILABLE** |
+| **Pending runtime preparation** | C1-4, C1-7, C1-8, C1-9 and C1-10 (C1-6 optional). Directories D1 to D7 and the work root: none created. A revised bounded host-preparation phase (48C-6). The first-use prerequisites of section 37.8 |
+| **Pending operational acceptance** | Criterion 6 (**NOT MET**). The D05-R executable approval. D05-X, with drill 0, D05-01 to D05-18 and SL6 to SL8. The D1 and V1 write-refusal evidence. EI7E-D05 |
+| **Pending scheduler** | No mechanism selected; the requirements of section 48.4 |
+
+### 48.8 Shortest dependency path to the first authorized D05-R executable review
+
+**Critical path.** Each step needs the one before it:
+1. **An owner decision on 48D-1 and 48D-2:** a freshness and trust-anchor mechanism whose integrity does not rely on Windows-account separation. No A4 production requirement can close without it. This record proposes none, and relaxes nothing.
+2. **The remaining A4 decisions C1-5 depends on:** IC-1 to IC-15, IC-18 to IC-22, P4-2, AS-1 to AS-12, A4-P5, A4-P7 and the A4-P8 method. Also a TEST security key (A4-P12; package HD-10) for HE-1 to HE-6.
+3. **The reviewed implementation slice already required** to define the production source class and enable the resolver (package section 7.4; section 47.6). It is not a new phase: the resolver cannot become available without it.
+4. **One revised, bounded single-account host-preparation phase** (C1-10, with C1-4), under its own authorization. It covers:
+   - directories and entry sets;
+   - the work root;
+   - HE-1 to HE-6 with the TEST key;
+   - the credential inventory (48C-2);
+   - the host evidence of the revised resolver prerequisites.
+5. **Criterion 6, Stage 6A, verified:** section 39.7, items 1 to 8 (section 39.8).
+6. **The owner's D05-R executable approval.**
+
+**In parallel, off the critical path:** C1-7, C1-8 and C1-9 (and the optional C1-6).
+
+**Not needed for the D05-R review:** the scheduler; the D05-X decisions of section 37.7 (C2-1 to C2-5, and D-1 to D-4).
+
+### 48.9 Status
+
+| Item | Status |
+| --- | --- |
+| Single-account V1 architecture (`PARADOX\dhrub`) | **APPROVED — 2026-12-23** (architecture only) |
+| `PARADOX\northstar-runner`; a second Docker Desktop | **NOT TO BE CREATED** |
+| Section 47 two-account direction; sequential H2 methodology | **SUPERSEDED FOR V1**; preserved as history |
+| Package H1 and H2 | **SUPERSEDED — NOT APPLICABLE**; never executed |
+| Package H3 to H6 | **NOT AUTHORIZED**; **PENDING REASSESSMENT** under one account (48C-6) |
+| Package checks HA-01 to HA-41 | 20 **SUPERSEDED — NOT APPLICABLE**; 19 **PENDING REASSESSMENT**; 2 **PLANNED**; **0 executed; 0 PASS** |
+| Futures Docker configuration | No longer a mandatory preservation constraint. **No destructive operation authorized** (section 48.3) |
+| Scheduler | **NOT SELECTED; NOT IMPLEMENTED**. Existing tasks unchanged |
+| Owner-versus-runtime boundary on PARADOX | **NONE.** NTFS ACLs give no independent boundary (section 48.5) |
+| Rollback-resistant high-water; production trust anchor (48D-1, 48D-2) | **BLOCKED — NEW OWNER DECISION REQUIRED** |
+| A4-V3A | Merged; synthetic acceptance only |
+| P4-1; IC-16; IC-17 | **APPROVED** |
+| A4-P4; A4-P11 | Conditional architecture approvals; production controls **NOT ESTABLISHED** |
 | Production authority | **NOT ESTABLISHED**; resolver **UNAVAILABLE** |
 | C1-5 | Implementation acceptance **PENDING** |
 | Criterion 6 | **NOT MET** |
