@@ -4,6 +4,7 @@
 
 | Item | Status |
 | --- | --- |
+| **V1 applicability, 2026-12-23** | **TWO-ACCOUNT EXECUTION PLAN SUPERSEDED FOR V1.** The owner decided that V1 runs under one Windows account, `PARADOX\dhrub`, with its existing Docker Desktop ([register section 48](../product/Equity-Intraday-V1-EI7-Decision-Register.md#48-single-account-v1-host-model-on-paradox-two-account-direction-superseded-for-v1-2026-12-23)). `northstar-runner` is not created. H1 and H2 are **SUPERSEDED — NOT APPLICABLE**; H3 to H6 are **PENDING REASSESSMENT**. See section 12. The rows below record the state on 2026-12-22 and are not rewritten |
 | **Status** | **PROPOSED — FOR OWNER REVIEW. PREPARATION DOCUMENTATION ONLY. NOTHING IN IT HAS BEEN EXECUTED** |
 | Authority | The owner's conditional approval, on 2026-12-22, of the two-account architectural direction ([register section 47](../product/Equity-Intraday-V1-EI7-Decision-Register.md#47-paradox-two-account-architecture-conditionally-approved-host-preparation-package-2026-12-22)) |
 | Approved | **The two-account architectural direction only** (section 2) |
@@ -12,6 +13,7 @@
 | Paths and ACLs | **PROPOSED.** None is approved by this document. The three paths already conditionally selected (register section 36) stay conditional, and **none exists** |
 | Docker compatibility for a second account | **NOT VERIFIED.** Recommended approach in section 4.4, demonstrated only by H2. The runner environment **may prove incompatible**; that is not ruled out |
 | H2 test methodology | *2026-12-22, later:* **APPROVED — SEQUENTIAL** (section 4.6). The runner's Docker environment is tested while `dhrub`'s Docker Desktop is stopped, inside a **separately authorized maintenance window**. Concurrent operation of two Docker Desktop environments is **not a requirement**. `dhrub`'s installation is preserved. **Methodology only**: stopping Docker, installing Docker, executing H1 or H2 and every other host change stay **NOT AUTHORIZED** |
+| Host acceptance, 2026-12-23 | **20 SUPERSEDED — NOT APPLICABLE; 19 PENDING REASSESSMENT; 2 PLANNED; 0 executed; 0 verified; 0 PASS** (sections 8 and 12) |
 | Host acceptance (HA-01 to HA-41) | **41 PLANNED; 0 executed; 0 verified** (section 8). HA-39 to HA-41 added 2026-12-22, and HA-10, HA-12, HA-13, HA-16 revised, for the sequential strategy. No identity is deleted or renumbered |
 | Phases H1 to H6 | **NOT AUTHORIZED** (section 9) |
 | Production A4 resolver | **UNAVAILABLE**, unchanged. Nothing here enables it |
@@ -20,6 +22,7 @@
 | EI7E-D05 | **NOT SATISFIED** |
 
 **Read this first.**
+- *2026-12-23:* **superseded for V1** (section 12). Under the single-account decision nothing here separates a deployment account from owner authority, because there is none. Every process running as `dhrub` holds owner rights.
 - Every command here is a **TEMPLATE — NOT EXECUTED**. Placeholders in `<ANGLE_BRACKETS>` are not values.
 - No path, account, SID, right or entry set here is approved. Each needs the owner decision named beside it.
 - This document does not change the merged verifier, preflight, authority module or runbook behaviour. It records where they will need a reviewed change (section 4.5).
@@ -37,6 +40,7 @@
 9. [Execution phases H1 to H6](#9-execution-phases-h1-to-h6)
 10. [Remaining owner approvals and blocking uncertainties](#10-remaining-owner-approvals-and-blocking-uncertainties)
 11. [Validation of this package](#11-validation-of-this-package)
+12. [Single-account reassessment for V1 (2026-12-23)](#12-single-account-reassessment-for-v1-2026-12-23)
 
 ## 1. Scope and sources
 
@@ -91,6 +95,8 @@ Existing accounts `CodexSandboxOffline` and `CodexSandboxOnline` are **not** can
 **What these facts do not show.** They do not establish that a second per-user installation is supported, that it coexists with `dhrub`'s, or that it is isolated from it.
 
 ## 3. Account model
+
+> *Note, 2026-12-23:* superseded for V1 by the single-account decision; see [section 12](#12-single-account-reassessment-for-v1-2026-12-23). The text below is not rewritten.
 
 ### 3.1 Separation invariants
 
@@ -182,6 +188,8 @@ cmdkey /list
 | Re-creation | A new account has a **new SID**. Every entry set naming the old SID is void and is re-approved | No SID is reused |
 
 ## 4. Docker Desktop compatibility
+
+> *Note, 2026-12-23:* the options for a second account and the sequential H2 are superseded for V1. The documentation facts G1 to G10 and the section 4.2 finding are kept ([section 12.1](#121-disposition-of-the-packages-elements)). The text below is not rewritten.
 
 ### 4.1 Official guidance (Docker documentation, read 2026-12-22)
 
@@ -562,55 +570,61 @@ All are **PENDING**. The resolver stays **UNAVAILABLE** until every item is met 
 
 ## 8. Host acceptance matrix
 
+> *Note, 2026-12-23:* the Status column is updated for the single-account decision. The status meanings and the reason for each row are in [section 12.2](#122-host-acceptance-checks). No row is executed or PASS, and the other columns are not rewritten.
+
 Every row is **PLANNED — NOT VERIFIED**. "O" means O's console session, and "R" means R's console session. Evidence is kept in the owner's host-preparation record, and is copied into an HP8-style run folder once D5 exists.
 
 | ID | Prerequisite | Action or verification | Expected result | Required evidence | STOP condition | Rollback | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| HA-01 | H1 authorized | O: `whoami /user /groups`; `Get-LocalUser dhrub` | O's SID; `S-1-5-32-544` present; `PrincipalSource MicrosoftAccount` | Output | Different identity or not an administrator | None (read-only) | PLANNED |
-| HA-02 | HA-01 | O: list local users and groups; `docker-users` existence | No `northstar-runner`; the account list as reported in register section 47 | Output | The name exists; an unreported account | None | PLANNED |
-| HA-03 | HA-02; section 3.2 run | Section 3.3, owner part | One account; SID recorded; member of `S-1-5-32-545` only | `h1-verify-owner` output | Any other membership | Section 3.4 | PLANNED |
-| HA-04 | HA-03 | Section 3.3, runner part (`whoami /groups /priv`) | Medium label; no administrator SID; standard privileges | Output | Any administrator SID or extra privilege | Section 3.4 | PLANNED |
-| HA-05 | HA-03 | O: R's membership of Remote Desktop Users, Remote Management Users, Backup Operators, Hyper-V Administrators, `docker-users`, OpenSSH Users; `sshd` service state | None of them; `sshd` absent or R excluded | Output | Any membership; `sshd` reachable by R | Remove the membership (owner-authorized) | PLANNED |
-| HA-06 | HA-04 | R: read `C:\Users\dhrub` and `.ssh`; enumerate security-key handles | Refused; no key handle readable | `h1-verify-runner` output | Any read succeeds | Section 3.4 | PLANNED |
-| HA-07 | HA-04 | R: `cmdkey /list`; OneDrive sign-in state; `git config --global --list`; `gh auth status` if installed | No owner, GitHub or Microsoft-account credential; OneDrive not signed in | Output | Any credential | Remove it (owner) | PLANNED |
-| HA-08 | HA-04 | O: Developer Mode state (`AllowDevelopmentWithoutDevLicense`); R: `whoami /priv` for `SeCreateSymbolicLinkPrivilege` | Developer Mode off; privilege absent | Output | Either present | Owner decision | PLANNED |
-| HA-09 | H2 authorized | O, read-only: Docker Desktop version (HKCU uninstall entry), mode, backend (`wsl --list --verbose`, `wsl --version`), `docker info` engine ID, `com.docker.service` absent | Per-user, WSL 2, WSL ≥ 2.1.5; engine ID recorded | Output | Backend not WSL 2; all-users mode | None | PLANNED |
-| HA-10 | HA-09 | O, with O's Docker Desktop **running**: the Futures baseline. Engine ID; volume, image and container inventories, with each container's running state; both tasks' state, principal and exported-XML SHA-256; `settings-store.json` and `.wslconfig` SHA-256. *Added 2026-12-22 (sequential H2; MW-4):* Docker Desktop, client and server versions; `wsl --version`; `wsl --list --verbose`; a listing (names and sizes) of `C:\Users\dhrub\AppData\Local\Docker`. Read-only: nothing in O's environment is modified or deleted | Recorded | `h2-futures-before` | Any query fails; any step would modify an owner resource | None | PLANNED |
-| HA-11 | HA-10; before R's install | R: connect to O's engine pipe (`NamedPipeClientStream` to the engine pipe O's context names, 2-second timeout); `docker` on PATH | Refused or not found; no CLI | Output | **Any connection: R is owner-equivalent; BLOCKER** | None | PLANNED |
-| HA-12 | HA-11; *2026-12-22:* HA-39 (O's Docker Desktop stopped inside an authorized window) | R: verify the installer's Authenticode signature and SHA-256; `install --user --accept-license --backend=wsl-2`; *2026-12-22:* set R's *start at sign-in* off | No UAC prompt; per-user install under R's profile; no `com.docker.service`; R not in `docker-users`; no machine-wide change | Installer hash and signature; install log | A UAC prompt (never answered); any other mode; a machine-wide change required; installation fails (**incompatibility**, recorded) | R-session uninstall (section 4.6); restoration MW-7 | PLANNED |
-| HA-13 | HA-12 | *Revised 2026-12-22: sequential; concurrency is not required (section 4.6).* R, with O's Docker Desktop stopped: R's engine ID, read twice across one restart of R's Docker Desktop; R's volume, image and container inventories; `wsl --list --verbose` in R's session; an attempt to read `C:\Users\dhrub\AppData\Local\Docker` | R's ID differs from O's HA-09 ID and is stable; R's engine holds no Futures volume, image or container; R lists only its own distributions; O's Docker data refused | Output; O's HA-09 ID for comparison | Same ID as O's; any Futures resource visible to R; O's data readable (**BLOCKER**); R's instance fails to start (**incompatibility**, recorded) | Section 4.6 rollback; HD-11 | PLANNED |
-| HA-14 | HA-13; disposable probe folders (owner-created: one R-read-only, one R-writable) | R: a root container, by pinned image digest, writes into each bind mount | Read-only probe: write refused, no file. Writable probe: write and Windows read-back pass | Output; directory listings | **Write succeeds in the read-only probe: BLOCKER** | Owner removes the probe folders | PLANNED |
-| HA-15 | HA-14 | R: remove the probe containers and image by exact ID | R's inventories equal its post-install baseline | Before and after inventories | Residue | Remove by exact ID | PLANNED |
-| HA-16 | HA-15; *2026-12-22:* HA-40 | O: repeat HA-10 after restoration | Equal to `h2-futures-before`, line for line. The only exception is the Docker data listing's sizes, which are recorded and not compared | `h2-futures-after`; comparison | Any difference: STOP; nothing on the Futures side is repaired, reset or recreated | Owner review | PLANNED |
-| HA-17 | HA-16 | O: `Get-ScheduledTask` for both tasks | Both `Disabled`, principal `dhrub`, XML SHA-256 unchanged | Output | Any change | Owner review | PLANNED |
-| HA-18 | H3 authorized; HD-3, HD-4 | O (elevated, read-only): existence of D1 to D7; `Assert-NsNoReparsePath -AllowMissing` on each | All absent; ancestors plain directories; absence told apart from inaccessibility | Output | A target exists (never adopted); a reparse ancestor | None | PLANNED |
-| HA-19 | HA-18 | H3 and H4 creation (`New-NsApprovedDirectory`), then section 5.5 `h3-verify` | Every descriptor equals its approved set; empty | `Get-NsAclLines` per folder | Any difference | Section 5.6 | PLANNED |
-| HA-20 | HA-19 | R: write probes in D1, D2 (overwrite, delete), D3, D4 | Refused | `h3-probe-runner` output | Any success | Owner disposes; section 5.6 | PLANNED |
-| HA-21 | HA-19 | R: rename or delete D1 to D7; delete through the parent; R's effective rights on `C:\` and `C:\ProgramData` | Refused; no delete-child on any ancestor | Output | Any success | As HA-20 | PLANNED |
-| HA-22 | HA-19 | R: create a junction in D5 and D7 pointing at D3; point a disposable settings copy at it; run `Assert-NsNoReparsePath` and `Get-NsA4PreRunWorkRoot` | Both STOP; symbolic-link creation refused | Output | Any gate passes | Owner removes the junction | PLANNED |
-| HA-23 | HA-19 | R: MP5 and MP6 mechanics with a **disposable, non-A4** file in D2: copy (overwrite false), read-only attribute, inherited entries; then overwrite, delete and attribute-clear probes | Placement passes; every probe refused | Output | Placement fails, or any probe succeeds → HD-8 | Owner removes the file by exact path | PLANNED |
-| HA-24 | H4 authorized | O: D6 and its three children descriptors | Exact (section 5.3) | `Get-NsAclLines` | Any difference | Section 5.6 | PLANNED |
-| HA-25 | HA-24; a TEST anchor placed by O | R: write, replace, delete, rename, restore-older-copy probes on `trust-anchor` | Refused; SHA-256 unchanged | Output; SHA-256 before and after | Any success | Owner disposes; incident record | PLANNED |
-| HA-26 | HA-24; TEST current evidence | As HA-25 on `current-reference` | Refused | As HA-25 | Any success | As HA-25 | PLANNED |
-| HA-27 | HA-24; TEST high-water | As HA-25 on `high-water`, including copying an older TEST high-water over it | Refused | As HA-25 | Any success | As HA-25 | PLANNED |
+| HA-01 | H1 authorized | O: `whoami /user /groups`; `Get-LocalUser dhrub` | O's SID; `S-1-5-32-544` present; `PrincipalSource MicrosoftAccount` | Output | Different identity or not an administrator | None (read-only) | PENDING REASSESSMENT (2026-12-23) |
+| HA-02 | HA-01 | O: list local users and groups; `docker-users` existence | No `northstar-runner`; the account list as reported in register section 47 | Output | The name exists; an unreported account | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-03 | HA-02; section 3.2 run | Section 3.3, owner part | One account; SID recorded; member of `S-1-5-32-545` only | `h1-verify-owner` output | Any other membership | Section 3.4 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-04 | HA-03 | Section 3.3, runner part (`whoami /groups /priv`) | Medium label; no administrator SID; standard privileges | Output | Any administrator SID or extra privilege | Section 3.4 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-05 | HA-03 | O: R's membership of Remote Desktop Users, Remote Management Users, Backup Operators, Hyper-V Administrators, `docker-users`, OpenSSH Users; `sshd` service state | None of them; `sshd` absent or R excluded | Output | Any membership; `sshd` reachable by R | Remove the membership (owner-authorized) | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-06 | HA-04 | R: read `C:\Users\dhrub` and `.ssh`; enumerate security-key handles | Refused; no key handle readable | `h1-verify-runner` output | Any read succeeds | Section 3.4 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-07 | HA-04 | R: `cmdkey /list`; OneDrive sign-in state; `git config --global --list`; `gh auth status` if installed | No owner, GitHub or Microsoft-account credential; OneDrive not signed in | Output | Any credential | Remove it (owner) | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-08 | HA-04 | O: Developer Mode state (`AllowDevelopmentWithoutDevLicense`); R: `whoami /priv` for `SeCreateSymbolicLinkPrivilege` | Developer Mode off; privilege absent | Output | Either present | Owner decision | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-09 | H2 authorized | O, read-only: Docker Desktop version (HKCU uninstall entry), mode, backend (`wsl --list --verbose`, `wsl --version`), `docker info` engine ID, `com.docker.service` absent | Per-user, WSL 2, WSL ≥ 2.1.5; engine ID recorded | Output | Backend not WSL 2; all-users mode | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-10 | HA-09 | O, with O's Docker Desktop **running**: the Futures baseline. Engine ID; volume, image and container inventories, with each container's running state; both tasks' state, principal and exported-XML SHA-256; `settings-store.json` and `.wslconfig` SHA-256. *Added 2026-12-22 (sequential H2; MW-4):* Docker Desktop, client and server versions; `wsl --version`; `wsl --list --verbose`; a listing (names and sizes) of `C:\Users\dhrub\AppData\Local\Docker`. Read-only: nothing in O's environment is modified or deleted | Recorded | `h2-futures-before` | Any query fails; any step would modify an owner resource | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-11 | HA-10; before R's install | R: connect to O's engine pipe (`NamedPipeClientStream` to the engine pipe O's context names, 2-second timeout); `docker` on PATH | Refused or not found; no CLI | Output | **Any connection: R is owner-equivalent; BLOCKER** | None | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-12 | HA-11; *2026-12-22:* HA-39 (O's Docker Desktop stopped inside an authorized window) | R: verify the installer's Authenticode signature and SHA-256; `install --user --accept-license --backend=wsl-2`; *2026-12-22:* set R's *start at sign-in* off | No UAC prompt; per-user install under R's profile; no `com.docker.service`; R not in `docker-users`; no machine-wide change | Installer hash and signature; install log | A UAC prompt (never answered); any other mode; a machine-wide change required; installation fails (**incompatibility**, recorded) | R-session uninstall (section 4.6); restoration MW-7 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-13 | HA-12 | *Revised 2026-12-22: sequential; concurrency is not required (section 4.6).* R, with O's Docker Desktop stopped: R's engine ID, read twice across one restart of R's Docker Desktop; R's volume, image and container inventories; `wsl --list --verbose` in R's session; an attempt to read `C:\Users\dhrub\AppData\Local\Docker` | R's ID differs from O's HA-09 ID and is stable; R's engine holds no Futures volume, image or container; R lists only its own distributions; O's Docker data refused | Output; O's HA-09 ID for comparison | Same ID as O's; any Futures resource visible to R; O's data readable (**BLOCKER**); R's instance fails to start (**incompatibility**, recorded) | Section 4.6 rollback; HD-11 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-14 | HA-13; disposable probe folders (owner-created: one R-read-only, one R-writable) | R: a root container, by pinned image digest, writes into each bind mount | Read-only probe: write refused, no file. Writable probe: write and Windows read-back pass | Output; directory listings | **Write succeeds in the read-only probe: BLOCKER** | Owner removes the probe folders | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-15 | HA-14 | R: remove the probe containers and image by exact ID | R's inventories equal its post-install baseline | Before and after inventories | Residue | Remove by exact ID | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-16 | HA-15; *2026-12-22:* HA-40 | O: repeat HA-10 after restoration | Equal to `h2-futures-before`, line for line. The only exception is the Docker data listing's sizes, which are recorded and not compared | `h2-futures-after`; comparison | Any difference: STOP; nothing on the Futures side is repaired, reset or recreated | Owner review | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-17 | HA-16 | O: `Get-ScheduledTask` for both tasks | Both `Disabled`, principal `dhrub`, XML SHA-256 unchanged | Output | Any change | Owner review | PENDING REASSESSMENT (2026-12-23) |
+| HA-18 | H3 authorized; HD-3, HD-4 | O (elevated, read-only): existence of D1 to D7; `Assert-NsNoReparsePath -AllowMissing` on each | All absent; ancestors plain directories; absence told apart from inaccessibility | Output | A target exists (never adopted); a reparse ancestor | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-19 | HA-18 | H3 and H4 creation (`New-NsApprovedDirectory`), then section 5.5 `h3-verify` | Every descriptor equals its approved set; empty | `Get-NsAclLines` per folder | Any difference | Section 5.6 | PENDING REASSESSMENT (2026-12-23) |
+| HA-20 | HA-19 | R: write probes in D1, D2 (overwrite, delete), D3, D4 | Refused | `h3-probe-runner` output | Any success | Owner disposes; section 5.6 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-21 | HA-19 | R: rename or delete D1 to D7; delete through the parent; R's effective rights on `C:\` and `C:\ProgramData` | Refused; no delete-child on any ancestor | Output | Any success | As HA-20 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-22 | HA-19 | R: create a junction in D5 and D7 pointing at D3; point a disposable settings copy at it; run `Assert-NsNoReparsePath` and `Get-NsA4PreRunWorkRoot` | Both STOP; symbolic-link creation refused | Output | Any gate passes | Owner removes the junction | PENDING REASSESSMENT (2026-12-23) |
+| HA-23 | HA-19 | R: MP5 and MP6 mechanics with a **disposable, non-A4** file in D2: copy (overwrite false), read-only attribute, inherited entries; then overwrite, delete and attribute-clear probes | Placement passes; every probe refused | Output | Placement fails, or any probe succeeds → HD-8 | Owner removes the file by exact path | PENDING REASSESSMENT (2026-12-23) |
+| HA-24 | H4 authorized | O: D6 and its three children descriptors | Exact (section 5.3) | `Get-NsAclLines` | Any difference | Section 5.6 | PENDING REASSESSMENT (2026-12-23) |
+| HA-25 | HA-24; a TEST anchor placed by O | R: write, replace, delete, rename, restore-older-copy probes on `trust-anchor` | Refused; SHA-256 unchanged | Output; SHA-256 before and after | Any success | Owner disposes; incident record | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-26 | HA-24; TEST current evidence | As HA-25 on `current-reference` | Refused | As HA-25 | Any success | As HA-25 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-27 | HA-24; TEST high-water | As HA-25 on `high-water`, including copying an older TEST high-water over it | Refused | As HA-25 | Any success | As HA-25 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
 | HA-28 | HA-24; a TEST security key (A4-P12) | O: HE-1 to HE-6 (C1-5 package section 6.2) | As specified there | HE outputs; IC-6 success line | Any HE fails | TEST key handles removed by exact path | PLANNED |
-| HA-29 | HA-27, HA-28 | R: the TestOnly policy against TEST statements on PARADOX: an older statement, a replaced statement, a lowered high-water, another A1 | Each refused with its code; a valid set gives `AUTHORITY_VERIFIED_TEST_ONLY`, `MayProceed $false` | Result objects | Any unexpected acceptance | None | PLANNED |
-| HA-30 | HA-19 | O places the merged modules in D4; R: SHA-256 of each; `Import-NsA4Preflight` with an altered copy elsewhere | Hashes equal the merged values; an altered copy refused; R cannot replace D4 files | Output | Hash mismatch; any replacement | Owner disposes | PLANNED |
-| HA-31 | HA-30 | R: `Invoke-NsA4Preflight` and `Assert-NsA4Preflight` | `NOT_AUTHORIZED` / `PRODUCTION_AUTHORITY_UNAVAILABLE`; Assert STOPs | Result | Any other outcome | None | PLANNED |
-| HA-32 | H5 authorized | O creates D7 (H5); verify descriptor, emptiness, reparse safety; R creates and removes a subfolder; R cannot rename or delete D7 | As stated | Output | Any difference or success | Section 5.6 | PLANNED |
-| HA-33 | HA-32 | R: `Get-NsA4PreRunWorkRoot` with D7 non-empty, with a reparse component, overlapping D5, and unset | Each STOPs | Output | Any passes | Owner removes the stray entry | PLANNED |
-| HA-34 | HA-32 | R: a TestOnly verification with D7 as `WorkRoot`, then a forced failure | D7 empty after both; `CleanupComplete` true | Listings | Residue | Owner disposes | PLANNED |
-| HA-35 | HA-31 | R: an A4-gated template with placeholders unfilled; inventories of R's engine and D5 | STOP before any run folder or Docker call; no Equity volume; no run folder except host preparation | Output | Any Equity resource or run | Owner review | PLANNED |
-| HA-36 | HA-35 | Restart PARADOX; repeat HA-17, HA-19 (descriptors), HA-31; D6 SHA-256 values | Unchanged; resolver UNAVAILABLE; tasks Disabled | Output | Any change | Owner review | PLANNED |
-| HA-37 | HA-01 to HA-36 | Owner review of sections 3.4, 5.6, 7.3 and the H1 to H5 rollbacks, including AM-6 | Accepted, or amended | Owner record | Not accepted | — | PLANNED |
+| HA-29 | HA-27, HA-28 | R: the TestOnly policy against TEST statements on PARADOX: an older statement, a replaced statement, a lowered high-water, another A1 | Each refused with its code; a valid set gives `AUTHORITY_VERIFIED_TEST_ONLY`, `MayProceed $false` | Result objects | Any unexpected acceptance | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-30 | HA-19 | O places the merged modules in D4; R: SHA-256 of each; `Import-NsA4Preflight` with an altered copy elsewhere | Hashes equal the merged values; an altered copy refused; R cannot replace D4 files | Output | Hash mismatch; any replacement | Owner disposes | PENDING REASSESSMENT (2026-12-23) |
+| HA-31 | HA-30 | R: `Invoke-NsA4Preflight` and `Assert-NsA4Preflight` | `NOT_AUTHORIZED` / `PRODUCTION_AUTHORITY_UNAVAILABLE`; Assert STOPs | Result | Any other outcome | None | PENDING REASSESSMENT (2026-12-23) |
+| HA-32 | H5 authorized | O creates D7 (H5); verify descriptor, emptiness, reparse safety; R creates and removes a subfolder; R cannot rename or delete D7 | As stated | Output | Any difference or success | Section 5.6 | PENDING REASSESSMENT (2026-12-23) |
+| HA-33 | HA-32 | R: `Get-NsA4PreRunWorkRoot` with D7 non-empty, with a reparse component, overlapping D5, and unset | Each STOPs | Output | Any passes | Owner removes the stray entry | PENDING REASSESSMENT (2026-12-23) |
+| HA-34 | HA-32 | R: a TestOnly verification with D7 as `WorkRoot`, then a forced failure | D7 empty after both; `CleanupComplete` true | Listings | Residue | Owner disposes | PENDING REASSESSMENT (2026-12-23) |
+| HA-35 | HA-31 | R: an A4-gated template with placeholders unfilled; inventories of R's engine and D5 | STOP before any run folder or Docker call; no Equity volume; no run folder except host preparation | Output | Any Equity resource or run | Owner review | PENDING REASSESSMENT (2026-12-23) |
+| HA-36 | HA-35 | Restart PARADOX; repeat HA-17, HA-19 (descriptors), HA-31; D6 SHA-256 values | Unchanged; resolver UNAVAILABLE; tasks Disabled | Output | Any change | Owner review | PENDING REASSESSMENT (2026-12-23) |
+| HA-37 | HA-01 to HA-36 | Owner review of sections 3.4, 5.6, 7.3 and the H1 to H5 rollbacks, including AM-6 | Accepted, or amended | Owner record | Not accepted | — | PENDING REASSESSMENT (2026-12-23) |
 | HA-38 | HA-37 | Owner review of publish-before-advance and the bootstrap procedure (section 7) | Accepted, or amended (HD-9) | Owner record | Not accepted | — | PLANNED |
-| HA-39 | *Added 2026-12-22 (H2).* The maintenance window authorized (HD-13) and open; MW-1 to MW-4 met; HA-10, HA-11 | O: *Quit Docker Desktop* through its own menu; then `docker info`; `wsl --list --verbose` (read-only) | No engine connection; O's `docker-desktop` distribution **Stopped** and still registered; both tasks Disabled; nothing else changed | Window record; outputs; time | No authorized window; the quit hangs or would need force; a distribution missing; a task not Disabled | Start O's Docker Desktop (MW-7) | PLANNED |
-| HA-40 | *Added 2026-12-22 (H2).* HA-15, or any earlier H2 STOP; R's Docker Desktop quit; R signed out | O: start Docker Desktop; engine ID; Docker Desktop, client and server versions; `wsl --version`; `settings-store.json` and `.wslconfig` SHA-256; container running state | Engine ID equal to HA-09; versions and hashes equal to HA-10 (Docker 29.8.0 and WSL 2.7.14, as owner-reported, are confirmed at HA-09 and HA-10, not assumed); running state equal | `h2-restore` output; comparison | O's Docker Desktop fails to start, or any difference: STOP. No reset, purge, reinstall or repair; tasks stay Disabled | Owner recovery decision, outside H2 | PLANNED |
-| HA-41 | *Added 2026-12-22 (H2).* HA-40, HA-16; R signed in; R's Docker Desktop **not** running; O's engine running | R: `docker info`; a pipe connection to O's engine pipe (as HA-11); a read of `C:\Users\dhrub\AppData\Local\Docker` | All refused; R's CLI does not reach O's engine | Output | **Any connection or read: BLOCKER**; R's Docker Desktop found running | Disable R (section 3.4); HD-11 | PLANNED |
+| HA-39 | *Added 2026-12-22 (H2).* The maintenance window authorized (HD-13) and open; MW-1 to MW-4 met; HA-10, HA-11 | O: *Quit Docker Desktop* through its own menu; then `docker info`; `wsl --list --verbose` (read-only) | No engine connection; O's `docker-desktop` distribution **Stopped** and still registered; both tasks Disabled; nothing else changed | Window record; outputs; time | No authorized window; the quit hangs or would need force; a distribution missing; a task not Disabled | Start O's Docker Desktop (MW-7) | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-40 | *Added 2026-12-22 (H2).* HA-15, or any earlier H2 STOP; R's Docker Desktop quit; R signed out | O: start Docker Desktop; engine ID; Docker Desktop, client and server versions; `wsl --version`; `settings-store.json` and `.wslconfig` SHA-256; container running state | Engine ID equal to HA-09; versions and hashes equal to HA-10 (Docker 29.8.0 and WSL 2.7.14, as owner-reported, are confirmed at HA-09 and HA-10, not assumed); running state equal | `h2-restore` output; comparison | O's Docker Desktop fails to start, or any difference: STOP. No reset, purge, reinstall or repair; tasks stay Disabled | Owner recovery decision, outside H2 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
+| HA-41 | *Added 2026-12-22 (H2).* HA-40, HA-16; R signed in; R's Docker Desktop **not** running; O's engine running | R: `docker info`; a pipe connection to O's engine pipe (as HA-11); a read of `C:\Users\dhrub\AppData\Local\Docker` | All refused; R's CLI does not reach O's engine | Output | **Any connection or read: BLOCKER**; R's Docker Desktop found running | Disable R (section 3.4); HD-11 | SUPERSEDED — NOT APPLICABLE (2026-12-23) |
 
 **Counts:** 41 checks, H1: 8, H2: 12 (HA-09 to HA-17, and HA-39 to HA-41, added 2026-12-22), H3: 6, H4: 8, H5: 3, H6: 4. **0 executed, 0 verified.** Identities HA-01 to HA-38 are unchanged; HA-10, HA-12, HA-13 and HA-16 are revised in place for the sequential strategy. The only element removed is HA-13's concurrent operation, which the owner's decision of 2026-12-22 dropped as a requirement. Every isolation expectation is kept or strengthened, and HA-41 adds the check against O's running engine.
 
+*2026-12-23, single-account decision:* 20 **SUPERSEDED — NOT APPLICABLE**, 19 **PENDING REASSESSMENT**, 2 **PLANNED**. Still **0 executed, 0 verified, 0 PASS** (section 12.2).
+
 ## 9. Execution phases H1 to H6
+
+> *Note, 2026-12-23:* H1 and H2 are **SUPERSEDED — NOT APPLICABLE**. H3 to H6 stay **NOT AUTHORIZED** and are **PENDING REASSESSMENT** under one account ([section 12](#12-single-account-reassessment-for-v1-2026-12-23)). The text below is not rewritten.
 
 None is authorized. Each needs its own owner authorization, recorded before it starts. **No phase migrates Futures, enables a task, activates Equity, or runs any D05-R or D05-X procedure.**
 
@@ -638,6 +652,8 @@ None is authorized. Each needs its own owner authorization, recorded before it s
 - Drill 0, SL6 to SL8 and the D1 and V1 write-refusal evidence stay mandatory and untouched.
 
 ## 10. Remaining owner approvals and blocking uncertainties
+
+> *Note, 2026-12-23:* dispositions of HD-1 to HD-13 are in [section 12.1](#121-disposition-of-the-packages-elements). The text below is not rewritten.
 
 **Owner decisions needed** (none is made here):
 
@@ -682,10 +698,82 @@ None is authorized. Each needs its own owner authorization, recorded before it s
 | Sequential H2 (2026-12-22) | The concurrent-instance requirement is replaced by section 4.6. Engine and account isolation are kept (sections 3.1 and 4.2). HA-01 to HA-38 keep their identities; HA-39 to HA-41 are added; H1 stays separately gated. The methodology approval authorizes no host change |
 | STOP and rollback | Every HA row and every phase has both |
 | Authorization | Nothing is authorized. Every check is PLANNED; every path and entry set is PROPOSED |
+| Single-account reassessment (2026-12-23) | Section 12. Historical text kept; only the section 8 Status column and dated notes change. No check is PASS; HA-01 to HA-41 keep their identities. No host operation is authorized |
+
+## 12. Single-account reassessment for V1 (2026-12-23)
+
+On 2026-12-23 the owner decided that Northstar V1 on PARADOX runs under **one Windows account**, `PARADOX\dhrub` (O), with O's existing Docker Desktop ([register section 48](../product/Equity-Intraday-V1-EI7-Decision-Register.md#48-single-account-v1-host-model-on-paradox-two-account-direction-superseded-for-v1-2026-12-23)). `PARADOX\northstar-runner` (R) is not created, and no second Docker Desktop is installed.
+- **What is superseded.** This package's two-account execution plan is **SUPERSEDED FOR V1**. Sections 1 to 11 are kept as historical traceability. The only changes are dated additions (status rows, notes, one validation row) and the Status column of section 8.
+- **No PASS.** Nothing in this package was executed. No check is reported as passed.
+- **No separation remains.** O is an administrator and the runtime identity. NTFS ACLs on PARADOX give no owner-versus-runtime boundary. Where this package relied on R being unable to write something, that protection does not exist (register section 48.5).
+
+### 12.1 Disposition of the package's elements
+
+| Element | Disposition (2026-12-23) |
+| --- | --- |
+| Section 2: decisions; R's role | **SUPERSEDED FOR V1**; historical |
+| Section 3: AM-1 to AM-7; R's creation, verification, disable and rollback | **SUPERSEDED — NOT APPLICABLE** |
+| Section 4.1: Docker documentation facts G1 to G10 | Kept as recorded facts |
+| Section 4.2: a process that reaches O's engine can bind-mount anything O can write | **Still true, and now the V1 case.** Every V1 container runs under O's engine. Bind scope is limited by the runbook's gates, not by account rights (register 48C-3) |
+| Section 4.3 and 4.4: DK-1 to DK-5 | DK-1 to DK-4: **NOT APPLICABLE**. DK-5's refusal: **superseded** as a verdict. Its reason, that PA-3 cannot then be met, is carried into register 48D-1 |
+| Section 4.5: RC-1 to RC-4 | **NOT APPLICABLE.** V1 runs as O, under the engine where the PV evidence was gathered, and as the account the backup root grants |
+| Section 4.5: RC-5 to RC-7 | RC-5: **PENDING REASSESSMENT** (register 48C-5). RC-6 and RC-7: unchanged |
+| Section 4.6: the sequential H2, MW-1 to MW-8, S1 to S11 | **SUPERSEDED — NOT APPLICABLE** |
+| Section 5: D1 to D8 and their purposes | Paths stay **PROPOSED** (D2, D5 conditional; D8 owner-selected) |
+| Section 5.3 to 5.6: entry sets, rules, verification | **PENDING REASSESSMENT.** R's entries and R's probes fall away. Entry sets become drift and accident detection only (register 48C-1) |
+| Section 6: the pre-run work root | Path **PROPOSED**. Owner O; the entry set is **PENDING REASSESSMENT**. The runbook section 27.13 requirements are unchanged |
+| Section 7.1 to 7.3: D6 as protected local state; the `OWNER-PROTECTED-STORE` proposal; publish-before-advance | D6's protection relied on R. As an independent authority it is **BLOCKED** (register 48D-1, 48D-2). Publish-before-advance stays a proposal |
+| Section 7.4: PE-1 to PE-10 | PE-1 to PE-3 and PE-7: **BLOCKED** as written (48D-3). PE-6: replaced by the credential inventory of O's session (48C-2). PE-4, PE-5 and PE-8 to PE-10: **PENDING REASSESSMENT**. The resolver stays **UNAVAILABLE** |
+| Section 9: phases | H1 and H2: **SUPERSEDED — NOT APPLICABLE**. H3 to H6: **NOT AUTHORIZED; PENDING REASSESSMENT** (register 48C-6) |
+| Section 10: HD-1 to HD-13 | HD-1, HD-2, HD-5 to HD-8, HD-11 to HD-13: **NOT APPLICABLE**. HD-3, HD-4, HD-9, HD-10: **PENDING**; HD-9 is blocked on register 48D-1 and 48D-2 |
+
+### 12.2 Host acceptance checks
+
+Status meanings:
+- **SUPERSEDED — NOT APPLICABLE:** the check exists only for R or R's Docker environment.
+- **PENDING REASSESSMENT:** the purpose stands, but the actor, prerequisite, entry set or expected result assumed R. The row needs a revised, owner-approved version before use.
+- **PLANNED:** applies as written.
+
+| ID | Status (2026-12-23) | Reason |
+| --- | --- | --- |
+| HA-01 | PENDING REASSESSMENT | O's identity record is still useful as the V1 execution identity. Its prerequisite, H1, no longer exists |
+| HA-02 | PENDING REASSESSMENT | The account list. "No `northstar-runner`" is now the required state. Prerequisite H1 gone |
+| HA-03 to HA-06 | SUPERSEDED — NOT APPLICABLE | R's creation, groups, privileges, remote access and profile reads |
+| HA-07 | SUPERSEDED — NOT APPLICABLE | R's credentials. Its purpose passes to the credential inventory of O's session (register 48C-2) |
+| HA-08 | SUPERSEDED — NOT APPLICABLE | Symbolic-link privilege for R. O is an administrator |
+| HA-09 | PENDING REASSESSMENT | O's actual backend is still unknown and matters for D05 binds. Prerequisite H2 gone |
+| HA-10 | PENDING REASSESSMENT | A read-only Futures inventory, relevant to register section 48.3. Its H2 purpose is superseded |
+| HA-11 to HA-16 | SUPERSEDED — NOT APPLICABLE | R's engine isolation, installation, binds and cleanup, and the comparison after restoration |
+| HA-17 | PENDING REASSESSMENT | Task state, read-only; still relevant. Prerequisite HA-16 superseded |
+| HA-18 | PENDING REASSESSMENT | The absence check of D1 to D7 stands. HD-3 and HD-4 are reassessed |
+| HA-19 | PENDING REASSESSMENT | Creation and descriptors, with entry sets without R |
+| HA-20, HA-21 | SUPERSEDED — NOT APPLICABLE | R's write, rename and delete probes. No single-account equivalent provides a boundary (register 48D-3) |
+| HA-22 | PENDING REASSESSMENT | The reparse gates still need host evidence; the actor becomes O |
+| HA-23 | PENDING REASSESSMENT | MP5 and MP6 as O. RC-4's create-only problem falls away; the read-only attribute and overwrite refusal still need evidence |
+| HA-24 | PENDING REASSESSMENT | D6 descriptors. D6's role is blocked (register 48D-2) |
+| HA-25 to HA-27 | SUPERSEDED — NOT APPLICABLE | R's probes on D6. Their purpose is blocked (register 48D-1, 48D-3) |
+| HA-28 | PLANNED | HE-1 to HE-6, by O with a TEST key, do not depend on the account model. Its prerequisite HA-24 is to be re-pointed; A4-P12 still needed |
+| HA-29 | PENDING REASSESSMENT | TestOnly refusals end to end. The actor becomes O; production relevance depends on register 48D-1 and 48D-2 |
+| HA-30 | PENDING REASSESSMENT | Module hashes. "R cannot replace D4 files" no longer holds (register 48C-5) |
+| HA-31 | PENDING REASSESSMENT | Preflight outcome; the actor becomes O |
+| HA-32 to HA-34 | PENDING REASSESSMENT | The work root: owner O, an entry set without R, actor O |
+| HA-35 | PENDING REASSESSMENT | A4-gated STOP. The inventories become O's engine, which holds the Futures resources |
+| HA-36 | PENDING REASSESSMENT | The restart check names HA-17, HA-19, HA-31 and D6 |
+| HA-37 | PENDING REASSESSMENT | The owner review names AM-6 and the H1 to H5 rollbacks |
+| HA-38 | PLANNED | Owner review of publish-before-advance and the bootstrap procedure |
+| HA-39 to HA-41 | SUPERSEDED — NOT APPLICABLE | The maintenance-window stop, the restoration of O's Docker Desktop, and R's refusal at O's running engine: all for the sequential H2 |
+
+**Counts:** 41 checks. **20 SUPERSEDED — NOT APPLICABLE**, **19 PENDING REASSESSMENT**, **2 PLANNED**. **0 executed, 0 verified, 0 PASS.** No identity is deleted or renumbered.
+
+### 12.3 What this section does not do
+
+- It authorizes no host operation, no Docker change and no scheduled-task change.
+- It does not revise the PENDING REASSESSMENT rows. That needs a revised, bounded single-account host-preparation phase, separately approved (register 48C-6).
+- It does not claim that any alternative control exists or meets acceptance.
 
 ## Related documents
 
-- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 28, 34 to 47
+- [EI-7 Decision Register](../product/Equity-Intraday-V1-EI7-Decision-Register.md): sections 28, 34 to 48
 - [EI7E-D05 Sealed Synthetic Database Operational Runbook](Equity-Intraday-V1-EI7E-D05-Sealed-Synthetic-Database-Operational-Runbook.md): sections 24, 27.2, 27.3, 27.3.1, 27.5.3, 27.10 to 27.13
 - [C1-5 Signed A4 Custody Implementation and Acceptance Package](../product/Equity-Intraday-V1-EI7E-D05-C1-5-Signed-A4-Custody-Implementation-and-Acceptance-Package.md)
 - [A4-V2A Trust Authority and Test-Only Preflight](Equity-Intraday-V1-EI7E-D05-A4-V2A-Trust-Authority-and-Test-Only-Preflight.md): section 5
