@@ -135,6 +135,8 @@ None is approved. Each is recommended for inclusion in the A4-P4 V1 baseline, wi
 - **PA-5, PA-6:** unchanged.
 - **Host protection evidence, items 1 to 6:** still **PENDING**.
 
+*Update, 2026-12-23.* PA-3 and host evidence items 1 to 3 assume a separate owner Windows account, which the single-account decision of [register section 48](../product/Equity-Intraday-V1-EI7-Decision-Register.md#48-single-account-v1-host-model-on-paradox-two-account-direction-superseded-for-v1-2026-12-23) removes (48D-1, 48D-3). A single-account proposal is in the [A4-P11 single-account production authority decision package](../product/Equity-Intraday-V1-EI7E-D05-A4-P11-Single-Account-Production-Authority-Decision-Package.md) ([register section 49](../product/Equity-Intraday-V1-EI7-Decision-Register.md#49-a4-p11-single-account-production-authority-decision-package-proposed-2026-12-23)): **PROPOSED — OWNER DECISION PENDING**. The text below is not rewritten.
+
 **The problem.** Signatures prove authenticity, not freshness. Every older reference and authority statement stays validly signed for ever. A production authority therefore needs a freshness anchor that the deployment account can neither substitute nor roll back.
 
 **Candidate channels for the expected values and the high-water:**
