@@ -310,6 +310,12 @@
 > - **Futures Docker.** No longer a mandatory preservation constraint; **no destructive operation is authorized**. A scheduler is intended later; none is selected.
 > - **Unchanged.** Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**; production authority is **NOT ESTABLISHED**.
 
+> **Note, 2026-12-23 (A4-P11 single-account production authority package).** The bullets and notes above are not rewritten.
+>
+> - **Proposed, not decided.** A decision package for the A4-P11 production authority under the single-account model: private GitHub authority publication, a signed trust-anchor chain, and high-water and recovery rules ([section 49](#49-a4-p11-single-account-production-authority-decision-package-proposed-2026-12-23)). Every item is **PROPOSED — OWNER DECISION PENDING**.
+> - **Not provisioned or changed.** No repository, path, credential or key; no PowerShell code. The GitHub credential inventory on PARADOX is **UNKNOWN**, and is a blocker until shown.
+> - **Unchanged.** RT-1, P4-1, IC-16 and IC-17. Criterion 6 is **NOT MET**; D05-R stays **DRAFT — NOT AUTHORIZED FOR EXECUTION**; D05-X, D1 and V1 stay **NOT AUTHORIZED**; **EI7E-D05 is not satisfied**; production authority is **NOT ESTABLISHED**.
+
 **Source of the decisions.** The owner's EI-7B instruction of 2026-11-15, which reproduces the approved directions. The owner's working document, `Northstar_EI7B_Governance_Decision_Register_OWNER_APPROVED_2026-11-15.md`, was not available in this repository or on the engineering machine when this record was prepared. The decisions below are recorded from the instruction text; nothing is added to them.
 
 ## 1. Purpose and identifiers
@@ -6227,6 +6233,113 @@ This section records the owner's decision of 2026-12-23 to run Northstar V1 on P
 | A4-V3A | Merged; synthetic acceptance only |
 | P4-1; IC-16; IC-17 | **APPROVED** |
 | A4-P4; A4-P11 | Conditional architecture approvals; production controls **NOT ESTABLISHED** |
+| Production authority | **NOT ESTABLISHED**; resolver **UNAVAILABLE** |
+| C1-5 | Implementation acceptance **PENDING** |
+| Criterion 6 | **NOT MET** |
+| D05-R | **DRAFT — NOT AUTHORIZED FOR EXECUTION** |
+| D05-X; EI-7E D1 activation; EI-7E V1 | **NOT AUTHORIZED** |
+| EI7E-D05 | **NOT SATISFIED** |
+| Runtime gates | **Preserved and mandatory:** drill 0 (PV-6 stays **PARTIAL**); SL6 to SL8; the D1 and V1 runtime write-refusal evidence |
+
+## 49. A4-P11 single-account production authority: decision package (PROPOSED, 2026-12-23)
+
+This section records a proposal, not a decision. It presents the owner with one A4-P11 production authority proposal compatible with the single-account model of section 48: private GitHub authority publication, with high-water and recovery rules.
+- **PROPOSED — OWNER DECISION PENDING.** Nothing here is approved. No repository, path, credential, token or key is provisioned. No code is changed.
+- **The package.** [EI7E-D05 A4-P11 Single-Account Production Authority Decision Package](Equity-Intraday-V1-EI7E-D05-A4-P11-Single-Account-Production-Authority-Decision-Package.md).
+- **Earlier sections are not rewritten.** Sections 39 to 48 stand.
+- **No governance identifier is added.** "AD-", "GA-", "HS-", "T1" to "T13", "MB-", "R-1" to "R-5", "F-", "CR", "G1" and "G2" are package labels only.
+
+### 49.1 Record scope and sources
+
+| Item | Value |
+| --- | --- |
+| Source | The owner's A4 single-account production authority instruction of 2026-12-23, which asks for this proposal. The governing owner decision is section 48 (48D-1, 48D-2 and 48.8, step 1) |
+| Repository state read | northstar-docs `b7d5bbe` (`develop`, including section 48 as northstar-docs #107); every other repository read-only and unchanged |
+| Code read | `NorthstarA4Verifier.psm1` (`a133c8ad…aa95b13`), `NorthstarA4Preflight.psm1` (`9bf4f6e3…c999f38d`), `NorthstarA4Authority.psm1` (`8fe5bef9…e525a0`): the actual interfaces, typed refusals and rollback checks (package section 1, F-1 to F-11) |
+
+### 49.2 Proposed architecture (PROPOSED — OWNER DECISION PENDING)
+
+- **Authenticity.** The owner-signed authority statement chain (`northstar-a4-authority@1`, A4-V3A contract unchanged), verified against the anchor's lines only.
+- **Currency.** The head of that chain, read-only at one commit of a fixed ref of a private GitHub repository. Option G1 reuses `northstar-docs`, at the proposed path `authority/a4/equity-d05-sealed-synthetic/`; option G2 is a dedicated repository. The head is retrieved at each run's first A4 check (H-0).
+- **The one format change.** The authority trust anchor is unsigned today, so over GitHub a writer could add a key and forge statements. The package proposes an SSHSIG over each anchor revision, in `northstar-a4-anchor@1`, and an anchor format 2 with `previous-anchor-sha256` (package section 2.3).
+- **Not authority.** Git commits, commit signatures, branch protection and rulesets. Repository history is not treated as cryptographically immutable.
+- **Separation of publication from verification.** The owner publishes from a device other than PARADOX, through a reviewed PR, before any local advance. PARADOX holds one read-only credential.
+
+### 49.3 Proposed high-water rules (PROPOSED — OWNER DECISION PENDING)
+
+- **Five kinds of state** are kept apart (package section 2.1): A, the current signed authority; B, the authenticated current-reference state on GitHub; C, the monotonic high-water; D, the local cached observation on PARADOX; E, the independent recovery evidence (Register publication and the offline medium).
+- **The high-water is not one local file.** It is enforced as "B never below D". Its authoritative floor is the owner's published record. D is an observation:
+  - lowering D lowers nothing;
+  - raising D only STOPs;
+  - deleting D STOPs, and never falls back to "no prior run".
+- **A state machine,** HS-0 to HS-X with transitions T1 to T13. It covers bootstrap, the first head, advancement, exact prior-digest linkage, epoch and recovery transitions, retirement, revocation, withdrawal, cache drift, restart, an unavailable remote, an older remote and a conflicting remote. Each maps to an existing refusal code, or to the one proposed new code `TRUST_ANCHOR_UNAUTHENTICATED`.
+- **RT-1.** Per-use local verification and delayed revocation within an open run are **unchanged**. The change in how currency enters a run is a separate decision, AD-4: automated read-only retrieval at run start, instead of owner-typed values. **Outage STOPs; no offline fallback is proposed.**
+
+### 49.4 Security assumptions and limitations
+
+- **No local boundary.** The single-account architecture **cannot** provide an independent local Windows permission boundary against `dhrub`.
+- **No guarantee after full compromise.** **No verifier implementation can guarantee enforcement after a complete administrator compromise of the same host.**
+- **What the candidate protects against:** any party controlling only one of `dhrub`'s session and the publication channel. That holds **only if** no GitHub write credential is reachable from `dhrub`'s session (the credential rule CR) **and** the anchor is signed.
+- **The blocker.** The credential inventory is **UNKNOWN**. PARADOX holds an Indian source checkout cloned with an unrecorded credential. If CR cannot be shown, the candidate cannot meet 48D-1 or 48D-2. The one minimal alternative is G2 under a separate publication identity, subject to confirmation of GitHub's account terms (package section 2.4).
+- **Residual risks R-1 to R-5:** full compromise; two-party compromise; touch confusion with a connected key; GitHub availability at run start; read scope under G1. **None is accepted by this record.**
+
+### 49.5 Existing decisions preserved
+
+- **P4-1, IC-16, IC-17:** **APPROVED**, unchanged. They are honoured by T4 to T7 and by AD-7: no new epoch authorizes itself.
+- **RT-1 and delayed revocation** (section 41.2, decisions 5 and 7): unchanged; AD-4 is separate.
+- **Signing direction:** hardware-backed SSHSIG, `ed25519-sk` preferred, two keys (section 41.2, decisions 1 to 3), unchanged. No key is purchased, enrolled or verified.
+- **A4-P4, A4-P11:** conditional directions, unchanged. The A4-V3A statement contract is unchanged.
+- **Personal Vault custody:** conditional (section 40), and not the currency channel. OD-9 covers evidence archives only (section 39.5). OD-4 and OD-7 are unchanged.
+
+### 49.6 Unresolved owner choices
+
+**AD-1 to AD-13** (package section 9). All are **PROPOSED — OWNER DECISION PENDING**:
+- **Channel and location:** the channel and repository (G1 or G2); the exact path and ref.
+- **Credentials:** CR, and the read-only credential type.
+- **RT-1 and outage:** the RT-1 currency-acquisition change; the outage behaviour.
+- **Anchor and recovery:** the signed anchor chain; the new-epoch authority, (a) a surviving key, (b) a distinct offline recovery-root key, or (c) a re-bootstrap.
+- **High-water and integrity:** D and its monotonic advancement by the resolver; module binding.
+- **Signing practice:** the signing device and byte review; key handling; AS-12.
+- **Risk decisions:** R-1 to R-5.
+
+**Still pending, unchanged:** IC-1 to IC-15, IC-18 to IC-22, P4-2, AS-1 to AS-12, A4-P3, A4-P5, A4-P7, the A4-P8 method, A4-P12, V12.
+
+### 49.7 Prerequisites for production authority
+
+1. AD-1 to AD-13 decided, with the pending items above.
+2. A reviewed production-resolver implementation slice, within the package's boundary MB-1 to MB-8. It changes all three modules (F-9):
+   - the anchor signature;
+   - the production class and source;
+   - read-only retrieval;
+   - D's writer;
+   - the provenance binding.
+
+   It is not a new phase: section 48.8, step 3, already requires it.
+3. TEST keys (A4-P12), and a disposable TEST repository.
+4. Host evidence on PARADOX under the revised host-preparation phase (48C-6): GA-30 (CR) to GA-36.
+5. C1-5 items 1 to 8 verified (section 39.7), then criterion 6, Stage 6A.
+
+### 49.8 Acceptance tests required
+
+All are **PLANNED — NOT EXECUTED** (package section 10):
+- **GA-01 to GA-22:** synthetic. They cover outage, rollback, conflict, replay, anchor authentication, pin substitution, self-authorized epochs, recovery epochs, quarantine, re-approval, withdrawal, cache drift, untrusted sources, test-only inputs, module provenance, in-run substitution, and the monotonic D writer.
+- **GA-30 to GA-36:** on PARADOX, separately authorized, with TEST keys. They cover the credential inventory, a refused push, HE-1 to HE-6, end-to-end rollback detection on a TEST repository, network outage, restart, and verification with no key connected.
+- **STOP conditions,** including: a write-capable credential found (a BLOCKER), and any production class enabled before these decisions.
+
+### 49.9 Status
+
+| Item | Status |
+| --- | --- |
+| A4-P11 single-account production authority package | **PROPOSED — OWNER DECISION PENDING** |
+| GitHub authority publication (G1 or G2) | **PROPOSED**; not provisioned |
+| Signed anchor chain (AD-6) | **PROPOSED** |
+| High-water rules (HS-0 to HS-X, T1 to T13) | **PROPOSED** |
+| RT-1 currency-acquisition change (AD-4) | **PROPOSED — SEPARATE OWNER DECISION**; RT-1 itself unchanged |
+| Credential rule CR | **NOT VERIFIED**; credential inventory **UNKNOWN** |
+| 48D-1; 48D-2 | **BLOCKED — NEW OWNER DECISION REQUIRED** (this package proposes; it does not decide) |
+| PowerShell modules | **Unchanged** |
+| P4-1; IC-16; IC-17 | **APPROVED** |
+| A4-P4; A4-P11 | Conditional directions; production controls **NOT ESTABLISHED** |
 | Production authority | **NOT ESTABLISHED**; resolver **UNAVAILABLE** |
 | C1-5 | Implementation acceptance **PENDING** |
 | Criterion 6 | **NOT MET** |
